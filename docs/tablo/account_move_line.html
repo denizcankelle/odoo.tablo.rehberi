@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_move_line tablosu: Muhasebe kalemleri (fiş ve fatura satırları) | Odoo</title>
+<meta name="description" content="Odoo account_move_line tablosu: Muhasebe kalemleri (fiş ve fatura satırları). 61 alanın Türkçe açıklaması ve tipi: name, move_id, product_id, partner_id, date, move_name.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_move_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_move_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_move_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m1">Muhasebe ve Fatura</a></nav>
+<h1><code>account_move_line</code> tablosu</h1>
+<p>Muhasebe kalemleri (fiş ve fatura satırları). Odoo veritabanında, Muhasebe ve Fatura modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>account.move.line</code>, <code>account</code> modülüyle gelir.</p>
+<p class="not">Bir faturanın ürün, vergi ve cari satırlarının hepsi buradadır. Bölüm ve not satırlarının hesabı ve tutarı yoktur. Fatura ürün satırları için <code>display_type = &#x27;product&#x27;</code>, bakiye ve mizan için <code>parent_state = &#x27;posted&#x27;</code> koşulunu kullanın.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Satır açıklaması</td><td>text</td></tr>
+<tr><td><code>move_id</code></td><td>Bağlı olduğu belge</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün varyantı</td><td>integer</td></tr>
+<tr><td><code>partner_id</code></td><td>Cari kart</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Muhasebe tarihi</td><td>date</td></tr>
+<tr><td><code>move_name</code></td><td>Belge numarası (kopyası)</td><td>varchar</td></tr>
+<tr><td><code>parent_state</code></td><td>Belgenin durumu (draft: Taslak, posted: Kaydedildi, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>ref</code></td><td>Belgenin referansı</td><td>varchar</td></tr>
+<tr><td><code>account_id</code></td><td>Muhasebe hesabı</td><td>integer</td></tr>
+<tr><td><code>company_currency_id</code></td><td>Şirketin para birimi; debit, credit ve balance bu para birimindedir</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Satırın kendi para birimi</td><td>integer</td></tr>
+<tr><td><code>debit</code></td><td>Borç (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>credit</code></td><td>Alacak (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>balance</code></td><td>Borç eksi alacak (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>amount_currency</code></td><td>Satırın kendi para biriminde tutar; borç artı, alacak eksi</td><td>numeric</td></tr>
+<tr><td><code>is_storno</code></td><td>Eksi tutarlı ters kayıt mı?</td><td>boolean</td></tr>
+<tr><td><code>reconcile_model_id</code></td><td>Satırı oluşturan mutabakat kuralı</td><td>integer</td></tr>
+<tr><td><code>payment_id</code></td><td>Kaynak ödeme</td><td>integer</td></tr>
+<tr><td><code>statement_line_id</code></td><td>Kaynak banka hareketi</td><td>integer</td></tr>
+<tr><td><code>statement_id</code></td><td>Banka ekstresi</td><td>integer</td></tr>
+<tr><td><code>group_tax_id</code></td><td>Verginin bağlı olduğu grup vergi</td><td>integer</td></tr>
+<tr><td><code>tax_line_id</code></td><td>Bu satır vergi satırıysa hangi vergi</td><td>integer</td></tr>
+<tr><td><code>tax_group_id</code></td><td>Vergi grubu</td><td>integer</td></tr>
+<tr><td><code>tax_base_amount</code></td><td>Vergi satırının matrahı</td><td>numeric</td></tr>
+<tr><td><code>tax_repartition_line_id</code></td><td>Vergi satırını üreten dağıtım kuralı</td><td>integer</td></tr>
+<tr><td><code>amount_residual</code></td><td>Kapanmamış tutar (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>amount_residual_currency</code></td><td>Kapanmamış tutar (satırın para birimi)</td><td>numeric</td></tr>
+<tr><td><code>reconciled</code></td><td>Tamamen kapatıldı mı?</td><td>boolean</td></tr>
+<tr><td><code>full_reconcile_id</code></td><td>Tam kapama kaydı</td><td>integer</td></tr>
+<tr><td><code>matching_number</code></td><td>Eşleştirme numarası; P ile başlıyorsa kısmi kapamadır</td><td>varchar</td></tr>
+<tr><td><code>cogs_origin_id</code></td><td>Maliyet satırının bağlı olduğu fatura satırı</td><td>integer</td></tr>
+<tr><td><code>date_maturity</code></td><td>Vade tarihi</td><td>date</td></tr>
+<tr><td><code>discount_date</code></td><td>Erken ödeme iskontosunun son günü</td><td>date</td></tr>
+<tr><td><code>discount_amount_currency</code></td><td>Erken ödeme iskontolu tutar (satırın para birimi)</td><td>numeric</td></tr>
+<tr><td><code>discount_balance</code></td><td>Erken ödeme iskontolu tutar (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>deductible_percentage</code></td><td>Giderin kabul edilen yüzdesi</td><td>double precision</td></tr>
+<tr><td><code>display_type</code></td><td>Satır türü (product: Ürün, tax: Vergi, payment_term: Cari (vade) satırı, cogs: Satılan malın maliyeti, discount: İskonto, rounding: Yuvarlama, epd: Erken ödeme iskontosu, line_section: Bölüm, line_subsection: Alt bölüm, line_note: Not, non_deductible_product: Kabul edilmeyen gider, non_deductible_product_total: Kabul edilmeyen gider toplamı, non_deductible_tax: Kabul edilmeyen vergi)</td><td>varchar</td></tr>
+<tr><td><code>product_uom_id</code></td><td>Satırın ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>quantity</code></td><td>Miktar; satır biriminde ve işaretsiz</td><td>numeric</td></tr>
+<tr><td><code>no_followup</code></td><td>Ödeme hatırlatmasına girmesin mi?</td><td>boolean</td></tr>
+<tr><td><code>is_imported</code></td><td>İçeri alınan belgeden mi geldi?</td><td>boolean</td></tr>
+<tr><td><code>stock_move_id</code></td><td>Bağlı stok hareketi [<code>stock_account</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>is_landed_costs_line</code></td><td>Ek maliyet satırı mı? [<code>stock_landed_costs</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>expense_id</code></td><td>Masraf kaydı [<code>hr_expense</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>vehicle_id</code></td><td>Araç [<code>account_fleet</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>analytic_distribution</code></td><td>Analitik dağılım: analitik hesap numarası ve yüzde çiftleri</td><td>jsonb</td></tr>
+<tr><td><code>journal_id</code></td><td>Yevmiye (muhasebe günlüğü)</td><td>integer</td></tr>
+<tr><td><code>invoice_date</code></td><td>Fatura tarihi</td><td>date</td></tr>
+<tr><td><code>extra_tax_data</code></td><td>Vergi hesabında kullanılan ek veriler</td><td>jsonb</td></tr>
+<tr><td><code>collapse_composition</code></td><td>Bölümün içeriği belgede gizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>collapse_prices</code></td><td>Bölümdeki fiyatlar belgede gizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>price_unit</code></td><td>Birim fiyat</td><td>double precision</td></tr>
+<tr><td><code>price_subtotal</code></td><td>Vergi hariç satır tutarı</td><td>numeric</td></tr>
+<tr><td><code>price_total</code></td><td>Vergi dahil satır tutarı</td><td>numeric</td></tr>
+<tr><td><code>discount</code></td><td>İskonto yüzdesi</td><td>double precision</td></tr>
+<tr><td><code>pos_order_line_id</code></td><td>Satış noktası sipariş satırı [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>is_downpayment</code></td><td>Avans satırı mı? [<code>purchase</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>purchase_line_id</code></td><td>Satınalma sipariş satırı [<code>purchase</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>repair_service_line_id</code></td><td>Onarım hizmet satırı [<code>repair</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
+<tr><td><code>company_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>reconcile_model_id</code></td><td><a href="account_reconcile_model.html"><code>account_reconcile_model</code></a></td><td>account_reconcile_model.id alanına eşit</td></tr>
+<tr><td><code>payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>account_payment.id alanına eşit</td></tr>
+<tr><td><code>statement_line_id</code></td><td><a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a></td><td>account_bank_statement_line.id alanına eşit</td></tr>
+<tr><td><code>statement_id</code></td><td><a href="account_bank_statement.html"><code>account_bank_statement</code></a></td><td>account_bank_statement.id alanına eşit</td></tr>
+<tr><td><code>group_tax_id</code></td><td><a href="account_tax.html"><code>account_tax</code></a></td><td>account_tax.id alanına eşit</td></tr>
+<tr><td><code>tax_line_id</code></td><td><a href="account_tax.html"><code>account_tax</code></a></td><td>account_tax.id alanına eşit</td></tr>
+<tr><td><code>tax_group_id</code></td><td><a href="account_tax_group.html"><code>account_tax_group</code></a></td><td>account_tax_group.id alanına eşit</td></tr>
+<tr><td><code>tax_repartition_line_id</code></td><td><a href="account_tax_repartition_line.html"><code>account_tax_repartition_line</code></a></td><td>account_tax_repartition_line.id alanına eşit</td></tr>
+<tr><td><code>full_reconcile_id</code></td><td><a href="account_full_reconcile.html"><code>account_full_reconcile</code></a></td><td>account_full_reconcile.id alanına eşit</td></tr>
+<tr><td><code>cogs_origin_id</code></td><td><a href="account_move_line.html"><code>account_move_line</code></a></td><td>account_move_line.id alanına eşit</td></tr>
+<tr><td><code>product_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>stock_move_id</code></td><td><a href="stock_move.html"><code>stock_move</code></a></td><td>stock_move.id alanına eşit</td></tr>
+<tr><td><code>expense_id</code></td><td><a href="hr_expense.html"><code>hr_expense</code></a></td><td>hr_expense.id alanına eşit</td></tr>
+<tr><td><code>vehicle_id</code></td><td><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a></td><td>fleet_vehicle.id alanına eşit</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
+<tr><td><code>pos_order_line_id</code></td><td><a href="pos_order_line.html"><code>pos_order_line</code></a></td><td>pos_order_line.id alanına eşit</td></tr>
+<tr><td><code>purchase_line_id</code></td><td><a href="purchase_order_line.html"><code>purchase_order_line</code></a></td><td>purchase_order_line.id alanına eşit</td></tr>
+<tr><td><code>repair_service_line_id</code></td><td><a href="repair_service_line.html"><code>repair_service_line</code></a></td><td>repair_service_line.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_partial_reconcile.html"><code>account_partial_reconcile</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="mrp_workcenter_productivity.html"><code>mrp_workcenter_productivity</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="sale_order_line_invoice_rel.html"><code>sale_order_line_invoice_rel</code></a>, <a href="account_move_line_account_tax_rel.html"><code>account_move_line_account_tax_rel</code></a>, <a href="account_account_tag_account_move_line_rel.html"><code>account_account_tag_account_move_line_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_move_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

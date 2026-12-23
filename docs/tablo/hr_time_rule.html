@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_time_rule tablosu: Süre kuralları (fazla mesai gibi) | Odoo</title>
+<meta name="description" content="Odoo hr_time_rule tablosu: Süre kuralları (fazla mesai gibi). 20 alanın Türkçe açıklaması ve tipi: name, week_start, threshold_operator, expected_hours, quantity_period, timing_start.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_time_rule.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_time_rule", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_time_rule.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m14">İzin ve Yoklama</a></nav>
+<h1><code>hr_time_rule</code> tablosu</h1>
+<p>Süre kuralları (fazla mesai gibi). Odoo veritabanında, İzin ve Yoklama modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.time.rule</code>, <code>hr_work_entry</code> modülüyle gelir.</p>
+<p class="not">20.0&#x27;da geldi; 19.0&#x27;daki <code>hr_attendance_overtime_rule</code> tablosunun yerini aldı.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Kural adı</td><td>varchar</td></tr>
+<tr><td><code>week_start</code></td><td>Haftanın ilk günü (0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar)</td><td>varchar</td></tr>
+<tr><td><code>threshold_operator</code></td><td>Koşul (exceed: Aşarsa, less_than: Azsa)</td><td>varchar</td></tr>
+<tr><td><code>expected_hours</code></td><td>Olağan çalışma saati</td><td>double precision</td></tr>
+<tr><td><code>quantity_period</code></td><td>Dönem (day: Gün, week: Hafta)</td><td>varchar</td></tr>
+<tr><td><code>timing_start</code></td><td>Başlangıç saati</td><td>double precision</td></tr>
+<tr><td><code>timing_stop</code></td><td>Bitiş saati</td><td>double precision</td></tr>
+<tr><td><code>employee_tolerance</code></td><td>Çalışan lehine tolerans</td><td>double precision</td></tr>
+<tr><td><code>employer_tolerance</code></td><td>İşveren lehine tolerans</td><td>double precision</td></tr>
+<tr><td><code>apply_on_public_holidays</code></td><td>Resmî tatilde uygulansın mı?</td><td>boolean</td></tr>
+<tr><td><code>leave_compensation_rate</code></td><td>İzin olarak verilecek oran [<code>hr_holidays</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>allocation_type_id</code></td><td>Karşılığında verilen izin türü [<code>hr_holidays</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td>Çalışma takvimi</td><td>integer</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td>Süre türü</td><td>integer</td></tr>
+<tr><td><code>amount_rate</code></td><td>Ücret oranı</td><td>double precision</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>allocation_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>hr_work_entry_type.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>resource_calendar.id alanına eşit</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>hr_work_entry_type.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_attendance.html"><code>hr_attendance</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/15-izin-yoklama.md#hr_time_rule">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

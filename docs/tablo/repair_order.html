@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>repair_order tablosu: Onarım emirleri | Odoo</title>
+<meta name="description" content="Odoo repair_order tablosu: Onarım emirleri. 26 alanın Türkçe açıklaması ve tipi: name, move_id, picking_id, product_id, partner_id, state.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/repair_order.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "repair_order", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/repair_order.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m10">Onarım ve Bakım</a></nav>
+<h1><code>repair_order</code> tablosu</h1>
+<p>Onarım emirleri. Odoo veritabanında, Onarım ve Bakım modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>repair.order</code>, <code>repair</code> modülüyle gelir.</p>
+<p class="not">Takılan ve sökülen parçalar <code>stock_move</code> tablosunda <code>repair_id</code> ile bağlıdır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Onarım numarası</td><td>varchar</td></tr>
+<tr><td><code>move_id</code></td><td>Onarılan ürünün stok hareketi</td><td>integer</td></tr>
+<tr><td><code>picking_id</code></td><td>Ürünün geldiği transfer</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Onarılan ürün</td><td>integer</td></tr>
+<tr><td><code>partner_id</code></td><td>Müşteri</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Durum (draft: Yeni, confirmed: Onaylı, done: Tamamlandı, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Sorumlu</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik (0: Normal, 1: Acil)</td><td>varchar</td></tr>
+<tr><td><code>internal_notes</code></td><td>İç notlar</td><td>text</td></tr>
+<tr><td><code>under_warranty</code></td><td>Garanti kapsamında mı?</td><td>boolean</td></tr>
+<tr><td><code>schedule_date</code></td><td>Planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>product_qty</code></td><td>Onarılan miktar</td><td>numeric</td></tr>
+<tr><td><code>sale_order_id</code></td><td>Satış siparişi</td><td>integer</td></tr>
+<tr><td><code>product_location_src_id</code></td><td>Ürünün onarım öncesi konumu</td><td>integer</td></tr>
+<tr><td><code>product_location_dest_id</code></td><td>Ürünün onarım sonrası konumu</td><td>integer</td></tr>
+<tr><td><code>location_id</code></td><td>Parçaların alındığı konum</td><td>integer</td></tr>
+<tr><td><code>location_dest_id</code></td><td>Takılan parçaların gittiği konum</td><td>integer</td></tr>
+<tr><td><code>parts_location_id</code></td><td>Sökülen parçaların konumu</td><td>integer</td></tr>
+<tr><td><code>recycle_location_id</code></td><td>Geri kazanılan parçaların konumu</td><td>integer</td></tr>
+<tr><td><code>is_parts_available</code></td><td>Bütün parçalar hazır mı?</td><td>boolean</td></tr>
+<tr><td><code>is_parts_late</code></td><td>Geciken parça var mı?</td><td>boolean</td></tr>
+<tr><td><code>uom_id</code></td><td>Ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>lot_id</code></td><td>Lot veya seri numarası</td><td>integer</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stok işlem türü</td><td>integer</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td>Satış sipariş satırı</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="stock_move.html"><code>stock_move</code></a></td><td>stock_move.id alanına eşit</td></tr>
+<tr><td><code>picking_id</code></td><td><a href="stock_picking.html"><code>stock_picking</code></a></td><td>stock_picking.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>sale_order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
+<tr><td><code>product_location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>product_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>parts_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>recycle_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>lot_id</code></td><td><a href="stock_lot.html"><code>stock_lot</code></a></td><td>stock_lot.id alanına eşit</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="repair_service_line.html"><code>repair_service_line</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/11-onarim-bakim.md#repair_order">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

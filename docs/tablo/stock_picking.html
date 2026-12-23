@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_picking tablosu: Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer | Odoo</title>
+<meta name="description" content="Odoo stock_picking tablosu: Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer. 35 alanın Türkçe açıklaması ve tipi: name, partner_id, state, move_type, user_id, origin.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_picking", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>stock_picking</code> tablosu</h1>
+<p>Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer. Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>stock.picking</code>, <code>stock</code> modülüyle gelir.</p>
+<p class="not">Yönü <code>picking_type_id</code> ile bağlı işlem türünün <code>code</code> alanı söyler.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Belge numarası (ör. WH/OUT/00012)</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Müşteri veya tedarikçi adresi</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Durum (draft: Taslak, waiting: Başka işlemi bekliyor, confirmed: Stok bekliyor, assigned: Hazır, done: Yapıldı, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>move_type</code></td><td>Sevkiyat biçimi (direct: Hazır oldukça, one: Hepsi bir arada)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Sorumlu</td><td>integer</td></tr>
+<tr><td><code>origin</code></td><td>Kaynak belge</td><td>varchar</td></tr>
+<tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>backorder_id</code></td><td>Kalan miktarın geldiği önceki transfer</td><td>integer</td></tr>
+<tr><td><code>return_id</code></td><td>İadesi olduğu transfer</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik (0: Normal, 1: Acil)</td><td>varchar</td></tr>
+<tr><td><code>scheduled_date</code></td><td>Planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>date_deadline</code></td><td>Son tarih</td><td>timestamp</td></tr>
+<tr><td><code>date_done</code></td><td>Tamamlanma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>has_deadline_issue</code></td><td>Gecikiyor mu?</td><td>boolean</td></tr>
+<tr><td><code>location_id</code></td><td>Çıkış konumu</td><td>integer</td></tr>
+<tr><td><code>location_dest_id</code></td><td>Giriş konumu</td><td>integer</td></tr>
+<tr><td><code>printed</code></td><td>Yazdırıldı mı?</td><td>boolean</td></tr>
+<tr><td><code>is_locked</code></td><td>Kilitli mi?</td><td>boolean</td></tr>
+<tr><td><code>batch_id</code></td><td>Toplu transfer</td><td>integer</td></tr>
+<tr><td><code>batch_sequence</code></td><td>Toplu transferdeki sıra</td><td>integer</td></tr>
+<tr><td><code>sale_id</code></td><td>Satış siparişi [<code>sale_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>carrier_price</code></td><td>Kargo ücreti [<code>stock_delivery</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>carrier_tracking_ref</code></td><td>Kargo takip numarası [<code>stock_delivery</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>weight</code></td><td>Ağırlık [<code>stock_delivery</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>return_reason_id</code></td><td>İade nedeni [<code>sale_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>picking_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stok işlem türü</td><td>integer</td></tr>
+<tr><td><code>owner_id</code></td><td>Malın sahibi (konsinye stokta dolu)</td><td>integer</td></tr>
+<tr><td><code>shipping_weight</code></td><td>Sevk ağırlığı</td><td>numeric</td></tr>
+<tr><td><code>project_id</code></td><td>Proje [<code>project_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pos_session_id</code></td><td>Kasa oturumu [<code>pos_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pos_order_id</code></td><td>Satış noktası siparişi [<code>pos_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>carrier_id</code></td><td>Teslimat yöntemi [<code>stock_delivery</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website_sale_stock</code> modülü]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>backorder_id</code></td><td><a href="stock_picking.html"><code>stock_picking</code></a></td><td>stock_picking.id alanına eşit</td></tr>
+<tr><td><code>return_id</code></td><td><a href="stock_picking.html"><code>stock_picking</code></a></td><td>stock_picking.id alanına eşit</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>batch_id</code></td><td><a href="stock_picking_batch.html"><code>stock_picking_batch</code></a></td><td>stock_picking_batch.id alanına eşit</td></tr>
+<tr><td><code>sale_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
+<tr><td><code>return_reason_id</code></td><td><a href="return_reason.html"><code>return_reason</code></a></td><td>return_reason.id alanına eşit</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>owner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>pos_session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>pos_session.id alanına eşit</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>pos_order.id alanına eşit</td></tr>
+<tr><td><code>carrier_id</code></td><td><a href="delivery_carrier.html"><code>delivery_carrier</code></a></td><td>delivery_carrier.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="purchase_order_stock_picking_rel.html"><code>purchase_order_stock_picking_rel</code></a>, <a href="stock_landed_cost_stock_picking_rel.html"><code>stock_landed_cost_stock_picking_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_picking">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

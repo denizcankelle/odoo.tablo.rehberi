@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_model tablosu: Modeller: Odoo&#x27;nun kendi veri sözlüğü | Odoo</title>
+<meta name="description" content="Odoo ir_model tablosu: Modeller: Odoo&#x27;nun kendi veri sözlüğü. 11 alanın Türkçe açıklaması ve tipi: name, state, model, order, info, abstract.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_model", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m23">Sistem ve Yetki</a></nav>
+<h1><code>ir_model</code> tablosu</h1>
+<p>Modeller: Odoo&#x27;nun kendi veri sözlüğü. Odoo veritabanında, Sistem ve Yetki modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>ir.model</code>, <code>base</code> modülüyle gelir.</p>
+<p class="not">Tablo adı burada yazmaz; model adındaki noktalar alt çizgi olur. Birkaç modelde ad farklıdır: <code>ir.actions.act_window</code> modelinin tablosu <code>ir_act_window</code> gibi.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Modelin okunur adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>state</code></td><td>Kaynağı (base: Odoo veya modül, manual: Kullanıcı tanımı)</td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Modelin teknik adı (ör. sale.order)</td><td>varchar</td></tr>
+<tr><td><code>order</code></td><td>Varsayılan sıralama</td><td>varchar</td></tr>
+<tr><td><code>info</code></td><td>Teknik açıklama</td><td>text</td></tr>
+<tr><td><code>abstract</code></td><td>Soyut mu? Soyut modelin tablosu yoktur</td><td>boolean</td></tr>
+<tr><td><code>transient</code></td><td>Geçici mi? Kayıtları kısa sürede silinir</td><td>boolean</td></tr>
+<tr><td><code>is_mail_thread</code></td><td>Mesajlaşma kullanıyor mu? [<code>mail</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>is_mail_activity</code></td><td>Aktivite kullanıyor mu? [<code>mail</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_form_access</code></td><td>Web formunda kullanılabilir mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>explanation</code></td><td>Kaydın ne işe yaradığını anlatan metin</td><td>text</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="calendar_event.html"><code>calendar_event</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="mail_activity_plan.html"><code>mail_activity_plan</code></a>, <a href="mail_template.html"><code>mail_template</code></a>, <a href="mail_alias.html"><code>mail_alias</code></a>, <a href="fetchmail_server.html"><code>fetchmail_server</code></a>, <a href="sms_template.html"><code>sms_template</code></a>, <a href="rating_rating.html"><code>rating_rating</code></a>, <a href="mailing_mailing.html"><code>mailing_mailing</code></a>, <a href="mailing_filter.html"><code>mailing_filter</code></a>, <a href="ir_model_fields.html"><code>ir_model_fields</code></a>, <a href="ir_model_inherit.html"><code>ir_model_inherit</code></a>, <a href="ir_model_constraint.html"><code>ir_model_constraint</code></a>, <a href="ir_model_relation.html"><code>ir_model_relation</code></a>, <a href="ir_access.html"><code>ir_access</code></a>, <a href="ir_actions.html"><code>ir_actions</code></a>, <a href="ir_act_window.html"><code>ir_act_window</code></a>, <a href="ir_act_url.html"><code>ir_act_url</code></a>, <a href="ir_act_client.html"><code>ir_act_client</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a>, <a href="base_automation.html"><code>base_automation</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_model">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_bank_statement_line tablosu: Banka ve kasa hareketleri | Odoo</title>
+<meta name="description" content="Odoo account_bank_statement_line tablosu: Banka ve kasa hareketleri. 20 alanın Türkçe açıklaması ve tipi: move_id, partner_id, employee_id, payment_ref, partner_name, account_number.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_bank_statement_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_bank_statement_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_bank_statement_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m1">Muhasebe ve Fatura</a></nav>
+<h1><code>account_bank_statement_line</code> tablosu</h1>
+<p>Banka ve kasa hareketleri. Odoo veritabanında, Muhasebe ve Fatura modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>account.bank.statement.line</code>, <code>account</code> modülüyle gelir.</p>
+<p class="not">Tarihi, durumu ve numarası <code>move_id</code> ile bağlı fiştedir.</p>
+<p class="not">Odoo bu modelde <code>account.move</code> alanlarını da gösterir, ama onlar bu tabloda değil, <code>move_id</code> ile bağlı <code>account_move</code> tablosundadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td>Muhasebe fişi</td><td>integer</td></tr>
+<tr><td><code>partner_id</code></td><td>Kişi veya şirket (cari kart)</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>Çalışan [<code>pos_hr</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>payment_ref</code></td><td>Bankadan gelen açıklama</td><td>varchar</td></tr>
+<tr><td><code>partner_name</code></td><td>Karşı tarafın adı (metin)</td><td>varchar</td></tr>
+<tr><td><code>account_number</code></td><td>Karşı tarafın hesap numarası</td><td>varchar</td></tr>
+<tr><td><code>transaction_type</code></td><td>İşlem türü</td><td>varchar</td></tr>
+<tr><td><code>transaction_details</code></td><td>Bankadan gelen ayrıntılar</td><td>jsonb</td></tr>
+<tr><td><code>amount</code></td><td>Tutar (yevmiyenin para birimi); giriş artı, çıkış eksi</td><td>numeric</td></tr>
+<tr><td><code>amount_currency</code></td><td>İşlemin kendi para biriminde tutar</td><td>numeric</td></tr>
+<tr><td><code>amount_residual</code></td><td>Eşleşmemiş tutar</td><td>double precision</td></tr>
+<tr><td><code>internal_index</code></td><td>Sıralama anahtarı</td><td>varchar</td></tr>
+<tr><td><code>is_reconciled</code></td><td>Eşleştirildi mi?</td><td>boolean</td></tr>
+<tr><td><code>journal_id</code></td><td>Yevmiye (muhasebe günlüğü)</td><td>integer</td></tr>
+<tr><td><code>statement_id</code></td><td>Banka ekstresi</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>foreign_currency_id</code></td><td>İşlemin kendi para birimi</td><td>integer</td></tr>
+<tr><td><code>pos_session_id</code></td><td>Kasa oturumu [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
+<tr><td><code>statement_id</code></td><td><a href="account_bank_statement.html"><code>account_bank_statement</code></a></td><td>account_bank_statement.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>foreign_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>pos_session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>pos_session.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_payment_account_bank_statement_line_rel.html"><code>account_payment_account_bank_statement_line_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_bank_statement_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

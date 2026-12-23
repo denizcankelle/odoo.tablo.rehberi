@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>discuss_channel tablosu: Mesajlaşma kanalları ve sohbetler | Odoo</title>
+<meta name="description" content="Odoo discuss_channel tablosu: Mesajlaşma kanalları ve sohbetler. 10 alanın Türkçe açıklaması ve tipi: name, channel_type, description, is_readonly, parent_channel_id, from_message_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "discuss_channel", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>discuss_channel</code> tablosu</h1>
+<p>Mesajlaşma kanalları ve sohbetler. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>discuss.channel</code>, <code>mail</code> modülüyle gelir.</p>
+<p class="not">Kanalın mesajları <code>mail_message</code> tablosunda <code>model = &#x27;discuss.channel&#x27;</code> ile durur.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Kanal adı</td><td>varchar</td></tr>
+<tr><td><code>channel_type</code></td><td>Tür (chat: Sohbet, channel: Kanal, group: Grup sohbeti, livechat: Canlı destek)</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>is_readonly</code></td><td>Salt okunur mu?</td><td>boolean</td></tr>
+<tr><td><code>parent_channel_id</code></td><td>Üst kanal</td><td>integer</td></tr>
+<tr><td><code>from_message_id</code></td><td>Kanalın açıldığı mesaj</td><td>integer</td></tr>
+<tr><td><code>group_public_id</code></td><td>Erişebilen yetki grubu</td><td>integer</td></tr>
+<tr><td><code>last_interest_dt</code></td><td>Son etkileşim zamanı</td><td>timestamp</td></tr>
+<tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar (50)</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>parent_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
+<tr><td><code>from_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
+<tr><td><code>group_public_id</code></td><td><a href="res_groups.html"><code>res_groups</code></a></td><td>res_groups.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="calendar_event.html"><code>calendar_event</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_call_history.html"><code>discuss_call_history</code></a>, <a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="discuss_channel_last_interest_update.html"><code>discuss_channel_last_interest_update</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#discuss_channel">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

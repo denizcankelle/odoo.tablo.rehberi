@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_employee tablosu: Çalışan kartları | Odoo</title>
+<meta name="description" content="Odoo hr_employee tablosu: Çalışan kartları. 54 alanın Türkçe açıklaması ve tipi: name, user_id, resource_id, current_version_id, company_id, work_contact_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_employee.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_employee", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_employee.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m13">Çalışan ve Çalışma Takvimi</a></nav>
+<h1><code>hr_employee</code> tablosu</h1>
+<p>Çalışan kartları. Odoo veritabanında, Çalışan ve Çalışma Takvimi modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.employee</code>, <code>hr</code> modülüyle gelir.</p>
+<p class="not">19.0&#x27;dan beri departman, unvan, çalışma takvimi, ücret ve sözleşme bilgileri <code>hr_version</code> tablosundadır; geçerli kayıt <code>current_version_id</code> ile bulunur. Kişisel veri içerir, erişimi sınırlayın.</p>
+<p class="not">Odoo bu modelde <code>hr.version</code> alanlarını da gösterir, ama onlar bu tabloda değil, <code>version_id</code> ile bağlı <code>hr_version</code> tablosundadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Çalışanın adı</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Odoo kullanıcısı</td><td>integer</td></tr>
+<tr><td><code>resource_id</code></td><td>Kaynak kaydı (ad, takvim, kullanıcı)</td><td>integer</td></tr>
+<tr><td><code>current_version_id</code></td><td>Bugün geçerli olan çalışan kaydı</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>work_contact_id</code></td><td>İş iletişim kaydı (cari kart)</td><td>integer</td></tr>
+<tr><td><code>legal_name</code></td><td>Resmî ad</td><td>varchar</td></tr>
+<tr><td><code>place_of_birth</code></td><td>Doğum yeri</td><td>varchar</td></tr>
+<tr><td><code>country_of_birth</code></td><td>Doğduğu ülke</td><td>integer</td></tr>
+<tr><td><code>birthday_month</code></td><td>Doğum ayı. Değerler: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code>, <code>9</code>, <code>10</code>, <code>11</code>, <code>12</code></td><td>varchar</td></tr>
+<tr><td><code>salary_distribution</code></td><td>Maaşın banka hesaplarına dağılımı</td><td>jsonb</td></tr>
+<tr><td><code>permit_no</code></td><td>Çalışma izni numarası</td><td>varchar</td></tr>
+<tr><td><code>visa_no</code></td><td>Vize numarası</td><td>varchar</td></tr>
+<tr><td><code>work_permit_expiration_date</code></td><td>Çalışma izninin bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>certificate</code></td><td>Öğrenim düzeyi</td><td>varchar</td></tr>
+<tr><td><code>study_field</code></td><td>Öğrenim alanı</td><td>varchar</td></tr>
+<tr><td><code>first_contract_date</code></td><td>İlk sözleşme tarihi</td><td>date</td></tr>
+<tr><td><code>hourly_cost</code></td><td>Saatlik maliyet</td><td>numeric</td></tr>
+<tr><td><code>parent_id</code></td><td>Yöneticisi</td><td>integer</td></tr>
+<tr><td><code>coach_id</code></td><td>Danışmanı</td><td>integer</td></tr>
+<tr><td><code>barcode</code></td><td>Yaka kartı numarası</td><td>varchar</td></tr>
+<tr><td><code>employee_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>expense_manager_id</code></td><td>Masraflarını onaylayan [<code>hr_expense</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>attendance_manager_id</code></td><td>Yoklamasını onaylayan [<code>hr_attendance</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>leave_manager_id</code></td><td>İzinlerini onaylayan [<code>hr_holidays</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>last_attendance_id</code></td><td>Son yoklama kaydı [<code>hr_attendance</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>last_check_in</code></td><td>Son giriş zamanı [<code>hr_attendance</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>last_check_out</code></td><td>Son çıkış zamanı [<code>hr_attendance</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon</td><td>varchar</td></tr>
+<tr><td><code>contract_template_id</code></td><td>Sözleşme şablonu</td><td>integer</td></tr>
+<tr><td><code>work_phone</code></td><td>İş telefonu</td><td>varchar</td></tr>
+<tr><td><code>mobile_phone</code></td><td>İş cep telefonu</td><td>varchar</td></tr>
+<tr><td><code>work_email</code></td><td>İş e-postası</td><td>varchar</td></tr>
+<tr><td><code>private_phone</code></td><td>Kişisel telefon</td><td>varchar</td></tr>
+<tr><td><code>private_email</code></td><td>Kişisel e-posta</td><td>varchar</td></tr>
+<tr><td><code>lang</code></td><td>Dil</td><td>varchar</td></tr>
+<tr><td><code>birthday</code></td><td>Doğum tarihi</td><td>date</td></tr>
+<tr><td><code>birthday_public_display</code></td><td>Doğum günü çalışanlara gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>visa_expire</code></td><td>Vize bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>emergency_contact</code></td><td>Acil durumda aranacak kişi</td><td>varchar</td></tr>
+<tr><td><code>emergency_phone</code></td><td>Acil durum telefonu</td><td>varchar</td></tr>
+<tr><td><code>additional_note</code></td><td>Ek not</td><td>text</td></tr>
+<tr><td><code>pin</code></td><td>Çalışanın PIN kodu (rapora almayın)</td><td>varchar</td></tr>
+<tr><td><code>monday_location_id</code></td><td>Pazartesi günü çalıştığı yer</td><td>integer</td></tr>
+<tr><td><code>tuesday_location_id</code></td><td>Salı günü çalıştığı yer</td><td>integer</td></tr>
+<tr><td><code>wednesday_location_id</code></td><td>Çarşamba günü çalıştığı yer</td><td>integer</td></tr>
+<tr><td><code>thursday_location_id</code></td><td>Perşembe günü çalıştığı yer</td><td>integer</td></tr>
+<tr><td><code>friday_location_id</code></td><td>Cuma günü çalıştığı yer</td><td>integer</td></tr>
+<tr><td><code>saturday_location_id</code></td><td>Cumartesi günü çalıştığı yer</td><td>integer</td></tr>
+<tr><td><code>sunday_location_id</code></td><td>Pazar günü çalıştığı yer</td><td>integer</td></tr>
+<tr><td><code>external_code</code></td><td>Dış sistemdeki kodu [<code>hr_work_entry</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td>Ana ek dosya</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>resource_id</code></td><td><a href="resource_resource.html"><code>resource_resource</code></a></td><td>resource_resource.id alanına eşit</td></tr>
+<tr><td><code>current_version_id</code></td><td><a href="hr_version.html"><code>hr_version</code></a></td><td>hr_version.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>work_contact_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>country_of_birth</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>coach_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>expense_manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>attendance_manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>leave_manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>last_attendance_id</code></td><td><a href="hr_attendance.html"><code>hr_attendance</code></a></td><td>hr_attendance.id alanına eşit</td></tr>
+<tr><td><code>contract_template_id</code></td><td><a href="hr_version.html"><code>hr_version</code></a></td><td>hr_version.id alanına eşit</td></tr>
+<tr><td><code>monday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>tuesday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>wednesday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>thursday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>friday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>saturday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>sunday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>ir_attachment.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="account_analytic_line_calendar_employee.html"><code>account_analytic_line_calendar_employee</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="maintenance_request.html"><code>maintenance_request</code></a>, <a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_assignation_log.html"><code>fleet_vehicle_assignation_log</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_department.html"><code>hr_department</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_employee_location.html"><code>hr_employee_location</code></a>, <a href="hr_employee_departure.html"><code>hr_employee_departure</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a>, <a href="hr_attendance.html"><code>hr_attendance</code></a>, <a href="hr_user_work_entry_employee.html"><code>hr_user_work_entry_employee</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_employee_skill.html"><code>hr_employee_skill</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_session.html"><code>pos_session</code></a>, <a href="employee_category_rel.html"><code>employee_category_rel</code></a>, <a href="employee_bank_account_rel.html"><code>employee_bank_account_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/14-calisan.md#hr_employee">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

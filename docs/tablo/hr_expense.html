@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_expense tablosu: Masraflar | Odoo</title>
+<meta name="description" content="Odoo hr_expense tablosu: Masraflar. 35 alanın Türkçe açıklaması ve tipi: name, product_id, employee_id, date, state, approval_state.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_expense.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_expense", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_expense.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m13">Çalışan ve Çalışma Takvimi</a></nav>
+<h1><code>hr_expense</code> tablosu</h1>
+<p>Masraflar. Odoo veritabanında, Çalışan ve Çalışma Takvimi modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.expense</code>, <code>hr_expense</code> modülüyle gelir.</p>
+<p class="not">19.0&#x27;da masraf raporu tablosu (<code>hr_expense_sheet</code>) kalktı; her masraf tek başına onaylanır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Açıklama</td><td>varchar</td></tr>
+<tr><td><code>product_id</code></td><td>Masraf türü</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>Masrafı yapan çalışan</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Masraf tarihi</td><td>date</td></tr>
+<tr><td><code>state</code></td><td>Durum (draft: Taslak, submitted: Gönderildi, approved: Onaylandı, posted: Muhasebeleşti, in_payment: Ödeme sürecinde, paid: Ödendi, refused: Reddedildi)</td><td>varchar</td></tr>
+<tr><td><code>approval_state</code></td><td>Onay durumu (submitted: Gönderildi, approved: Onaylandı, refused: Reddedildi)</td><td>varchar</td></tr>
+<tr><td><code>approval_date</code></td><td>Onay zamanı</td><td>timestamp</td></tr>
+<tr><td><code>split_expense_origin_id</code></td><td>Bölünen asıl masraf</td><td>integer</td></tr>
+<tr><td><code>total_amount</code></td><td>Vergi dahil tutar (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>total_amount_currency</code></td><td>Vergi dahil tutar (masrafın para birimi)</td><td>numeric</td></tr>
+<tr><td><code>untaxed_amount</code></td><td>Vergi hariç tutar (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>untaxed_amount_currency</code></td><td>Vergi hariç tutar (masrafın para birimi)</td><td>numeric</td></tr>
+<tr><td><code>tax_amount</code></td><td>Vergi (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>tax_amount_currency</code></td><td>Vergi (masrafın para birimi)</td><td>numeric</td></tr>
+<tr><td><code>price_unit</code></td><td>Birim fiyat</td><td>double precision</td></tr>
+<tr><td><code>payment_mode</code></td><td>Ödeyen (own_account: Çalışan, company_account: Şirket kartı)</td><td>varchar</td></tr>
+<tr><td><code>manager_id</code></td><td>Onaylayan</td><td>integer</td></tr>
+<tr><td><code>account_move_id</code></td><td>Muhasebe fişi</td><td>integer</td></tr>
+<tr><td><code>sale_order_id</code></td><td>Yansıtılacak satış siparişi [<code>sale_expense</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>former_sheet_id</code></td><td>Eski sürümdeki masraf raporunun numarası</td><td>integer</td></tr>
+<tr><td><code>has_existing_bill</code></td><td>Faturası zaten var mı?</td><td>boolean</td></tr>
+<tr><td><code>existing_bill_id</code></td><td>Var olan fatura</td><td>integer</td></tr>
+<tr><td><code>analytic_distribution</code></td><td>Analitik dağılım: analitik hesap numarası ve yüzde çiftleri</td><td>jsonb</td></tr>
+<tr><td><code>department_id</code></td><td>Departman</td><td>integer</td></tr>
+<tr><td><code>product_uom_id</code></td><td>Ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>quantity</code></td><td>Miktar</td><td>numeric</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>last_notification_date</code></td><td>Son bildirim zamanı</td><td>timestamp</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>payment_method_line_id</code></td><td>Yevmiyedeki ödeme yöntemi</td><td>integer</td></tr>
+<tr><td><code>vendor_id</code></td><td>Tedarikçi</td><td>integer</td></tr>
+<tr><td><code>account_id</code></td><td>Muhasebe hesabı</td><td>integer</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td>Satış sipariş satırı [<code>sale_expense</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td>Ana ek dosya</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>split_expense_origin_id</code></td><td><a href="hr_expense.html"><code>hr_expense</code></a></td><td>hr_expense.id alanına eşit</td></tr>
+<tr><td><code>manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>account_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
+<tr><td><code>sale_order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
+<tr><td><code>existing_bill_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>hr_department.id alanına eşit</td></tr>
+<tr><td><code>product_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>account_payment_method_line.id alanına eşit</td></tr>
+<tr><td><code>vendor_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>ir_attachment.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="expense_tax.html"><code>expense_tax</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/14-calisan.md#hr_expense">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

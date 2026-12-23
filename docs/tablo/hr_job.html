@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_job tablosu: İş pozisyonları | Odoo</title>
+<meta name="description" content="Odoo hr_job tablosu: İş pozisyonları. 31 alanın Türkçe açıklaması ve tipi: name, no_of_recruitment, no_of_hired_employee, expected_degree, description, salary_min.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_job.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_job", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_job.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m13">Çalışan ve Çalışma Takvimi</a></nav>
+<h1><code>hr_job</code> tablosu</h1>
+<p>İş pozisyonları. Odoo veritabanında, Çalışan ve Çalışma Takvimi modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.job</code>, <code>hr</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Pozisyon adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>no_of_recruitment</code></td><td>Alınacak kişi sayısı</td><td>integer</td></tr>
+<tr><td><code>no_of_hired_employee</code></td><td>Alınan kişi sayısı [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>expected_degree</code></td><td>Beklenen öğrenim düzeyi [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>İş tanımı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>salary_min</code></td><td>En düşük ücret [<code>hr_recruitment</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>salary_max</code></td><td>En yüksek ücret [<code>hr_recruitment</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>payment_interval</code></td><td>Ücretin dönemi. Değerler: <code>hourly</code>, <code>daily</code>, <code>weekly</code>, <code>biweekly</code>, <code>monthly</code>, <code>yearly</code> [<code>hr_recruitment</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>requirements</code></td><td>Gereklilikler</td><td>text</td></tr>
+<tr><td><code>recruiter_id</code></td><td>İşe alım sorumlusu</td><td>integer</td></tr>
+<tr><td><code>department_id</code></td><td>Departman</td><td>integer</td></tr>
+<tr><td><code>employee_type_id</code></td><td>Çalışan türü</td><td>integer</td></tr>
+<tr><td><code>alias_id</code></td><td>Bağlı e-posta takma adı [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>address_id</code></td><td>Adres (kişi kaydı) [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>manager_id</code></td><td>Yönetici [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>industry_id</code></td><td>Sektör [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website_hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı? [<code>website_hr_recruitment</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman [<code>website_hr_recruitment</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman [<code>website_hr_recruitment</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu? [<code>website_hr_recruitment</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir, <code>website_hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir, <code>website_hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir, <code>website_hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli [<code>website_hr_recruitment</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir, <code>website_hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_description</code></td><td>Web sitesinde gösterilen açıklama [çevrilebilir, <code>website_hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>expected_degree</code></td><td><a href="hr_recruitment_degree.html"><code>hr_recruitment_degree</code></a></td><td>hr_recruitment_degree.id alanına eşit</td></tr>
+<tr><td><code>recruiter_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>hr_department.id alanına eşit</td></tr>
+<tr><td><code>employee_type_id</code></td><td><a href="hr_employee_type.html"><code>hr_employee_type</code></a></td><td>hr_employee_type.id alanına eşit</td></tr>
+<tr><td><code>alias_id</code></td><td><a href="mail_alias.html"><code>mail_alias</code></a></td><td>mail_alias.id alanına eşit</td></tr>
+<tr><td><code>address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>manager_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>industry_id</code></td><td><a href="res_partner_industry.html"><code>res_partner_industry</code></a></td><td>res_partner_industry.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_recruitment_source.html"><code>hr_recruitment_source</code></a>, <a href="hr_job_skill.html"><code>hr_job_skill</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/14-calisan.md#hr_job">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

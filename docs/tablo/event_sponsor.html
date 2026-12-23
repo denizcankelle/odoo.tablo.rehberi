@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_sponsor tablosu: Etkinlik sponsorları | Odoo</title>
+<meta name="description" content="Odoo event_sponsor tablosu: Etkinlik sponsorları. 18 alanın Türkçe açıklaması ve tipi: name, partner_id, show_on_ticket, event_id, sponsor_type_id, url.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_sponsor.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_sponsor", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_sponsor.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m21">Etkinlik</a></nav>
+<h1><code>event_sponsor</code> tablosu</h1>
+<p>Etkinlik sponsorları. Odoo veritabanında, Etkinlik modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>event.sponsor</code>, <code>website_event_exhibitor</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Cari kart</td><td>integer</td></tr>
+<tr><td><code>show_on_ticket</code></td><td>Bilette gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>event_id</code></td><td>Etkinlik</td><td>integer</td></tr>
+<tr><td><code>sponsor_type_id</code></td><td>Sponsor düzeyi</td><td>integer</td></tr>
+<tr><td><code>url</code></td><td>Web adresi</td><td>varchar</td></tr>
+<tr><td><code>subtitle</code></td><td>Alt başlık</td><td>varchar</td></tr>
+<tr><td><code>exhibitor_type</code></td><td>Katılımcı firma türü. Değerler: <code>sponsor</code>, <code>exhibitor</code>, <code>online</code></td><td>varchar</td></tr>
+<tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Telefon</td><td>varchar</td></tr>
+<tr><td><code>hour_from</code></td><td>Başlangıç saati (9,5 = 09.30)</td><td>double precision</td></tr>
+<tr><td><code>hour_to</code></td><td>Bitiş saati (17,5 = 17.30)</td><td>double precision</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>website_description</code></td><td>Web sitesinde gösterilen açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>event_event.id alanına eşit</td></tr>
+<tr><td><code>sponsor_type_id</code></td><td><a href="event_sponsor_type.html"><code>event_sponsor_type</code></a></td><td>event_sponsor_type.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="event_booth.html"><code>event_booth</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_sponsor">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

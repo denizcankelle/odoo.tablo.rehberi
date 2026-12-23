@@ -1,0 +1,12 @@
+{
+  "tur": "sap",
+  "program": "Odoo",
+  "ad": "Odoo Tablo Rehberi",
+  "site": "https://denizcankelle.github.io/odoo.tablo.rehberi/",
+  "depo": "https://github.com/denizcankelle/odoo.tablo.rehberi",
+  "renk": [
+    "#714067",
+    "#d9a5cf"
+  ],
+  "uyari": "Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır."
+}

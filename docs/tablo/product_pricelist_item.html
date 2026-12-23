@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_pricelist_item tablosu: Fiyat listesi kuralları | Odoo</title>
+<meta name="description" content="Odoo product_pricelist_item tablosu: Fiyat listesi kuralları. 20 alanın Türkçe açıklaması ve tipi: product_tmpl_id, product_id, applied_on, base, base_pricelist_id, compute_price.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_pricelist_item.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_pricelist_item", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_pricelist_item.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m7">Ürün, Fiyat ve Birim</a></nav>
+<h1><code>product_pricelist_item</code> tablosu</h1>
+<p>Fiyat listesi kuralları. Odoo veritabanında, Ürün, Fiyat ve Birim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>product.pricelist.item</code>, <code>product</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>product_tmpl_id</code></td><td>Ürün şablonu</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün varyantı</td><td>integer</td></tr>
+<tr><td><code>applied_on</code></td><td>Uygulandığı yer (3_global: Bütün ürünler, 2_product_category: Kategori, 1_product: Ürün, 0_product_variant: Varyant)</td><td>varchar</td></tr>
+<tr><td><code>base</code></td><td>Dayandığı fiyat (list_price: Satış fiyatı, standard_price: Maliyet, pricelist: Başka liste)</td><td>varchar</td></tr>
+<tr><td><code>base_pricelist_id</code></td><td>Dayandığı fiyat listesi</td><td>integer</td></tr>
+<tr><td><code>compute_price</code></td><td>Hesaplama (discount: İndirim, markup: Ekleme, fixed: Sabit fiyat)</td><td>varchar</td></tr>
+<tr><td><code>fixed_price</code></td><td>Sabit fiyat</td><td>double precision</td></tr>
+<tr><td><code>price_discount</code></td><td>İndirim yüzdesi</td><td>numeric</td></tr>
+<tr><td><code>price_round</code></td><td>Yuvarlama basamağı</td><td>double precision</td></tr>
+<tr><td><code>price_surcharge</code></td><td>Eklenen tutar</td><td>double precision</td></tr>
+<tr><td><code>price_min_margin</code></td><td>En az kâr tutarı</td><td>double precision</td></tr>
+<tr><td><code>price_max_margin</code></td><td>En çok kâr tutarı</td><td>double precision</td></tr>
+<tr><td><code>min_quantity</code></td><td>En az miktar</td><td>numeric</td></tr>
+<tr><td><code>date_start</code></td><td>Geçerlilik başlangıcı</td><td>timestamp</td></tr>
+<tr><td><code>date_end</code></td><td>Geçerlilik bitişi</td><td>timestamp</td></tr>
+<tr><td><code>pricelist_id</code></td><td>Fiyat listesi</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>categ_id</code></td><td>Ürün kategorisi</td><td>integer</td></tr>
+<tr><td><code>uom_id</code></td><td>Ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>product_tmpl_id</code></td><td><a href="product_template.html"><code>product_template</code></a></td><td>product_template.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>base_pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>product_pricelist.id alanına eşit</td></tr>
+<tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>product_pricelist.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>categ_id</code></td><td><a href="product_category.html"><code>product_category</code></a></td><td>product_category.id alanına eşit</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/08-urun.md#product_pricelist_item">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

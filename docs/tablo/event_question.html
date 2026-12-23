@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_question tablosu: Kayıt formundaki sorular | Odoo</title>
+<meta name="description" content="Odoo event_question tablosu: Kayıt formundaki sorular. 8 alanın Türkçe açıklaması ve tipi: question_type, once_per_order, is_mandatory_answer, is_reusable, title, is_default.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_question.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_question", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_question.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m21">Etkinlik</a></nav>
+<h1><code>event_question</code> tablosu</h1>
+<p>Kayıt formundaki sorular. Odoo veritabanında, Etkinlik modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>event.question</code>, <code>event</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>question_type</code></td><td>Soru türü (simple_choice: Seçmeli, text_box: Metin, name: Ad, email: E-posta, phone: Telefon, company_name: Şirket)</td><td>varchar</td></tr>
+<tr><td><code>once_per_order</code></td><td>Siparişte bir kez mi sorulsun?</td><td>boolean</td></tr>
+<tr><td><code>is_mandatory_answer</code></td><td>Yanıt zorunlu mu?</td><td>boolean</td></tr>
+<tr><td><code>is_reusable</code></td><td>Başka etkinlikte kullanılabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>title</code></td><td>Başlık [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>is_default</code></td><td>Varsayılan mı?</td><td>boolean</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="event_question_answer.html"><code>event_question_answer</code></a>, <a href="event_registration_answer.html"><code>event_registration_answer</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_question">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

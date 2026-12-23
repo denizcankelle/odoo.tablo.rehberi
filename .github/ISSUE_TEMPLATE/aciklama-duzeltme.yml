@@ -1,0 +1,39 @@
+name: Açıklama düzeltme
+description: Yanlış veya eksik bir tablo ya da alan açıklamasını bildirin.
+title: "Düzeltme: "
+body:
+  - type: markdown
+    attributes:
+      value: Gerçek şirket verisi, ekran görüntüsündeki kişisel bilgi, şifre veya bağlantı bilgisi paylaşmayın. Odoo dokümanından veya kaynak kodundan metin kopyalamayın; kendi cümlenizle yazın.
+  - type: input
+    id: tablo
+    attributes:
+      label: Tablo
+      placeholder: sale_order_line
+    validations:
+      required: true
+  - type: input
+    id: alan
+    attributes:
+      label: Alan
+      description: Düzeltme tablonun kendisiyle ilgiliyse boş bırakın.
+      placeholder: qty_delivered
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Doğru açıklama
+      description: Alan kod tutuyorsa kodları ve anlamlarını da yazın.
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Odoo sürümü
+      placeholder: 20.0 Community
+    validations:
+      required: true
+  - type: textarea
+    id: kaynak
+    attributes:
+      label: Nereden biliyorsunuz?
+      description: Örneğin veritabanında baktım, Odoo'da denedim, kaynak kodunda gördüm.

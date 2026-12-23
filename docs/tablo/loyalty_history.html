@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>loyalty_history tablosu: Kart puan hareketleri | Odoo</title>
+<meta name="description" content="Odoo loyalty_history tablosu: Kart puan hareketleri. 9 alanın Türkçe açıklaması ve tipi: order_id, issued, used, points_changed_date, order_model, linked_loyalty_history_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/loyalty_history.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "loyalty_history", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/loyalty_history.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m18">Kupon ve Sadakat</a></nav>
+<h1><code>loyalty_history</code> tablosu</h1>
+<p>Kart puan hareketleri. Odoo veritabanında, Kupon ve Sadakat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>loyalty.history</code>, <code>loyalty</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>order_id</code></td><td>İşlemi yapan belgenin numarası</td><td>integer</td></tr>
+<tr><td><code>issued</code></td><td>Kazanılan puan</td><td>double precision</td></tr>
+<tr><td><code>used</code></td><td>Harcanan puan</td><td>double precision</td></tr>
+<tr><td><code>points_changed_date</code></td><td>İşlem zamanı</td><td>timestamp</td></tr>
+<tr><td><code>order_model</code></td><td>İşlemi yapan belgenin modeli</td><td>varchar</td></tr>
+<tr><td><code>linked_loyalty_history_id</code></td><td>Bağlı puan hareketi</td><td>integer</td></tr>
+<tr><td><code>card_id</code></td><td>Sadakat kartı veya kupon</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>expiration_date</code></td><td>Son kullanma veya geçerlilik bitiş tarihi</td><td>date</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>linked_loyalty_history_id</code></td><td><a href="loyalty_history.html"><code>loyalty_history</code></a></td><td>loyalty_history.id alanına eşit</td></tr>
+<tr><td><code>card_id</code></td><td><a href="loyalty_card.html"><code>loyalty_card</code></a></td><td>loyalty_card.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/19-sadakat.md#loyalty_history">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

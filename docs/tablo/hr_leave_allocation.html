@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_leave_allocation tablosu: İzin hakları | Odoo</title>
+<meta name="description" content="Odoo hr_leave_allocation tablosu: İzin hakları. 20 alanın Türkçe açıklaması ve tipi: name, employee_id, state, date_from, date_to, number_of_days.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_allocation.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_leave_allocation", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_allocation.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m14">İzin ve Yoklama</a></nav>
+<h1><code>hr_leave_allocation</code> tablosu</h1>
+<p>İzin hakları. Odoo veritabanında, İzin ve Yoklama modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.leave.allocation</code>, <code>hr_holidays</code> modülüyle gelir.</p>
+<p class="not">Kalan izin: onaylı haklardan onaylı izinler düşülür. Yalnızca hak gerektiren süre türlerinde anlamlıdır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Açıklama</td><td>varchar</td></tr>
+<tr><td><code>employee_id</code></td><td>Çalışan</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Durum (confirm: Onay bekliyor, validate1: İkinci onayda, validate: Onaylandı, refuse: Reddedildi)</td><td>varchar</td></tr>
+<tr><td><code>date_from</code></td><td>Hakkın geçerlilik başlangıcı</td><td>date</td></tr>
+<tr><td><code>date_to</code></td><td>Hakkın geçerlilik bitişi; boşsa süresiz</td><td>date</td></tr>
+<tr><td><code>number_of_days</code></td><td>Verilen gün sayısı</td><td>double precision</td></tr>
+<tr><td><code>approver_id</code></td><td>İlk onayı veren</td><td>integer</td></tr>
+<tr><td><code>last_accrual</code></td><td>Son hak ediş tarihi</td><td>date</td></tr>
+<tr><td><code>lastcall</code></td><td>Son hak ediş hesabının tarihi</td><td>date</td></tr>
+<tr><td><code>nextcall</code></td><td>Sonraki hak ediş hesabının tarihi</td><td>date</td></tr>
+<tr><td><code>yearly_accrued_days</code></td><td>Yıl içinde kazanılan gün</td><td>double precision</td></tr>
+<tr><td><code>carried_over_days_expiration_date</code></td><td>Devreden günlerin bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td>Süre türü</td><td>integer</td></tr>
+<tr><td><code>employee_company_id</code></td><td>Çalışanın şirketi</td><td>integer</td></tr>
+<tr><td><code>manager_id</code></td><td>Yönetici</td><td>integer</td></tr>
+<tr><td><code>notes</code></td><td>Notlar</td><td>text</td></tr>
+<tr><td><code>number_of_hours</code></td><td>Saat sayısı</td><td>double precision</td></tr>
+<tr><td><code>second_approver_id</code></td><td>İkinci onayı veren çalışan</td><td>integer</td></tr>
+<tr><td><code>department_id</code></td><td>Departman</td><td>integer</td></tr>
+<tr><td><code>accrual_plan_id</code></td><td>İzin hak ediş planı</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>approver_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>hr_work_entry_type.id alanına eşit</td></tr>
+<tr><td><code>employee_company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>manager_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>second_approver_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>hr_department.id alanına eşit</td></tr>
+<tr><td><code>accrual_plan_id</code></td><td><a href="hr_leave_accrual_plan.html"><code>hr_leave_accrual_plan</code></a></td><td>hr_leave_accrual_plan.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="hr_time_rule_allocation_log.html"><code>hr_time_rule_allocation_log</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/15-izin-yoklama.md#hr_leave_allocation">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_public_category tablosu: Mağaza kategorileri | Odoo</title>
+<meta name="description" content="Odoo product_public_category tablosu: Mağaza kategorileri. 16 alanın Türkçe açıklaması ve tipi: name, not_in_shop, website_footer, parent_id, parent_path, website_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_public_category.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_public_category", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_public_category.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m17">Web Sitesi ve Mağaza</a></nav>
+<h1><code>product_public_category</code> tablosu</h1>
+<p>Mağaza kategorileri. Odoo veritabanında, Web Sitesi ve Mağaza modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>product.public.category</code>, <code>website_sale</code> modülüyle gelir.</p>
+<p class="not">Ürünün muhasebe kategorisinden (<code>product_category</code>) ayrıdır; bir ürün birden çok mağaza kategorisinde olabilir (<code>product_public_category_product_template_rel</code>).</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>not_in_shop</code></td><td>Mağazada gizli mi?</td><td>boolean</td></tr>
+<tr><td><code>website_footer</code></td><td>Kategori sayfasının alt yazısı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>parent_id</code></td><td>Üst kayıt</td><td>integer</td></tr>
+<tr><td><code>parent_path</code></td><td>Üst kayıtların numaraları, eğik çizgiyle (ör. 1/5/12/)</td><td>varchar</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi</td><td>integer</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>website_description</code></td><td>Web sitesinde gösterilen açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>parent_id</code></td><td><a href="product_public_category.html"><code>product_public_category</code></a></td><td>product_public_category.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="product_public_category_product_template_rel.html"><code>product_public_category_product_template_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/18-web-magaza.md#product_public_category">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

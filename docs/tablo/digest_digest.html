@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>digest_digest tablosu: Özet e-postaları | Odoo</title>
+<meta name="description" content="Odoo digest_digest tablosu: Özet e-postaları. 10 alanın Türkçe açıklaması ve tipi: name, state, periodicity, next_run_date, kpi_res_users_connected, kpi_mail_message_total.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/digest_digest.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "digest_digest", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/digest_digest.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>digest_digest</code> tablosu</h1>
+<p>Özet e-postaları. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>digest.digest</code>, <code>digest</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>state</code></td><td>Durum (activated: Açık, deactivated: Kapalı)</td><td>varchar</td></tr>
+<tr><td><code>periodicity</code></td><td>Sıklık (daily: Günlük, weekly: Haftalık, monthly: Aylık, quarterly: Üç aylık)</td><td>varchar</td></tr>
+<tr><td><code>next_run_date</code></td><td>Sonraki gönderim tarihi</td><td>date</td></tr>
+<tr><td><code>kpi_res_users_connected</code></td><td>Bağlanan kullanıcı sayısı gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>kpi_mail_message_total</code></td><td>Mesaj sayısı gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>kpi_account_total_revenue</code></td><td>Gelir gösterilsin mi? [<code>account</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_all_sale_total</code></td><td>Satış toplamı gösterilsin mi? [<code>sale_management</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_crm_lead_created</code></td><td>Yeni aday sayısı gösterilsin mi? [<code>crm</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#digest_digest">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

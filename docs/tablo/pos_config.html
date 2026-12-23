@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_config tablosu: Satış noktaları (kasa tanımları) | Odoo</title>
+<meta name="description" content="Odoo pos_config tablosu: Satış noktaları (kasa tanımları). 45 alanın Türkçe açıklaması ve tipi: name, picking_type_id, journal_id, closing_journal_id, currency_id, default_partner_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_config.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_config", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_config.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m16">Satış Noktası (POS)</a></nav>
+<h1><code>pos_config</code> tablosu</h1>
+<p>Satış noktaları (kasa tanımları). Odoo veritabanında, Satış Noktası (POS) modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>pos.config</code>, <code>point_of_sale</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Kasa adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stok işlem türü [<code>pos_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>journal_id</code></td><td>Satış yevmiyesi</td><td>integer</td></tr>
+<tr><td><code>closing_journal_id</code></td><td>Kapanış fişinin yevmiyesi</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>default_partner_id</code></td><td>Varsayılan müşteri</td><td>integer</td></tr>
+<tr><td><code>session_closing_mode</code></td><td>Oturum kapanışı (daily: Günlük, closing: Kapatınca)</td><td>varchar</td></tr>
+<tr><td><code>iface_print_auto</code></td><td>Fiş kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>iface_tax_included</code></td><td>Fiyat gösterimi (subtotal: Vergi hariç, total: Vergi dahil)</td><td>varchar</td></tr>
+<tr><td><code>iface_tipproduct</code></td><td>Bahşiş alınsın mı?</td><td>boolean</td></tr>
+<tr><td><code>tip_product_id</code></td><td>Bahşiş ürünü</td><td>integer</td></tr>
+<tr><td><code>restrict_price_control</code></td><td>Fiyatı yalnızca yönetici mi değiştirsin?</td><td>boolean</td></tr>
+<tr><td><code>manual_discount</code></td><td>Satır iskontosu yapılabilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>receipt_header</code></td><td>Fişin üst yazısı</td><td>text</td></tr>
+<tr><td><code>receipt_footer</code></td><td>Fişin alt yazısı</td><td>text</td></tr>
+<tr><td><code>cash_rounding</code></td><td>Tutar yuvarlansın mı?</td><td>boolean</td></tr>
+<tr><td><code>rounding_method</code></td><td>Yuvarlama yöntemi kaydı</td><td>integer</td></tr>
+<tr><td><code>only_round_cash_method</code></td><td>Yalnızca nakitte mi yuvarlansın?</td><td>boolean</td></tr>
+<tr><td><code>default_fiscal_position_id</code></td><td>Varsayılan mali konum</td><td>integer</td></tr>
+<tr><td><code>use_pricelist</code></td><td>Fiyat listesi kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>use_presets</code></td><td>Hazır sipariş türleri kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>default_preset_id</code></td><td>Varsayılan sipariş türü</td><td>integer</td></tr>
+<tr><td><code>limit_categories</code></td><td>Ürün kategorileri sınırlansın mı?</td><td>boolean</td></tr>
+<tr><td><code>module_pos_restaurant</code></td><td>Restoran mı?</td><td>boolean</td></tr>
+<tr><td><code>module_pos_discount</code></td><td>Genel iskonto kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>module_pos_hr</code></td><td>Çalışan girişi kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>set_maximum_difference</code></td><td>Kasa farkına sınır konsun mu?</td><td>boolean</td></tr>
+<tr><td><code>amount_authorized_diff</code></td><td>İzin verilen kasa farkı</td><td>double precision</td></tr>
+<tr><td><code>ship_later</code></td><td>Sonradan gönderim yapılabilsin mi? [<code>pos_stock</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Depo [<code>pos_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>use_course_allocation</code></td><td>Servis sırası kullanılsın mı? [<code>pos_restaurant</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>default_screen</code></td><td>Açılış ekranı (tables: Masalar, register: Kasa) [<code>pos_restaurant</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>down_payment_product_id</code></td><td>Avans ürünü [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>last_data_change</code></td><td>Ayarların son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar</td></tr>
+<tr><td><code>pricelist_id</code></td><td>Fiyat listesi</td><td>integer</td></tr>
+<tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>website</code></td><td>Web sitesi adresi</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Telefon</td><td>varchar</td></tr>
+<tr><td><code>route_id</code></td><td>Stok rotası [<code>pos_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>picking_policy</code></td><td>Sevkiyat biçimi (direct: Hazır oldukça, one: Hepsi bir arada) [<code>pos_stock</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>crm_team_id</code></td><td>Satış ekibi [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
+<tr><td><code>closing_journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>default_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>tip_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>rounding_method</code></td><td><a href="account_cash_rounding.html"><code>account_cash_rounding</code></a></td><td>account_cash_rounding.id alanına eşit</td></tr>
+<tr><td><code>default_fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>account_fiscal_position.id alanına eşit</td></tr>
+<tr><td><code>default_preset_id</code></td><td><a href="pos_preset.html"><code>pos_preset</code></a></td><td>pos_preset.id alanına eşit</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>stock_warehouse.id alanına eşit</td></tr>
+<tr><td><code>down_payment_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>product_pricelist.id alanına eşit</td></tr>
+<tr><td><code>route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>stock_route.id alanına eşit</td></tr>
+<tr><td><code>crm_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_session.html"><code>pos_session</code></a>, <a href="pos_snooze.html"><code>pos_snooze</code></a>, <a href="pos_config_pos_payment_method_rel.html"><code>pos_config_pos_payment_method_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_config">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

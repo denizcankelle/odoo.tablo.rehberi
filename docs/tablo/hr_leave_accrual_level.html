@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_leave_accrual_level tablosu: İzin hak ediş düzeyleri | Odoo</title>
+<meta name="description" content="Odoo hr_leave_accrual_level tablosu: İzin hak ediş düzeyleri. 13 alanın Türkçe açıklaması ve tipi: start_count, start_type, added_value, added_value_type, frequency, cap_accrued_time.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_accrual_level.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_leave_accrual_level", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_accrual_level.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m14">İzin ve Yoklama</a></nav>
+<h1><code>hr_leave_accrual_level</code> tablosu</h1>
+<p>İzin hak ediş düzeyleri. Odoo veritabanında, İzin ve Yoklama modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.leave.accrual.level</code>, <code>hr_holidays</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>start_count</code></td><td>Düzeyin başladığı süre</td><td>integer</td></tr>
+<tr><td><code>start_type</code></td><td>Sürenin birimi (day: Gün, month: Ay, year: Yıl)</td><td>varchar</td></tr>
+<tr><td><code>added_value</code></td><td>Kazanılan miktar</td><td>numeric</td></tr>
+<tr><td><code>added_value_type</code></td><td>Kazanılanın birimi (day: Gün, hour: Saat)</td><td>varchar</td></tr>
+<tr><td><code>frequency</code></td><td>Kazanma sıklığı (hourly: Saatlik, daily: Günlük, weekly: Haftalık, bimonthly: Ayda iki, monthly: Aylık, biyearly: Yılda iki, yearly: Yıllık, worked_hours: Çalışılan saat başına)</td><td>varchar</td></tr>
+<tr><td><code>cap_accrued_time</code></td><td>Birikme sınırı var mı?</td><td>boolean</td></tr>
+<tr><td><code>maximum_leave</code></td><td>En çok birikecek miktar</td><td>numeric</td></tr>
+<tr><td><code>cap_accrued_time_yearly</code></td><td>Yıllık kazanma sınırı var mı?</td><td>boolean</td></tr>
+<tr><td><code>maximum_leave_yearly</code></td><td>Yılda en çok kazanılacak miktar</td><td>numeric</td></tr>
+<tr><td><code>action_with_unused_accruals</code></td><td>Kullanılmayan hak (lost: Yanar, all: Devreder)</td><td>varchar</td></tr>
+<tr><td><code>max_carriedover_duration</code></td><td>En çok devreden süre</td><td>integer</td></tr>
+<tr><td><code>accrual_plan_id</code></td><td>İzin hak ediş planı</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>accrual_plan_id</code></td><td><a href="hr_leave_accrual_plan.html"><code>hr_leave_accrual_plan</code></a></td><td>hr_leave_accrual_plan.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/15-izin-yoklama.md#hr_leave_accrual_level">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

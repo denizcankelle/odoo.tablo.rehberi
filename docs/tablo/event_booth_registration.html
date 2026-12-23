@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_booth_registration tablosu: Satış siparişindeki stant kayıtları | Odoo</title>
+<meta name="description" content="Odoo event_booth_registration tablosu: Satış siparişindeki stant kayıtları. 9 alanın Türkçe açıklaması ve tipi: partner_id, event_booth_id, sponsor_name, sponsor_email, sponsor_phone, sale_order_line_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_booth_registration.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_booth_registration", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_booth_registration.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m21">Etkinlik</a></nav>
+<h1><code>event_booth_registration</code> tablosu</h1>
+<p>Satış siparişindeki stant kayıtları. Odoo veritabanında, Etkinlik modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>event.booth.registration</code>, <code>event_booth_sale</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Kişi veya şirket (cari kart)</td><td>integer</td></tr>
+<tr><td><code>event_booth_id</code></td><td>Stant</td><td>integer</td></tr>
+<tr><td><code>sponsor_name</code></td><td>Sponsor adı [<code>website_event_booth_sale_exhibitor</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>sponsor_email</code></td><td>Sponsor e-postası [<code>website_event_booth_sale_exhibitor</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>sponsor_phone</code></td><td>Sponsor telefonu [<code>website_event_booth_sale_exhibitor</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td>Satış sipariş satırı</td><td>integer</td></tr>
+<tr><td><code>contact_name</code></td><td>İlgili kişinin adı</td><td>varchar</td></tr>
+<tr><td><code>contact_email</code></td><td>İlgili kişinin e-postası</td><td>varchar</td></tr>
+<tr><td><code>contact_phone</code></td><td>İlgili kişinin telefonu</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>event_booth_id</code></td><td><a href="event_booth.html"><code>event_booth</code></a></td><td>event_booth.id alanına eşit</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_booth_registration">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

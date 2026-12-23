@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_partner_bank tablosu: Banka hesapları | Odoo</title>
+<meta name="description" content="Odoo res_partner_bank tablosu: Banka hesapları. 22 alanın Türkçe açıklaması ve tipi: partner_id, account_number, sanitized_account_number, holder_name, allow_out_payment, bank_name.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_partner_bank.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_partner_bank", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_partner_bank.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m0">Kişi, Şirket ve Kullanıcı</a></nav>
+<h1><code>res_partner_bank</code> tablosu</h1>
+<p>Banka hesapları. Odoo veritabanında, Kişi, Şirket ve Kullanıcı modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>res.partner.bank</code>, <code>base</code> modülüyle gelir.</p>
+<p class="not">Hem carilerin hem kendi şirketinizin hesapları buradadır. Kendi hesaplarınız <code>account_journal.bank_account_id</code> ile yevmiyeye bağlanır. Ayrı bir banka tablosu yoktur; banka adı ve SWIFT kodu bu tablodadır (19.0&#x27;da <code>res_bank</code> vardı).</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Kişi veya şirket (cari kart)</td><td>integer</td></tr>
+<tr><td><code>account_number</code></td><td>Hesap numarası veya IBAN</td><td>varchar</td></tr>
+<tr><td><code>sanitized_account_number</code></td><td>Boşlukları ve işaretleri atılmış hesap numarası; aramada bunu kullanın</td><td>varchar</td></tr>
+<tr><td><code>holder_name</code></td><td>Hesap sahibinin adı</td><td>varchar</td></tr>
+<tr><td><code>allow_out_payment</code></td><td>Bu hesaba ödeme göndermeye izin var mı?</td><td>boolean</td></tr>
+<tr><td><code>bank_name</code></td><td>Banka adı</td><td>varchar</td></tr>
+<tr><td><code>bank_bic</code></td><td>SWIFT/BIC kodu</td><td>varchar</td></tr>
+<tr><td><code>clearing_number</code></td><td>Takas numarası</td><td>varchar</td></tr>
+<tr><td><code>has_phishing_warnings</code></td><td>Dolandırıcılık şüphesi var mı? [<code>account</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>include_reference</code></td><td>QR koda ödeme açıklaması eklensin mi? [<code>account_qr_code_emv</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>proxy_type</code></td><td>Hesap yerine kullanılan kimlik türü [<code>account_qr_code_emv</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>proxy_value</code></td><td>Hesap yerine kullanılan kimlik değeri [<code>account_qr_code_emv</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>street</code></td><td>Adres</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Adres 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>Posta kodu</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>Şehir veya ilçe</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>İl</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_journal.html"><code>account_journal</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="employee_bank_account_rel.html"><code>employee_bank_account_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/01-kisi-sirket-kullanici.md#res_partner_bank">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

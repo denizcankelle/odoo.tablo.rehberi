@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>survey_survey tablosu: Anketler, sınavlar ve sertifikalar | Odoo</title>
+<meta name="description" content="Odoo survey_survey tablosu: Anketler, sınavlar ve sertifikalar. 21 alanın Türkçe açıklaması ve tipi: user_id, title, survey_type, access_mode, questions_layout, questions_selection.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_survey.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "survey_survey", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_survey.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m22">Anket ve Toplu Gönderim</a></nav>
+<h1><code>survey_survey</code> tablosu</h1>
+<p>Anketler, sınavlar ve sertifikalar. Odoo veritabanında, Anket ve Toplu Gönderim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>survey.survey</code>, <code>survey</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td>Kullanıcı (sorumlu)</td><td>integer</td></tr>
+<tr><td><code>title</code></td><td>Başlık [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>survey_type</code></td><td>Tür (survey: Anket, live_session: Canlı oturum, assessment: Değerlendirme, custom: Özel, recruitment: İşe alım)</td><td>varchar</td></tr>
+<tr><td><code>access_mode</code></td><td>Erişim (public: Bağlantısı olan herkes, token: Davet edilenler)</td><td>varchar</td></tr>
+<tr><td><code>questions_layout</code></td><td>Sayfa düzeni (page_per_question: Her soru ayrı, page_per_section: Her bölüm ayrı, one_page: Tek sayfa)</td><td>varchar</td></tr>
+<tr><td><code>questions_selection</code></td><td>Soru seçimi (all: Hepsi, random: Bölümden rastgele)</td><td>varchar</td></tr>
+<tr><td><code>users_login_required</code></td><td>Giriş zorunlu mu?</td><td>boolean</td></tr>
+<tr><td><code>users_can_go_back</code></td><td>Geri dönülebilir mi?</td><td>boolean</td></tr>
+<tr><td><code>scoring_type</code></td><td>Puanlama. Değerler: <code>no_scoring</code>, <code>scoring_with_answers_after_page</code>, <code>scoring_with_answers</code>, <code>scoring_without_answers</code></td><td>varchar</td></tr>
+<tr><td><code>scoring_success_min</code></td><td>Geçme puanı (yüzde)</td><td>double precision</td></tr>
+<tr><td><code>is_attempts_limited</code></td><td>Deneme sayısı sınırlı mı?</td><td>boolean</td></tr>
+<tr><td><code>attempts_limit</code></td><td>En çok deneme</td><td>integer</td></tr>
+<tr><td><code>certification</code></td><td>Sertifika mı?</td><td>boolean</td></tr>
+<tr><td><code>session_state</code></td><td>Canlı oturum durumu (ready: Hazır, in_progress: Sürüyor)</td><td>varchar</td></tr>
+<tr><td><code>session_code</code></td><td>Canlı oturum kodu</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>is_time_limited</code></td><td>Süre sınırlı mı?</td><td>boolean</td></tr>
+<tr><td><code>time_limit</code></td><td>Süre sınırı</td><td>double precision</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="survey_question.html"><code>survey_question</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="survey_user_input_line.html"><code>survey_user_input_line</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#survey_survey">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

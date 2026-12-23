@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_activity_type tablosu: Aktivite türleri | Odoo</title>
+<meta name="description" content="Odoo mail_activity_type tablosu: Aktivite türleri. 14 alanın Türkçe açıklaması ve tipi: name, category, delay_unit, suggested_next_type_id, default_user_id, default_note.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_activity_type.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_activity_type", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_activity_type.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>mail_activity_type</code> tablosu</h1>
+<p>Aktivite türleri. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mail.activity.type</code>, <code>mail</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>category</code></td><td>Özel davranış (default: Yok, upload_file: Belge yükleme, phonecall: Telefon, meeting: Toplantı)</td><td>varchar</td></tr>
+<tr><td><code>delay_unit</code></td><td>Sürenin birimi (days: Gün, weeks: Hafta, months: Ay)</td><td>varchar</td></tr>
+<tr><td><code>suggested_next_type_id</code></td><td>Sonra önerilen tür</td><td>integer</td></tr>
+<tr><td><code>default_user_id</code></td><td>Varsayılan sorumlu</td><td>integer</td></tr>
+<tr><td><code>default_note</code></td><td>Varsayılan not [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>decoration_type</code></td><td>Uyarı biçimi (warning: Uyarı, danger: Hata)</td><td>varchar</td></tr>
+<tr><td><code>summary</code></td><td>Özet [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>delay_count</code></td><td>Süre</td><td>integer</td></tr>
+<tr><td><code>delay_from</code></td><td>Sürenin başladığı an. Değerler: <code>current_date</code>, <code>previous_activity</code></td><td>varchar</td></tr>
+<tr><td><code>icon</code></td><td>Simge</td><td>varchar</td></tr>
+<tr><td><code>res_model</code></td><td>Bağlı kaydın model adı</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>suggested_next_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>mail_activity_type.id alanına eşit</td></tr>
+<tr><td><code>default_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_reconcile_model.html"><code>account_reconcile_model</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="mail_activity_plan_template.html"><code>mail_activity_plan_template</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_activity_type">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

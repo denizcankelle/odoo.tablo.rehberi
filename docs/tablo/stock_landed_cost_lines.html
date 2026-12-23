@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_landed_cost_lines tablosu: Ek maliyet kalemleri | Odoo</title>
+<meta name="description" content="Odoo stock_landed_cost_lines tablosu: Ek maliyet kalemleri. 6 alanın Türkçe açıklaması ve tipi: name, product_id, price_unit, split_method, cost_id, account_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_landed_cost_lines.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_landed_cost_lines", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_landed_cost_lines.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>stock_landed_cost_lines</code> tablosu</h1>
+<p>Ek maliyet kalemleri. Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>stock.landed.cost.lines</code>, <code>stock_landed_costs</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün varyantı</td><td>integer</td></tr>
+<tr><td><code>price_unit</code></td><td>Maliyet tutarı</td><td>numeric</td></tr>
+<tr><td><code>split_method</code></td><td>Dağıtım yöntemi (equal: Eşit, by_quantity: Miktara göre, by_current_cost_price: Maliyete göre, by_weight: Ağırlığa göre, by_volume: Hacme göre)</td><td>varchar</td></tr>
+<tr><td><code>cost_id</code></td><td>Ek maliyet belgesi</td><td>integer</td></tr>
+<tr><td><code>account_id</code></td><td>Muhasebe hesabı</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>cost_id</code></td><td><a href="stock_landed_cost.html"><code>stock_landed_cost</code></a></td><td>stock_landed_cost.id alanına eşit</td></tr>
+<tr><td><code>account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="stock_valuation_adjustment_lines.html"><code>stock_valuation_adjustment_lines</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_landed_cost_lines">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

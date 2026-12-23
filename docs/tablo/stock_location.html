@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_location tablosu: Stok konumları (depo içi yer, müşteri, tedarikçi, sayım farkı) | Odoo</title>
+<meta name="description" content="Odoo stock_location tablosu: Stok konumları (depo içi yer, müşteri, tedarikçi, sayım farkı). 16 alanın Türkçe açıklaması ve tipi: name, complete_name, usage, location_id, warehouse_id, replenish_location.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_location.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_location", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_location.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>stock_location</code> tablosu</h1>
+<p>Stok konumları (depo içi yer, müşteri, tedarikçi, sayım farkı). Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>stock.location</code>, <code>stock</code> modülüyle gelir.</p>
+<p class="not">Eldeki stok için <code>usage = &#x27;internal&#x27;</code> koşulunu kullanın. Müşteri ve tedarikçi de birer konumdur; mal çıkışı <code>internal</code> konumdan <code>customer</code> konumuna harekettir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Konum adı</td><td>varchar</td></tr>
+<tr><td><code>complete_name</code></td><td>Üst konumlarla birlikte tam ad (ör. WH/Stock/Raf 1)</td><td>varchar</td></tr>
+<tr><td><code>usage</code></td><td>Tür (internal: Depo içi, view: Üst başlık, customer: Müşteri, supplier: Tedarikçi, inventory: Sayım farkı ve fire, production: Üretim, transit: Yolda)</td><td>varchar</td></tr>
+<tr><td><code>location_id</code></td><td>Üst konum</td><td>integer</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Konumun deposu</td><td>integer</td></tr>
+<tr><td><code>replenish_location</code></td><td>İkmal yapılan konum mu?</td><td>boolean</td></tr>
+<tr><td><code>barcode</code></td><td>Barkod</td><td>varchar</td></tr>
+<tr><td><code>cyclic_inventory_frequency</code></td><td>Kaç günde bir sayılacağı</td><td>integer</td></tr>
+<tr><td><code>last_inventory_date</code></td><td>Son sayım tarihi</td><td>date</td></tr>
+<tr><td><code>next_inventory_date</code></td><td>Sonraki sayım tarihi</td><td>date</td></tr>
+<tr><td><code>valuation_account_id</code></td><td>Stok değerleme hesabı [<code>stock_account</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket; boşsa ortak konum</td><td>integer</td></tr>
+<tr><td><code>parent_path</code></td><td>Üst kayıtların numaraları, eğik çizgiyle (ör. 1/5/12/)</td><td>varchar</td></tr>
+<tr><td><code>removal_strategy_id</code></td><td>Stoktan çıkış yöntemi</td><td>integer</td></tr>
+<tr><td><code>storage_category_id</code></td><td>Depolama kategorisi</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>stock_warehouse.id alanına eşit</td></tr>
+<tr><td><code>valuation_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>removal_strategy_id</code></td><td><a href="product_removal.html"><code>product_removal</code></a></td><td>product_removal.id alanına eşit</td></tr>
+<tr><td><code>storage_category_id</code></td><td><a href="stock_storage_category.html"><code>stock_storage_category</code></a></td><td>stock_storage_category.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_lot.html"><code>stock_lot</code></a>, <a href="stock_package.html"><code>stock_package</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="stock_putaway_rule.html"><code>stock_putaway_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_location">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

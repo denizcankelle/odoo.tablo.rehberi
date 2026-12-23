@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>payment_data tablosu: İşlenmeyi bekleyen ödeme bildirimleri | Odoo</title>
+<meta name="description" content="Odoo payment_data tablosu: İşlenmeyi bekleyen ödeme bildirimleri. 4 alanın Türkçe açıklaması ve tipi: errored, error_traceback, transaction_id, payload.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_data.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "payment_data", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_data.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m3">Çevrim İçi Ödeme</a></nav>
+<h1><code>payment_data</code> tablosu</h1>
+<p>İşlenmeyi bekleyen ödeme bildirimleri. Odoo veritabanında, Çevrim İçi Ödeme modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>payment.data</code>, <code>payment</code> modülüyle gelir.</p>
+<p class="not">20.0&#x27;da geldi.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>errored</code></td><td>Hata aldı mı?</td><td>boolean</td></tr>
+<tr><td><code>error_traceback</code></td><td>Hata ayrıntısı</td><td>text</td></tr>
+<tr><td><code>transaction_id</code></td><td>Ödeme işlemi</td><td>integer</td></tr>
+<tr><td><code>payload</code></td><td>İşlenecek veri</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>transaction_id</code></td><td><a href="payment_transaction.html"><code>payment_transaction</code></a></td><td>payment_transaction.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/04-cevrimici-odeme.md#payment_data">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

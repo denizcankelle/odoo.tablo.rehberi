@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_payment tablosu: Kasa ödemeleri | Odoo</title>
+<meta name="description" content="Odoo pos_payment tablosu: Kasa ödemeleri. 25 alanın Türkçe açıklaması ve tipi: name, employee_id, pos_order_id, amount, payment_method_id, payment_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_payment.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_payment", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_payment.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m16">Satış Noktası (POS)</a></nav>
+<h1><code>pos_payment</code> tablosu</h1>
+<p>Kasa ödemeleri. Odoo veritabanında, Satış Noktası (POS) modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>pos.payment</code>, <code>point_of_sale</code> modülüyle gelir.</p>
+<p class="not">Para üstü, <code>is_change</code> işaretli eksi tutarlı ayrı bir satırdır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Etiket</td><td>varchar</td></tr>
+<tr><td><code>employee_id</code></td><td>Çalışan [<code>pos_hr</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pos_order_id</code></td><td>Kasa siparişi</td><td>integer</td></tr>
+<tr><td><code>amount</code></td><td>Tutar</td><td>numeric</td></tr>
+<tr><td><code>payment_method_id</code></td><td>Ödeme yöntemi</td><td>integer</td></tr>
+<tr><td><code>payment_date</code></td><td>Ödeme zamanı</td><td>timestamp</td></tr>
+<tr><td><code>is_change</code></td><td>Para üstü mü?</td><td>boolean</td></tr>
+<tr><td><code>card_type</code></td><td>Kart türü</td><td>varchar</td></tr>
+<tr><td><code>card_brand</code></td><td>Kart markası</td><td>varchar</td></tr>
+<tr><td><code>card_no</code></td><td>Kartın son dört hanesi</td><td>varchar</td></tr>
+<tr><td><code>cardholder_name</code></td><td>Kart sahibi</td><td>varchar</td></tr>
+<tr><td><code>payment_ref_no</code></td><td>Ödeme referans numarası</td><td>varchar</td></tr>
+<tr><td><code>payment_method_authcode</code></td><td>Onay kodu</td><td>varchar</td></tr>
+<tr><td><code>payment_method_issuer_bank</code></td><td>Kartın bankası</td><td>varchar</td></tr>
+<tr><td><code>payment_status</code></td><td>Ödeme cihazından gelen durum</td><td>varchar</td></tr>
+<tr><td><code>ticket</code></td><td>Ödeme cihazı fişi</td><td>varchar</td></tr>
+<tr><td><code>transaction_id</code></td><td>Ödeme cihazı işlem numarası</td><td>varchar</td></tr>
+<tr><td><code>account_move_id</code></td><td>Muhasebe fişi</td><td>integer</td></tr>
+<tr><td><code>session_id</code></td><td>Kasa oturumu</td><td>integer</td></tr>
+<tr><td><code>amount_currency</code></td><td>İşlem para biriminde tutar</td><td>numeric</td></tr>
+<tr><td><code>foreign_currency_id</code></td><td>İşlemin kendi para birimi</td><td>integer</td></tr>
+<tr><td><code>currency_rate</code></td><td>Belge tarihindeki kur</td><td>double precision</td></tr>
+<tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar</td></tr>
+<tr><td><code>qr_code</code></td><td>QR kod</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>pos_order.id alanına eşit</td></tr>
+<tr><td><code>payment_method_id</code></td><td><a href="pos_payment_method.html"><code>pos_payment_method</code></a></td><td>pos_payment_method.id alanına eşit</td></tr>
+<tr><td><code>account_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
+<tr><td><code>session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>pos_session.id alanına eşit</td></tr>
+<tr><td><code>foreign_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_payment">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

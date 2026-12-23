@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>survey_user_input_line tablosu: Anket yanıtları | Odoo</title>
+<meta name="description" content="Odoo survey_user_input_line tablosu: Anket yanıtları. 15 alanın Türkçe açıklaması ve tipi: user_input_id, skipped, answer_type, value_char_box, value_numerical_box, value_scale.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_user_input_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "survey_user_input_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_user_input_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m22">Anket ve Toplu Gönderim</a></nav>
+<h1><code>survey_user_input_line</code> tablosu</h1>
+<p>Anket yanıtları. Odoo veritabanında, Anket ve Toplu Gönderim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>survey.user_input.line</code>, <code>survey</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>user_input_id</code></td><td>Katılım</td><td>integer</td></tr>
+<tr><td><code>skipped</code></td><td>Atlandı mı?</td><td>boolean</td></tr>
+<tr><td><code>answer_type</code></td><td>Yanıt türü. Değerler: <code>text_box</code>, <code>char_box</code>, <code>numerical_box</code>, <code>scale</code>, <code>date</code>, <code>datetime</code>, <code>suggestion</code></td><td>varchar</td></tr>
+<tr><td><code>value_char_box</code></td><td>Kısa metin yanıt</td><td>varchar</td></tr>
+<tr><td><code>value_numerical_box</code></td><td>Sayısal yanıt</td><td>double precision</td></tr>
+<tr><td><code>value_scale</code></td><td>Ölçek yanıtı</td><td>integer</td></tr>
+<tr><td><code>value_date</code></td><td>Tarih yanıtı</td><td>date</td></tr>
+<tr><td><code>value_datetime</code></td><td>Tarih ve saat yanıtı</td><td>timestamp</td></tr>
+<tr><td><code>suggested_answer_id</code></td><td>Seçilen yanıt</td><td>integer</td></tr>
+<tr><td><code>matrix_row_id</code></td><td>Tablo satırı</td><td>integer</td></tr>
+<tr><td><code>answer_is_correct</code></td><td>Doğru mu?</td><td>boolean</td></tr>
+<tr><td><code>survey_id</code></td><td>Anket</td><td>integer</td></tr>
+<tr><td><code>question_id</code></td><td>Soru</td><td>integer</td></tr>
+<tr><td><code>value_text_box</code></td><td>Serbest metin yanıt</td><td>text</td></tr>
+<tr><td><code>answer_score</code></td><td>Puan</td><td>double precision</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_input_id</code></td><td><a href="survey_user_input.html"><code>survey_user_input</code></a></td><td>survey_user_input.id alanına eşit</td></tr>
+<tr><td><code>suggested_answer_id</code></td><td><a href="survey_question_answer.html"><code>survey_question_answer</code></a></td><td>survey_question_answer.id alanına eşit</td></tr>
+<tr><td><code>matrix_row_id</code></td><td><a href="survey_question_answer.html"><code>survey_question_answer</code></a></td><td>survey_question_answer.id alanına eşit</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>survey_survey.id alanına eşit</td></tr>
+<tr><td><code>question_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>survey_question.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#survey_user_input_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

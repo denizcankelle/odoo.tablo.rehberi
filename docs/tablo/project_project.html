@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_project tablosu: Projeler | Odoo</title>
+<meta name="description" content="Odoo project_project tablosu: Projeler. 32 alanın Türkçe açıklaması ve tipi: name, partner_id, date, user_id, account_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_project.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_project", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_project.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m12">Proje ve Görev</a></nav>
+<h1><code>project_project</code> tablosu</h1>
+<p>Projeler. Odoo veritabanında, Proje ve Görev modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>project.project</code>, <code>project</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Proje adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>partner_id</code></td><td>Müşteri</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>user_id</code></td><td>Proje yöneticisi</td><td>integer</td></tr>
+<tr><td><code>account_id</code></td><td>Projenin analitik hesabı</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Proje aşaması</td><td>integer</td></tr>
+<tr><td><code>date_start</code></td><td>Başlangıç tarihi</td><td>date</td></tr>
+<tr><td><code>allocated_hours</code></td><td>Ayrılan süre [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>label_tasks</code></td><td>Görevlerin projedeki adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>privacy_visibility</code></td><td>Kimler görür? (followers: Ekip, invited_users: Ekip ve davet edilenler, employees: Bütün çalışanlar, portal: Çalışanlar ve portal)</td><td>varchar</td></tr>
+<tr><td><code>allow_task_dependencies</code></td><td>Görevler birbirine bağlanabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>allow_milestones</code></td><td>Kilometre taşları kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>allow_recurring_tasks</code></td><td>Tekrarlı görev olsun mu?</td><td>boolean</td></tr>
+<tr><td><code>allow_timesheets</code></td><td>Zaman çizelgesi kullanılsın mı? [<code>hr_timesheet</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>allow_billable</code></td><td>Faturalanabilir mi? [<code>sale_project</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>task_properties_definition</code></td><td>Görevlerdeki ek alanların tanımı</td><td>jsonb</td></tr>
+<tr><td><code>last_update_id</code></td><td>Son durum raporu</td><td>integer</td></tr>
+<tr><td><code>last_update_status</code></td><td>Son durum (on_track: Yolunda, at_risk: Riskli, off_track: Gecikmeli, on_hold: Beklemede, done: Tamamlandı, to_define: Belirsiz)</td><td>varchar</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Satış sipariş satırı [<code>sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>reinvoiced_sale_order_id</code></td><td>Masrafların yansıtıldığı sipariş [<code>sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>timesheet_product_id</code></td><td>Zaman çizelgesi faturalanırken kullanılan ürün [<code>sale_timesheet</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>lead_id</code></td><td>Kaynak satış fırsatı [<code>crm_sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>alias_id</code></td><td>Bağlı e-posta takma adı</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Aşamanın son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>is_template</code></td><td>Şablon mu?</td><td>boolean</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Her aşamada geçen süre</td><td>jsonb</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>account_id</code></td><td><a href="account_analytic_account.html"><code>account_analytic_account</code></a></td><td>account_analytic_account.id alanına eşit</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="project_project_stage.html"><code>project_project_stage</code></a></td><td>project_project_stage.id alanına eşit</td></tr>
+<tr><td><code>last_update_id</code></td><td><a href="project_update.html"><code>project_update</code></a></td><td>project_update.id alanına eşit</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>reinvoiced_sale_order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
+<tr><td><code>timesheet_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>lead_id</code></td><td><a href="crm_lead.html"><code>crm_lead</code></a></td><td>crm_lead.id alanına eşit</td></tr>
+<tr><td><code>alias_id</code></td><td><a href="mail_alias.html"><code>mail_alias</code></a></td><td>mail_alias.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_update.html"><code>project_update</code></a>, <a href="project_collaborator.html"><code>project_collaborator</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_task_type_rel.html"><code>project_task_type_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/13-proje.md#project_project">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

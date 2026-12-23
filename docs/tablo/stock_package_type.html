@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_package_type tablosu: Paket türleri ve ölçüleri | Odoo</title>
+<meta name="description" content="Odoo stock_package_type tablosu: Paket türleri ve ölçüleri. 13 alanın Türkçe açıklaması ve tipi: name, height, width, packaging_length, base_weight, package_use.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_package_type.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_package_type", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_package_type.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>stock_package_type</code> tablosu</h1>
+<p>Paket türleri ve ölçüleri. Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>stock.package.type</code>, <code>stock</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>height</code></td><td>Yükseklik</td><td>double precision</td></tr>
+<tr><td><code>width</code></td><td>Genişlik</td><td>double precision</td></tr>
+<tr><td><code>packaging_length</code></td><td>Uzunluk</td><td>double precision</td></tr>
+<tr><td><code>base_weight</code></td><td>Boş ağırlık</td><td>double precision</td></tr>
+<tr><td><code>package_use</code></td><td>Kullanımı (disposable: Tek kullanımlık, reusable: Tekrar kullanılır)</td><td>varchar</td></tr>
+<tr><td><code>shipper_package_code</code></td><td>Kargo firmasındaki kod [<code>stock_delivery</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>package_carrier_type</code></td><td>Kargo firması [<code>stock_delivery</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>sequence_id</code></td><td>Numara serisi</td><td>integer</td></tr>
+<tr><td><code>max_weight</code></td><td>En yüksek ağırlık</td><td>double precision</td></tr>
+<tr><td><code>barcode</code></td><td>Barkod</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="uom_uom.html"><code>uom_uom</code></a>, <a href="stock_package.html"><code>stock_package</code></a>, <a href="stock_storage_category_capacity.html"><code>stock_storage_category_capacity</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_package_type">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

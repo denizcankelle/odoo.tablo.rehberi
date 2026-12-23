@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>payment_provider tablosu: Çevrim içi ödeme sağlayıcıları | Odoo</title>
+<meta name="description" content="Odoo payment_provider tablosu: Çevrim içi ödeme sağlayıcıları. 21 alanın Türkçe açıklaması ve tipi: name, code, allow_tokenization, allow_express_checkout, capture_manually, maximum_amount.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_provider.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "payment_provider", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_provider.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m3">Çevrim İçi Ödeme</a></nav>
+<h1><code>payment_provider</code> tablosu</h1>
+<p>Çevrim içi ödeme sağlayıcıları. Odoo veritabanında, Çevrim İçi Ödeme modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>payment.provider</code>, <code>payment</code> modülüyle gelir.</p>
+<p class="not">Tabloda sağlayıcıların gizli anahtarları da sütun olarak bulunur; bu rehberde yazılmadı. Tabloyu <code>SELECT *</code> ile okumayın.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Sağlayıcının teknik kodu</td><td>varchar</td></tr>
+<tr><td><code>allow_tokenization</code></td><td>Kart kaydına izin var mı?</td><td>boolean</td></tr>
+<tr><td><code>allow_express_checkout</code></td><td>Hızlı ödemeye izin var mı?</td><td>boolean</td></tr>
+<tr><td><code>capture_manually</code></td><td>Tahsilat elle mi onaylanır?</td><td>boolean</td></tr>
+<tr><td><code>maximum_amount</code></td><td>En yüksek ödeme tutarı</td><td>numeric</td></tr>
+<tr><td><code>minimum_amount</code></td><td>En düşük ödeme tutarı</td><td>numeric</td></tr>
+<tr><td><code>custom_mode</code></td><td>Özel yöntem (wire_transfer: Havale, cash_on_delivery: Kapıda ödeme, on_site: Mağazada, pay_on_invoice: Faturayla) [<code>payment_custom</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>pre_msg</code></td><td>Ödeme öncesi mesaj [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>pending_msg</code></td><td>Bekleyen ödeme mesajı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>done_msg</code></td><td>Başarılı ödeme mesajı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>cancel_msg</code></td><td>İptal mesajı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>is_live</code></td><td>Gerçek ortam mı? false ise deneme</td><td>boolean</td></tr>
+<tr><td><code>module_id</code></td><td>Modül</td><td>integer</td></tr>
+<tr><td><code>qr_code</code></td><td>QR kod [<code>payment_custom</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>partner_bank_id</code></td><td>Banka hesabı [<code>payment_custom</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı?</td><td>boolean</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website_payment</code> modülü]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>module_id</code></td><td><a href="ir_module_module.html"><code>ir_module_module</code></a></td><td>ir_module_module.id alanına eşit</td></tr>
+<tr><td><code>partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>res_partner_bank.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_method.html"><code>payment_method</code></a>, <a href="payment_token.html"><code>payment_token</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/04-cevrimici-odeme.md#payment_provider">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

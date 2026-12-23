@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_tax tablosu: Vergiler | Odoo</title>
+<meta name="description" content="Odoo account_tax tablosu: Vergiler. 24 alanın Türkçe açıklaması ve tipi: name, type_tax_use, tax_scope, amount_type, amount, invoice_label.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_tax.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_tax", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_tax.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m1">Muhasebe ve Fatura</a></nav>
+<h1><code>account_tax</code> tablosu</h1>
+<p>Vergiler. Odoo veritabanında, Muhasebe ve Fatura modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>account.tax</code>, <code>account</code> modülüyle gelir.</p>
+<p class="not">Tevkifatlı KDV gibi vergiler çoğunlukla birden çok verginin grubudur (<code>amount_type = &#x27;group&#x27;</code>).</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Vergi adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>type_tax_use</code></td><td>Kullanım yeri (sale: Satış, purchase: Alış, none: Yalnızca grup içinde)</td><td>varchar</td></tr>
+<tr><td><code>tax_scope</code></td><td>Kapsamı (service: Hizmet, consu: Mal)</td><td>varchar</td></tr>
+<tr><td><code>amount_type</code></td><td>Hesaplama yöntemi (percent: Yüzde, fixed: Sabit tutar, group: Vergi grubu, division: Fiyata dahil yüzde, code: Formül)</td><td>varchar</td></tr>
+<tr><td><code>amount</code></td><td>Oran veya tutar (yüzde 20 için 20)</td><td>numeric</td></tr>
+<tr><td><code>invoice_label</code></td><td>Faturada yazan ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>price_include_override</code></td><td>Fiyat (tax_included: Vergi dahil, tax_excluded: Vergi hariç)</td><td>varchar</td></tr>
+<tr><td><code>include_base_amount</code></td><td>Sonraki vergilerin matrahına eklensin mi?</td><td>boolean</td></tr>
+<tr><td><code>is_base_affected</code></td><td>Önceki vergiler matrahını etkiler mi?</td><td>boolean</td></tr>
+<tr><td><code>analytic</code></td><td>Analitik maliyete girsin mi?</td><td>boolean</td></tr>
+<tr><td><code>cash_basis_transition_account_id</code></td><td>Tahsilat esaslı verginin bekleme hesabı</td><td>integer</td></tr>
+<tr><td><code>invoice_legal_notes</code></td><td>Faturaya yazılan yasal not [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>ubl_cii_tax_category_code</code></td><td>Elektronik faturadaki vergi kategori kodu. Değerler: <code>AE</code>, <code>E</code>, <code>S</code>, <code>Z</code>, <code>G</code>, <code>O</code>, <code>K</code>, <code>L</code>, <code>M</code>, <code>B</code> [<code>account_edi_ubl_cii</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>ubl_cii_tax_exemption_reason</code></td><td>İstisna açıklaması [<code>account_edi_ubl_cii</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>ubl_cii_tax_exemption_reason_code</code></td><td>İstisna kodu [<code>account_edi_ubl_cii</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>is_domestic</code></td><td>Yurt içi mi?</td><td>boolean</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>tax_group_id</code></td><td>Vergi grubu</td><td>integer</td></tr>
+<tr><td><code>tax_exigibility</code></td><td>Verginin doğduğu an (on_invoice: Faturada, on_payment: Ödemede)</td><td>varchar</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>formula</code></td><td>Hesaplama formülü [<code>account_tax_python</code> modülü]</td><td>text</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>cash_basis_transition_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
+<tr><td><code>tax_group_id</code></td><td><a href="account_tax_group.html"><code>account_tax_group</code></a></td><td>account_tax_group.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_tax_repartition_line.html"><code>account_tax_repartition_line</code></a>, <a href="account_move_line_account_tax_rel.html"><code>account_move_line_account_tax_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a>, <a href="account_tax_purchase_order_line_rel.html"><code>account_tax_purchase_order_line_rel</code></a>, <a href="account_tax_pos_order_line_rel.html"><code>account_tax_pos_order_line_rel</code></a>, <a href="expense_tax.html"><code>expense_tax</code></a>, <a href="account_tax_filiation_rel.html"><code>account_tax_filiation_rel</code></a>, <a href="product_taxes_rel.html"><code>product_taxes_rel</code></a>, <a href="product_supplier_taxes_rel.html"><code>product_supplier_taxes_rel</code></a>, <a href="account_account_tax_default_rel.html"><code>account_account_tax_default_rel</code></a>, <a href="account_fiscal_position_account_tax_rel.html"><code>account_fiscal_position_account_tax_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_tax">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

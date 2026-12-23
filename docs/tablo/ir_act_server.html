@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_act_server tablosu: Sunucu işlemleri (otomatik adımlar) | Odoo</title>
+<meta name="description" content="Odoo ir_act_server tablosu: Sunucu işlemleri (otomatik adımlar). 25 alanın Türkçe açıklaması ve tipi: name, code, state, type, usage, model_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_server.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_act_server", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_server.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m23">Sistem ve Yetki</a></nav>
+<h1><code>ir_act_server</code> tablosu</h1>
+<p>Sunucu işlemleri (otomatik adımlar). Odoo veritabanında, Sistem ve Yetki modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>ir.actions.server</code>, <code>base</code> modülüyle gelir. Tablo adı model adından farklıdır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Python kodu</td><td>text</td></tr>
+<tr><td><code>state</code></td><td>Yaptığı iş (object_write: Kayıt güncelleme, object_create: Kayıt açma, object_copy: Kayıt kopyalama, code: Python kodu, webhook: Web bildirimi, multi: Birden çok işlem, next_activity: Aktivite açma, mail_post: Mesaj gönderme, log_note: Not yazma, followers: İzleyici ekleme, remove_followers: İzleyici çıkarma, sms: SMS gönderme)</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>İşlemin model adı</td><td>varchar</td></tr>
+<tr><td><code>usage</code></td><td>Kullanım (ir_actions_server: Sunucu işlemi, ir_cron: Zamanlanmış görev, base_automation: Otomasyon kuralı)</td><td>varchar</td></tr>
+<tr><td><code>model_id</code></td><td>Üzerinde çalıştığı model</td><td>integer</td></tr>
+<tr><td><code>crud_model_id</code></td><td>Açılacak kaydın modeli</td><td>integer</td></tr>
+<tr><td><code>update_path</code></td><td>Güncellenecek alan</td><td>varchar</td></tr>
+<tr><td><code>value</code></td><td>Yazılacak değer</td><td>text</td></tr>
+<tr><td><code>evaluation_type</code></td><td>Değerin türü (value: Sabit, sequence: Numara serisi, equation: Hesaplama)</td><td>varchar</td></tr>
+<tr><td><code>base_automation_id</code></td><td>Bağlı otomasyon kuralı [<code>base_automation</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>webhook_url</code></td><td>Web bildirimi adresi</td><td>varchar</td></tr>
+<tr><td><code>path</code></td><td>Yol</td><td>varchar</td></tr>
+<tr><td><code>help</code></td><td>Yardım metni [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>explanation</code></td><td>Kaydın ne işe yaradığını anlatan metin</td><td>text</td></tr>
+<tr><td><code>binding_model_id</code></td><td>İşlemin menüsünde göründüğü model</td><td>integer</td></tr>
+<tr><td><code>binding_type</code></td><td>Hangi menüde görünür (action: İşlem, report: Yazdır)</td><td>varchar</td></tr>
+<tr><td><code>binding_view_types</code></td><td>Bağlantının göründüğü ekran türleri</td><td>varchar</td></tr>
+<tr><td><code>parent_id</code></td><td>Üst kayıt</td><td>integer</td></tr>
+<tr><td><code>sequence_id</code></td><td>Numara serisi</td><td>integer</td></tr>
+<tr><td><code>template_id</code></td><td>E-posta şablonu [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>sms_template_id</code></td><td>SMS şablonu [<code>sms</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>activity_type_id</code></td><td>Aktivite türü [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>activity_plan_id</code></td><td>Aktivite planı [<code>mail</code> modülü]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>crud_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>base_automation_id</code></td><td><a href="base_automation.html"><code>base_automation</code></a></td><td>base_automation.id alanına eşit</td></tr>
+<tr><td><code>binding_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="ir_act_server.html"><code>ir_act_server</code></a></td><td>ir_act_server.id alanına eşit</td></tr>
+<tr><td><code>sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
+<tr><td><code>template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
+<tr><td><code>sms_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>sms_template.id alanına eşit</td></tr>
+<tr><td><code>activity_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>mail_activity_type.id alanına eşit</td></tr>
+<tr><td><code>activity_plan_id</code></td><td><a href="mail_activity_plan.html"><code>mail_activity_plan</code></a></td><td>mail_activity_plan.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="website_snippet_filter.html"><code>website_snippet_filter</code></a>, <a href="ir_cron.html"><code>ir_cron</code></a>, <a href="ir_act_server_group_rel.html"><code>ir_act_server_group_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_act_server">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

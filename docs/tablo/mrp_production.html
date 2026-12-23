@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_production tablosu: Üretim emirleri | Odoo</title>
+<meta name="description" content="Odoo mrp_production tablosu: Üretim emirleri. 38 alanın Türkçe açıklaması ve tipi: name, bom_id, product_id, state, user_id, backorder_sequence.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_production.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_production", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_production.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m9">Üretim</a></nav>
+<h1><code>mrp_production</code> tablosu</h1>
+<p>Üretim emirleri. Odoo veritabanında, Üretim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mrp.production</code>, <code>mrp</code> modülüyle gelir.</p>
+<p class="not">Tüketilen bileşenler ve çıkan ürün <code>stock_move</code> tablosundadır: bileşenler <code>raw_material_production_id</code>, ürünler <code>production_id</code> ile bağlanır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Üretim emri numarası</td><td>varchar</td></tr>
+<tr><td><code>bom_id</code></td><td>Reçete</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Üretilen ürün</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Durum (draft: Taslak, confirmed: Onaylandı, progress: Üretimde, to_close: Kapatılacak, done: Tamamlandı, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Sorumlu</td><td>integer</td></tr>
+<tr><td><code>backorder_sequence</code></td><td>Bölünen emrin sıra numarası</td><td>integer</td></tr>
+<tr><td><code>product_qty</code></td><td>Üretilecek miktar; emrin ölçü biriminde</td><td>numeric</td></tr>
+<tr><td><code>product_uom_qty</code></td><td>Üretilecek miktar; ürünün ana biriminde</td><td>double precision</td></tr>
+<tr><td><code>qty_producing</code></td><td>Şu an üretilen miktar</td><td>numeric</td></tr>
+<tr><td><code>uom_id</code></td><td>Emrin ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>origin</code></td><td>Kaynak belge</td><td>varchar</td></tr>
+<tr><td><code>reservation_state</code></td><td>Bileşen durumu (confirmed: Bekliyor, assigned: Hazır, waiting: Başka işlemi bekliyor)</td><td>varchar</td></tr>
+<tr><td><code>date_start</code></td><td>Planlanan başlangıç; üretim başlayınca gerçek başlangıç</td><td>timestamp</td></tr>
+<tr><td><code>date_finished</code></td><td>Planlanan bitiş; üretim bitince gerçek bitiş</td><td>timestamp</td></tr>
+<tr><td><code>date_deadline</code></td><td>Son tarih</td><td>timestamp</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik (0: Normal, 1: Acil)</td><td>varchar</td></tr>
+<tr><td><code>is_planned</code></td><td>Operasyonlar planlandı mı?</td><td>boolean</td></tr>
+<tr><td><code>is_locked</code></td><td>Tüketim miktarları kilitli mi?</td><td>boolean</td></tr>
+<tr><td><code>location_src_id</code></td><td>Bileşenlerin alındığı konum</td><td>integer</td></tr>
+<tr><td><code>location_dest_id</code></td><td>Ürünün konduğu konum</td><td>integer</td></tr>
+<tr><td><code>production_location_id</code></td><td>Üretim konumu</td><td>integer</td></tr>
+<tr><td><code>extra_cost</code></td><td>Birim ek maliyet [<code>mrp_account</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>allow_workorder_dependencies</code></td><td>İş emirleri birbirine bağlı mı?</td><td>boolean</td></tr>
+<tr><td><code>is_outdated_bom</code></td><td>Reçete sonradan değişti mi?</td><td>boolean</td></tr>
+<tr><td><code>duration_expected</code></td><td>Beklenen toplam süre (dakika)</td><td>double precision</td></tr>
+<tr><td><code>duration</code></td><td>Gerçekleşen toplam süre (dakika)</td><td>double precision</td></tr>
+<tr><td><code>subcontractor_id</code></td><td>Fason üretici [<code>mrp_subcontracting</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>previous_date_start</code></td><td>Önceki planlanan başlangıç</td><td>timestamp</td></tr>
+<tr><td><code>project_id</code></td><td>Proje [<code>project_mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>production_group_id</code></td><td>Üretim emri grubu</td><td>integer</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stok işlem türü</td><td>integer</td></tr>
+<tr><td><code>forecasted_location_id</code></td><td>İhtiyacın hesaplandığı son konum</td><td>integer</td></tr>
+<tr><td><code>product_description_variants</code></td><td>Müşterinin seçtiği özel ürün değerlerinin metni</td><td>varchar</td></tr>
+<tr><td><code>orderpoint_id</code></td><td>Asgari stok kuralı</td><td>integer</td></tr>
+<tr><td><code>propagate_cancel</code></td><td>İptal sonraki harekete yansısın mı?</td><td>boolean</td></tr>
+<tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Satış sipariş satırı [<code>sale_mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>bom_id</code></td><td><a href="mrp_bom.html"><code>mrp_bom</code></a></td><td>mrp_bom.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>production_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>subcontractor_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>production_group_id</code></td><td><a href="mrp_production_group.html"><code>mrp_production_group</code></a></td><td>mrp_production_group.id alanına eşit</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>forecasted_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>orderpoint_id</code></td><td><a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a></td><td>stock_warehouse_orderpoint.id alanına eşit</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="mrp_workorder.html"><code>mrp_workorder</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="stock_reference_production_rel.html"><code>stock_reference_production_rel</code></a>, <a href="mrp_production_stock_lot_rel.html"><code>mrp_production_stock_lot_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/10-uretim.md#mrp_production">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

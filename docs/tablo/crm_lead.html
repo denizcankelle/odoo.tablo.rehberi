@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crm_lead tablosu: Müşteri adayları ve satış fırsatları | Odoo</title>
+<meta name="description" content="Odoo crm_lead tablosu: Müşteri adayları ve satış fırsatları. 58 alanın Türkçe açıklaması ve tipi: name, partner_id, type, user_id, partner_name, contact_name.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_lead.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "crm_lead", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_lead.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m5">CRM ve Kampanya</a></nav>
+<h1><code>crm_lead</code> tablosu</h1>
+<p>Müşteri adayları ve satış fırsatları. Odoo veritabanında, CRM ve Kampanya modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>crm.lead</code>, <code>crm</code> modülüyle gelir.</p>
+<p class="not">Kaybedilen fırsatlar arşivlenir (<code>active = false</code>) ve olasılıkları 0 olur; raporda görmek için <code>active</code> koşulu koymayın.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Fırsatın adı</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Müşteri; aday aşamasında boş olabilir</td><td>integer</td></tr>
+<tr><td><code>type</code></td><td>Tür (lead: Müşteri adayı, opportunity: Fırsat)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Satış temsilcisi</td><td>integer</td></tr>
+<tr><td><code>partner_name</code></td><td>Şirket adı (metin)</td><td>varchar</td></tr>
+<tr><td><code>contact_name</code></td><td>İlgili kişinin adı (metin)</td><td>varchar</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik (0-3 yıldız)</td><td>varchar</td></tr>
+<tr><td><code>referred</code></td><td>Yönlendiren</td><td>varchar</td></tr>
+<tr><td><code>expected_revenue</code></td><td>Beklenen gelir</td><td>numeric</td></tr>
+<tr><td><code>prorated_revenue</code></td><td>Olasılıkla çarpılmış beklenen gelir</td><td>numeric</td></tr>
+<tr><td><code>recurring_revenue</code></td><td>Beklenen tekrarlı gelir</td><td>numeric</td></tr>
+<tr><td><code>recurring_plan</code></td><td>Tekrarlı gelir planı</td><td>integer</td></tr>
+<tr><td><code>recurring_revenue_monthly</code></td><td>Aylık beklenen tekrarlı gelir</td><td>numeric</td></tr>
+<tr><td><code>recurring_revenue_monthly_prorated</code></td><td>Olasılıkla çarpılmış aylık tekrarlı gelir</td><td>numeric</td></tr>
+<tr><td><code>recurring_revenue_prorated</code></td><td>Olasılıkla çarpılmış tekrarlı gelir</td><td>numeric</td></tr>
+<tr><td><code>date_deadline</code></td><td>Beklenen kapanış tarihi</td><td>date</td></tr>
+<tr><td><code>date_automation_last</code></td><td>Son otomatik işlem zamanı</td><td>timestamp</td></tr>
+<tr><td><code>day_open</code></td><td>Atanana kadar geçen gün</td><td>double precision</td></tr>
+<tr><td><code>day_close</code></td><td>Kapanana kadar geçen gün</td><td>double precision</td></tr>
+<tr><td><code>date_conversion</code></td><td>Fırsata çevrildiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>date_closed</code></td><td>Kazanıldığı veya kaybedildiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>email_domain_criterion</code></td><td>Benzer kayıt aramada kullanılan e-posta alan adı</td><td>varchar</td></tr>
+<tr><td><code>phone_state</code></td><td>Telefon geçerli mi? (correct: Geçerli, incorrect: Geçersiz)</td><td>varchar</td></tr>
+<tr><td><code>email_state</code></td><td>E-posta geçerli mi? (correct: Geçerli, incorrect: Geçersiz)</td><td>varchar</td></tr>
+<tr><td><code>automated_probability</code></td><td>Sistemin hesapladığı olasılık</td><td>double precision</td></tr>
+<tr><td><code>won_status</code></td><td>Sonuç (won: Kazanıldı, lost: Kaybedildi, pending: Sürüyor)</td><td>varchar</td></tr>
+<tr><td><code>lost_reason_id</code></td><td>Kaybetme nedeni</td><td>integer</td></tr>
+<tr><td><code>lead_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>event_lead_rule_id</code></td><td>Adayı oluşturan etkinlik kuralı [<code>event_crm</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon</td><td>varchar</td></tr>
+<tr><td><code>email_normalized</code></td><td>Karşılaştırma için sadeleştirilmiş e-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>team_id</code></td><td>Satış ekibi</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>stage_id</code></td><td>Aşama</td><td>integer</td></tr>
+<tr><td><code>date_open</code></td><td>Sorumluya atandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Aşamanın son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>function</code></td><td>Görevi</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Gönderen e-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Telefon</td><td>varchar</td></tr>
+<tr><td><code>website</code></td><td>Web sitesi adresi</td><td>varchar</td></tr>
+<tr><td><code>lang_id</code></td><td>Dil</td><td>integer</td></tr>
+<tr><td><code>street</code></td><td>Adres</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Adres 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>Posta kodu</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>Şehir veya ilçe</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>İl</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>probability</code></td><td>Kazanma olasılığı (yüzde)</td><td>double precision</td></tr>
+<tr><td><code>event_id</code></td><td>Etkinlik [<code>event_crm</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Her aşamada geçen süre</td><td>jsonb</td></tr>
+<tr><td><code>campaign_id</code></td><td>Pazarlama kampanyası (UTM)</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Pazarlama kaynağı (UTM)</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Pazarlama kanalı (UTM)</td><td>integer</td></tr>
+<tr><td><code>utm_reference</code></td><td>Pazarlama kaynağı olan kayıt (model,numara)</td><td>varchar</td></tr>
+<tr><td><code>message_bounce</code></td><td>Geri dönen e-posta sayısı</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>recurring_plan</code></td><td><a href="crm_recurring_plan.html"><code>crm_recurring_plan</code></a></td><td>crm_recurring_plan.id alanına eşit</td></tr>
+<tr><td><code>lost_reason_id</code></td><td><a href="crm_lost_reason.html"><code>crm_lost_reason</code></a></td><td>crm_lost_reason.id alanına eşit</td></tr>
+<tr><td><code>event_lead_rule_id</code></td><td><a href="event_lead_rule.html"><code>event_lead_rule</code></a></td><td>event_lead_rule.id alanına eşit</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="crm_stage.html"><code>crm_stage</code></a></td><td>crm_stage.id alanına eşit</td></tr>
+<tr><td><code>lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>res_lang.id alanına eşit</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>event_event.id alanına eşit</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>utm_campaign.id alanına eşit</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>utm_source.id alanına eşit</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>utm_medium.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="sale_order.html"><code>sale_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="crm_tag_rel.html"><code>crm_tag_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/06-crm.md#crm_lead">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

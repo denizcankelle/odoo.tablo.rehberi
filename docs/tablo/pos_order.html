@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_order tablosu: Kasa siparişleri (fişler) | Odoo</title>
+<meta name="description" content="Odoo pos_order tablosu: Kasa siparişleri (fişler). 43 alanın Türkçe açıklaması ve tipi: name, partner_id, employee_id, date_order, state, user_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_order.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_order", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_order.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m16">Satış Noktası (POS)</a></nav>
+<h1><code>pos_order</code> tablosu</h1>
+<p>Kasa siparişleri (fişler). Odoo veritabanında, Satış Noktası (POS) modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>pos.order</code>, <code>point_of_sale</code> modülüyle gelir.</p>
+<p class="not">İadeler ayrı bir sipariştir ve tutarları eksidir. Satış siparişlerinden (<code>sale_order</code>) ayrı tutulur. 20.0&#x27;da oturum kapanınca kasa satışları <code>account_move</code> tablosuna satış faturası türünde yazılır; fatura cirosuna kasa toplamını ayrıca eklemeyin.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Sipariş adı</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Müşteri</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>Satışı yapan çalışan [<code>pos_hr</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>date_order</code></td><td>Sipariş zamanı (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>state</code></td><td>Durum (draft: Yeni, cancel: İptal, paid: Ödendi, done: Muhasebeleşti)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Satışı yapan kullanıcı</td><td>integer</td></tr>
+<tr><td><code>amount_total</code></td><td>Vergi dahil tutar</td><td>numeric</td></tr>
+<tr><td><code>amount_tax</code></td><td>Vergi tutarı</td><td>numeric</td></tr>
+<tr><td><code>amount_paid</code></td><td>Ödenen tutar</td><td>numeric</td></tr>
+<tr><td><code>amount_return</code></td><td>Para üstü</td><td>numeric</td></tr>
+<tr><td><code>amount_difference</code></td><td>Fark</td><td>numeric</td></tr>
+<tr><td><code>is_refund</code></td><td>İade mi?</td><td>boolean</td></tr>
+<tr><td><code>account_move</code></td><td>Kesilen fatura</td><td>integer</td></tr>
+<tr><td><code>pos_reference</code></td><td>Fiş numarası</td><td>varchar</td></tr>
+<tr><td><code>tracking_number</code></td><td>Kısa sipariş numarası</td><td>varchar</td></tr>
+<tr><td><code>session_id</code></td><td>Kasa oturumu</td><td>integer</td></tr>
+<tr><td><code>config_id</code></td><td>Satış noktası</td><td>integer</td></tr>
+<tr><td><code>sale_journal</code></td><td>Satış yevmiyesi</td><td>integer</td></tr>
+<tr><td><code>to_invoice</code></td><td>Fatura istendi mi?</td><td>boolean</td></tr>
+<tr><td><code>general_customer_note</code></td><td>Müşteri notu</td><td>text</td></tr>
+<tr><td><code>internal_note</code></td><td>İç not</td><td>text</td></tr>
+<tr><td><code>nb_print</code></td><td>Yazdırma sayısı</td><td>integer</td></tr>
+<tr><td><code>is_tipped</code></td><td>Bahşiş var mı?</td><td>boolean</td></tr>
+<tr><td><code>tip_amount</code></td><td>Bahşiş tutarı</td><td>numeric</td></tr>
+<tr><td><code>preset_id</code></td><td>Sipariş türü (paket, masa gibi)</td><td>integer</td></tr>
+<tr><td><code>preset_time</code></td><td>Teslim saati</td><td>timestamp</td></tr>
+<tr><td><code>floating_order_name</code></td><td>Siparişe verilen ad</td><td>varchar</td></tr>
+<tr><td><code>table_id</code></td><td>Masa [<code>pos_restaurant</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>customer_count</code></td><td>Kişi sayısı [<code>pos_restaurant</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>cashier</code></td><td>Kasiyerin adı [<code>pos_hr</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>shipping_date</code></td><td>Gönderim tarihi [<code>pos_stock</code> modülü]</td><td>date</td></tr>
+<tr><td><code>source</code></td><td>Siparişin geldiği yer (pos: Kasa, mobile: Müşterinin telefonu, kiosk: Kiosk)</td><td>varchar</td></tr>
+<tr><td><code>currency_rate</code></td><td>Kur</td><td>numeric</td></tr>
+<tr><td><code>ticket_code</code></td><td>Fişten fatura istemek için kod</td><td>varchar</td></tr>
+<tr><td><code>crm_team_id</code></td><td>Satış ekibi [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pricelist_id</code></td><td>Fiyat listesi</td><td>integer</td></tr>
+<tr><td><code>sequence_number</code></td><td>Numaranın sayı bölümü</td><td>integer</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td>Vergi ve hesap eşleme kuralı (mali konum)</td><td>integer</td></tr>
+<tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar</td></tr>
+<tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>mobile</code></td><td>Cep telefonu</td><td>varchar</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>account_move</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
+<tr><td><code>session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>pos_session.id alanına eşit</td></tr>
+<tr><td><code>config_id</code></td><td><a href="pos_config.html"><code>pos_config</code></a></td><td>pos_config.id alanına eşit</td></tr>
+<tr><td><code>sale_journal</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
+<tr><td><code>preset_id</code></td><td><a href="pos_preset.html"><code>pos_preset</code></a></td><td>pos_preset.id alanına eşit</td></tr>
+<tr><td><code>table_id</code></td><td><a href="restaurant_table.html"><code>restaurant_table</code></a></td><td>restaurant_table.id alanına eşit</td></tr>
+<tr><td><code>crm_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
+<tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>product_pricelist.id alanına eşit</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>account_fiscal_position.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_prep_order.html"><code>pos_prep_order</code></a>, <a href="restaurant_order_course.html"><code>restaurant_order_course</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_order">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

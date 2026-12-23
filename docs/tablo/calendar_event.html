@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>calendar_event tablosu: Takvim kayıtları (toplantılar) | Odoo</title>
+<meta name="description" content="Odoo calendar_event tablosu: Takvim kayıtları (toplantılar). 27 alanın Türkçe açıklaması ve tipi: name, user_id, start, stop, allday, start_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_event.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "calendar_event", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_event.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m19">Takvim</a></nav>
+<h1><code>calendar_event</code> tablosu</h1>
+<p>Takvim kayıtları (toplantılar). Odoo veritabanında, Takvim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>calendar.event</code>, <code>calendar</code> modülüyle gelir.</p>
+<p class="not">Saatler UTC&#x27;dir. Tüm gün süren kayıtlarda <code>start_date</code> ve <code>stop_date</code> kullanılır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Konu</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Düzenleyen</td><td>integer</td></tr>
+<tr><td><code>start</code></td><td>Başlangıç zamanı (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>stop</code></td><td>Bitiş zamanı (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>allday</code></td><td>Tüm gün mü?</td><td>boolean</td></tr>
+<tr><td><code>start_date</code></td><td>Başlangıç tarihi (tüm gün ise)</td><td>date</td></tr>
+<tr><td><code>stop_date</code></td><td>Bitiş tarihi (tüm gün ise)</td><td>date</td></tr>
+<tr><td><code>duration</code></td><td>Süre (saat)</td><td>double precision</td></tr>
+<tr><td><code>videocall_location</code></td><td>Görüntülü görüşme adresi</td><td>varchar</td></tr>
+<tr><td><code>videocall_channel_id</code></td><td>Görüşmenin kanalı</td><td>integer</td></tr>
+<tr><td><code>privacy</code></td><td>Gizlilik (public: Açık, private: Özel, confidential: Yalnızca çalışanlar, members_only: Takvim üyeleri)</td><td>varchar</td></tr>
+<tr><td><code>show_as</code></td><td>Takvimde (free: Müsait, busy: Meşgul)</td><td>varchar</td></tr>
+<tr><td><code>is_draft</code></td><td>Taslak mı?</td><td>boolean</td></tr>
+<tr><td><code>recurrence_id</code></td><td>Tekrar kuralı</td><td>integer</td></tr>
+<tr><td><code>follow_recurrence</code></td><td>Tekrara uyuyor mu?</td><td>boolean</td></tr>
+<tr><td><code>calendar_id</code></td><td>Kullanıcı takvimi</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>location</code></td><td>Yer</td><td>varchar</td></tr>
+<tr><td><code>notes</code></td><td>Notlar</td><td>text</td></tr>
+<tr><td><code>res_id</code></td><td>Bağlı kaydın numarası; tablosunu model alanı söyler</td><td>integer</td></tr>
+<tr><td><code>res_model_id</code></td><td>Bağlı kaydın modeli</td><td>integer</td></tr>
+<tr><td><code>res_model</code></td><td>Bağlı kaydın model adı</td><td>varchar</td></tr>
+<tr><td><code>recurrency</code></td><td>Tekrar ediyor mu?</td><td>boolean</td></tr>
+<tr><td><code>opportunity_id</code></td><td>Satış fırsatı [<code>crm</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>applicant_id</code></td><td>Aday [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>videocall_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
+<tr><td><code>recurrence_id</code></td><td><a href="calendar_recurrence.html"><code>calendar_recurrence</code></a></td><td>calendar_recurrence.id alanına eşit</td></tr>
+<tr><td><code>calendar_id</code></td><td><a href="calendar_calendar.html"><code>calendar_calendar</code></a></td><td>calendar_calendar.id alanına eşit</td></tr>
+<tr><td><code>res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>opportunity_id</code></td><td><a href="crm_lead.html"><code>crm_lead</code></a></td><td>crm_lead.id alanına eşit</td></tr>
+<tr><td><code>applicant_id</code></td><td><a href="hr_applicant.html"><code>hr_applicant</code></a></td><td>hr_applicant.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="hr_leave.html"><code>hr_leave</code></a>, <a href="calendar_attendee.html"><code>calendar_attendee</code></a>, <a href="calendar_recurrence.html"><code>calendar_recurrence</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="calendar_event_res_partner_rel.html"><code>calendar_event_res_partner_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/20-takvim.md#calendar_event">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

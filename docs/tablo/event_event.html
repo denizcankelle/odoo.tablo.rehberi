@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_event tablosu: Etkinlikler | Odoo</title>
+<meta name="description" content="Odoo event_event tablosu: Etkinlikler. 42 alanın Türkçe açıklaması ve tipi: name, user_id, note, organizer_id, event_type_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_event.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_event", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_event.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m21">Etkinlik</a></nav>
+<h1><code>event_event</code> tablosu</h1>
+<p>Etkinlikler. Odoo veritabanında, Etkinlik modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>event.event</code>, <code>event</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Etkinlik adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Sorumlu</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>İç not</td><td>text</td></tr>
+<tr><td><code>organizer_id</code></td><td>Düzenleyen</td><td>integer</td></tr>
+<tr><td><code>event_type_id</code></td><td>Etkinlik şablonu</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Aşama</td><td>integer</td></tr>
+<tr><td><code>date_begin</code></td><td>Başlangıç zamanı (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>date_end</code></td><td>Bitiş zamanı (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>date_tz</code></td><td>Etkinliğin saat dilimi</td><td>varchar</td></tr>
+<tr><td><code>is_multi_slots</code></td><td>Birden çok saat dilimi var mı?</td><td>boolean</td></tr>
+<tr><td><code>seats_max</code></td><td>En çok katılımcı</td><td>integer</td></tr>
+<tr><td><code>address_id</code></td><td>Etkinlik yeri</td><td>integer</td></tr>
+<tr><td><code>event_url</code></td><td>Çevrim içi adres</td><td>varchar</td></tr>
+<tr><td><code>website_visibility</code></td><td>Kimler görür? (public: Herkes, link: Bağlantısı olan, logged_users: Giriş yapanlar) [<code>website_event</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>kanban_state</code></td><td>Durum (normal: Sürüyor, done: Sonraki aşamaya hazır, blocked: Engelli, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>badge_format</code></td><td>Yaka kartı ölçüsü. Değerler: <code>A4_french_fold</code>, <code>A6</code>, <code>four_per_sheet</code></td><td>varchar</td></tr>
+<tr><td><code>header_visible</code></td><td>Sayfa başlığı gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>footer_visible</code></td><td>Sayfa altlığı gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>breadcrumb_visible</code></td><td>Gezinme yolu gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>seats_limited</code></td><td>Kontenjan sınırlı mı?</td><td>boolean</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>lang</code></td><td>Dil</td><td>varchar</td></tr>
+<tr><td><code>ticket_instructions</code></td><td>Bilette yazan bilgiler [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>subtitle</code></td><td>Alt başlık [çevrilebilir, <code>website_event</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>menu_id</code></td><td>Menü [<code>website_event</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>community_menu</code></td><td>Topluluk menüsü gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>booth_menu</code></td><td>Stant menüsü gösterilsin mi? [<code>website_event_booth</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>exhibitor_menu</code></td><td>Katılımcı firmalar menüsü gösterilsin mi? [<code>website_event_exhibitor</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website_event</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman [<code>website_event</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman [<code>website_event</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir, <code>website_event</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir, <code>website_event</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir, <code>website_event</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli [<code>website_event</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir, <code>website_event</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>website_menu</code></td><td>Etkinliğe özel menü olsun mu? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>organizer_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>event_type_id</code></td><td><a href="event_type.html"><code>event_type</code></a></td><td>event_type.id alanına eşit</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="event_stage.html"><code>event_stage</code></a></td><td>event_stage.id alanına eşit</td></tr>
+<tr><td><code>address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>menu_id</code></td><td><a href="website_menu.html"><code>website_menu</code></a></td><td>website_menu.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="website_track.html"><code>website_track</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_event_ticket.html"><code>event_event_ticket</code></a>, <a href="event_slot.html"><code>event_slot</code></a>, <a href="event_mail.html"><code>event_mail</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_lead_rule.html"><code>event_lead_rule</code></a>, <a href="event_lead_request.html"><code>event_lead_request</code></a>, <a href="event_sponsor.html"><code>event_sponsor</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="event_event_event_tag_rel.html"><code>event_event_event_tag_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_event">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_template tablosu: E-posta şablonları | Odoo</title>
+<meta name="description" content="Odoo mail_template tablosu: E-posta şablonları. 21 alanın Türkçe açıklaması ve tipi: name, user_id, model_id, use_default_to, partner_to, ref_ir_act_window.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_template.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_template", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_template.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>mail_template</code> tablosu</h1>
+<p>E-posta şablonları. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mail.template</code>, <code>mail</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Şablon adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Kullanıcı (sorumlu)</td><td>integer</td></tr>
+<tr><td><code>model_id</code></td><td>Geçerli olduğu model</td><td>integer</td></tr>
+<tr><td><code>use_default_to</code></td><td>Varsayılan alıcılar kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>partner_to</code></td><td>Alıcı cari kartlar</td><td>varchar</td></tr>
+<tr><td><code>ref_ir_act_window</code></td><td>Kenar menü işlemi</td><td>integer</td></tr>
+<tr><td><code>scheduled_date</code></td><td>Gönderim zamanı ifadesi</td><td>varchar</td></tr>
+<tr><td><code>template_fs</code></td><td>Şablonun sıfırlanacağı dosya</td><td>varchar</td></tr>
+<tr><td><code>lang</code></td><td>Dil</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>model</code></td><td>Modelin teknik adı (ör. sale.order)</td><td>varchar</td></tr>
+<tr><td><code>subject</code></td><td>Konu [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>email_from</code></td><td>Gönderen e-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>email_to</code></td><td>Alıcı adresleri</td><td>varchar</td></tr>
+<tr><td><code>reply_to</code></td><td>Yanıt adresi</td><td>varchar</td></tr>
+<tr><td><code>body_html</code></td><td>HTML içerik [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>email_layout_xmlid</code></td><td>E-posta tasarımının teknik kimliği</td><td>varchar</td></tr>
+<tr><td><code>mail_server_id</code></td><td>Giden e-posta sunucusu</td><td>integer</td></tr>
+<tr><td><code>auto_delete</code></td><td>Gönderildikten sonra silinsin mi?</td><td>boolean</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>email_cc</code></td><td>Bilgi (CC) alıcıları</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>ref_ir_act_window</code></td><td><a href="ir_act_window.html"><code>ir_act_window</code></a></td><td>ir_act_window.id alanına eşit</td></tr>
+<tr><td><code>mail_server_id</code></td><td><a href="ir_mail_server.html"><code>ir_mail_server</code></a></td><td>ir_mail_server.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_template.html"><code>sale_order_template</code></a>, <a href="project_project_stage.html"><code>project_project_stage</code></a>, <a href="project_task_type.html"><code>project_task_type</code></a>, <a href="hr_applicant_refuse_reason.html"><code>hr_applicant_refuse_reason</code></a>, <a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a>, <a href="website.html"><code>website</code></a>, <a href="loyalty_mail.html"><code>loyalty_mail</code></a>, <a href="calendar_alarm.html"><code>calendar_alarm</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_template">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

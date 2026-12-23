@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_attachment tablosu: Dosya ekleri, görseller ve belgeler | Odoo</title>
+<meta name="description" content="Odoo ir_attachment tablosu: Dosya ekleri, görseller ve belgeler. 18 alanın Türkçe açıklaması ve tipi: name, type, res_model, res_id, res_field, url.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_attachment.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_attachment", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_attachment.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m23">Sistem ve Yetki</a></nav>
+<h1><code>ir_attachment</code> tablosu</h1>
+<p>Dosya ekleri, görseller ve belgeler. Odoo veritabanında, Sistem ve Yetki modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>ir.attachment</code>, <code>base</code> modülüyle gelir.</p>
+<p class="not">Dosyanın kendisi çoğunlukla sunucu diskindedir (filestore); yolu <code>store_fname</code> alanındadır. <code>image_1920</code> gibi görsel alanları da sütun değildir, buraya <code>res_field</code> ile yazılır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Dosya adı</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>Tür (binary: Dosya, url: Bağlantı, cloud_storage: Bulut deposu)</td><td>varchar</td></tr>
+<tr><td><code>res_model</code></td><td>Bağlı kaydın modeli</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Bağlı kaydın numarası</td><td>integer</td></tr>
+<tr><td><code>res_field</code></td><td>Dosyanın ait olduğu alan; normal eklerde boş</td><td>varchar</td></tr>
+<tr><td><code>url</code></td><td>Bağlantı adresi</td><td>varchar (1024)</td></tr>
+<tr><td><code>public</code></td><td>Herkese açık mı?</td><td>boolean</td></tr>
+<tr><td><code>db_datas</code></td><td>Dosya içeriği; yalnızca veritabanında saklanıyorsa dolu</td><td>bytea</td></tr>
+<tr><td><code>store_fname</code></td><td>Diskteki dosya yolu</td><td>varchar</td></tr>
+<tr><td><code>file_size</code></td><td>Boyut (bayt)</td><td>integer</td></tr>
+<tr><td><code>checksum</code></td><td>SHA-1 özeti</td><td>varchar (40)</td></tr>
+<tr><td><code>mimetype</code></td><td>Dosya türü</td><td>varchar</td></tr>
+<tr><td><code>index_content</code></td><td>Aranabilir metin içeriği</td><td>text</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>key</code></td><td>Anahtar [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website</code> modülü]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_edi_document.html"><code>account_edi_document</code></a>, <a href="product_document.html"><code>product_document</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="message_attachment_rel.html"><code>message_attachment_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_attachment">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

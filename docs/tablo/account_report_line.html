@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_report_line tablosu: Mali rapor satırları | Odoo</title>
+<meta name="description" content="Odoo account_report_line tablosu: Mali rapor satırları. 12 alanın Türkçe açıklaması ve tipi: name, code, hierarchy_level, foldability, print_on_new_page, hide_if_zero.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_report_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m1">Muhasebe ve Fatura</a></nav>
+<h1><code>account_report_line</code> tablosu</h1>
+<p>Mali rapor satırları. Odoo veritabanında, Muhasebe ve Fatura modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>account.report.line</code>, <code>account</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Formüllerde kullanılan satır kodu</td><td>varchar</td></tr>
+<tr><td><code>hierarchy_level</code></td><td>Düzey</td><td>integer</td></tr>
+<tr><td><code>foldability</code></td><td>Açılıp kapanma biçimi. Değerler: <code>always_unfolded</code>, <code>never_unfolded</code>, <code>foldable</code></td><td>varchar</td></tr>
+<tr><td><code>print_on_new_page</code></td><td>Yeni sayfada başlasın mı?</td><td>boolean</td></tr>
+<tr><td><code>hide_if_zero</code></td><td>Sıfırsa gizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>horizontal_split_side</code></td><td>Yan yana gösterimde yeri (left: Sol, right: Sağ)</td><td>varchar</td></tr>
+<tr><td><code>report_id</code></td><td>Rapor</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Üst kayıt</td><td>integer</td></tr>
+<tr><td><code>groupby</code></td><td>Gruplama alanı</td><td>varchar</td></tr>
+<tr><td><code>user_groupby</code></td><td>Kullanıcının seçtiği gruplama</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>report_id</code></td><td><a href="account_report.html"><code>account_report</code></a></td><td>account_report.id alanına eşit</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="account_report_line.html"><code>account_report_line</code></a></td><td>account_report_line.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_report_expression.html"><code>account_report_expression</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_report_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

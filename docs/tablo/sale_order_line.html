@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sale_order_line tablosu: Satış sipariş satırları | Odoo</title>
+<meta name="description" content="Odoo sale_order_line tablosu: Satış sipariş satırları. 60 alanın Türkçe açıklaması ve tipi: name, order_id, product_id, state, order_partner_id, salesman_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sale_order_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "sale_order_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sale_order_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m4">Satış</a></nav>
+<h1><code>sale_order_line</code> tablosu</h1>
+<p>Satış sipariş satırları. Odoo veritabanında, Satış modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>sale.order.line</code>, <code>sale</code> modülüyle gelir.</p>
+<p class="not">Bölüm ve not satırlarında <code>display_type</code> doludur ve ürün yoktur; tutar raporlarında <code>display_type IS NULL</code> koşulunu kullanın.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Satır açıklaması</td><td>text</td></tr>
+<tr><td><code>order_id</code></td><td>Sipariş</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün varyantı</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Siparişin durumu (draft: Teklif, sent: Teklif gönderildi, sale: Sipariş, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>order_partner_id</code></td><td>Müşteri</td><td>integer</td></tr>
+<tr><td><code>salesman_id</code></td><td>Satış temsilcisi</td><td>integer</td></tr>
+<tr><td><code>display_type</code></td><td>Ürün satırında boştur (line_section: Bölüm, line_subsection: Alt bölüm, line_note: Not)</td><td>varchar</td></tr>
+<tr><td><code>product_uom_qty</code></td><td>Sipariş miktarı; satırın ölçü biriminde</td><td>numeric</td></tr>
+<tr><td><code>price_unit</code></td><td>Birim fiyat (sipariş para birimi)</td><td>double precision</td></tr>
+<tr><td><code>is_expense</code></td><td>Masraf yansıtma satırı mı?</td><td>boolean</td></tr>
+<tr><td><code>linked_line_id</code></td><td>Bağlı olduğu satır</td><td>integer</td></tr>
+<tr><td><code>price_reduce_taxexcl</code></td><td>İskonto sonrası birim fiyat (vergi hariç)</td><td>numeric</td></tr>
+<tr><td><code>price_reduce_taxinc</code></td><td>İskonto sonrası birim fiyat (vergi dahil)</td><td>numeric</td></tr>
+<tr><td><code>customer_lead</code></td><td>Teslim süresi (gün)</td><td>integer</td></tr>
+<tr><td><code>qty_delivered_method</code></td><td>Teslim miktarının kaynağı (manual: Elle, stock_move: Stok hareketi, timesheet: Zaman çizelgesi, milestones: Proje aşaması, analytic: Masraf)</td><td>varchar</td></tr>
+<tr><td><code>qty_delivered</code></td><td>Teslim edilen miktar; satırın ölçü biriminde</td><td>numeric</td></tr>
+<tr><td><code>invoice_status</code></td><td>Faturalama durumu (to invoice: Faturalanacak, invoiced: Tamamı faturalandı, upselling: Ek satış fırsatı, no: Faturalanacak yok)</td><td>varchar</td></tr>
+<tr><td><code>untaxed_amount_invoiced</code></td><td>Faturalanan tutar (vergi hariç)</td><td>numeric</td></tr>
+<tr><td><code>untaxed_amount_to_invoice</code></td><td>Faturalanacak tutar (vergi hariç)</td><td>numeric</td></tr>
+<tr><td><code>is_delivery</code></td><td>Kargo ücreti satırı mı? [<code>delivery</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>is_service</code></td><td>Hizmet satırı mı? [<code>sale_service</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>purchase_price</code></td><td>Birim maliyet (sipariş para birimi) [<code>sale_margin</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>reward_identifier_code</code></td><td>Aynı ödülden gelen satırları bağlayan kod [<code>sale_loyalty</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>event_booth_category_id</code></td><td>Stant kategorisi [<code>event_booth_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Çıkış deposu [<code>sale_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>project_id</code></td><td>Satırdan açılan proje [<code>sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>task_id</code></td><td>Satırdan açılan görev [<code>sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>edi_customer_product_ref</code></td><td>Müşterinin ürün kodu [<code>sale_edi_ubl</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>alerts</code></td><td>Belgedeki uyarılar [<code>website_sale</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>analytic_distribution</code></td><td>Analitik dağılım: analitik hesap numarası ve yüzde çiftleri</td><td>jsonb</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>is_downpayment</code></td><td>Avans satırı mı?</td><td>boolean</td></tr>
+<tr><td><code>product_uom_id</code></td><td>Ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>combo_item_id</code></td><td>Seçilen kombo ürün</td><td>integer</td></tr>
+<tr><td><code>technical_price_unit</code></td><td>Sistemin hesapladığı son fiyat; elle değişikliği anlamak için kullanılır</td><td>double precision</td></tr>
+<tr><td><code>discount</code></td><td>İskonto yüzdesi</td><td>double precision</td></tr>
+<tr><td><code>price_subtotal</code></td><td>Vergi hariç satır tutarı</td><td>numeric</td></tr>
+<tr><td><code>price_tax</code></td><td>Satırın vergi tutarı</td><td>double precision</td></tr>
+<tr><td><code>price_total</code></td><td>Vergi dahil satır tutarı</td><td>numeric</td></tr>
+<tr><td><code>qty_invoiced</code></td><td>Faturalanan miktar</td><td>numeric</td></tr>
+<tr><td><code>qty_to_invoice</code></td><td>Faturalanacak miktar</td><td>numeric</td></tr>
+<tr><td><code>extra_tax_data</code></td><td>Vergi hesabında kullanılan ek veriler</td><td>jsonb</td></tr>
+<tr><td><code>collapse_prices</code></td><td>Bölümdeki fiyatlar belgede gizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>collapse_composition</code></td><td>Bölümün içeriği belgede gizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>section_qty</code></td><td>Bölümün miktarı</td><td>numeric</td></tr>
+<tr><td><code>section_uom_id</code></td><td>Bölümün ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>reward_id</code></td><td>Uygulanan ödül [<code>sale_loyalty</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>coupon_id</code></td><td>Kupon veya sadakat kartı [<code>sale_loyalty</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>points_cost</code></td><td>Harcanan puan [<code>sale_loyalty</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>is_optional</code></td><td>İsteğe bağlı satır mı? [<code>sale_management</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>event_id</code></td><td>Etkinlik [<code>event_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>event_slot_id</code></td><td>Etkinliğin saat dilimi [<code>event_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>event_ticket_id</code></td><td>Etkinlik bileti [<code>event_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>repair_service_line_id</code></td><td>Onarım hizmet satırı [<code>repair</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>margin</code></td><td>Kâr tutarı [<code>sale_margin</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>margin_percent</code></td><td>Kâr oranı (0,25 = yüzde 25) [<code>sale_margin</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>expense_id</code></td><td>Masraf kaydı [<code>sale_expense_margin</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>remaining_hours</code></td><td>Kalan süre (saat) [<code>sale_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>order_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>salesman_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>linked_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>event_booth_category_id</code></td><td><a href="event_booth_category.html"><code>event_booth_category</code></a></td><td>event_booth_category.id alanına eşit</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>stock_warehouse.id alanına eşit</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>task_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>project_task.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>product_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>combo_item_id</code></td><td><a href="product_combo_item.html"><code>product_combo_item</code></a></td><td>product_combo_item.id alanına eşit</td></tr>
+<tr><td><code>section_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>reward_id</code></td><td><a href="loyalty_reward.html"><code>loyalty_reward</code></a></td><td>loyalty_reward.id alanına eşit</td></tr>
+<tr><td><code>coupon_id</code></td><td><a href="loyalty_card.html"><code>loyalty_card</code></a></td><td>loyalty_card.id alanına eşit</td></tr>
+<tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>event_event.id alanına eşit</td></tr>
+<tr><td><code>event_slot_id</code></td><td><a href="event_slot.html"><code>event_slot</code></a></td><td>event_slot.id alanına eşit</td></tr>
+<tr><td><code>event_ticket_id</code></td><td><a href="event_event_ticket.html"><code>event_event_ticket</code></a></td><td>event_event_ticket.id alanına eşit</td></tr>
+<tr><td><code>repair_service_line_id</code></td><td><a href="repair_service_line.html"><code>repair_service_line</code></a></td><td>repair_service_line.id alanına eşit</td></tr>
+<tr><td><code>expense_id</code></td><td><a href="hr_expense.html"><code>hr_expense</code></a></td><td>hr_expense.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_booth_registration.html"><code>event_booth_registration</code></a>, <a href="sale_order_line_invoice_rel.html"><code>sale_order_line_invoice_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/05-satis.md#sale_order_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_version tablosu: Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret) | Odoo</title>
+<meta name="description" content="Odoo hr_version tablosu: Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret). 43 alanın Türkçe açıklaması ve tipi: name, employee_id, date_version, last_modified_uid, last_modified_date, identification_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_version.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_version", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_version.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m13">Çalışan ve Çalışma Takvimi</a></nav>
+<h1><code>hr_version</code> tablosu</h1>
+<p>Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret). Odoo veritabanında, Çalışan ve Çalışma Takvimi modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.version</code>, <code>hr</code> modülüyle gelir.</p>
+<p class="not">19.0&#x27;da geldi, <code>hr_contract</code> tablosunun yerini aldı. Bir çalışanın birden çok satırı olabilir; belli bir tarih için <code>date_version</code> o tarihten küçük veya eşit olan en son satırı alın.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Kayıt adı</td><td>varchar</td></tr>
+<tr><td><code>employee_id</code></td><td>Çalışan; sözleşme şablonlarında boş</td><td>integer</td></tr>
+<tr><td><code>date_version</code></td><td>Bilgilerin geçerli olduğu tarih</td><td>date</td></tr>
+<tr><td><code>last_modified_uid</code></td><td>Son değiştiren</td><td>integer</td></tr>
+<tr><td><code>last_modified_date</code></td><td>Son değişiklik zamanı</td><td>timestamp</td></tr>
+<tr><td><code>identification_id</code></td><td>Kimlik numarası</td><td>varchar</td></tr>
+<tr><td><code>passport_id</code></td><td>Pasaport numarası</td><td>varchar</td></tr>
+<tr><td><code>passport_expiration_date</code></td><td>Pasaport bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>sex</code></td><td>Cinsiyet (male: Erkek, female: Kadın)</td><td>varchar</td></tr>
+<tr><td><code>marital</code></td><td>Medeni durum</td><td>varchar</td></tr>
+<tr><td><code>spouse_complete_name</code></td><td>Eşinin adı</td><td>varchar</td></tr>
+<tr><td><code>spouse_birthdate</code></td><td>Eşinin doğum tarihi</td><td>date</td></tr>
+<tr><td><code>children</code></td><td>Çocuk sayısı</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Uyruğu</td><td>integer</td></tr>
+<tr><td><code>distance_home_work</code></td><td>Ev ile iş arası uzaklık</td><td>integer</td></tr>
+<tr><td><code>distance_home_work_unit</code></td><td>Uzaklığın birimi (kilometers: km, miles: mil)</td><td>varchar</td></tr>
+<tr><td><code>department_id</code></td><td>Departman</td><td>integer</td></tr>
+<tr><td><code>job_id</code></td><td>İş pozisyonu</td><td>integer</td></tr>
+<tr><td><code>job_title</code></td><td>Unvan</td><td>varchar</td></tr>
+<tr><td><code>address_id</code></td><td>İş yeri adresi</td><td>integer</td></tr>
+<tr><td><code>departure_id</code></td><td>İşten ayrılış kaydı</td><td>integer</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td>Çalışma takvimi</td><td>integer</td></tr>
+<tr><td><code>contract_date_start</code></td><td>Sözleşme başlangıcı</td><td>date</td></tr>
+<tr><td><code>contract_date_end</code></td><td>Sözleşme bitişi; süresizse boş</td><td>date</td></tr>
+<tr><td><code>trial_date_end</code></td><td>Deneme süresinin bitişi</td><td>date</td></tr>
+<tr><td><code>fixed_term</code></td><td>Süreli sözleşme mi?</td><td>boolean</td></tr>
+<tr><td><code>structure_type_id</code></td><td>Ücret yapısı türü</td><td>integer</td></tr>
+<tr><td><code>wage</code></td><td>Brüt aylık ücret</td><td>numeric</td></tr>
+<tr><td><code>hr_responsible_id</code></td><td>İK sorumlusu</td><td>integer</td></tr>
+<tr><td><code>private_street</code></td><td>Ev adresi</td><td>varchar</td></tr>
+<tr><td><code>private_street2</code></td><td>Ev adresi 2</td><td>varchar</td></tr>
+<tr><td><code>private_city</code></td><td>Ev adresinin şehri</td><td>varchar</td></tr>
+<tr><td><code>private_state_id</code></td><td>Ev adresinin ili</td><td>integer</td></tr>
+<tr><td><code>private_zip</code></td><td>Ev adresinin posta kodu</td><td>varchar</td></tr>
+<tr><td><code>private_country_id</code></td><td>Ev adresinin ülkesi</td><td>integer</td></tr>
+<tr><td><code>km_home_work</code></td><td>Ev ile iş arası uzaklık (km)</td><td>integer</td></tr>
+<tr><td><code>work_location_id</code></td><td>Çalışma yeri</td><td>integer</td></tr>
+<tr><td><code>tz</code></td><td>Saat dilimi</td><td>varchar</td></tr>
+<tr><td><code>contract_template_id</code></td><td>Sözleşme şablonu</td><td>integer</td></tr>
+<tr><td><code>employee_type_id</code></td><td>Çalışan türü</td><td>integer</td></tr>
+<tr><td><code>attendance_based</code></td><td>Yoklamaya göre mi hesaplanır? [<code>hr_attendance</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>last_modified_uid</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>hr_department.id alanına eşit</td></tr>
+<tr><td><code>job_id</code></td><td><a href="hr_job.html"><code>hr_job</code></a></td><td>hr_job.id alanına eşit</td></tr>
+<tr><td><code>address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>departure_id</code></td><td><a href="hr_employee_departure.html"><code>hr_employee_departure</code></a></td><td>hr_employee_departure.id alanına eşit</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>resource_calendar.id alanına eşit</td></tr>
+<tr><td><code>structure_type_id</code></td><td><a href="hr_payroll_structure_type.html"><code>hr_payroll_structure_type</code></a></td><td>hr_payroll_structure_type.id alanına eşit</td></tr>
+<tr><td><code>hr_responsible_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>private_state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
+<tr><td><code>private_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>work_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>
+<tr><td><code>contract_template_id</code></td><td><a href="hr_version.html"><code>hr_version</code></a></td><td>hr_version.id alanına eşit</td></tr>
+<tr><td><code>employee_type_id</code></td><td><a href="hr_employee_type.html"><code>hr_employee_type</code></a></td><td>hr_employee_type.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="hr_employee.html"><code>hr_employee</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/14-calisan.md#hr_version">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

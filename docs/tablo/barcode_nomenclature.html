@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>barcode_nomenclature tablosu: Barkod kural kümeleri | Odoo</title>
+<meta name="description" content="Odoo barcode_nomenclature tablosu: Barkod kural kümeleri. 4 alanın Türkçe açıklaması ve tipi: name, upc_ean_conv, is_gs1_nomenclature, gs1_separator_fnc1.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/barcode_nomenclature.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "barcode_nomenclature", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/barcode_nomenclature.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m7">Ürün, Fiyat ve Birim</a></nav>
+<h1><code>barcode_nomenclature</code> tablosu</h1>
+<p>Barkod kural kümeleri. Odoo veritabanında, Ürün, Fiyat ve Birim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>barcode.nomenclature</code>, <code>barcodes</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>upc_ean_conv</code></td><td>UPC ile EAN arasında çevrim. Değerler: <code>none</code>, <code>ean2upc</code>, <code>upc2ean</code>, <code>always</code></td><td>varchar</td></tr>
+<tr><td><code>is_gs1_nomenclature</code></td><td>GS1 kuralları mı? [<code>barcodes_gs1_nomenclature</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>gs1_separator_fnc1</code></td><td>GS1 ayırıcısı [<code>barcodes_gs1_nomenclature</code> modülü]</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="barcode_rule.html"><code>barcode_rule</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/08-urun.md#barcode_nomenclature">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>
