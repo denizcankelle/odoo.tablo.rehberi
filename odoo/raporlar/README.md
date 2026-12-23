@@ -25,6 +25,10 @@
 | [Kurs katılımı](19-kurs-katilimi.sql) | E-öğrenmede kurs bazında katılım ve bitirme durumu |
 | [Canlı destek](20-canli-destek.sql) | Temsilci bazında görüşme, yanıt süresi ve memnuniyet |
 | [Yemek bakiyesi](21-yemek-bakiyesi.sql) | Çalışanların yemek hesabında kalan tutar |
+| [Ürün kârlılığı](22-urun-karliligi.sql) | Ürün bazında net satış, maliyet, kâr ve kâr yüzdesi |
+| [Stok devir hızı](23-stok-devir-hizi.sql) | Dönem çıkışının ortalama stoka oranı ve stokta kalma günü |
+| [Satınalma performansı](24-satinalma-performansi.sql) | Satıcı bazında zamanında teslim, gecikme ve karşılama oranı |
+| [KDV kontrolü](25-kdv-kontrolu.sql) | Kayıtlı KDV ile orandan hesaplanan KDV arasındaki farklar |
 
 ## Çalıştırmadan önce
 
