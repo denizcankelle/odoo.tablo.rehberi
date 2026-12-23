@@ -25,6 +25,10 @@
 | [Course attendance](19-kurs-katilimi.sql) | Enrollment and completion by course in eLearning |
 | [Live chat](20-canli-destek.sql) | Sessions, response time and satisfaction by agent |
 | [Lunch balance](21-yemek-bakiyesi.sql) | Remaining amount in employees' lunch accounts |
+| [Item profitability](22-urun-karliligi.sql) | Net sales, cost, profit and margin by item |
+| [Inventory turnover](23-stok-devir-hizi.sql) | Issues divided by average stock, and days on hand |
+| [Purchasing performance](24-satinalma-performansi.sql) | On-time delivery, delay and fill rate by vendor |
+| [VAT check](25-kdv-kontrolu.sql) | Differences between recorded VAT and VAT calculated from the rate |
 
 ## Before you run them
 
