@@ -130,7 +130,7 @@ def sayfa(baslik, ozet, yol, govde, kok, veri=None):
 {govde}
 <footer>
 <p>{ayar('uyari')}</p>
-<p><a href="{kok}">{L['ara']}</a>, <a href="{kok}tablolar.html">{L['hepsi']}</a>, <a href="{PORTAL}{'en/' if DIL == 'en' and A.get('portal_en') else ''}karsilastirma.html">{L['kars']}</a>, <a href="{DEPO}">{L['depo']}</a>{dil_bag}</p>
+<p><a href="{kok}">{L['ara']}</a>, <a href="{kok}tablolar.html">{L['hepsi']}</a>, <a href="{PORTAL}{'en/' if DIL == 'en' else ''}karsilastirma.html">{L['kars']}</a>, <a href="{DEPO}">{L['depo']}</a>{dil_bag}</p>
 </footer>
 </main>
 </body>
