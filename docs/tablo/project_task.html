@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_task tablosu: Görevler | Odoo</title>
+<meta name="description" content="Odoo project_task tablosu: Görevler. 43 alanın Türkçe açıklaması ve tipi: name, partner_id, state, description, project_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_task", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m12">Proje ve Görev</a></nav>
+<h1><code>project_task</code> tablosu</h1>
+<p>Görevler. Odoo veritabanında, Proje ve Görev modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>project.task</code>, <code>project</code> modülüyle gelir.</p>
+<p class="not">Görevin sorumluları tek alanda değil <code>project_task_user_rel</code> tablosundadır. Kapalı görevlerin <code>state</code> değeri <code>1_done</code> veya <code>1_canceled</code> olur.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Görev adı</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Müşteri</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Durum (01_in_progress: Sürüyor, 02_changes_requested: Değişiklik istendi, 03_approved: Onaylandı, 04_waiting_normal: Başka görevi bekliyor, 1_done: Tamamlandı, 1_canceled: İptal)</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>project_id</code></td><td>Proje; boşsa kişisel görev</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Kanban aşaması</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Üst görev</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik (0: Düşük, 1: Orta, 2: Yüksek, 3: Acil)</td><td>varchar</td></tr>
+<tr><td><code>date_assign</code></td><td>Atandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>date_end</code></td><td>Bitiş zamanı</td><td>timestamp</td></tr>
+<tr><td><code>date_deadline</code></td><td>Son tarih</td><td>timestamp</td></tr>
+<tr><td><code>display_in_project</code></td><td>Projede ayrı gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>task_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>allocated_hours</code></td><td>Ayrılan süre (saat)</td><td>double precision</td></tr>
+<tr><td><code>working_hours_open</code></td><td>Atanana kadar geçen çalışma saati</td><td>numeric</td></tr>
+<tr><td><code>working_hours_close</code></td><td>Kapanana kadar geçen çalışma saati</td><td>numeric</td></tr>
+<tr><td><code>working_days_open</code></td><td>Atanana kadar geçen iş günü</td><td>double precision</td></tr>
+<tr><td><code>working_days_close</code></td><td>Kapanana kadar geçen iş günü</td><td>double precision</td></tr>
+<tr><td><code>milestone_id</code></td><td>Kilometre taşı</td><td>integer</td></tr>
+<tr><td><code>recurring_task</code></td><td>Tekrarlı mı?</td><td>boolean</td></tr>
+<tr><td><code>effective_hours</code></td><td>Harcanan süre (saat) [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>subtask_effective_hours</code></td><td>Alt görevlerde harcanan süre [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>total_hours_spent</code></td><td>Alt görevlerle birlikte harcanan süre [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>overtime</code></td><td>Ayrılan süreyi aşan kısım [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Satış sipariş satırı [<code>sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>displayed_image_id</code></td><td>Kapak görseli</td><td>integer</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Aşamanın son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>partner_phone</code></td><td>Kişinin telefonu</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Gönderen e-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>recurrence_id</code></td><td>Tekrar kuralı</td><td>integer</td></tr>
+<tr><td><code>display_name</code></td><td>Görünen ad</td><td>varchar</td></tr>
+<tr><td><code>is_template</code></td><td>Şablon mu?</td><td>boolean</td></tr>
+<tr><td><code>remaining_hours</code></td><td>Kalan süre (saat) [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>progress</code></td><td>İlerleme (yüzde) [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>partner_name</code></td><td>Kişinin adı [<code>website_project</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>sale_order_id</code></td><td>Satış siparişi [<code>sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Her aşamada geçen süre</td><td>jsonb</td></tr>
+<tr><td><code>rating_last_value</code></td><td>Son alınan puan</td><td>double precision</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="project_task_type.html"><code>project_task_type</code></a></td><td>project_task_type.id alanına eşit</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>project_task.id alanına eşit</td></tr>
+<tr><td><code>milestone_id</code></td><td><a href="project_milestone.html"><code>project_milestone</code></a></td><td>project_milestone.id alanına eşit</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>displayed_image_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>ir_attachment.id alanına eşit</td></tr>
+<tr><td><code>recurrence_id</code></td><td><a href="project_task_recurrence.html"><code>project_task_recurrence</code></a></td><td>project_task_recurrence.id alanına eşit</td></tr>
+<tr><td><code>sale_order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="project_task_user_rel.html"><code>project_task_user_rel</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_tags_project_task_rel.html"><code>project_tags_project_task_rel</code></a>, <a href="task_dependencies_rel.html"><code>task_dependencies_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/13-proje.md#project_task">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

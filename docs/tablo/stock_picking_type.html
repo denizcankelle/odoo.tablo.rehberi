@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_picking_type tablosu: Stok işlem türleri (teslim alma, sevkiyat, transfer) | Odoo</title>
+<meta name="description" content="Odoo stock_picking_type tablosu: Stok işlem türleri (teslim alma, sevkiyat, transfer). 26 alanın Türkçe açıklaması ve tipi: name, code, move_type, default_location_src_id, default_location_dest_id, return_picking_type_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking_type.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_picking_type", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking_type.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>stock_picking_type</code> tablosu</h1>
+<p>Stok işlem türleri (teslim alma, sevkiyat, transfer). Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>stock.picking.type</code>, <code>stock</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>İşlemin yönü (incoming: Teslim alma, outgoing: Sevkiyat, internal: Depo içi transfer, mrp_operation: Üretim, repair_operation: Onarım, dropship: Doğrudan sevkiyat)</td><td>varchar</td></tr>
+<tr><td><code>move_type</code></td><td>Sevkiyat biçimi (direct: Hazır oldukça, one: Hepsi bir arada)</td><td>varchar</td></tr>
+<tr><td><code>default_location_src_id</code></td><td>Varsayılan çıkış konumu</td><td>integer</td></tr>
+<tr><td><code>default_location_dest_id</code></td><td>Varsayılan giriş konumu</td><td>integer</td></tr>
+<tr><td><code>return_picking_type_id</code></td><td>İadelerde kullanılacak işlem türü</td><td>integer</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Depo</td><td>integer</td></tr>
+<tr><td><code>use_create_lots</code></td><td>Yeni lot veya seri numarası açılabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>use_existing_lots</code></td><td>Var olan lot veya seri numarası kullanılabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>show_entire_packs</code></td><td>Paketler bütün olarak taşınabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>print_label</code></td><td>Kargo etiketi üretilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>reservation_method</code></td><td>Rezervasyon zamanı (at_confirm: Onayda, manual: Elle, by_date: Planlanan tarihten önce)</td><td>varchar</td></tr>
+<tr><td><code>reservation_days_before</code></td><td>Kaç gün önce rezerve edileceği</td><td>integer</td></tr>
+<tr><td><code>create_backorder</code></td><td>Kalan miktar için yeni belge (ask: Sor, always: Her zaman, never: Asla)</td><td>varchar</td></tr>
+<tr><td><code>auto_batch</code></td><td>Toplu transfer kendiliğinden oluşsun mu?</td><td>boolean</td></tr>
+<tr><td><code>batch_max_lines</code></td><td>Toplu transferde en çok satır</td><td>integer</td></tr>
+<tr><td><code>batch_max_pickings</code></td><td>Toplu transferde en çok belge</td><td>integer</td></tr>
+<tr><td><code>picking_properties_definition</code></td><td>Transferlerdeki ek alanların tanımı</td><td>jsonb</td></tr>
+<tr><td><code>analytic_costs</code></td><td>Maliyet projeye yazılsın mı? [<code>project_stock_account</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>dispatch_management</code></td><td>Sevkiyat planlaması kullanılsın mı? [<code>stock_fleet</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>barcode</code></td><td>Barkod</td><td>varchar</td></tr>
+<tr><td><code>sequence_id</code></td><td>Numara serisi</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>default_location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>default_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>return_picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>stock_warehouse.id alanına eşit</td></tr>
+<tr><td><code>sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_picking_type">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

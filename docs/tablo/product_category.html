@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_category tablosu: Ürün kategorileri | Odoo</title>
+<meta name="description" content="Odoo product_category tablosu: Ürün kategorileri. 19 alanın Türkçe açıklaması ve tipi: name, product_properties_definition, property_account_income_categ_id, property_account_expense_categ_id, property_valuation, property_stock_valuation_account_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_category.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_category", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_category.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m7">Ürün, Fiyat ve Birim</a></nav>
+<h1><code>product_category</code> tablosu</h1>
+<p>Ürün kategorileri. Odoo veritabanında, Ürün, Fiyat ve Birim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>product.category</code>, <code>product</code> modülüyle gelir.</p>
+<p class="not">Muhasebe hesapları ve maliyet yöntemi kategoride belirlenir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>product_properties_definition</code></td><td>Ürünlerdeki ek alanların tanımı</td><td>jsonb</td></tr>
+<tr><td><code>property_account_income_categ_id</code></td><td>Gelir hesabı [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_expense_categ_id</code></td><td>Gider hesabı [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_valuation</code></td><td>Stok değerleme (periodic: Dönem sonunda, real_time: Sürekli) [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_valuation_account_id</code></td><td>Stok hesabı [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_journal</code></td><td>Stok yevmiyesi [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_cost_method</code></td><td>Maliyet yöntemi (standard: Standart, average: Ortalama, fifo: İlk giren ilk çıkar) [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_price_difference_account_id</code></td><td>Fiyat farkı hesabı [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_bills_to_receive_id</code></td><td>Faturası gelecek mal hesabı [şirkete göre, <code>purchase</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_billed_not_received_id</code></td><td>Faturası gelip malı gelmeyen hesap [şirkete göre, <code>purchase</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_account_production_cost_id</code></td><td>Üretim maliyet hesabı [şirkete göre, <code>mrp_account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_invoices_to_issue_id</code></td><td>Kesilecek faturalar hesabı [şirkete göre, <code>sale</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_invoiced_not_delivered_id</code></td><td>Faturalanıp teslim edilmeyen hesap [şirkete göre, <code>sale</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>packaging_reserve_method</code></td><td>Ambalaj rezervasyonu (full: Yalnızca tam ambalaj, partial: Bölünebilir) [<code>stock</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>parent_id</code></td><td>Üst kayıt</td><td>integer</td></tr>
+<tr><td><code>parent_path</code></td><td>Üst kayıtların numaraları, eğik çizgiyle (ör. 1/5/12/)</td><td>varchar</td></tr>
+<tr><td><code>removal_strategy_id</code></td><td>Stoktan çıkış yöntemi [<code>stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>property_account_income_categ_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_account_expense_categ_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_stock_valuation_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_stock_journal</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Şirkete göre jsonb içindeki değer account_journal.id alanına eşit</td></tr>
+<tr><td><code>property_price_difference_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_account_bills_to_receive_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_account_billed_not_received_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_stock_account_production_cost_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_account_invoices_to_issue_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_account_invoiced_not_delivered_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="product_category.html"><code>product_category</code></a></td><td>product_category.id alanına eşit</td></tr>
+<tr><td><code>removal_strategy_id</code></td><td><a href="product_removal.html"><code>product_removal</code></a></td><td>product_removal.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_analytic_applicability.html"><code>account_analytic_applicability</code></a>, <a href="account_analytic_distribution_model.html"><code>account_analytic_distribution_model</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="product_pricelist_item.html"><code>product_pricelist_item</code></a>, <a href="stock_putaway_rule.html"><code>stock_putaway_rule</code></a>, <a href="loyalty_reward.html"><code>loyalty_reward</code></a>, <a href="loyalty_rule.html"><code>loyalty_rule</code></a>, <a href="stock_route_categ.html"><code>stock_route_categ</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/08-urun.md#product_category">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

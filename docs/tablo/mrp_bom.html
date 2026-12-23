@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_bom tablosu: Ürün reçeteleri | Odoo</title>
+<meta name="description" content="Odoo mrp_bom tablosu: Ürün reçeteleri. 20 alanın Türkçe açıklaması ve tipi: code, product_tmpl_id, product_id, type, product_qty, uom_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_bom.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_bom", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_bom.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m9">Üretim</a></nav>
+<h1><code>mrp_bom</code> tablosu</h1>
+<p>Ürün reçeteleri. Odoo veritabanında, Üretim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mrp.bom</code>, <code>mrp</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>Reçete referansı</td><td>varchar</td></tr>
+<tr><td><code>product_tmpl_id</code></td><td>Üretilen ürünün şablonu</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Varyant; boşsa bütün varyantlar</td><td>integer</td></tr>
+<tr><td><code>type</code></td><td>Tür (normal: Üretim, phantom: Set (kit), subcontract: Fason)</td><td>varchar</td></tr>
+<tr><td><code>product_qty</code></td><td>Reçetenin ürettiği miktar</td><td>numeric</td></tr>
+<tr><td><code>uom_id</code></td><td>Üretilen miktarın birimi</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra; aynı ürünün reçetelerinden ilki kullanılır</td><td>integer</td></tr>
+<tr><td><code>ready_to_produce</code></td><td>Üretime hazır sayılma (all_available: Bütün bileşenler hazırsa, asap: İlk operasyonun bileşenleri hazırsa)</td><td>varchar</td></tr>
+<tr><td><code>allow_operation_dependencies</code></td><td>Operasyonlar birbirine bağlansın mı?</td><td>boolean</td></tr>
+<tr><td><code>produce_delay</code></td><td>Üretim süresi (gün)</td><td>integer</td></tr>
+<tr><td><code>days_to_prepare_mo</code></td><td>Hazırlık süresi (gün)</td><td>integer</td></tr>
+<tr><td><code>batch_size</code></td><td>Parti büyüklüğü</td><td>numeric</td></tr>
+<tr><td><code>enable_batch_size</code></td><td>Parti büyüklüğü kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>continuous</code></td><td>Sürekli üretim mi?</td><td>boolean</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Üretim işlem türü</td><td>integer</td></tr>
+<tr><td><code>extra_cost</code></td><td>Birim ek maliyet [<code>mrp_account</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>project_id</code></td><td>Proje [<code>project_mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>product_tmpl_id</code></td><td><a href="product_template.html"><code>product_template</code></a></td><td>product_template.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom_line.html"><code>mrp_bom_line</code></a>, <a href="mrp_bom_byproduct.html"><code>mrp_bom_byproduct</code></a>, <a href="mrp_routing_workcenter.html"><code>mrp_routing_workcenter</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/10-uretim.md#mrp_bom">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

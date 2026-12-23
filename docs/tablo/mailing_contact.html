@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mailing_contact tablosu: Bülten kişileri | Odoo</title>
+<meta name="description" content="Odoo mailing_contact tablosu: Bülten kişileri. 14 alanın Türkçe açıklaması ve tipi: name, partner_id, first_name, last_name, last_opened_datetime, last_clicked_datetime.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_contact.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mailing_contact", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_contact.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m22">Anket ve Toplu Gönderim</a></nav>
+<h1><code>mailing_contact</code> tablosu</h1>
+<p>Bülten kişileri. Odoo veritabanında, Anket ve Toplu Gönderim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mailing.contact</code>, <code>mass_mailing</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Kişi veya şirket (cari kart)</td><td>integer</td></tr>
+<tr><td><code>first_name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>last_name</code></td><td>Soyad</td><td>varchar</td></tr>
+<tr><td><code>last_opened_datetime</code></td><td>Son açma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>last_clicked_datetime</code></td><td>Son tıklama zamanı</td><td>timestamp</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon [<code>mass_mailing_sms</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>email_normalized</code></td><td>Karşılaştırma için sadeleştirilmiş e-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>company_name</code></td><td>Şirket adı</td><td>varchar</td></tr>
+<tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>mobile</code></td><td>Cep telefonu [<code>mass_mailing_sms</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>properties</code></td><td>Kullanıcının tanımladığı ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>message_bounce</code></td><td>Geri dönen e-posta sayısı</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="mailing_subscription.html"><code>mailing_subscription</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#mailing_contact">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

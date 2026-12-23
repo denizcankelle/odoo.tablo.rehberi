@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fleet_vehicle_model tablosu: Araç modelleri | Odoo</title>
+<meta name="description" content="Odoo fleet_vehicle_model tablosu: Araç modelleri. 20 alanın Türkçe açıklaması ve tipi: name, vehicle_type, default_co2, default_fuel_type, drive_type, brand_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fleet_vehicle_model.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "fleet_vehicle_model", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fleet_vehicle_model.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m11">Filo</a></nav>
+<h1><code>fleet_vehicle_model</code> tablosu</h1>
+<p>Araç modelleri. Odoo veritabanında, Filo modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>fleet.vehicle.model</code>, <code>fleet</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>vehicle_type</code></td><td>Tür (car: Otomobil, bike: Bisiklet, other: Diğer)</td><td>varchar</td></tr>
+<tr><td><code>default_co2</code></td><td>CO2 salımı</td><td>double precision</td></tr>
+<tr><td><code>default_fuel_type</code></td><td>Yakıt türü. Değerler: <code>diesel</code>, <code>gasoline</code>, <code>full_hybrid</code>, <code>plug_in_hybrid_diesel</code>, <code>plug_in_hybrid_gasoline</code>, <code>cng</code>, <code>lpg</code>, <code>hydrogen</code>, <code>electric</code></td><td>varchar</td></tr>
+<tr><td><code>drive_type</code></td><td>Çekiş (fwd: Önden, rwd: Arkadan, awd: Dört çeker, 4wd: 4x4)</td><td>varchar</td></tr>
+<tr><td><code>brand_id</code></td><td>Marka</td><td>integer</td></tr>
+<tr><td><code>category_id</code></td><td>Kategori</td><td>integer</td></tr>
+<tr><td><code>transmission</code></td><td>Vites türü (manual: Düz, automatic: Otomatik, semi_automatic: Yarı otomatik)</td><td>varchar</td></tr>
+<tr><td><code>model_year</code></td><td>Model yılı</td><td>varchar</td></tr>
+<tr><td><code>seats</code></td><td>Koltuk sayısı</td><td>integer</td></tr>
+<tr><td><code>doors</code></td><td>Kapı sayısı</td><td>integer</td></tr>
+<tr><td><code>co2_standard</code></td><td>Emisyon standardı</td><td>varchar</td></tr>
+<tr><td><code>power</code></td><td>Güç</td><td>double precision</td></tr>
+<tr><td><code>horsepower</code></td><td>Beygir gücü</td><td>double precision</td></tr>
+<tr><td><code>electric_assistance</code></td><td>Elektrik destekli mi?</td><td>boolean</td></tr>
+<tr><td><code>power_unit</code></td><td>Gücün birimi (power: kW, horsepower: Beygir)</td><td>varchar</td></tr>
+<tr><td><code>vehicle_range</code></td><td>Menzil</td><td>integer</td></tr>
+<tr><td><code>range_unit</code></td><td>Menzilin birimi (km: Kilometre, mi: Mil)</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>brand_id</code></td><td><a href="fleet_vehicle_model_brand.html"><code>fleet_vehicle_model_brand</code></a></td><td>fleet_vehicle_model_brand.id alanına eşit</td></tr>
+<tr><td><code>category_id</code></td><td><a href="fleet_vehicle_model_category.html"><code>fleet_vehicle_model_category</code></a></td><td>fleet_vehicle_model_category.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/12-filo.md#fleet_vehicle_model">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

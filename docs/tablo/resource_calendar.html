@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>resource_calendar tablosu: Çalışma takvimleri | Odoo</title>
+<meta name="description" content="Odoo resource_calendar tablosu: Çalışma takvimleri. 9 alanın Türkçe açıklaması ve tipi: name, full_time_required_hours, days_per_week, hours_per_day, hours_per_week, work_time_rate.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/resource_calendar.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "resource_calendar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/resource_calendar.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m13">Çalışan ve Çalışma Takvimi</a></nav>
+<h1><code>resource_calendar</code> tablosu</h1>
+<p>Çalışma takvimleri. Odoo veritabanında, Çalışan ve Çalışma Takvimi modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>resource.calendar</code>, <code>resource</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>full_time_required_hours</code></td><td>Tam zamanlı haftalık saat</td><td>double precision</td></tr>
+<tr><td><code>days_per_week</code></td><td>Haftalık gün sayısı</td><td>numeric</td></tr>
+<tr><td><code>hours_per_day</code></td><td>Günlük ortalama saat</td><td>numeric</td></tr>
+<tr><td><code>hours_per_week</code></td><td>Haftalık saat</td><td>numeric</td></tr>
+<tr><td><code>work_time_rate</code></td><td>Tam zamana göre oran</td><td>double precision</td></tr>
+<tr><td><code>calendar_type</code></td><td>Tür (fixed: Sabit, variable: Değişken, undefined: Belirsiz)</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="mrp_workcenter.html"><code>mrp_workcenter</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_payroll_structure_type.html"><code>hr_payroll_structure_type</code></a>, <a href="resource_calendar_attendance.html"><code>resource_calendar_attendance</code></a>, <a href="resource_calendar_leaves.html"><code>resource_calendar_leaves</code></a>, <a href="resource_resource.html"><code>resource_resource</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_leave_mandatory_day.html"><code>hr_leave_mandatory_day</code></a>, <a href="hr_time_rule.html"><code>hr_time_rule</code></a>, <a href="pos_preset.html"><code>pos_preset</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/14-calisan.md#resource_calendar">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

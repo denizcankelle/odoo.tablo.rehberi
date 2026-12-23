@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_ribbon tablosu: Ürün şeritleri (yeni, indirimde gibi) | Odoo</title>
+<meta name="description" content="Odoo product_ribbon tablosu: Ürün şeritleri (yeni, indirimde gibi). 8 alanın Türkçe açıklaması ve tipi: name, bg_color, text_color, style, assign, new_period.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_ribbon.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_ribbon", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_ribbon.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m17">Web Sitesi ve Mağaza</a></nav>
+<h1><code>product_ribbon</code> tablosu</h1>
+<p>Ürün şeritleri (yeni, indirimde gibi). Odoo veritabanında, Web Sitesi ve Mağaza modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>product.ribbon</code>, <code>website_sale</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Şerit yazısı [çevrilebilir]</td><td>jsonb (20)</td></tr>
+<tr><td><code>bg_color</code></td><td>Arka plan rengi</td><td>varchar</td></tr>
+<tr><td><code>text_color</code></td><td>Yazı rengi</td><td>varchar</td></tr>
+<tr><td><code>style</code></td><td>Biçim (ribbon: Şerit, tag: Rozet)</td><td>varchar</td></tr>
+<tr><td><code>assign</code></td><td>Atanma (manual: Elle, sale: İndirimdeyse, new: Yeniyse, out_of_stock: Stokta yoksa)</td><td>varchar</td></tr>
+<tr><td><code>new_period</code></td><td>Yeni sayılacağı gün sayısı</td><td>integer</td></tr>
+<tr><td><code>position</code></td><td>Konum (left: Sol, right: Sağ)</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="product_template.html"><code>product_template</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/18-web-magaza.md#product_ribbon">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

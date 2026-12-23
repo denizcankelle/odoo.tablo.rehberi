@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_order_line tablosu: Kasa siparişi satırları | Odoo</title>
+<meta name="description" content="Odoo pos_order_line tablosu: Kasa siparişi satırları. 32 alanın Türkçe açıklaması ve tipi: name, order_id, product_id, qty, price_unit, price_subtotal.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_order_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_order_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_order_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m16">Satış Noktası (POS)</a></nav>
+<h1><code>pos_order_line</code> tablosu</h1>
+<p>Kasa siparişi satırları. Odoo veritabanında, Satış Noktası (POS) modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>pos.order.line</code>, <code>point_of_sale</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Satır numarası</td><td>varchar</td></tr>
+<tr><td><code>order_id</code></td><td>Kasa siparişi</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün</td><td>integer</td></tr>
+<tr><td><code>qty</code></td><td>Miktar; iadede eksi</td><td>numeric</td></tr>
+<tr><td><code>price_unit</code></td><td>Birim fiyat</td><td>numeric</td></tr>
+<tr><td><code>price_subtotal</code></td><td>Vergi hariç tutar (iskontolu)</td><td>numeric</td></tr>
+<tr><td><code>price_subtotal_incl</code></td><td>Vergi dahil tutar (iskontolu)</td><td>numeric</td></tr>
+<tr><td><code>price_type</code></td><td>Fiyatın kaynağı (original: Liste, manual: Elle, automatic: Otomatik)</td><td>varchar</td></tr>
+<tr><td><code>discount</code></td><td>İskonto yüzdesi</td><td>numeric</td></tr>
+<tr><td><code>total_cost</code></td><td>Toplam maliyet</td><td>double precision</td></tr>
+<tr><td><code>is_total_cost_computed</code></td><td>Maliyet hesaplandı mı?</td><td>boolean</td></tr>
+<tr><td><code>full_product_name</code></td><td>Fişte yazan ürün adı</td><td>varchar</td></tr>
+<tr><td><code>customer_note</code></td><td>Müşteri notu</td><td>varchar</td></tr>
+<tr><td><code>note</code></td><td>İç not</td><td>varchar</td></tr>
+<tr><td><code>notice</code></td><td>İskonto açıklaması</td><td>varchar</td></tr>
+<tr><td><code>refunded_orderline_id</code></td><td>İade edilen satır</td><td>integer</td></tr>
+<tr><td><code>is_edited</code></td><td>Değiştirildi mi?</td><td>boolean</td></tr>
+<tr><td><code>is_reward_line</code></td><td>Ödül satırı mı? [<code>pos_loyalty</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>sale_order_origin_id</code></td><td>Bağlı satış siparişi [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td>Bağlı satış sipariş satırı [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>price_extra</code></td><td>Ek fiyat</td><td>double precision</td></tr>
+<tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar</td></tr>
+<tr><td><code>combo_parent_id</code></td><td>Bağlı olduğu ana kombo satırı</td><td>integer</td></tr>
+<tr><td><code>combo_item_id</code></td><td>Seçilen kombo ürün</td><td>integer</td></tr>
+<tr><td><code>extra_tax_data</code></td><td>Vergi hesabında kullanılan ek veriler</td><td>jsonb</td></tr>
+<tr><td><code>event_ticket_id</code></td><td>Etkinlik bileti [<code>pos_event</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>reward_id</code></td><td>Uygulanan ödül [<code>pos_loyalty</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>card_id</code></td><td>Sadakat kartı veya kupon [<code>pos_loyalty</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>points_cost</code></td><td>Harcanan puan [<code>pos_loyalty</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>course_id</code></td><td>Servis sırası [<code>pos_restaurant</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>qty_delivered</code></td><td>Teslim edilen miktar [<code>pos_sale</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>pos_order.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>refunded_orderline_id</code></td><td><a href="pos_order_line.html"><code>pos_order_line</code></a></td><td>pos_order_line.id alanına eşit</td></tr>
+<tr><td><code>sale_order_origin_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>combo_parent_id</code></td><td><a href="pos_order_line.html"><code>pos_order_line</code></a></td><td>pos_order_line.id alanına eşit</td></tr>
+<tr><td><code>combo_item_id</code></td><td><a href="product_combo_item.html"><code>product_combo_item</code></a></td><td>product_combo_item.id alanına eşit</td></tr>
+<tr><td><code>event_ticket_id</code></td><td><a href="event_event_ticket.html"><code>event_event_ticket</code></a></td><td>event_event_ticket.id alanına eşit</td></tr>
+<tr><td><code>reward_id</code></td><td><a href="loyalty_reward.html"><code>loyalty_reward</code></a></td><td>loyalty_reward.id alanına eşit</td></tr>
+<tr><td><code>card_id</code></td><td><a href="loyalty_card.html"><code>loyalty_card</code></a></td><td>loyalty_card.id alanına eşit</td></tr>
+<tr><td><code>course_id</code></td><td><a href="restaurant_order_course.html"><code>restaurant_order_course</code></a></td><td>restaurant_order_course.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="pos_prep_line.html"><code>pos_prep_line</code></a>, <a href="pos_pack_operation_lot.html"><code>pos_pack_operation_lot</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="account_tax_pos_order_line_rel.html"><code>account_tax_pos_order_line_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_order_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

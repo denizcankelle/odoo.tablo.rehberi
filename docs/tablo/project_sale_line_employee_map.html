@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_sale_line_employee_map tablosu: Çalışan bazında faturalama fiyatları | Odoo</title>
+<meta name="description" content="Odoo project_sale_line_employee_map tablosu: Çalışan bazında faturalama fiyatları. 7 alanın Türkçe açıklaması ve tipi: employee_id, sale_line_id, price_unit, cost, is_cost_changed, project_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_sale_line_employee_map.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_sale_line_employee_map", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_sale_line_employee_map.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m12">Proje ve Görev</a></nav>
+<h1><code>project_sale_line_employee_map</code> tablosu</h1>
+<p>Çalışan bazında faturalama fiyatları. Odoo veritabanında, Proje ve Görev modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>project.sale.line.employee.map</code>, <code>sale_timesheet</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td>Çalışan</td><td>integer</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Satış sipariş satırı</td><td>integer</td></tr>
+<tr><td><code>price_unit</code></td><td>Saat ücreti</td><td>double precision</td></tr>
+<tr><td><code>cost</code></td><td>Çalışanın saat maliyeti</td><td>numeric</td></tr>
+<tr><td><code>is_cost_changed</code></td><td>Maliyet elle mi değiştirildi?</td><td>boolean</td></tr>
+<tr><td><code>project_id</code></td><td>Proje</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/13-proje.md#project_sale_line_employee_map">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

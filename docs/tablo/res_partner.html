@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_partner tablosu: Kişi ve şirket kartları: müşteri, tedarikçi (cari kart) | Odoo</title>
+<meta name="description" content="Odoo res_partner tablosu: Kişi ve şirket kartları: müşteri, tedarikçi (cari kart). 95 alanın Türkçe açıklaması ve tipi: name, type, user_id, parent_id, vat, additional_identifiers.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_partner.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_partner", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_partner.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m0">Kişi, Şirket ve Kullanıcı</a></nav>
+<h1><code>res_partner</code> tablosu</h1>
+<p>Kişi ve şirket kartları: müşteri, tedarikçi (cari kart). Odoo veritabanında, Kişi, Şirket ve Kullanıcı modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>res.partner</code>, <code>base</code> modülüyle gelir.</p>
+<p class="not">Müşteri, tedarikçi, çalışan iletişim kaydı ve şirketin kendisi aynı tablodadır. Müşteri veya tedarikçi olduğunu gösteren tek bir alan yoktur; <code>customer_rank</code> ve <code>supplier_rank</code> sıfırdan büyükse o yönde belge kesilmiştir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>Adres türü (contact: İlgili kişi, invoice: Fatura adresi, delivery: Teslimat adresi, other: Diğer)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Müşteri temsilcisi</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Bağlı olduğu şirket veya üst kişi</td><td>integer</td></tr>
+<tr><td><code>vat</code></td><td>Vergi numarası veya T.C. kimlik numarası</td><td>varchar</td></tr>
+<tr><td><code>additional_identifiers</code></td><td>Diğer resmî numaralar</td><td>jsonb</td></tr>
+<tr><td><code>employee</code></td><td>Çalışan mı?</td><td>boolean</td></tr>
+<tr><td><code>partner_latitude</code></td><td>Enlem</td><td>numeric</td></tr>
+<tr><td><code>partner_longitude</code></td><td>Boylam</td><td>numeric</td></tr>
+<tr><td><code>is_company</code></td><td>Şirket mi? false ise gerçek kişi</td><td>boolean</td></tr>
+<tr><td><code>partner_share</code></td><td>Dış kişi mi? Şirket içi kullanıcısı olmayan kişilerde true</td><td>boolean</td></tr>
+<tr><td><code>commercial_company_name</code></td><td>Ticari ana kişinin şirket adı</td><td>varchar</td></tr>
+<tr><td><code>website</code></td><td>Web sitesi adresi</td><td>varchar</td></tr>
+<tr><td><code>ref</code></td><td>Cari kod (serbest referans)</td><td>varchar</td></tr>
+<tr><td><code>lang</code></td><td>Kişinin dili (ör. tr_TR)</td><td>varchar</td></tr>
+<tr><td><code>tz</code></td><td>Saat dilimi (ör. Europe/Istanbul)</td><td>varchar</td></tr>
+<tr><td><code>street_name</code></td><td>Sokak veya cadde adı [<code>base_address_extended</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>street_number</code></td><td>Bina numarası [<code>base_address_extended</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>street_number2</code></td><td>Kapı numarası [<code>base_address_extended</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>city_id</code></td><td>Şehir kaydı [<code>base_address_extended</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>date_localization</code></td><td>Konumun güncellendiği tarih [<code>base_geolocalize</code> modülü]</td><td>date</td></tr>
+<tr><td><code>specific_property_product_pricelist</code></td><td>Kişiye özel fiyat listesi [şirkete göre, <code>product</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>credit_limit</code></td><td>Kredi limiti [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_payable_id</code></td><td>Borç (satıcılar) hesabı [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_receivable_id</code></td><td>Alacak (alıcılar) hesabı [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_position_id</code></td><td>Vergi ve hesap eşleme kuralı (mali konum) [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_payment_term_id</code></td><td>Müşteri ödeme koşulu [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_supplier_payment_term_id</code></td><td>Tedarikçi ödeme koşulu [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>trust</code></td><td>Ödeme güvenilirliği (good: İyi, normal: Normal, bad: Kötü) [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>ignore_abnormal_invoice_date</code></td><td>Olağan dışı fatura tarihi uyarısı kapalı mı? [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>ignore_abnormal_invoice_amount</code></td><td>Olağan dışı fatura tutarı uyarısı kapalı mı? [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>invoice_sending_method</code></td><td>Fatura gönderme yöntemi (manual: Elle, email: E-posta, snailmail: Posta, peppol: Peppol) [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>invoice_edi_format_store</code></td><td>Elektronik fatura biçimi [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>supplier_rank</code></td><td>Tedarikçi olarak kullanılma sayısı; sıfırsa tedarikçi değildir [<code>account</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>customer_rank</code></td><td>Müşteri olarak kullanılma sayısı; sıfırsa müşteri değildir [<code>account</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>autopost_bills</code></td><td>Gelen faturalar kendiliğinden kaydedilsin mi? (always: Her zaman, ask: Sor, never: Asla) [<code>account</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>property_outbound_payment_method_line_id</code></td><td>Bu kişiye ödeme yaparken kullanılan yöntem [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_inbound_payment_method_line_id</code></td><td>Bu kişiden tahsilatta kullanılan yöntem [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_customer</code></td><td>Müşteri stok konumu [şirkete göre, <code>stock</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_supplier</code></td><td>Tedarikçi stok konumu [şirkete göre, <code>stock</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>picking_warn_msg</code></td><td>Transferlerde gösterilecek uyarı [<code>stock</code> modülü]</td><td>text</td></tr>
+<tr><td><code>routing_scheme</code></td><td>Elektronik belge adresinin türü [<code>account_edi_ubl_cii</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>routing_endpoint</code></td><td>Elektronik belge adresi [<code>account_edi_ubl_cii</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>l10n_tr_tax_office_id</code></td><td>Vergi dairesi [<code>l10n_tr</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>property_purchase_currency_id</code></td><td>Tedarikçinin para birimi [şirkete göre, <code>purchase</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>purchase_warn_msg</code></td><td>Satınalma siparişinde gösterilecek uyarı [<code>purchase</code> modülü]</td><td>text</td></tr>
+<tr><td><code>buyer_id</code></td><td>Satınalma sorumlusu [<code>purchase</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>purchase_incoterm_location</code></td><td>Tedarikçinin teslim yeri [<code>purchase</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>purchase_incoterm_id</code></td><td>Tedarikçinin teslim şekli [<code>purchase</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_short_description</code></td><td>Web sitesindeki kısa açıklama [çevrilebilir, <code>website_partner</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_subcontractor</code></td><td>Fason üreticinin stok konumu [şirkete göre, <code>mrp_subcontracting</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>sale_warn_msg</code></td><td>Satış siparişinde gösterilecek uyarı [<code>sale</code> modülü]</td><td>text</td></tr>
+<tr><td><code>property_delivery_carrier_id</code></td><td>Varsayılan teslimat yöntemi [şirkete göre, <code>delivery</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>calendar_last_notif_ack</code></td><td>Takvim bildirimlerinin son görüldüğü zaman [<code>calendar</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>signup_type</code></td><td>Kayıt bağlantısının türü [<code>auth_signup</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>suggest_days</code></td><td>Satınalma önerisinde bakılan gün sayısı [<code>purchase_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>group_rfq</code></td><td>Tekliflerin birleştirilme aralığı (default: Siparişe göre, day: Günlük, week: Haftalık, all: Her zaman) [<code>purchase_stock</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>complete_name</code></td><td>Üst kayıtlarla birlikte tam ad</td><td>varchar</td></tr>
+<tr><td><code>comment</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>function</code></td><td>Görevi</td><td>varchar</td></tr>
+<tr><td><code>street</code></td><td>Adres</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Adres 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>Posta kodu</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>Şehir veya ilçe</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>İl</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Telefon</td><td>varchar</td></tr>
+<tr><td><code>industry_id</code></td><td>Sektör</td><td>integer</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td>Ticari ana kişi; alt adreslerde bağlı şirketi gösterir</td><td>integer</td></tr>
+<tr><td><code>barcode</code></td><td>Barkod [şirkete göre]</td><td>jsonb</td></tr>
+<tr><td><code>email_normalized</code></td><td>Karşılaştırma için sadeleştirilmiş e-posta adresi [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon [<code>phone_validation</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>qr_code_method</code></td><td>QR kod yöntemi [şirkete göre, <code>account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>invoice_template_pdf_report_id</code></td><td>Kullanılacak fatura çıktısı [<code>account</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>receipt_reminder_email</code></td><td>Teslimden önce hatırlatma e-postası gönderilsin mi? [şirkete göre, <code>purchase</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>reminder_date_before_receipt</code></td><td>Hatırlatmanın teslimden kaç gün önce gönderileceği [şirkete göre, <code>purchase</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>incoterm_id</code></td><td>Teslim şekli (Incoterm) [<code>sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>incoterm_location</code></td><td>Teslim şeklinde geçen yer [<code>sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu? [<code>website_partner</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir, <code>website_partner</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir, <code>website_partner</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir, <code>website_partner</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli [<code>website_partner</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir, <code>website_partner</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman [<code>website</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman [<code>website</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>properties</code></td><td>Kullanıcının tanımladığı ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+<tr><td><code>message_bounce</code></td><td>Geri dönen e-posta sayısı [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_description</code></td><td>Web sitesinde gösterilen açıklama [çevrilebilir, <code>website_partner</code> modülü]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>city_id</code></td><td><a href="res_city.html"><code>res_city</code></a></td><td>res_city.id alanına eşit</td></tr>
+<tr><td><code>specific_property_product_pricelist</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>Şirkete göre jsonb içindeki değer product_pricelist.id alanına eşit</td></tr>
+<tr><td><code>property_account_payable_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_account_receivable_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
+<tr><td><code>property_account_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Şirkete göre jsonb içindeki değer account_fiscal_position.id alanına eşit</td></tr>
+<tr><td><code>property_payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>Şirkete göre jsonb içindeki değer account_payment_term.id alanına eşit</td></tr>
+<tr><td><code>property_supplier_payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>Şirkete göre jsonb içindeki değer account_payment_term.id alanına eşit</td></tr>
+<tr><td><code>property_outbound_payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>Şirkete göre jsonb içindeki değer account_payment_method_line.id alanına eşit</td></tr>
+<tr><td><code>property_inbound_payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>Şirkete göre jsonb içindeki değer account_payment_method_line.id alanına eşit</td></tr>
+<tr><td><code>property_stock_customer</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Şirkete göre jsonb içindeki değer stock_location.id alanına eşit</td></tr>
+<tr><td><code>property_stock_supplier</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Şirkete göre jsonb içindeki değer stock_location.id alanına eşit</td></tr>
+<tr><td><code>l10n_tr_tax_office_id</code></td><td><a href="l10n_tr_tax_office.html"><code>l10n_tr_tax_office</code></a></td><td>l10n_tr_tax_office.id alanına eşit</td></tr>
+<tr><td><code>property_purchase_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Şirkete göre jsonb içindeki değer res_currency.id alanına eşit</td></tr>
+<tr><td><code>buyer_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>purchase_incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>account_incoterms.id alanına eşit</td></tr>
+<tr><td><code>property_stock_subcontractor</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Şirkete göre jsonb içindeki değer stock_location.id alanına eşit</td></tr>
+<tr><td><code>property_delivery_carrier_id</code></td><td><a href="delivery_carrier.html"><code>delivery_carrier</code></a></td><td>Şirkete göre jsonb içindeki değer delivery_carrier.id alanına eşit</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>industry_id</code></td><td><a href="res_partner_industry.html"><code>res_partner_industry</code></a></td><td>res_partner_industry.id alanına eşit</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>invoice_template_pdf_report_id</code></td><td><a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a></td><td>ir_act_report_xml.id alanına eşit</td></tr>
+<tr><td><code>incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>account_incoterms.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_partner_bank.html"><code>res_partner_bank</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_users.html"><code>res_users</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_reconcile_model.html"><code>account_reconcile_model</code></a>, <a href="account_reconcile_model_line.html"><code>account_reconcile_model_line</code></a>, <a href="account_analytic_account.html"><code>account_analytic_account</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="account_analytic_distribution_model.html"><code>account_analytic_distribution_model</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_token.html"><code>payment_token</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="customer_product_reference.html"><code>customer_product_reference</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="product_supplierinfo.html"><code>product_supplierinfo</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_assignation_log.html"><code>fleet_vehicle_assignation_log</code></a>, <a href="fleet_vehicle_log_contract.html"><code>fleet_vehicle_log_contract</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="fleet_vehicle_odometer.html"><code>fleet_vehicle_odometer</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_collaborator.html"><code>project_collaborator</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_work_location.html"><code>hr_work_location</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="product_wishlist.html"><code>product_wishlist</code></a>, <a href="product_stock_notification_rel.html"><code>product_stock_notification_rel</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="calendar_attendee.html"><code>calendar_attendee</code></a>, <a href="calendar_filters.html"><code>calendar_filters</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_notification.html"><code>mail_notification</code></a>, <a href="mail_followers.html"><code>mail_followers</code></a>, <a href="mail_scheduled_message.html"><code>mail_scheduled_message</code></a>, <a href="mail_message_reaction.html"><code>mail_message_reaction</code></a>, <a href="mail_push_device.html"><code>mail_push_device</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="res_users_settings_volumes.html"><code>res_users_settings_volumes</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="rating_rating.html"><code>rating_rating</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_booth_registration.html"><code>event_booth_registration</code></a>, <a href="event_sponsor.html"><code>event_sponsor</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="mailing_contact.html"><code>mailing_contact</code></a>, <a href="res_partner_res_partner_category_rel.html"><code>res_partner_res_partner_category_rel</code></a>, <a href="calendar_event_res_partner_rel.html"><code>calendar_event_res_partner_rel</code></a>, <a href="mail_message_res_partner_rel.html"><code>mail_message_res_partner_rel</code></a>, <a href="mail_mail_res_partner_rel.html"><code>mail_mail_res_partner_rel</code></a>, <a href="l10n_tr_nilvera_alias.html"><code>l10n_tr_nilvera_alias</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/01-kisi-sirket-kullanici.md#res_partner">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

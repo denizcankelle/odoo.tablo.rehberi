@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>discuss_channel_rtc_session tablosu: Süren görüşmelerin katılımcıları | Odoo</title>
+<meta name="description" content="Odoo discuss_channel_rtc_session tablosu: Süren görüşmelerin katılımcıları. 7 alanın Türkçe açıklaması ve tipi: partner_id, channel_member_id, is_camera_on, is_muted, is_screen_sharing_on, is_deaf.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel_rtc_session.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "discuss_channel_rtc_session", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel_rtc_session.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>discuss_channel_rtc_session</code> tablosu</h1>
+<p>Süren görüşmelerin katılımcıları. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>discuss.channel.rtc.session</code>, <code>mail</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Kişi veya şirket (cari kart)</td><td>integer</td></tr>
+<tr><td><code>channel_member_id</code></td><td>Kanal üyesi</td><td>integer</td></tr>
+<tr><td><code>is_camera_on</code></td><td>Kamera açık mı?</td><td>boolean</td></tr>
+<tr><td><code>is_muted</code></td><td>Mikrofon kapalı mı?</td><td>boolean</td></tr>
+<tr><td><code>is_screen_sharing_on</code></td><td>Ekran paylaşılıyor mu?</td><td>boolean</td></tr>
+<tr><td><code>is_deaf</code></td><td>Gelen ses kapalı mı?</td><td>boolean</td></tr>
+<tr><td><code>channel_id</code></td><td>Mesajlaşma kanalı</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>channel_member_id</code></td><td><a href="discuss_channel_member.html"><code>discuss_channel_member</code></a></td><td>discuss_channel_member.id alanına eşit</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#discuss_channel_rtc_session">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

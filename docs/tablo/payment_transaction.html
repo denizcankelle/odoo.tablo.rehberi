@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>payment_transaction tablosu: Çevrim içi ödeme işlemleri | Odoo</title>
+<meta name="description" content="Odoo payment_transaction tablosu: Çevrim içi ödeme işlemleri. 27 alanın Türkçe açıklaması ve tipi: reference, partner_id, state, provider_reference, state_message, last_state_change.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_transaction.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "payment_transaction", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_transaction.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m3">Çevrim İçi Ödeme</a></nav>
+<h1><code>payment_transaction</code> tablosu</h1>
+<p>Çevrim içi ödeme işlemleri. Odoo veritabanında, Çevrim İçi Ödeme modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>payment.transaction</code>, <code>payment</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>reference</code></td><td>İşlem numarası</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Kişi veya şirket (cari kart)</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Durum (draft: Taslak, pending: Bekliyor, authorized: Yetkilendirildi, done: Onaylandı, cancel: İptal, error: Hata)</td><td>varchar</td></tr>
+<tr><td><code>provider_reference</code></td><td>Sağlayıcıdaki işlem numarası</td><td>varchar</td></tr>
+<tr><td><code>state_message</code></td><td>Durum açıklaması</td><td>text</td></tr>
+<tr><td><code>last_state_change</code></td><td>Durumun son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>operation</code></td><td>İşlem türü (online_redirect: Yönlendirmeli ödeme, online_direct: Doğrudan ödeme, online_token: Kayıtlı kartla ödeme, offline: Müşteri yokken kayıtlı kartla, validation: Kart doğrulama, refund: İade)</td><td>varchar</td></tr>
+<tr><td><code>token_id</code></td><td>Kayıtlı kart</td><td>integer</td></tr>
+<tr><td><code>source_transaction_id</code></td><td>İade veya kısmi tahsilatın kaynak işlemi</td><td>integer</td></tr>
+<tr><td><code>is_post_processed</code></td><td>Sonraki işlemler yapıldı mı?</td><td>boolean</td></tr>
+<tr><td><code>tokenize</code></td><td>Kart kaydedilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>landing_route</code></td><td>Ödeme sonrası açılan sayfa</td><td>varchar</td></tr>
+<tr><td><code>partner_email</code></td><td>Müşterinin e-postası</td><td>varchar</td></tr>
+<tr><td><code>partner_address</code></td><td>Müşterinin adresi</td><td>varchar</td></tr>
+<tr><td><code>partner_zip</code></td><td>Posta kodu</td><td>varchar</td></tr>
+<tr><td><code>partner_city</code></td><td>Şehir</td><td>varchar</td></tr>
+<tr><td><code>partner_state_id</code></td><td>İl</td><td>integer</td></tr>
+<tr><td><code>partner_country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>payment_id</code></td><td>Oluşan ödeme kaydı [<code>account_payment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>provider_id</code></td><td>Ödeme sağlayıcısı</td><td>integer</td></tr>
+<tr><td><code>payment_method_id</code></td><td>Ödeme yöntemi</td><td>integer</td></tr>
+<tr><td><code>amount</code></td><td>Tutar</td><td>numeric</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>is_live</code></td><td>Gerçek ortam mı? false ise deneme</td><td>boolean</td></tr>
+<tr><td><code>partner_name</code></td><td>Kişinin adı</td><td>varchar</td></tr>
+<tr><td><code>partner_phone</code></td><td>Kişinin telefonu</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>token_id</code></td><td><a href="payment_token.html"><code>payment_token</code></a></td><td>payment_token.id alanına eşit</td></tr>
+<tr><td><code>source_transaction_id</code></td><td><a href="payment_transaction.html"><code>payment_transaction</code></a></td><td>payment_transaction.id alanına eşit</td></tr>
+<tr><td><code>partner_state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
+<tr><td><code>partner_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>account_payment.id alanına eşit</td></tr>
+<tr><td><code>provider_id</code></td><td><a href="payment_provider.html"><code>payment_provider</code></a></td><td>payment_provider.id alanına eşit</td></tr>
+<tr><td><code>payment_method_id</code></td><td><a href="payment_method.html"><code>payment_method</code></a></td><td>payment_method.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_payment.html"><code>account_payment</code></a>, <a href="payment_data.html"><code>payment_data</code></a>, <a href="account_invoice_transaction_rel.html"><code>account_invoice_transaction_rel</code></a>, <a href="sale_order_transaction_rel.html"><code>sale_order_transaction_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/04-cevrimici-odeme.md#payment_transaction">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

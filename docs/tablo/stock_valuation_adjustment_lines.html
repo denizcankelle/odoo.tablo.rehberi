@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_valuation_adjustment_lines tablosu: Ek maliyetin ürünlere dağılımı | Odoo</title>
+<meta name="description" content="Odoo stock_valuation_adjustment_lines tablosu: Ek maliyetin ürünlere dağılımı. 11 alanın Türkçe açıklaması ve tipi: name, move_id, product_id, cost_line_id, former_cost, additional_landed_cost.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_valuation_adjustment_lines.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_valuation_adjustment_lines", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_valuation_adjustment_lines.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>stock_valuation_adjustment_lines</code> tablosu</h1>
+<p>Ek maliyetin ürünlere dağılımı. Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>stock.valuation.adjustment.lines</code>, <code>stock_landed_costs</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>move_id</code></td><td>Stok hareketi</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün varyantı</td><td>integer</td></tr>
+<tr><td><code>cost_line_id</code></td><td>Ek maliyet kalemi</td><td>integer</td></tr>
+<tr><td><code>former_cost</code></td><td>Önceki değer</td><td>numeric</td></tr>
+<tr><td><code>additional_landed_cost</code></td><td>Eklenen maliyet</td><td>numeric</td></tr>
+<tr><td><code>final_cost</code></td><td>Yeni değer</td><td>numeric</td></tr>
+<tr><td><code>cost_id</code></td><td>Ek maliyet belgesi</td><td>integer</td></tr>
+<tr><td><code>quantity</code></td><td>Miktar</td><td>numeric</td></tr>
+<tr><td><code>weight</code></td><td>Ağırlık</td><td>numeric</td></tr>
+<tr><td><code>volume</code></td><td>Hacim</td><td>numeric</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="stock_move.html"><code>stock_move</code></a></td><td>stock_move.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>cost_line_id</code></td><td><a href="stock_landed_cost_lines.html"><code>stock_landed_cost_lines</code></a></td><td>stock_landed_cost_lines.id alanına eşit</td></tr>
+<tr><td><code>cost_id</code></td><td><a href="stock_landed_cost.html"><code>stock_landed_cost</code></a></td><td>stock_landed_cost.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_valuation_adjustment_lines">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

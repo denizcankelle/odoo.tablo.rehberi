@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_mail tablosu: Giden e-postalar | Odoo</title>
+<meta name="description" content="Odoo mail_mail tablosu: Giden e-postalar. 14 alanın Türkçe açıklaması ve tipi: state, mail_message_id, headers, references, is_notification, fetchmail_server_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_mail.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_mail", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_mail.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>mail_mail</code> tablosu</h1>
+<p>Giden e-postalar. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mail.mail</code>, <code>mail</code> modülüyle gelir.</p>
+<p class="not">Gönderilen e-postalar çoğunlukla silinir (<code>auto_delete</code>); geçmiş için <code>mail_message</code> tablosuna bakın.</p>
+<p class="not">Odoo bu modelde <code>mail.message</code> alanlarını da gösterir, ama onlar bu tabloda değil, <code>mail_message_id</code> ile bağlı <code>mail_message</code> tablosundadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>state</code></td><td>Durum (outgoing: Sırada, sent: Gönderildi, received: Alındı, exception: Gönderilemedi, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>mail_message_id</code></td><td>Mesaj kaydı</td><td>integer</td></tr>
+<tr><td><code>headers</code></td><td>E-posta başlıkları</td><td>text</td></tr>
+<tr><td><code>references</code></td><td>Bağlı e-postaların kimlikleri</td><td>text</td></tr>
+<tr><td><code>is_notification</code></td><td>Bildirim e-postası mı?</td><td>boolean</td></tr>
+<tr><td><code>fetchmail_server_id</code></td><td>Gelen e-posta sunucusu</td><td>integer</td></tr>
+<tr><td><code>body_html</code></td><td>HTML içerik</td><td>text</td></tr>
+<tr><td><code>email_to</code></td><td>Alıcı adresleri</td><td>text</td></tr>
+<tr><td><code>failure_type</code></td><td>Hatanın türü. Değerler: <code>unknown</code>, <code>mail_spam</code>, <code>mail_email_invalid</code>, <code>mail_email_missing</code>, <code>mail_from_invalid</code>, <code>mail_from_missing</code>, <code>mail_smtp</code>, <code>mail_bl</code>, <code>mail_optout</code>, <code>mail_dup</code></td><td>varchar</td></tr>
+<tr><td><code>failure_reason</code></td><td>Hatanın açıklaması</td><td>text</td></tr>
+<tr><td><code>auto_delete</code></td><td>Gönderildikten sonra silinsin mi?</td><td>boolean</td></tr>
+<tr><td><code>scheduled_date</code></td><td>Planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>mailing_id</code></td><td>Toplu gönderim [<code>mass_mailing</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>email_cc</code></td><td>Bilgi (CC) alıcıları</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>mail_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
+<tr><td><code>fetchmail_server_id</code></td><td><a href="fetchmail_server.html"><code>fetchmail_server</code></a></td><td>fetchmail_server.id alanına eşit</td></tr>
+<tr><td><code>mailing_id</code></td><td><a href="mailing_mailing.html"><code>mailing_mailing</code></a></td><td>mailing_mailing.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="mail_notification.html"><code>mail_notification</code></a>, <a href="mailing_trace.html"><code>mailing_trace</code></a>, <a href="mail_mail_res_partner_rel.html"><code>mail_mail_res_partner_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_mail">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

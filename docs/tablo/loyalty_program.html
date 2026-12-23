@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>loyalty_program tablosu: Kupon, promosyon, hediye kartı ve sadakat programları | Odoo</title>
+<meta name="description" content="Odoo loyalty_program tablosu: Kupon, promosyon, hediye kartı ve sadakat programları. 20 alanın Türkçe açıklaması ve tipi: name, program_type, trigger, applies_on, limit_usage, max_usage.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/loyalty_program.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "loyalty_program", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/loyalty_program.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m18">Kupon ve Sadakat</a></nav>
+<h1><code>loyalty_program</code> tablosu</h1>
+<p>Kupon, promosyon, hediye kartı ve sadakat programları. Odoo veritabanında, Kupon ve Sadakat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>loyalty.program</code>, <code>loyalty</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>program_type</code></td><td>Tür (coupons: Kupon, gift_card: Hediye kartı, loyalty: Sadakat kartı, promotion: Promosyon, ewallet: Elektronik cüzdan, promo_code: İndirim kodu, buy_x_get_y: X al Y kazan, next_order_coupons: Sonraki sipariş kuponu)</td><td>varchar</td></tr>
+<tr><td><code>trigger</code></td><td>Uygulanma (auto: Kendiliğinden, with_code: Kodla)</td><td>varchar</td></tr>
+<tr><td><code>applies_on</code></td><td>Geçerli olduğu sipariş (current: Bu sipariş, future: Sonraki siparişler, both: İkisi)</td><td>varchar</td></tr>
+<tr><td><code>limit_usage</code></td><td>Kullanım sayısı sınırlı mı?</td><td>boolean</td></tr>
+<tr><td><code>max_usage</code></td><td>En çok kullanım sayısı</td><td>integer</td></tr>
+<tr><td><code>once_per_user</code></td><td>Müşteri başına bir kez mi?</td><td>boolean</td></tr>
+<tr><td><code>expire_after</code></td><td>Geçerlilik süresi</td><td>integer</td></tr>
+<tr><td><code>portal_visible</code></td><td>Portalda gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>portal_point_name</code></td><td>Puanın portalda görünen adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>pos_ok</code></td><td>Kasada geçerli mi? [<code>pos_loyalty</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>ecommerce_ok</code></td><td>Web sitesinde geçerli mi? [<code>website_sale_loyalty</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>sale_ok</code></td><td>Satış siparişinde geçerli mi? [<code>sale_loyalty</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>date_from</code></td><td>Başlangıç tarihi</td><td>date</td></tr>
+<tr><td><code>date_to</code></td><td>Bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website_sale_loyalty</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="loyalty_reward.html"><code>loyalty_reward</code></a>, <a href="loyalty_rule.html"><code>loyalty_rule</code></a>, <a href="loyalty_mail.html"><code>loyalty_mail</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/19-sadakat.md#loyalty_program">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

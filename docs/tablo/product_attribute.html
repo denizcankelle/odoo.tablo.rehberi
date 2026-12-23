@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_attribute tablosu: Ürün özellikleri (renk, beden gibi) | Odoo</title>
+<meta name="description" content="Odoo product_attribute tablosu: Ürün özellikleri (renk, beden gibi). 8 alanın Türkçe açıklaması ve tipi: name, create_variant, display_type, visibility, preview_variants, category_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_attribute.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_attribute", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_attribute.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m7">Ürün, Fiyat ve Birim</a></nav>
+<h1><code>product_attribute</code> tablosu</h1>
+<p>Ürün özellikleri (renk, beden gibi). Odoo veritabanında, Ürün, Fiyat ve Birim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>product.attribute</code>, <code>product</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>create_variant</code></td><td>Varyant oluşturma (always: Hemen, dynamic: Sipariş edildikçe, no_variant: Oluşturma)</td><td>varchar</td></tr>
+<tr><td><code>display_type</code></td><td>Seçim kutusunun biçimi (radio: Seçenek düğmesi, pills: Etiket, select: Liste, color: Renk, multi: Çoklu seçim, image: Görsel, range: Aralık)</td><td>varchar</td></tr>
+<tr><td><code>visibility</code></td><td>Mağaza süzgecinde görünür mü?. Değerler: <code>visible</code>, <code>hidden</code> [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>preview_variants</code></td><td>Ürün kartında önizleme (visible: Görünür, hidden: Gizli, hover: Üzerine gelince) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>category_id</code></td><td>Kategori [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>category_id</code></td><td><a href="product_attribute_category.html"><code>product_attribute_category</code></a></td><td>product_attribute_category.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="product_attribute_value.html"><code>product_attribute_value</code></a>, <a href="product_template_attribute_line.html"><code>product_template_attribute_line</code></a>, <a href="product_template_attribute_value.html"><code>product_template_attribute_value</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/08-urun.md#product_attribute">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

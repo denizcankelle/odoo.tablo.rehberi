@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>purchase_order tablosu: Satınalma teklif istekleri ve siparişleri | Odoo</title>
+<meta name="description" content="Odoo purchase_order tablosu: Satınalma teklif istekleri ve siparişleri. 39 alanın Türkçe açıklaması ve tipi: name, partner_id, date_order, state, user_id, partner_ref.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/purchase_order.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "purchase_order", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/purchase_order.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m6">Satınalma</a></nav>
+<h1><code>purchase_order</code> tablosu</h1>
+<p>Satınalma teklif istekleri ve siparişleri. Odoo veritabanında, Satınalma modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>purchase.order</code>, <code>purchase</code> modülüyle gelir.</p>
+<p class="not"><code>draft</code> ve <code>sent</code> teklif isteği, <code>purchase</code> onaylı sipariştir. 19.0&#x27;dan beri <code>done</code> durumu yoktur; kilitli sipariş için <code>locked</code> alanına bakın.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Sipariş numarası</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Tedarikçi</td><td>integer</td></tr>
+<tr><td><code>date_order</code></td><td>Teklifin son tarihi; bu tarihe kadar sipariş verilmelidir</td><td>timestamp</td></tr>
+<tr><td><code>state</code></td><td>Durum (draft: Teklif isteği, sent: Gönderildi, to approve: Onay bekliyor, purchase: Sipariş, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Satınalma sorumlusu</td><td>integer</td></tr>
+<tr><td><code>partner_ref</code></td><td>Tedarikçinin sipariş veya teklif numarası</td><td>varchar</td></tr>
+<tr><td><code>origin</code></td><td>Kaynak belge</td><td>varchar</td></tr>
+<tr><td><code>date_approve</code></td><td>Siparişin onaylandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>date_calendar_start</code></td><td>Takvimde gösterilen zaman</td><td>timestamp</td></tr>
+<tr><td><code>dest_address_id</code></td><td>Doğrudan sevkiyat adresi</td><td>integer</td></tr>
+<tr><td><code>invoice_count</code></td><td>Alış faturası sayısı</td><td>integer</td></tr>
+<tr><td><code>invoice_status</code></td><td>Faturalama durumu (no: Beklenen yok, to invoice: Fatura bekleniyor, invoiced: Tamamı faturalandı)</td><td>varchar</td></tr>
+<tr><td><code>amount_total_cc</code></td><td>Toplam tutar (şirket para birimi)</td><td>numeric</td></tr>
+<tr><td><code>currency_rate</code></td><td>Sipariş kuru: 1 birim şirket parasının dövizdeki karşılığı</td><td>numeric</td></tr>
+<tr><td><code>receipt_status</code></td><td>Teslim alma durumu (pending: Gelmedi, partial: Kısmen geldi, full: Tamamı geldi)</td><td>varchar</td></tr>
+<tr><td><code>effective_date</code></td><td>İlk teslim alma zamanı [<code>purchase_stock</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>acknowledged</code></td><td>Tedarikçi onayladı mı?</td><td>boolean</td></tr>
+<tr><td><code>purchase_group_id</code></td><td>Alternatif siparişler grubu [<code>purchase_alternative</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Teslim alma işlem türü (hangi depoya) [<code>purchase_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik (0: Normal, 1: Acil)</td><td>varchar</td></tr>
+<tr><td><code>document_tax_mode</code></td><td>Satır fiyatları (tax_excluded: Vergi hariç, tax_included: Vergi dahil)</td><td>varchar</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+<tr><td><code>locked</code></td><td>Kilitli mi? Kilitli belge değiştirilemez</td><td>boolean</td></tr>
+<tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>date_planned</code></td><td>Beklenen teslim zamanı</td><td>timestamp</td></tr>
+<tr><td><code>amount_untaxed</code></td><td>Vergi hariç toplam</td><td>numeric</td></tr>
+<tr><td><code>amount_tax</code></td><td>Vergi toplamı</td><td>numeric</td></tr>
+<tr><td><code>amount_total</code></td><td>Vergi dahil toplam</td><td>numeric</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td>Vergi ve hesap eşleme kuralı (mali konum)</td><td>integer</td></tr>
+<tr><td><code>payment_term_id</code></td><td>Ödeme koşulu</td><td>integer</td></tr>
+<tr><td><code>incoterm_id</code></td><td>Teslim şekli (Incoterm)</td><td>integer</td></tr>
+<tr><td><code>incoterm_location</code></td><td>Teslim şeklinde geçen yer</td><td>varchar</td></tr>
+<tr><td><code>receipt_reminder_email</code></td><td>Teslimden önce hatırlatma e-postası gönderilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>reminder_date_before_receipt</code></td><td>Hatırlatmanın teslimden kaç gün önce gönderileceği</td><td>integer</td></tr>
+<tr><td><code>project_id</code></td><td>Proje [<code>project_purchase</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>requisition_id</code></td><td>Satınalma anlaşması [<code>purchase_requisition</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>date_promised</code></td><td>Söz verilen teslim zamanı [<code>purchase_stock</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>dest_address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>purchase_group_id</code></td><td><a href="purchase_order_group.html"><code>purchase_order_group</code></a></td><td>purchase_order_group.id alanına eşit</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>account_fiscal_position.id alanına eşit</td></tr>
+<tr><td><code>payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>account_payment_term.id alanına eşit</td></tr>
+<tr><td><code>incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>account_incoterms.id alanına eşit</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>requisition_id</code></td><td><a href="purchase_requisition.html"><code>purchase_requisition</code></a></td><td>purchase_requisition.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="account_move_purchase_order_rel.html"><code>account_move_purchase_order_rel</code></a>, <a href="purchase_order_stock_picking_rel.html"><code>purchase_order_stock_picking_rel</code></a>, <a href="stock_reference_purchase_rel.html"><code>stock_reference_purchase_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/07-satinalma.md#purchase_order">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

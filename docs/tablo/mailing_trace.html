@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mailing_trace tablosu: Gönderim sonuçları (açma, tıklama, hata) | Odoo</title>
+<meta name="description" content="Odoo mailing_trace tablosu: Gönderim sonuçları (açma, tıklama, hata). 18 alanın Türkçe açıklaması ve tipi: trace_type, model, res_id, trace_status, sent_datetime, open_datetime.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_trace.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mailing_trace", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_trace.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m22">Anket ve Toplu Gönderim</a></nav>
+<h1><code>mailing_trace</code> tablosu</h1>
+<p>Gönderim sonuçları (açma, tıklama, hata). Odoo veritabanında, Anket ve Toplu Gönderim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mailing.trace</code>, <code>mass_mailing</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>trace_type</code></td><td>Tür (mail: E-posta, sms: SMS)</td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Alıcının modeli</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Alıcının numarası</td><td>integer</td></tr>
+<tr><td><code>trace_status</code></td><td>Durum (outgoing: Sırada, process: İşleniyor, pending: Gönderildi, sent: Teslim edildi, open: Açıldı, reply: Yanıtlandı, bounce: Geri döndü, error: Hata, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>sent_datetime</code></td><td>Gönderilme zamanı</td><td>timestamp</td></tr>
+<tr><td><code>open_datetime</code></td><td>Açılma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>reply_datetime</code></td><td>Yanıtlanma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>links_click_datetime</code></td><td>Tıklanma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>is_test_trace</code></td><td>Deneme gönderimi mi?</td><td>boolean</td></tr>
+<tr><td><code>mail_mail_id</code></td><td>Giden e-posta kaydı</td><td>integer</td></tr>
+<tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>mass_mailing_id</code></td><td>Toplu gönderim</td><td>integer</td></tr>
+<tr><td><code>failure_type</code></td><td>Hatanın türü</td><td>varchar</td></tr>
+<tr><td><code>failure_reason</code></td><td>Hatanın açıklaması</td><td>text</td></tr>
+<tr><td><code>sms_id_int</code></td><td>SMS kaydının numarası; SMS silinse de kalır [<code>mass_mailing_sms</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>sms_number</code></td><td>SMS gönderilen numara [<code>mass_mailing_sms</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>message_id</code></td><td>Mesaj</td><td>varchar</td></tr>
+<tr><td><code>campaign_id</code></td><td>Pazarlama kampanyası (UTM)</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>mail_mail_id</code></td><td><a href="mail_mail.html"><code>mail_mail</code></a></td><td>mail_mail.id alanına eşit</td></tr>
+<tr><td><code>mass_mailing_id</code></td><td><a href="mailing_mailing.html"><code>mailing_mailing</code></a></td><td>mailing_mailing.id alanına eşit</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>utm_campaign.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="sms_tracker.html"><code>sms_tracker</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#mailing_trace">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

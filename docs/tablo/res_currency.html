@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_currency tablosu: Para birimleri | Odoo</title>
+<meta name="description" content="Odoo res_currency tablosu: Para birimleri. 10 alanın Türkçe açıklaması ve tipi: name, iso_numeric, symbol, decimal_places, currency_unit_label, currency_subunit_label.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_currency.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_currency", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_currency.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m0">Kişi, Şirket ve Kullanıcı</a></nav>
+<h1><code>res_currency</code> tablosu</h1>
+<p>Para birimleri. Odoo veritabanında, Kişi, Şirket ve Kullanıcı modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>res.currency</code>, <code>base</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>ISO kodu (ör. TRY)</td><td>varchar (3)</td></tr>
+<tr><td><code>iso_numeric</code></td><td>Sayısal ISO kodu (TRY: 949)</td><td>integer</td></tr>
+<tr><td><code>symbol</code></td><td>Simge</td><td>varchar</td></tr>
+<tr><td><code>decimal_places</code></td><td>Ondalık basamak sayısı</td><td>integer</td></tr>
+<tr><td><code>currency_unit_label</code></td><td>Ana birimin adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>currency_subunit_label</code></td><td>Alt birimin adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>full_name</code></td><td>Tam ad</td><td>varchar</td></tr>
+<tr><td><code>rounding</code></td><td>Yuvarlama hassasiyeti (ör. 0,01)</td><td>numeric</td></tr>
+<tr><td><code>position</code></td><td>Konum (before: Önce, after: Sonra)</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_country.html"><code>res_country</code></a>, <a href="res_currency_rate.html"><code>res_currency_rate</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_account.html"><code>account_account</code></a>, <a href="account_journal.html"><code>account_journal</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_partial_reconcile.html"><code>account_partial_reconcile</code></a>, <a href="account_bank_statement.html"><code>account_bank_statement</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="sale_order_template.html"><code>sale_order_template</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="product_pricelist.html"><code>product_pricelist</code></a>, <a href="product_pricelist_item.html"><code>product_pricelist_item</code></a>, <a href="product_supplierinfo.html"><code>product_supplierinfo</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="loyalty_program.html"><code>loyalty_program</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/01-kisi-sirket-kullanici.md#res_currency">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

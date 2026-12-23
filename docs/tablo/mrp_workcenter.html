@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_workcenter tablosu: İş merkezleri | Odoo</title>
+<meta name="description" content="Odoo mrp_workcenter tablosu: İş merkezleri. 18 alanın Türkçe açıklaması ve tipi: name, code, working_state, oee_target, costs_hour, expense_account_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_workcenter.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_workcenter", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_workcenter.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m9">Üretim</a></nav>
+<h1><code>mrp_workcenter</code> tablosu</h1>
+<p>İş merkezleri. Odoo veritabanında, Üretim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mrp.workcenter</code>, <code>mrp</code> modülüyle gelir.</p>
+<p class="not">Adı ve takvimi <code>resource_id</code> ile bağlı <code>resource_resource</code> kaydındadır; <code>name</code> burada saklanan kopyadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>code</code></td><td>Kod</td><td>varchar</td></tr>
+<tr><td><code>working_state</code></td><td>Durum (normal: Boşta, blocked: Durdu, done: Çalışıyor)</td><td>varchar</td></tr>
+<tr><td><code>oee_target</code></td><td>Hedef verimlilik (OEE, yüzde)</td><td>double precision</td></tr>
+<tr><td><code>costs_hour</code></td><td>Saatlik maliyet</td><td>double precision</td></tr>
+<tr><td><code>expense_account_id</code></td><td>Gider hesabı [<code>mrp_account</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>analytic_distribution</code></td><td>Analitik dağılım: analitik hesap numarası ve yüzde çiftleri [<code>mrp_account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>resource_id</code></td><td>Kaynak kaydı</td><td>integer</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td>Çalışma takvimi</td><td>integer</td></tr>
+<tr><td><code>barcode</code></td><td>Barkod</td><td>varchar</td></tr>
+<tr><td><code>time_efficiency</code></td><td>Verimlilik (yüzde)</td><td>double precision</td></tr>
+<tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>time_start</code></td><td>Hazırlık süresi (dakika)</td><td>double precision</td></tr>
+<tr><td><code>time_stop</code></td><td>Temizlik süresi (dakika)</td><td>double precision</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>expense_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
+<tr><td><code>resource_id</code></td><td><a href="resource_resource.html"><code>resource_resource</code></a></td><td>resource_resource.id alanına eşit</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>resource_calendar.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="mrp_workorder.html"><code>mrp_workorder</code></a>, <a href="mrp_routing_workcenter.html"><code>mrp_routing_workcenter</code></a>, <a href="mrp_workcenter_capacity.html"><code>mrp_workcenter_capacity</code></a>, <a href="mrp_workcenter_productivity.html"><code>mrp_workcenter_productivity</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/10-uretim.md#mrp_workcenter">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

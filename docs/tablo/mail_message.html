@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_message tablosu: Mesajlar, notlar ve e-postalar | Odoo</title>
+<meta name="description" content="Odoo mail_message tablosu: Mesajlar, notlar ve e-postalar. 22 alanın Türkçe açıklaması ve tipi: date, subject, body, parent_id, model, res_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_message.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_message", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_message.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>mail_message</code> tablosu</h1>
+<p>Mesajlar, notlar ve e-postalar. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mail.message</code>, <code>mail</code> modülüyle gelir.</p>
+<p class="not">Belge altındaki bütün yazışmalar buradadır. Belgeye <code>model</code> ve <code>res_id</code> ile bağlanır: satış siparişi için <code>model = &#x27;sale.order&#x27;</code>.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>date</code></td><td>Tarih</td><td>timestamp</td></tr>
+<tr><td><code>subject</code></td><td>Konu</td><td>varchar</td></tr>
+<tr><td><code>body</code></td><td>İçerik</td><td>text</td></tr>
+<tr><td><code>parent_id</code></td><td>Yanıtladığı mesaj</td><td>integer</td></tr>
+<tr><td><code>model</code></td><td>Bağlı kaydın modeli</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Bağlı kaydın numarası</td><td>integer</td></tr>
+<tr><td><code>record_company_id</code></td><td>Bağlı kaydın şirketi</td><td>integer</td></tr>
+<tr><td><code>message_type</code></td><td>Tür (email: Gelen e-posta, comment: Yorum, email_outgoing: Giden e-posta, notification: Sistem bildirimi, auto_comment: Otomatik ileti, out_of_office: Ofis dışı yanıtı, user_notification: Kullanıcıya özel bildirim, tracking: Değişiklik kaydı, sms: SMS, snailmail: Posta)</td><td>varchar</td></tr>
+<tr><td><code>subtype_id</code></td><td>Alt tür</td><td>integer</td></tr>
+<tr><td><code>mail_activity_type_id</code></td><td>Aktivite türü</td><td>integer</td></tr>
+<tr><td><code>is_internal</code></td><td>Yalnızca çalışanlara mı görünür?</td><td>boolean</td></tr>
+<tr><td><code>author_id</code></td><td>Yazan (cari kart)</td><td>integer</td></tr>
+<tr><td><code>author_guest_id</code></td><td>Yazan misafir</td><td>integer</td></tr>
+<tr><td><code>message_id</code></td><td>E-postanın teknik kimliği</td><td>varchar</td></tr>
+<tr><td><code>pinned_at</code></td><td>Sabitlendiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>incoming_email_to</code></td><td>Gelen e-postanın alıcıları</td><td>text</td></tr>
+<tr><td><code>incoming_email_cc</code></td><td>Gelen e-postanın bilgi alıcıları</td><td>varchar</td></tr>
+<tr><td><code>outgoing_email_to</code></td><td>Giden e-postanın ek alıcıları</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Gönderen e-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>reply_to</code></td><td>Yanıt adresi</td><td>varchar</td></tr>
+<tr><td><code>mail_server_id</code></td><td>Giden e-posta sunucusu</td><td>integer</td></tr>
+<tr><td><code>email_layout_xmlid</code></td><td>E-posta tasarımının teknik kimliği</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>parent_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
+<tr><td><code>record_company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>subtype_id</code></td><td><a href="mail_message_subtype.html"><code>mail_message_subtype</code></a></td><td>mail_message_subtype.id alanına eşit</td></tr>
+<tr><td><code>mail_activity_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>mail_activity_type.id alanına eşit</td></tr>
+<tr><td><code>author_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>author_guest_id</code></td><td><a href="mail_guest.html"><code>mail_guest</code></a></td><td>mail_guest.id alanına eşit</td></tr>
+<tr><td><code>mail_server_id</code></td><td><a href="ir_mail_server.html"><code>ir_mail_server</code></a></td><td>ir_mail_server.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="mail_tracking_value.html"><code>mail_tracking_value</code></a>, <a href="mail_notification.html"><code>mail_notification</code></a>, <a href="mail_mail.html"><code>mail_mail</code></a>, <a href="mail_message_schedule.html"><code>mail_message_schedule</code></a>, <a href="mail_message_reaction.html"><code>mail_message_reaction</code></a>, <a href="mail_message_translation.html"><code>mail_message_translation</code></a>, <a href="mail_message_link_preview.html"><code>mail_message_link_preview</code></a>, <a href="mail_poll.html"><code>mail_poll</code></a>, <a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_call_history.html"><code>discuss_call_history</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="rating_rating.html"><code>rating_rating</code></a>, <a href="message_attachment_rel.html"><code>message_attachment_rel</code></a>, <a href="mail_message_res_partner_rel.html"><code>mail_message_res_partner_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_message">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

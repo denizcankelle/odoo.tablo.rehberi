@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_module_module tablosu: Modüller | Odoo</title>
+<meta name="description" content="Odoo ir_module_module tablosu: Modüller. 17 alanın Türkçe açıklaması ve tipi: name, state, shortdesc, latest_version, author, auto_install.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_module_module.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_module_module", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_module_module.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m23">Sistem ve Yetki</a></nav>
+<h1><code>ir_module_module</code> tablosu</h1>
+<p>Modüller. Odoo veritabanında, Sistem ve Yetki modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>ir.module.module</code>, <code>base</code> modülüyle gelir.</p>
+<p class="not">Hangi tabloların bulunduğunu kurulu modüller belirler: <code>state = &#x27;installed&#x27;</code>.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Modülün teknik adı</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Durum (installed: Kurulu, uninstalled: Kurulu değil, uninstallable: Kurulamaz, to upgrade: Güncellenecek, to remove: Kaldırılacak, to install: Kurulacak)</td><td>varchar</td></tr>
+<tr><td><code>shortdesc</code></td><td>Modülün okunur adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>latest_version</code></td><td>Kurulu sürüm</td><td>varchar</td></tr>
+<tr><td><code>author</code></td><td>Yazan</td><td>varchar</td></tr>
+<tr><td><code>auto_install</code></td><td>Kendiliğinden mi kurulur?</td><td>boolean</td></tr>
+<tr><td><code>application</code></td><td>Uygulama mı?</td><td>boolean</td></tr>
+<tr><td><code>license</code></td><td>Lisans. Değerler: <code>GPL-2</code>, <code>GPL-2 or any later version</code>, <code>GPL-3</code>, <code>GPL-3 or any later version</code>, <code>AGPL-3</code>, <code>LGPL-3</code>, <code>Other OSI approved licence</code>, <code>OEEL-1</code>, <code>OPL-1</code>, <code>Other proprietary</code></td><td>varchar</td></tr>
+<tr><td><code>to_buy</code></td><td>Enterprise modülü mü?</td><td>boolean</td></tr>
+<tr><td><code>website</code></td><td>Web sitesi</td><td>varchar</td></tr>
+<tr><td><code>demo</code></td><td>Örnek veri yüklü mü?</td><td>boolean</td></tr>
+<tr><td><code>category_id</code></td><td>Kategori</td><td>integer</td></tr>
+<tr><td><code>summary</code></td><td>Özet [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>url</code></td><td>Web adresi</td><td>varchar</td></tr>
+<tr><td><code>icon</code></td><td>Simge</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>category_id</code></td><td><a href="ir_module_category.html"><code>ir_module_category</code></a></td><td>ir_module_category.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="payment_provider.html"><code>payment_provider</code></a>, <a href="website.html"><code>website</code></a>, <a href="ir_model_constraint.html"><code>ir_model_constraint</code></a>, <a href="ir_model_relation.html"><code>ir_model_relation</code></a>, <a href="ir_module_module_dependency.html"><code>ir_module_module_dependency</code></a>, <a href="ir_module_module_exclusion.html"><code>ir_module_module_exclusion</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_module_module">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

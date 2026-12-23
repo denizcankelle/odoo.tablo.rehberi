@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>base_automation tablosu: Otomasyon kuralları | Odoo</title>
+<meta name="description" content="Odoo base_automation tablosu: Otomasyon kuralları. 13 alanın Türkçe açıklaması ve tipi: name, model_id, trigger, trg_date_id, trg_date_range, trg_date_range_type.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/base_automation.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "base_automation", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/base_automation.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m23">Sistem ve Yetki</a></nav>
+<h1><code>base_automation</code> tablosu</h1>
+<p>Otomasyon kuralları. Odoo veritabanında, Sistem ve Yetki modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>base.automation</code>, <code>base_automation</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Kural adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>model_id</code></td><td>İzlenen model</td><td>integer</td></tr>
+<tr><td><code>trigger</code></td><td>Tetikleyen olay (on_create_or_write: Kaydedilince, on_create: Oluşunca, on_write: Değişince, on_unlink: Silinince, on_time: Tarihe göre, on_time_created: Oluştuktan sonra, on_time_updated: Değiştikten sonra, on_change: Ekranda değişince, on_webhook: Web bildirimiyle, on_stage_set: Aşama seçilince, on_user_set: Kullanıcı seçilince, on_tag_set: Etiket eklenince, on_state_set: Durum seçilince, on_priority_set: Öncelik seçilince, on_archive: Arşivlenince, on_unarchive: Arşivden çıkınca, on_message_received: Mesaj gelince, on_message_sent: Mesaj gidince)</td><td>varchar</td></tr>
+<tr><td><code>trg_date_id</code></td><td>Esas alınan tarih alanı</td><td>integer</td></tr>
+<tr><td><code>trg_date_range</code></td><td>Süre</td><td>integer</td></tr>
+<tr><td><code>trg_date_range_type</code></td><td>Sürenin birimi (minutes: Dakika, hour: Saat, day: Gün, month: Ay)</td><td>varchar</td></tr>
+<tr><td><code>trg_date_range_mode</code></td><td>Süre yönü (after: Sonra, before: Önce)</td><td>varchar</td></tr>
+<tr><td><code>filter_pre_domain</code></td><td>Değişiklikten önceki süzgeç</td><td>varchar</td></tr>
+<tr><td><code>filter_domain</code></td><td>Uygulama süzgeci</td><td>varchar</td></tr>
+<tr><td><code>last_run</code></td><td>Son çalışma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>webhook_uuid</code></td><td>Web bildirimi kimliği</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>trg_date_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="ir_act_server.html"><code>ir_act_server</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#base_automation">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

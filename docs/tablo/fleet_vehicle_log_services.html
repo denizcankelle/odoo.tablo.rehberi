@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fleet_vehicle_log_services tablosu: Araç bakım ve hizmet kayıtları | Odoo</title>
+<meta name="description" content="Odoo fleet_vehicle_log_services tablosu: Araç bakım ve hizmet kayıtları. 18 alanın Türkçe açıklaması ve tipi: state, odometer_id, purchaser_id, inv_ref, service_type_id, vehicle_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fleet_vehicle_log_services.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "fleet_vehicle_log_services", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fleet_vehicle_log_services.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m11">Filo</a></nav>
+<h1><code>fleet_vehicle_log_services</code> tablosu</h1>
+<p>Araç bakım ve hizmet kayıtları. Odoo veritabanında, Filo modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>fleet.vehicle.log.services</code>, <code>fleet</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>state</code></td><td>Durum (new: Yeni, running: Sürüyor, done: Tamamlandı, cancelled: İptal)</td><td>varchar</td></tr>
+<tr><td><code>odometer_id</code></td><td>Kilometre kaydı</td><td>integer</td></tr>
+<tr><td><code>purchaser_id</code></td><td>Sürücü</td><td>integer</td></tr>
+<tr><td><code>inv_ref</code></td><td>Firmanın belge numarası</td><td>varchar</td></tr>
+<tr><td><code>service_type_id</code></td><td>Hizmet türü</td><td>integer</td></tr>
+<tr><td><code>vehicle_id</code></td><td>Araç</td><td>integer</td></tr>
+<tr><td><code>model_id</code></td><td>Model kaydı</td><td>integer</td></tr>
+<tr><td><code>brand_id</code></td><td>Marka</td><td>integer</td></tr>
+<tr><td><code>manager_id</code></td><td>Yönetici</td><td>integer</td></tr>
+<tr><td><code>amount</code></td><td>Tutar</td><td>numeric</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>varchar</td></tr>
+<tr><td><code>date_from</code></td><td>Başlangıç tarihi</td><td>date</td></tr>
+<tr><td><code>date_to</code></td><td>Bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>vendor_id</code></td><td>Tedarikçi</td><td>integer</td></tr>
+<tr><td><code>notes</code></td><td>Notlar</td><td>text</td></tr>
+<tr><td><code>account_move_line_id</code></td><td>Bağlı muhasebe kalemi [<code>account_fleet</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>odometer_id</code></td><td><a href="fleet_vehicle_odometer.html"><code>fleet_vehicle_odometer</code></a></td><td>fleet_vehicle_odometer.id alanına eşit</td></tr>
+<tr><td><code>purchaser_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>service_type_id</code></td><td><a href="fleet_service_type.html"><code>fleet_service_type</code></a></td><td>fleet_service_type.id alanına eşit</td></tr>
+<tr><td><code>vehicle_id</code></td><td><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a></td><td>fleet_vehicle.id alanına eşit</td></tr>
+<tr><td><code>model_id</code></td><td><a href="fleet_vehicle_model.html"><code>fleet_vehicle_model</code></a></td><td>fleet_vehicle_model.id alanına eşit</td></tr>
+<tr><td><code>brand_id</code></td><td><a href="fleet_vehicle_model_brand.html"><code>fleet_vehicle_model_brand</code></a></td><td>fleet_vehicle_model_brand.id alanına eşit</td></tr>
+<tr><td><code>manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>vendor_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>account_move_line_id</code></td><td><a href="account_move_line.html"><code>account_move_line</code></a></td><td>account_move_line.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/12-filo.md#fleet_vehicle_log_services">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

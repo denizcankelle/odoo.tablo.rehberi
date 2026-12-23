@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_country tablosu: Ülkeler | Odoo</title>
+<meta name="description" content="Odoo res_country tablosu: Ülkeler. 10 alanın Türkçe açıklaması ve tipi: name, code, address_format, phone_code, name_position, vat_label.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_country.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_country", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_country.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m0">Kişi, Şirket ve Kullanıcı</a></nav>
+<h1><code>res_country</code> tablosu</h1>
+<p>Ülkeler. Odoo veritabanında, Kişi, Şirket ve Kullanıcı modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>res.country</code>, <code>base</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>İki harfli ülke kodu (Türkiye: TR)</td><td>varchar (2)</td></tr>
+<tr><td><code>address_format</code></td><td>Adresin yazım kalıbı</td><td>text</td></tr>
+<tr><td><code>phone_code</code></td><td>Telefon ülke kodu (Türkiye: 90)</td><td>integer</td></tr>
+<tr><td><code>name_position</code></td><td>Adın adresteki yeri (before: Adresten önce, after: Sonra)</td><td>varchar</td></tr>
+<tr><td><code>vat_label</code></td><td>Vergi numarasının o ülkedeki adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>state_required</code></td><td>İl zorunlu mu?</td><td>boolean</td></tr>
+<tr><td><code>zip_applicability</code></td><td>Posta kodu gerekli mi? (required: Zorunlu, optional: İsteğe bağlı, not_applicable: Kullanılmaz)</td><td>varchar</td></tr>
+<tr><td><code>enforce_cities</code></td><td>Şehir listeden mi seçilsin? [<code>base_address_extended</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_partner_bank.html"><code>res_partner_bank</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_country_state.html"><code>res_country_state</code></a>, <a href="res_city.html"><code>res_city</code></a>, <a href="account_account_tag.html"><code>account_account_tag</code></a>, <a href="account_tax.html"><code>account_tax</code></a>, <a href="account_tax_group.html"><code>account_tax_group</code></a>, <a href="account_fiscal_position.html"><code>account_fiscal_position</code></a>, <a href="account_report.html"><code>account_report</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="product_product.html"><code>product_product</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_employee_type.html"><code>hr_employee_type</code></a>, <a href="hr_departure_reason.html"><code>hr_departure_reason</code></a>, <a href="hr_payroll_structure_type.html"><code>hr_payroll_structure_type</code></a>, <a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a>, <a href="hr_time_rule.html"><code>hr_time_rule</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="mail_guest.html"><code>mail_guest</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="mailing_contact.html"><code>mailing_contact</code></a>, <a href="res_country_res_country_group_rel.html"><code>res_country_res_country_group_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/01-kisi-sirket-kullanici.md#res_country">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

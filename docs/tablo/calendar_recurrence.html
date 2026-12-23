@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>calendar_recurrence tablosu: Toplantı tekrar kuralları | Odoo</title>
+<meta name="description" content="Odoo calendar_recurrence tablosu: Toplantı tekrar kuralları. 20 alanın Türkçe açıklaması ve tipi: name, base_event_id, rrule, rrule_type, end_type, until.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_recurrence.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "calendar_recurrence", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_recurrence.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m19">Takvim</a></nav>
+<h1><code>calendar_recurrence</code> tablosu</h1>
+<p>Toplantı tekrar kuralları. Odoo veritabanında, Takvim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>calendar.recurrence</code>, <code>calendar</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
+<tr><td><code>base_event_id</code></td><td>İlk toplantı</td><td>integer</td></tr>
+<tr><td><code>rrule</code></td><td>Tekrar kuralı (iCalendar biçimi)</td><td>varchar</td></tr>
+<tr><td><code>rrule_type</code></td><td>Sıklık (daily: Günlük, weekly: Haftalık, monthly: Aylık, yearly: Yıllık)</td><td>varchar</td></tr>
+<tr><td><code>end_type</code></td><td>Bitiş (count: Tekrar sayısı, end_date: Tarih, forever: Sürekli)</td><td>varchar</td></tr>
+<tr><td><code>until</code></td><td>Bitiş tarihi</td><td>date</td></tr>
+<tr><td><code>event_tz</code></td><td>Saat dilimi</td><td>varchar</td></tr>
+<tr><td><code>mon</code></td><td>Pazartesi</td><td>boolean</td></tr>
+<tr><td><code>tue</code></td><td>Salı</td><td>boolean</td></tr>
+<tr><td><code>wed</code></td><td>Çarşamba</td><td>boolean</td></tr>
+<tr><td><code>thu</code></td><td>Perşembe</td><td>boolean</td></tr>
+<tr><td><code>fri</code></td><td>Cuma</td><td>boolean</td></tr>
+<tr><td><code>sat</code></td><td>Cumartesi</td><td>boolean</td></tr>
+<tr><td><code>sun</code></td><td>Pazar</td><td>boolean</td></tr>
+<tr><td><code>month_by</code></td><td>Aylık tekrar (date: Ayın günü, day: Haftanın günü)</td><td>varchar</td></tr>
+<tr><td><code>day</code></td><td>Ayın günü</td><td>integer</td></tr>
+<tr><td><code>weekday</code></td><td>Haftanın günü. Değerler: <code>MON</code>, <code>TUE</code>, <code>WED</code>, <code>THU</code>, <code>FRI</code>, <code>SAT</code>, <code>SUN</code></td><td>varchar</td></tr>
+<tr><td><code>byday</code></td><td>Ayın kaçıncı haftası (1: Birinci, 2: İkinci, 3: Üçüncü, 4: Dördüncü, -1: Son)</td><td>varchar</td></tr>
+<tr><td><code>count</code></td><td>Tekrar sayısı</td><td>integer</td></tr>
+<tr><td><code>interval</code></td><td>Tekrar aralığı</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>base_event_id</code></td><td><a href="calendar_event.html"><code>calendar_event</code></a></td><td>calendar_event.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="calendar_event.html"><code>calendar_event</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/20-takvim.md#calendar_recurrence">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

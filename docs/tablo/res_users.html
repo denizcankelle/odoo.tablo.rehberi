@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_users tablosu: Kullanıcılar | Odoo</title>
+<meta name="description" content="Odoo res_users tablosu: Kullanıcılar. 19 alanın Türkçe açıklaması ve tipi: partner_id, login, company_id, signature, action_id, share.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_users.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_users", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_users.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m0">Kişi, Şirket ve Kullanıcı</a></nav>
+<h1><code>res_users</code> tablosu</h1>
+<p>Kullanıcılar. Odoo veritabanında, Kişi, Şirket ve Kullanıcı modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>res.users</code>, <code>base</code> modülüyle gelir.</p>
+<p class="not">Kullanıcının adı ve e-postası <code>partner_id</code> ile bağlı cari karttadır. Tabloda parola özeti (<code>password</code>) ve iki aşamalı doğrulama anahtarı da bulunur; bunları sorgulamayın, dışa aktarmayın.</p>
+<p class="not">Odoo bu modelde <code>res.partner</code> alanlarını da gösterir, ama onlar bu tabloda değil, <code>partner_id</code> ile bağlı <code>res_partner</code> tablosundadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Kullanıcının cari kartı (ad, e-posta)</td><td>integer</td></tr>
+<tr><td><code>login</code></td><td>Giriş adı</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Varsayılan şirket</td><td>integer</td></tr>
+<tr><td><code>signature</code></td><td>E-posta imzası</td><td>text</td></tr>
+<tr><td><code>action_id</code></td><td>Girişte açılan ekran</td><td>integer</td></tr>
+<tr><td><code>share</code></td><td>Portal veya dış kullanıcı mı? false ise şirket çalışanı</td><td>boolean</td></tr>
+<tr><td><code>out_of_office_from</code></td><td>Ofis dışında olduğu dönemin başlangıcı [<code>mail</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>out_of_office_to</code></td><td>Ofis dışında olduğu dönemin bitişi [<code>mail</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>out_of_office_message</code></td><td>Ofis dışı mesajı [<code>mail</code> modülü]</td><td>text</td></tr>
+<tr><td><code>manual_im_status</code></td><td>Elle seçilen çevrim içi durumu (away: Uzakta, busy: Meşgul, offline: Çevrim dışı) [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>primary_calendar_id</code></td><td>Ana takvim [<code>calendar</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>odoobot_state</code></td><td>OdooBot tanıtımının adımı. Değerler: <code>not_initialized</code>, <code>onboarding_emoji</code>, <code>onboarding_attachement</code>, <code>onboarding_command</code>, <code>onboarding_ping</code>, <code>onboarding_canned</code>, <code>idle</code>, <code>disabled</code> [<code>mail_bot</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>sale_team_id</code></td><td>Üyesi olduğu satış ekibi [<code>sales_team</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>oauth_provider_id</code></td><td>Dış kimlik sağlayıcı [<code>auth_oauth</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>oauth_uid</code></td><td>Dış kimlik sağlayıcıdaki kullanıcı numarası [<code>auth_oauth</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>property_warehouse_id</code></td><td>Varsayılan depo [şirkete göre, <code>sale_stock</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>notification_type</code></td><td>Bildirim yöntemi (email: E-posta, inbox: Odoo gelen kutusu) [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website</code> modülü]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>action_id</code></td><td><a href="ir_actions.html"><code>ir_actions</code></a></td><td>ir_actions.id alanına eşit</td></tr>
+<tr><td><code>primary_calendar_id</code></td><td><a href="calendar_calendar.html"><code>calendar_calendar</code></a></td><td>calendar_calendar.id alanına eşit</td></tr>
+<tr><td><code>sale_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
+<tr><td><code>oauth_provider_id</code></td><td><a href="auth_oauth_provider.html"><code>auth_oauth_provider</code></a></td><td>auth_oauth_provider.id alanına eşit</td></tr>
+<tr><td><code>property_warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Şirkete göre jsonb içindeki değer stock_warehouse.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_users_settings.html"><code>res_users_settings</code></a>, <a href="res_users_deletion.html"><code>res_users_deletion</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="account_lock_exception.html"><code>account_lock_exception</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="account_analytic_line_calendar_employee.html"><code>account_analytic_line_calendar_employee</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="crm_team.html"><code>crm_team</code></a>, <a href="crm_team_member.html"><code>crm_team_member</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="utm_campaign.html"><code>utm_campaign</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_workcenter_productivity.html"><code>mrp_workcenter_productivity</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="maintenance_equipment_category.html"><code>maintenance_equipment_category</code></a>, <a href="maintenance_request.html"><code>maintenance_request</code></a>, <a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_log_contract.html"><code>fleet_vehicle_log_contract</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task_type.html"><code>project_task_type</code></a>, <a href="project_task_user_rel.html"><code>project_task_user_rel</code></a>, <a href="project_update.html"><code>project_update</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="resource_resource.html"><code>resource_resource</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_user_work_entry_employee.html"><code>hr_user_work_entry_employee</code></a>, <a href="hr_talent_pool.html"><code>hr_talent_pool</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_session.html"><code>pos_session</code></a>, <a href="website.html"><code>website</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="calendar_user.html"><code>calendar_user</code></a>, <a href="calendar_filters.html"><code>calendar_filters</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="mail_activity_type.html"><code>mail_activity_type</code></a>, <a href="mail_activity_plan_template.html"><code>mail_activity_plan_template</code></a>, <a href="mail_template.html"><code>mail_template</code></a>, <a href="mail_presence.html"><code>mail_presence</code></a>, <a href="mail_poll_vote.html"><code>mail_poll_vote</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="event_lead_rule.html"><code>event_lead_rule</code></a>, <a href="survey_survey.html"><code>survey_survey</code></a>, <a href="mailing_mailing.html"><code>mailing_mailing</code></a>, <a href="ir_cron.html"><code>ir_cron</code></a>, <a href="ir_default.html"><code>ir_default</code></a>, <a href="ir_mail_server.html"><code>ir_mail_server</code></a>, <a href="ir_ui_view_custom.html"><code>ir_ui_view_custom</code></a>, <a href="res_groups_users_rel.html"><code>res_groups_users_rel</code></a>, <a href="res_company_users_rel.html"><code>res_company_users_rel</code></a>, <a href="maintenance_request_res_users_rel.html"><code>maintenance_request_res_users_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/01-kisi-sirket-kullanici.md#res_users">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

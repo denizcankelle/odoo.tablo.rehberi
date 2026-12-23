@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>purchase_order_line tablosu: Satınalma sipariş satırları | Odoo</title>
+<meta name="description" content="Odoo purchase_order_line tablosu: Satınalma sipariş satırları. 34 alanın Türkçe açıklaması ve tipi: name, order_id, product_id, partner_id, display_type, product_qty.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/purchase_order_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "purchase_order_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/purchase_order_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m6">Satınalma</a></nav>
+<h1><code>purchase_order_line</code> tablosu</h1>
+<p>Satınalma sipariş satırları. Odoo veritabanında, Satınalma modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>purchase.order.line</code>, <code>purchase</code> modülüyle gelir.</p>
+<p class="not">Bölüm ve not satırlarında <code>display_type</code> doludur, miktar 0&#x27;dır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Satır açıklaması</td><td>text</td></tr>
+<tr><td><code>order_id</code></td><td>Sipariş</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün varyantı</td><td>integer</td></tr>
+<tr><td><code>partner_id</code></td><td>Tedarikçi</td><td>integer</td></tr>
+<tr><td><code>display_type</code></td><td>Ürün satırında boştur (line_section: Bölüm, line_subsection: Alt bölüm, line_note: Not)</td><td>varchar</td></tr>
+<tr><td><code>product_qty</code></td><td>Sipariş miktarı; satırın ölçü biriminde</td><td>numeric</td></tr>
+<tr><td><code>product_uom_qty</code></td><td>Sipariş miktarı; ürünün ana biriminde</td><td>double precision</td></tr>
+<tr><td><code>qty_received</code></td><td>Teslim alınan miktar; satırın ölçü biriminde</td><td>numeric</td></tr>
+<tr><td><code>qty_received_manual</code></td><td>Elle girilen teslim alma miktarı</td><td>numeric</td></tr>
+<tr><td><code>qty_received_method</code></td><td>Teslim miktarının kaynağı (manual: Elle, stock_moves: Stok hareketi)</td><td>varchar</td></tr>
+<tr><td><code>qty_to_invoice_raw</code></td><td>Faturalanmamış miktar (ham)</td><td>numeric</td></tr>
+<tr><td><code>price_unit</code></td><td>Birim fiyat (sipariş para birimi)</td><td>double precision</td></tr>
+<tr><td><code>price_unit_product_uom</code></td><td>Ürünün ana birimine göre birim fiyat</td><td>double precision</td></tr>
+<tr><td><code>price_total_cc</code></td><td>Satır tutarı (şirket para birimi) [<code>purchase_alternative</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>non_deductible_tax</code></td><td>İndirilemeyen vergi</td><td>double precision</td></tr>
+<tr><td><code>propagate_cancel</code></td><td>İptal bağlı stok hareketine yansısın mı? [<code>purchase_stock</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Kaynak satış sipariş satırı [<code>sale_purchase</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>analytic_distribution</code></td><td>Analitik dağılım: analitik hesap numarası ve yüzde çiftleri</td><td>jsonb</td></tr>
+<tr><td><code>date_planned</code></td><td>Beklenen teslim zamanı</td><td>timestamp</td></tr>
+<tr><td><code>discount</code></td><td>İskonto yüzdesi</td><td>double precision</td></tr>
+<tr><td><code>uom_id</code></td><td>Ölçü birimi</td><td>integer</td></tr>
+<tr><td><code>price_subtotal</code></td><td>Vergi hariç satır tutarı</td><td>numeric</td></tr>
+<tr><td><code>price_total</code></td><td>Vergi dahil satır tutarı</td><td>numeric</td></tr>
+<tr><td><code>price_tax</code></td><td>Satırın vergi tutarı</td><td>double precision</td></tr>
+<tr><td><code>qty_invoiced</code></td><td>Faturalanan miktar</td><td>numeric</td></tr>
+<tr><td><code>qty_to_invoice</code></td><td>Faturalanacak miktar</td><td>numeric</td></tr>
+<tr><td><code>is_downpayment</code></td><td>Avans satırı mı?</td><td>boolean</td></tr>
+<tr><td><code>technical_price_unit</code></td><td>Sistemin hesapladığı son fiyat; elle değişikliği anlamak için kullanılır</td><td>double precision</td></tr>
+<tr><td><code>orderpoint_id</code></td><td>Asgari stok kuralı [<code>purchase_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>product_description_variants</code></td><td>Müşterinin seçtiği özel ürün değerlerinin metni [<code>purchase_stock</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>forecasted_location_id</code></td><td>İhtiyacın hesaplandığı son konum [<code>purchase_stock</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>date_promised</code></td><td>Söz verilen teslim zamanı [<code>purchase_stock</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>order_id</code></td><td><a href="purchase_order.html"><code>purchase_order</code></a></td><td>purchase_order.id alanına eşit</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>uom_uom.id alanına eşit</td></tr>
+<tr><td><code>orderpoint_id</code></td><td><a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a></td><td>stock_warehouse_orderpoint.id alanına eşit</td></tr>
+<tr><td><code>forecasted_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="account_tax_purchase_order_line_rel.html"><code>account_tax_purchase_order_line_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/07-satinalma.md#purchase_order_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

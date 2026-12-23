@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_applicant tablosu: İş başvuruları | Odoo</title>
+<meta name="description" content="Odoo hr_applicant tablosu: İş başvuruları. 40 alanın Türkçe açıklaması ve tipi: partner_id, employee_id, partner_name, email_from, partner_phone, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_applicant.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_applicant", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_applicant.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m15">İşe Alım ve Yetkinlik</a></nav>
+<h1><code>hr_applicant</code> tablosu</h1>
+<p>İş başvuruları. Odoo veritabanında, İşe Alım ve Yetkinlik modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.applicant</code>, <code>hr_recruitment</code> modülüyle gelir.</p>
+<p class="not">Aday için ayrı tablo yoktur; 18.0&#x27;daki <code>hr_candidate</code> 19.0&#x27;da kalktı.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Adayın iletişim kaydı</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>İşe alınınca açılan çalışan kartı</td><td>integer</td></tr>
+<tr><td><code>partner_name</code></td><td>Adayın adı</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Adayın e-postası</td><td>varchar (128)</td></tr>
+<tr><td><code>partner_phone</code></td><td>Adayın telefonu</td><td>varchar (32)</td></tr>
+<tr><td><code>stage_id</code></td><td>İşe alım aşaması</td><td>integer</td></tr>
+<tr><td><code>last_stage_id</code></td><td>Önceki aşama</td><td>integer</td></tr>
+<tr><td><code>type_id</code></td><td>Öğrenim düzeyi</td><td>integer</td></tr>
+<tr><td><code>availability</code></td><td>İşe başlayabileceği tarih</td><td>date</td></tr>
+<tr><td><code>salary_expected</code></td><td>İstediği ücret</td><td>numeric</td></tr>
+<tr><td><code>salary_proposed</code></td><td>Önerilen ücret</td><td>numeric</td></tr>
+<tr><td><code>refuse_reason_id</code></td><td>Ret nedeni</td><td>integer</td></tr>
+<tr><td><code>refuse_date</code></td><td>Ret zamanı</td><td>timestamp</td></tr>
+<tr><td><code>delay_close</code></td><td>Kapanana kadar geçen gün</td><td>double precision</td></tr>
+<tr><td><code>priority</code></td><td>Değerlendirme (yıldız). Değerler: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code></td><td>varchar</td></tr>
+<tr><td><code>linkedin_profile</code></td><td>LinkedIn adresi</td><td>varchar</td></tr>
+<tr><td><code>applicant_notes</code></td><td>Notlar</td><td>text</td></tr>
+<tr><td><code>pool_applicant_id</code></td><td>Yetenek havuzundaki kaydı</td><td>integer</td></tr>
+<tr><td><code>matching_score</code></td><td>Pozisyona uygunluk puanı [<code>hr_recruitment_skills</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>probability</code></td><td>İşe alınma olasılığı (yüzde)</td><td>double precision</td></tr>
+<tr><td><code>kanban_state</code></td><td>Durum (normal: Sürüyor, done: Hazır, waiting: Bekliyor, blocked: Engelli)</td><td>varchar</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon</td><td>varchar</td></tr>
+<tr><td><code>email_normalized</code></td><td>Karşılaştırma için sadeleştirilmiş e-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>recruiter_id</code></td><td>İşe alım sorumlusu</td><td>integer</td></tr>
+<tr><td><code>date_closed</code></td><td>Kapanış zamanı</td><td>timestamp</td></tr>
+<tr><td><code>date_open</code></td><td>Sorumluya atandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Aşamanın son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>job_id</code></td><td>İş pozisyonu</td><td>integer</td></tr>
+<tr><td><code>department_id</code></td><td>Departman</td><td>integer</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Her aşamada geçen süre</td><td>jsonb</td></tr>
+<tr><td><code>campaign_id</code></td><td>Pazarlama kampanyası (UTM)</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Pazarlama kaynağı (UTM)</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Pazarlama kanalı (UTM)</td><td>integer</td></tr>
+<tr><td><code>utm_reference</code></td><td>Pazarlama kaynağı olan kayıt (model,numara)</td><td>varchar</td></tr>
+<tr><td><code>message_bounce</code></td><td>Geri dönen e-posta sayısı</td><td>integer</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td>Ana ek dosya</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a></td><td>hr_recruitment_stage.id alanına eşit</td></tr>
+<tr><td><code>last_stage_id</code></td><td><a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a></td><td>hr_recruitment_stage.id alanına eşit</td></tr>
+<tr><td><code>type_id</code></td><td><a href="hr_recruitment_degree.html"><code>hr_recruitment_degree</code></a></td><td>hr_recruitment_degree.id alanına eşit</td></tr>
+<tr><td><code>refuse_reason_id</code></td><td><a href="hr_applicant_refuse_reason.html"><code>hr_applicant_refuse_reason</code></a></td><td>hr_applicant_refuse_reason.id alanına eşit</td></tr>
+<tr><td><code>pool_applicant_id</code></td><td><a href="hr_applicant.html"><code>hr_applicant</code></a></td><td>hr_applicant.id alanına eşit</td></tr>
+<tr><td><code>recruiter_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>job_id</code></td><td><a href="hr_job.html"><code>hr_job</code></a></td><td>hr_job.id alanına eşit</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>hr_department.id alanına eşit</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>utm_campaign.id alanına eşit</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>utm_source.id alanına eşit</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>utm_medium.id alanına eşit</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>ir_attachment.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="hr_applicant_skill.html"><code>hr_applicant_skill</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="hr_applicant_hr_applicant_category_rel.html"><code>hr_applicant_hr_applicant_category_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/16-ise-alim-yetkinlik.md#hr_applicant">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_task_type tablosu: Görev aşamaları | Odoo</title>
+<meta name="description" content="Odoo project_task_type tablosu: Görev aşamaları. 11 alanın Türkçe açıklaması ve tipi: name, user_id, rating_active, rating_template_id, auto_validation_state, mail_template_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task_type.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_task_type", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task_type.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m12">Proje ve Görev</a></nav>
+<h1><code>project_task_type</code> tablosu</h1>
+<p>Görev aşamaları. Odoo veritabanında, Proje ve Görev modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>project.task.type</code>, <code>project</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Kişisel aşamanın sahibi; proje aşamalarında boş</td><td>integer</td></tr>
+<tr><td><code>rating_active</code></td><td>Müşteriden puan istensin mi?</td><td>boolean</td></tr>
+<tr><td><code>rating_template_id</code></td><td>Puan isteme e-postası</td><td>integer</td></tr>
+<tr><td><code>auto_validation_state</code></td><td>Puana göre durum değişsin mi?</td><td>boolean</td></tr>
+<tr><td><code>mail_template_id</code></td><td>E-posta şablonu</td><td>integer</td></tr>
+<tr><td><code>fold</code></td><td>Kanban ekranında kapalı mı gösterilir?</td><td>boolean</td></tr>
+<tr><td><code>rotting_threshold_days</code></td><td>Kaydın bekliyor sayılması için gereken gün</td><td>integer</td></tr>
+<tr><td><code>sms_template_id</code></td><td>SMS şablonu [<code>project_sms</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>rating_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
+<tr><td><code>mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
+<tr><td><code>sms_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>sms_template.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="project_task.html"><code>project_task</code></a>, <a href="project_task_user_rel.html"><code>project_task_user_rel</code></a>, <a href="project_task_type_rel.html"><code>project_task_type_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/13-proje.md#project_task_type">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

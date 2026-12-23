@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_report_column tablosu: Mali rapor sütunları | Odoo</title>
+<meta name="description" content="Odoo account_report_column tablosu: Mali rapor sütunları. 7 alanın Türkçe açıklaması ve tipi: name, expression_label, sortable, report_id, figure_type, blank_if_zero.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report_column.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_report_column", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report_column.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m1">Muhasebe ve Fatura</a></nav>
+<h1><code>account_report_column</code> tablosu</h1>
+<p>Mali rapor sütunları. Odoo veritabanında, Muhasebe ve Fatura modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>account.report.column</code>, <code>account</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Sütun başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>expression_label</code></td><td>Gösterilen ifadenin etiketi</td><td>varchar</td></tr>
+<tr><td><code>sortable</code></td><td>Sıralanabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>report_id</code></td><td>Rapor</td><td>integer</td></tr>
+<tr><td><code>figure_type</code></td><td>Değerin gösterim biçimi. Değerler: <code>monetary</code>, <code>percentage</code>, <code>integer</code>, <code>float</code>, <code>date</code>, <code>datetime</code>, <code>boolean</code>, <code>string</code>, <code>many2one</code></td><td>varchar</td></tr>
+<tr><td><code>blank_if_zero</code></td><td>Sıfırsa boş gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>report_id</code></td><td><a href="account_report.html"><code>account_report</code></a></td><td>account_report.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_report_column">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

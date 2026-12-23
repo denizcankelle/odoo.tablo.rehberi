@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_lot tablosu: Lot ve seri numaraları | Odoo</title>
+<meta name="description" content="Odoo stock_lot tablosu: Lot ve seri numaraları. 13 alanın Türkçe açıklaması ve tipi: name, product_id, ref, expiration_date, use_date, removal_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_lot.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_lot", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_lot.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>stock_lot</code> tablosu</h1>
+<p>Lot ve seri numaraları. Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>stock.lot</code>, <code>stock</code> modülüyle gelir.</p>
+<p class="not">İzleme türünü ürün şablonunun <code>tracking</code> alanı söyler. Lotun stoku <code>stock_quant</code> tablosundadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Lot veya seri numarası</td><td>varchar</td></tr>
+<tr><td><code>product_id</code></td><td>Ürün varyantı</td><td>integer</td></tr>
+<tr><td><code>ref</code></td><td>Dahili referans</td><td>varchar</td></tr>
+<tr><td><code>expiration_date</code></td><td>Son kullanma tarihi [<code>product_expiry</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>use_date</code></td><td>Tavsiye edilen tüketim tarihi [<code>product_expiry</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>removal_date</code></td><td>Stoktan çıkarma tarihi [<code>product_expiry</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>alert_date</code></td><td>Uyarı tarihi [<code>product_expiry</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>product_expiry_reminded</code></td><td>Son kullanma hatırlatması yapıldı mı? [<code>product_expiry</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>standard_price</code></td><td>Lotun birim maliyeti [şirkete göre, <code>stock_account</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>location_id</code></td><td>Lotun bulunduğu tek konum; dağınıksa boş</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
+<tr><td><code>lot_properties</code></td><td>Lota özel ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="product_value.html"><code>product_value</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="mrp_production_stock_lot_rel.html"><code>mrp_production_stock_lot_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_lot">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+Odoo Tablo Rehberi
+Copyright 2026 Denizcan Kelle
+
+Bu çalışma Odoo'nun resmî dokümanı değildir. Odoo S.A. ile bir bağlantısı yoktur ve
+Odoo S.A. tarafından onaylanmamıştır.
+
+Tablo adları, sütun adları, tipler, kod değerleri ve ilişkiler aşağıdaki açık kaynaklı
+projenin model tanımlarından okundu. Türkçe açıklamalar ve sorgular bu rehber için
+yazıldı; kaynaktan kod, yardım metni veya açıklama alınmadı:
+
+- odoo/odoo, Community sürümü, 20.0, 19.0 ve 18.0 dalları (GNU LGPL v3)
+
+Odoo, Odoo S.A.'nın Belçika'daki ve diğer ülkelerdeki markası veya tescilli markasıdır.
+PostgreSQL, PostgreSQL Community Association of Canada'nın markasıdır.

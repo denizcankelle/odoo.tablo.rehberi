@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_employee_skill tablosu: Çalışanların yetkinlikleri | Odoo</title>
+<meta name="description" content="Odoo hr_employee_skill tablosu: Çalışanların yetkinlikleri. 7 alanın Türkçe açıklaması ve tipi: employee_id, skill_id, skill_level_id, skill_type_id, valid_from, valid_to.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_employee_skill.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_employee_skill", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_employee_skill.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m15">İşe Alım ve Yetkinlik</a></nav>
+<h1><code>hr_employee_skill</code> tablosu</h1>
+<p>Çalışanların yetkinlikleri. Odoo veritabanında, İşe Alım ve Yetkinlik modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>hr.employee.skill</code>, <code>hr_skills</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td>Çalışan</td><td>integer</td></tr>
+<tr><td><code>skill_id</code></td><td>Yetkinlik</td><td>integer</td></tr>
+<tr><td><code>skill_level_id</code></td><td>Yetkinlik düzeyi</td><td>integer</td></tr>
+<tr><td><code>skill_type_id</code></td><td>Yetkinlik türü</td><td>integer</td></tr>
+<tr><td><code>valid_from</code></td><td>Geçerlilik başlangıcı</td><td>date</td></tr>
+<tr><td><code>valid_to</code></td><td>Geçerlilik bitişi</td><td>date</td></tr>
+<tr><td><code>display_warning_message</code></td><td>Uyarı gösterilsin mi?</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
+<tr><td><code>skill_id</code></td><td><a href="hr_skill.html"><code>hr_skill</code></a></td><td>hr_skill.id alanına eşit</td></tr>
+<tr><td><code>skill_level_id</code></td><td><a href="hr_skill_level.html"><code>hr_skill_level</code></a></td><td>hr_skill_level.id alanına eşit</td></tr>
+<tr><td><code>skill_type_id</code></td><td><a href="hr_skill_type.html"><code>hr_skill_type</code></a></td><td>hr_skill_type.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/16-ise-alim-yetkinlik.md#hr_employee_skill">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

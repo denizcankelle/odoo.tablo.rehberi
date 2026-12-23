@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_workorder tablosu: İş emirleri: üretim emrinin operasyonları | Odoo</title>
+<meta name="description" content="Odoo mrp_workorder tablosu: İş emirleri: üretim emrinin operasyonları. 20 alanın Türkçe açıklaması ve tipi: name, state, workcenter_id, production_id, production_availability, qty_produced.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_workorder.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_workorder", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_workorder.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m9">Üretim</a></nav>
+<h1><code>mrp_workorder</code> tablosu</h1>
+<p>İş emirleri: üretim emrinin operasyonları. Odoo veritabanında, Üretim modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>mrp.workorder</code>, <code>mrp</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Operasyon adı</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Durum (blocked: Engelli, ready: Yapılacak, progress: Sürüyor, done: Tamamlandı, cancel: İptal)</td><td>varchar</td></tr>
+<tr><td><code>workcenter_id</code></td><td>İş merkezi</td><td>integer</td></tr>
+<tr><td><code>production_id</code></td><td>Üretim emri</td><td>integer</td></tr>
+<tr><td><code>production_availability</code></td><td>Bileşen durumu (confirmed: Bekliyor, assigned: Hazır, waiting: Başka işlemi bekliyor)</td><td>varchar</td></tr>
+<tr><td><code>qty_produced</code></td><td>Üretilen miktar</td><td>numeric</td></tr>
+<tr><td><code>date_start</code></td><td>Başlangıç zamanı</td><td>timestamp</td></tr>
+<tr><td><code>date_finished</code></td><td>Bitiş zamanı</td><td>timestamp</td></tr>
+<tr><td><code>duration_expected</code></td><td>Beklenen süre (dakika)</td><td>numeric</td></tr>
+<tr><td><code>duration</code></td><td>Gerçekleşen süre (dakika)</td><td>double precision</td></tr>
+<tr><td><code>duration_unit</code></td><td>Birim başına süre (dakika)</td><td>double precision</td></tr>
+<tr><td><code>duration_percent</code></td><td>Süre sapması (yüzde)</td><td>integer</td></tr>
+<tr><td><code>costs_hour</code></td><td>İş merkezinin o andaki saatlik maliyeti</td><td>double precision</td></tr>
+<tr><td><code>leave_id</code></td><td>Takvimde ayrılan zaman</td><td>integer</td></tr>
+<tr><td><code>barcode</code></td><td>Barkod</td><td>varchar</td></tr>
+<tr><td><code>operation_id</code></td><td>Reçetedeki operasyon</td><td>integer</td></tr>
+<tr><td><code>cost_mode</code></td><td>İşçilik maliyetinin hesap biçimi. Değerler: <code>actual</code>, <code>estimated</code></td><td>varchar</td></tr>
+<tr><td><code>cost</code></td><td>Maliyet</td><td>double precision</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>properties</code></td><td>Kullanıcının tanımladığı ek alanların değerleri</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>workcenter_id</code></td><td><a href="mrp_workcenter.html"><code>mrp_workcenter</code></a></td><td>mrp_workcenter.id alanına eşit</td></tr>
+<tr><td><code>production_id</code></td><td><a href="mrp_production.html"><code>mrp_production</code></a></td><td>mrp_production.id alanına eşit</td></tr>
+<tr><td><code>leave_id</code></td><td><a href="resource_calendar_leaves.html"><code>resource_calendar_leaves</code></a></td><td>resource_calendar_leaves.id alanına eşit</td></tr>
+<tr><td><code>operation_id</code></td><td><a href="mrp_routing_workcenter.html"><code>mrp_routing_workcenter</code></a></td><td>mrp_routing_workcenter.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="mrp_workcenter_productivity.html"><code>mrp_workcenter_productivity</code></a>, <a href="mrp_workorder_dependencies_rel.html"><code>mrp_workorder_dependencies_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/10-uretim.md#mrp_workorder">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

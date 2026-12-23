@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_model_fields tablosu: Model alanları | Odoo</title>
+<meta name="description" content="Odoo ir_model_fields tablosu: Model alanları. 28 alanın Türkçe açıklaması ve tipi: name, state, model, relation, relation_field, relation_table.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model_fields.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_model_fields", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model_fields.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m23">Sistem ve Yetki</a></nav>
+<h1><code>ir_model_fields</code> tablosu</h1>
+<p>Model alanları. Odoo veritabanında, Sistem ve Yetki modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>ir.model.fields</code>, <code>base</code> modülüyle gelir.</p>
+<p class="not">Bir alanın gerçekten sütun olup olmadığını <code>store</code> söyler; One2many ve Many2many alanlarda <code>store</code> dolu olsa da tabloda sütun yoktur.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Alanın teknik adı</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Kaynağı (base: Odoo veya modül, manual: Kullanıcı tanımı)</td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Modelin teknik adı</td><td>varchar</td></tr>
+<tr><td><code>relation</code></td><td>Bağlandığı model</td><td>varchar</td></tr>
+<tr><td><code>relation_field</code></td><td>Karşı modeldeki alanın adı</td><td>varchar</td></tr>
+<tr><td><code>relation_table</code></td><td>Çoktan çoğa ilişki tablosu</td><td>varchar</td></tr>
+<tr><td><code>column1</code></td><td>İlişki tablosunda bu modelin sütunu</td><td>varchar</td></tr>
+<tr><td><code>column2</code></td><td>İlişki tablosunda karşı modelin sütunu</td><td>varchar</td></tr>
+<tr><td><code>field_description</code></td><td>Alanın ekrandaki adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>ttype</code></td><td>Alan türü (char, many2one, monetary gibi)</td><td>varchar</td></tr>
+<tr><td><code>related</code></td><td>Değerin alındığı yol</td><td>varchar</td></tr>
+<tr><td><code>required</code></td><td>Zorunlu mu?</td><td>boolean</td></tr>
+<tr><td><code>readonly</code></td><td>Salt okunur mu?</td><td>boolean</td></tr>
+<tr><td><code>translate</code></td><td>Çevrilebilir mi? (standard: Tamamı, html_translate: HTML metinleri, xml_translate: XML metinleri)</td><td>varchar</td></tr>
+<tr><td><code>company_dependent</code></td><td>Şirkete göre değişir mi?</td><td>boolean</td></tr>
+<tr><td><code>size</code></td><td>En çok karakter sayısı</td><td>integer</td></tr>
+<tr><td><code>on_delete</code></td><td>Karşı kayıt silinince (cascade: Bu da silinir, set null: Boşalır, restrict: Silinemez)</td><td>varchar</td></tr>
+<tr><td><code>store</code></td><td>Veritabanında saklanır mı?</td><td>boolean</td></tr>
+<tr><td><code>copied</code></td><td>Kopyalamada taşınır mı?</td><td>boolean</td></tr>
+<tr><td><code>compute</code></td><td>Hesaplama kodu (kullanıcı tanımlı alanlarda)</td><td>text</td></tr>
+<tr><td><code>depends</code></td><td>Hesabın bağlı olduğu alanlar</td><td>varchar</td></tr>
+<tr><td><code>currency_field</code></td><td>Para birimi alanı</td><td>varchar</td></tr>
+<tr><td><code>tracking</code></td><td>Değişikliği izlensin mi? [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>model_id</code></td><td>Model kaydı</td><td>integer</td></tr>
+<tr><td><code>help</code></td><td>Yardım metni [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>index</code></td><td>İndeks veya sıra. Değerler: <code>btree</code>, <code>btree_not_null</code>, <code>trigram</code></td><td>varchar</td></tr>
+<tr><td><code>domain</code></td><td>Kayıt süzgeci (Odoo domain ifadesi)</td><td>varchar</td></tr>
+<tr><td><code>selectable</code></td><td>Seçilebilir mi?</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="crm_lead_scoring_frequency_field.html"><code>crm_lead_scoring_frequency_field</code></a>, <a href="website_sale_extra_field.html"><code>website_sale_extra_field</code></a>, <a href="mail_tracking_value.html"><code>mail_tracking_value</code></a>, <a href="ir_model_fields_selection.html"><code>ir_model_fields_selection</code></a>, <a href="ir_model_inherit.html"><code>ir_model_inherit</code></a>, <a href="ir_default.html"><code>ir_default</code></a>, <a href="base_automation.html"><code>base_automation</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_model_fields">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

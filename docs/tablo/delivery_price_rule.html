@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>delivery_price_rule tablosu: Teslimat ücreti kuralları | Odoo</title>
+<meta name="description" content="Odoo delivery_price_rule tablosu: Teslimat ücreti kuralları. 8 alanın Türkçe açıklaması ve tipi: variable, operator, max_value, list_base_price, list_price, variable_factor.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/delivery_price_rule.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "delivery_price_rule", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/delivery_price_rule.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
+<h1><code>delivery_price_rule</code> tablosu</h1>
+<p>Teslimat ücreti kuralları. Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>delivery.price.rule</code>, <code>delivery</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>variable</code></td><td>Koşulun baktığı değer (weight: Ağırlık, volume: Hacim, wv: Ağırlık x hacim, price: Tutar, quantity: Miktar)</td><td>varchar</td></tr>
+<tr><td><code>operator</code></td><td>Karşılaştırma işareti. Değerler: <code>==</code>, <code>&lt;=</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&gt;</code></td><td>varchar</td></tr>
+<tr><td><code>max_value</code></td><td>Karşılaştırılan değer</td><td>double precision</td></tr>
+<tr><td><code>list_base_price</code></td><td>Sabit ücret</td><td>double precision</td></tr>
+<tr><td><code>list_price</code></td><td>Birim başına eklenen ücret</td><td>double precision</td></tr>
+<tr><td><code>variable_factor</code></td><td>Ek ücretin çarpılacağı değer. Değerler: <code>weight</code>, <code>volume</code>, <code>wv</code>, <code>price</code>, <code>quantity</code></td><td>varchar</td></tr>
+<tr><td><code>carrier_id</code></td><td>Teslimat yöntemi</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>carrier_id</code></td><td><a href="delivery_carrier.html"><code>delivery_carrier</code></a></td><td>delivery_carrier.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#delivery_price_rule">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>
