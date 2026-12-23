@@ -18,7 +18,12 @@ YOL = KOK / "ceviri" / "en.json"
 SOZLUK = json.loads(YOL.read_text(encoding="utf-8")) if YOL.exists() else {}
 ISARET = re.compile(r"\s*([*†‡](?:\s*[*†‡])*)$")
 # Yalnızca alan adı, sayı ve işleçten oluşan metin çevrilmez: "A.B = C, D = 2"
-KOD = re.compile(r"^(?:`[^`]*`|[A-Z0-9_/.$]+|[a-z]+_[a-z0-9_.]*|[-=<>!+*/%&|(),.:;'\s])*$")
+KOD = re.compile(r"[A-Z0-9_/.$]+|[a-z]+_[a-z0-9_.]*")
+
+
+def kod_mu(s):
+    parcalar = re.split(r"[-=<>!+*/%&|(),:;'\s]+", re.sub(r"`[^`]*`", " ", s))
+    return all(KOD.fullmatch(x) for x in parcalar if x.strip("."))
 eksik = {}
 
 
@@ -29,7 +34,7 @@ def cevir(s):
         return s
     if cekirdek in SOZLUK:
         return SOZLUK[cekirdek] + son
-    if not KOD.match(cekirdek):
+    if not kod_mu(cekirdek):
         eksik[cekirdek] = ""
     return s
 
@@ -101,6 +106,7 @@ def main():
             if TIGER:
                 t[5] = cevir(t[5]) if t[5] else t[5]
             else:
+                t[5] = SOZLUK.get(t[5], t[5])
                 t[6] = [cevir(n) for n in t[6]]
     if "--eksik" in sys.argv:
         json.dump(eksik, sys.stdout, ensure_ascii=False, indent=0)

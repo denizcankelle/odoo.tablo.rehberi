@@ -59,7 +59,7 @@ A reference for the tables of the Odoo Community database (PostgreSQL), organize
 - [Checking against your own system](../dogrulama/README.md) (Turkish)
 - [Version and changes](CHANGELOG.md)
 
-Search across all programs and table equivalents: [ERP Table Guide](https://denizcankelle.github.io/erp.tablo.rehberi/) (Turkish)
+Search across all programs and table equivalents: [ERP Table Guide](https://denizcankelle.github.io/erp.tablo.rehberi/en/)
 
 ## Reading notes
 
