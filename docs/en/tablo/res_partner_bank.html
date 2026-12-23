@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_partner_bank table: Bank accounts | Odoo</title>
+<meta name="description" content="Odoo table res_partner_bank: Bank accounts. Descriptions and types of its 23 fields: partner_id, account_number, sanitized_account_number, holder_name, allow_out_payment, bank_name.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_partner_bank.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_partner_bank.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_partner_bank.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_partner_bank", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_partner_bank.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m0">Contacts, Companies and Users</a></nav>
+<h1><code>res_partner_bank</code> table</h1>
+<p>Bank accounts. Part of the Contacts, Companies and Users module in the Odoo database.</p>
+<p class="not">Odoo model <code>res.partner.bank</code>, added by the <code>base</code> module.</p>
+<p class="not">Holds the accounts of both business contacts and your own company. Your own accounts are linked to a journal through <code>account_journal.bank_account_id</code>. There is no separate bank table; the bank name and SWIFT code are in this table (19.0 had <code>res_bank</code>).</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Contact or company</td><td>integer</td></tr>
+<tr><td><code>account_number</code></td><td>Account number or IBAN</td><td>varchar</td></tr>
+<tr><td><code>sanitized_account_number</code></td><td>Account number without spaces and symbols; use this one for searching</td><td>varchar</td></tr>
+<tr><td><code>holder_name</code></td><td>Name of the account holder</td><td>varchar</td></tr>
+<tr><td><code>allow_out_payment</code></td><td>Is sending payments to this account allowed?</td><td>boolean</td></tr>
+<tr><td><code>bank_name</code></td><td>Bank name</td><td>varchar</td></tr>
+<tr><td><code>bank_bic</code></td><td>SWIFT/BIC code</td><td>varchar</td></tr>
+<tr><td><code>clearing_number</code></td><td>Clearing number</td><td>varchar</td></tr>
+<tr><td><code>has_phishing_warnings</code></td><td>Is there a suspicion of fraud? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>include_reference</code></td><td>Include the payment reference in the QR code? [<code>account_qr_code_emv</code> module]</td><td>boolean</td></tr>
+<tr><td><code>proxy_type</code></td><td>Type of the identifier used instead of the account number [<code>account_qr_code_emv</code> module]</td><td>varchar</td></tr>
+<tr><td><code>proxy_value</code></td><td>Identifier used instead of the account number [<code>account_qr_code_emv</code> module]</td><td>varchar</td></tr>
+<tr><td><code>clearing_label_id</code></td><td>Country-specific name of the clearing number</td><td>integer</td></tr>
+<tr><td><code>street</code></td><td>Address</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Address 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>ZIP code</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>City or district</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>State / province</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>clearing_label_id</code></td><td><a href="clearing_label.html"><code>clearing_label</code></a></td><td>Equals clearing_label.id</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>Equals res_country_state.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_journal.html"><code>account_journal</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="employee_bank_account_rel.html"><code>employee_bank_account_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/01-kisi-sirket-kullanici.md#res_partner_bank">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/res_partner_bank.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

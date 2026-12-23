@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_cash_rounding table: Cash rounding methods | Odoo</title>
+<meta name="description" content="Odoo table account_cash_rounding: Cash rounding methods. Descriptions and types of its 9 fields: name, strategy, rounding, rounding_method, profit_account_id, loss_account_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_cash_rounding.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_cash_rounding.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_cash_rounding.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_cash_rounding", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_cash_rounding.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_cash_rounding</code> table</h1>
+<p>Cash rounding methods. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.cash.rounding</code>, added by the <code>account</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>strategy</code></td><td>How it is applied (biggest_tax: On the largest tax, add_invoice_line: On a separate line)</td><td>varchar</td></tr>
+<tr><td><code>rounding</code></td><td>Rounding precision (e.g. 0.01)</td><td>double precision</td></tr>
+<tr><td><code>rounding_method</code></td><td>Rounding direction (UP: Up, DOWN: Down, HALF-UP: Nearest)</td><td>varchar</td></tr>
+<tr><td><code>profit_account_id</code></td><td>Profit account [per company]</td><td>jsonb</td></tr>
+<tr><td><code>loss_account_id</code></td><td>Loss account [per company]</td><td>jsonb</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>profit_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>The per-company value inside the jsonb equals account_account.id</td></tr>
+<tr><td><code>loss_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>The per-company value inside the jsonb equals account_account.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="account_cash_rounding_account_payment_method_line_rel.html"><code>account_cash_rounding_account_payment_method_line_rel</code></a>, <a href="account_cash_rounding_res_currency_rel.html"><code>account_cash_rounding_res_currency_rel</code></a>, <a href="account_cash_rounding_res_partner_category_rel.html"><code>account_cash_rounding_res_partner_category_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_cash_rounding">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_cash_rounding.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

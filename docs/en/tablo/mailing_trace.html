@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mailing_trace table: Mailing results (open, click, error) | Odoo</title>
+<meta name="description" content="Odoo table mailing_trace: Mailing results (open, click, error). Descriptions and types of its 20 fields: trace_type, model, res_id, trace_status, sent_datetime, open_datetime.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mailing_trace.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_trace.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mailing_trace.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mailing_trace", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mailing_trace.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m22">Surveys and Mass Mailing</a></nav>
+<h1><code>mailing_trace</code> table</h1>
+<p>Mailing results (open, click, error). Part of the Surveys and Mass Mailing module in the Odoo database.</p>
+<p class="not">Odoo model <code>mailing.trace</code>, added by the <code>mass_mailing</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>trace_type</code></td><td>Type (mail: Email, sms: SMS)</td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Model of the recipient</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Number of the recipient</td><td>integer</td></tr>
+<tr><td><code>trace_status</code></td><td>Status (outgoing: Outgoing, process: Processing, pending: Sent, sent: Delivered, open: Opened, reply: Replied, bounce: Bounced, error: Error, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>sent_datetime</code></td><td>Sent time</td><td>timestamp</td></tr>
+<tr><td><code>open_datetime</code></td><td>Open time</td><td>timestamp</td></tr>
+<tr><td><code>reply_datetime</code></td><td>Reply time</td><td>timestamp</td></tr>
+<tr><td><code>links_click_datetime</code></td><td>Click time</td><td>timestamp</td></tr>
+<tr><td><code>is_test_trace</code></td><td>Is it a test mailing?</td><td>boolean</td></tr>
+<tr><td><code>mail_mail_id_int</code></td><td>Number of the email; kept even if the email is deleted</td><td>integer</td></tr>
+<tr><td><code>sms_code</code></td><td>Short code in the SMS link [<code>mass_mailing_sms</code> module]</td><td>varchar</td></tr>
+<tr><td><code>mail_mail_id</code></td><td>Outgoing email record</td><td>integer</td></tr>
+<tr><td><code>email</code></td><td>Email address</td><td>varchar</td></tr>
+<tr><td><code>mass_mailing_id</code></td><td>Mass mailing</td><td>integer</td></tr>
+<tr><td><code>failure_type</code></td><td>Type of the error</td><td>varchar</td></tr>
+<tr><td><code>failure_reason</code></td><td>Description of the error</td><td>text</td></tr>
+<tr><td><code>sms_id_int</code></td><td>Number of the SMS record; kept even if the SMS is deleted [<code>mass_mailing_sms</code> module]</td><td>integer</td></tr>
+<tr><td><code>sms_number</code></td><td>Number the SMS was sent to [<code>mass_mailing_sms</code> module]</td><td>varchar</td></tr>
+<tr><td><code>message_id</code></td><td>Message</td><td>varchar</td></tr>
+<tr><td><code>campaign_id</code></td><td>Marketing campaign (UTM)</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>mail_mail_id</code></td><td><a href="mail_mail.html"><code>mail_mail</code></a></td><td>Equals mail_mail.id</td></tr>
+<tr><td><code>mass_mailing_id</code></td><td><a href="mailing_mailing.html"><code>mailing_mailing</code></a></td><td>Equals mailing_mailing.id</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>Equals utm_campaign.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="sms_tracker.html"><code>sms_tracker</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/23-anket-bulten.md#mailing_trace">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mailing_trace.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

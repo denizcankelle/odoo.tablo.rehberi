@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gamification_challenge table: Challenges (sets of goals) | Odoo</title>
+<meta name="description" content="Odoo table gamification_challenge: Challenges (sets of goals). Descriptions and types of its 22 fields: name, state, manager_id, user_domain, period, start_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/gamification_challenge.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/gamification_challenge.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/gamification_challenge.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "gamification_challenge", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/gamification_challenge.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m29">Gamification</a></nav>
+<h1><code>gamification_challenge</code> table</h1>
+<p>Challenges (sets of goals). Part of the Gamification module in the Odoo database.</p>
+<p class="not">Odoo model <code>gamification.challenge</code>, added by the <code>gamification</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Challenge name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, inprogress: In progress, done: Done)</td><td>varchar</td></tr>
+<tr><td><code>manager_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>user_domain</code></td><td>Filter that selects the participants</td><td>varchar</td></tr>
+<tr><td><code>period</code></td><td>Recurrence (once: Once, daily: Daily, weekly: Weekly, monthly: Monthly, yearly: Yearly)</td><td>varchar</td></tr>
+<tr><td><code>start_date</code></td><td>Start date</td><td>date</td></tr>
+<tr><td><code>end_date</code></td><td>End date</td><td>date</td></tr>
+<tr><td><code>reward_id</code></td><td>Badge given to everyone who reaches the goal</td><td>integer</td></tr>
+<tr><td><code>reward_first_id</code></td><td>Badge given to the first place</td><td>integer</td></tr>
+<tr><td><code>reward_second_id</code></td><td>Badge given to the second place</td><td>integer</td></tr>
+<tr><td><code>reward_third_id</code></td><td>Badge given to the third place</td><td>integer</td></tr>
+<tr><td><code>reward_failure</code></td><td>Give badges to the best even if the goal is not reached?</td><td>boolean</td></tr>
+<tr><td><code>reward_realtime</code></td><td>Give the badge as soon as the goal is reached?</td><td>boolean</td></tr>
+<tr><td><code>visibility_mode</code></td><td>Display (personal: Personal, ranking: Leaderboard)</td><td>varchar</td></tr>
+<tr><td><code>report_message_frequency</code></td><td>Report frequency (never: None, onchange: On change, daily: Daily, weekly: Weekly, monthly: Monthly, yearly: Yearly)</td><td>varchar</td></tr>
+<tr><td><code>report_message_group_id</code></td><td>Channel the report is sent to</td><td>integer</td></tr>
+<tr><td><code>report_template_id</code></td><td>Report email template</td><td>integer</td></tr>
+<tr><td><code>remind_update_delay</code></td><td>Number of days before a reminder for goals not updated</td><td>integer</td></tr>
+<tr><td><code>last_report_date</code></td><td>Date of the last report</td><td>date</td></tr>
+<tr><td><code>next_report_date</code></td><td>Date of the next report</td><td>date</td></tr>
+<tr><td><code>challenge_category</code></td><td>Where it appears (hr: Human resources, other: Settings, certification: Certifications, forum: Forum, slides: eLearning)</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>reward_id</code></td><td><a href="gamification_badge.html"><code>gamification_badge</code></a></td><td>Equals gamification_badge.id</td></tr>
+<tr><td><code>reward_first_id</code></td><td><a href="gamification_badge.html"><code>gamification_badge</code></a></td><td>Equals gamification_badge.id</td></tr>
+<tr><td><code>reward_second_id</code></td><td><a href="gamification_badge.html"><code>gamification_badge</code></a></td><td>Equals gamification_badge.id</td></tr>
+<tr><td><code>reward_third_id</code></td><td><a href="gamification_badge.html"><code>gamification_badge</code></a></td><td>Equals gamification_badge.id</td></tr>
+<tr><td><code>report_message_group_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>Equals discuss_channel.id</td></tr>
+<tr><td><code>report_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="gamification_challenge_users_rel.html"><code>gamification_challenge_users_rel</code></a>, <a href="gamification_invited_user_ids_rel.html"><code>gamification_invited_user_ids_rel</code></a>, <a href="gamification_challenge_line.html"><code>gamification_challenge_line</code></a>, <a href="gamification_goal.html"><code>gamification_goal</code></a>, <a href="gamification_badge_user.html"><code>gamification_badge_user</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/30-oyunlastirma.md#gamification_challenge">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/gamification_challenge.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_location table: Stock locations (places in the warehouse, customer, vendor, inventory adjustment) | Odoo</title>
+<meta name="description" content="Odoo table stock_location: Stock locations (places in the warehouse, customer, vendor, inventory adjustment). Descriptions and types of its 16 fields: name, complete_name, usage, location_id, warehouse_id, replenish_location.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_location.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_location.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_location.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_location", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_location.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_location</code> table</h1>
+<p>Stock locations (places in the warehouse, customer, vendor, inventory adjustment). Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.location</code>, added by the <code>stock</code> module.</p>
+<p class="not">Use the condition <code>usage = &#x27;internal&#x27;</code> for stock on hand. Customers and vendors are locations too; goods issued are a move from an <code>internal</code> location to a <code>customer</code> location.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Location name</td><td>varchar</td></tr>
+<tr><td><code>complete_name</code></td><td>Full name including parent locations (e.g. WH/Stock/Shelf 1)</td><td>varchar</td></tr>
+<tr><td><code>usage</code></td><td>Type (internal: Internal, view: View (heading), customer: Customer, supplier: Vendor, inventory: Inventory adjustment and loss, production: Production, transit: In transit)</td><td>varchar</td></tr>
+<tr><td><code>location_id</code></td><td>Parent location</td><td>integer</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Warehouse of the location</td><td>integer</td></tr>
+<tr><td><code>replenish_location</code></td><td>Is it a replenished location?</td><td>boolean</td></tr>
+<tr><td><code>barcode</code></td><td>Barcode</td><td>varchar</td></tr>
+<tr><td><code>cyclic_inventory_frequency</code></td><td>How often it is counted, in days</td><td>integer</td></tr>
+<tr><td><code>last_inventory_date</code></td><td>Date of the last count</td><td>date</td></tr>
+<tr><td><code>next_inventory_date</code></td><td>Date of the next count</td><td>date</td></tr>
+<tr><td><code>valuation_account_id</code></td><td>Stock valuation account [<code>stock_account</code> module]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company; empty means a shared location</td><td>integer</td></tr>
+<tr><td><code>parent_path</code></td><td>Numbers of the parent records separated by slashes (e.g. 1/5/12/)</td><td>varchar</td></tr>
+<tr><td><code>removal_strategy_id</code></td><td>Removal strategy</td><td>integer</td></tr>
+<tr><td><code>storage_category_id</code></td><td>Storage category</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>valuation_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>removal_strategy_id</code></td><td><a href="product_removal.html"><code>product_removal</code></a></td><td>Equals product_removal.id</td></tr>
+<tr><td><code>storage_category_id</code></td><td><a href="stock_storage_category.html"><code>stock_storage_category</code></a></td><td>Equals stock_storage_category.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_lot.html"><code>stock_lot</code></a>, <a href="stock_package.html"><code>stock_package</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="stock_putaway_rule.html"><code>stock_putaway_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="dock_location_stock_picking_type_rel.html"><code>dock_location_stock_picking_type_rel</code></a>, <a href="stock_location_stock_picking_type_rel.html"><code>stock_location_stock_picking_type_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_location">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_location.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

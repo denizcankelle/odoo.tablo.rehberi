@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mailing_mailing table: Mass email and SMS mailings | Odoo</title>
+<meta name="description" content="Odoo table mailing_mailing: Mass email and SMS mailings. Descriptions and types of its 36 fields: state, user_id, subject, mailing_type, schedule_type, sent_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mailing_mailing.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_mailing.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mailing_mailing.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mailing_mailing", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mailing_mailing.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m22">Surveys and Mass Mailing</a></nav>
+<h1><code>mailing_mailing</code> table</h1>
+<p>Mass email and SMS mailings. Part of the Surveys and Mass Mailing module in the Odoo database.</p>
+<p class="not">Odoo model <code>mailing.mailing</code>, added by the <code>mass_mailing</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>state</code></td><td>Status (draft: Draft, in_queue: In queue, sending: Sending, done: Sent)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>subject</code></td><td>Subject</td><td>varchar</td></tr>
+<tr><td><code>mailing_type</code></td><td>Type (mail: Email, sms: SMS)</td><td>varchar</td></tr>
+<tr><td><code>schedule_type</code></td><td>Sending (now: Immediately, scheduled: Scheduled)</td><td>varchar</td></tr>
+<tr><td><code>sent_date</code></td><td>Time it was sent</td><td>timestamp</td></tr>
+<tr><td><code>calendar_date</code></td><td>Time shown in the calendar</td><td>timestamp</td></tr>
+<tr><td><code>preview</code></td><td>Preview text</td><td>varchar</td></tr>
+<tr><td><code>use_exclusion_list</code></td><td>Skip blacklisted addresses?</td><td>boolean</td></tr>
+<tr><td><code>ab_testing_enabled</code></td><td>Is it an A/B test?</td><td>boolean</td></tr>
+<tr><td><code>ab_testing_pc</code></td><td>Percentage of the A/B test</td><td>integer</td></tr>
+<tr><td><code>body_plaintext</code></td><td>SMS text [<code>mass_mailing_sms</code> module]</td><td>text</td></tr>
+<tr><td><code>body_arch</code></td><td>Content in the editor</td><td>text</td></tr>
+<tr><td><code>keep_archives</code></td><td>Keep the sent emails?</td><td>boolean</td></tr>
+<tr><td><code>reply_to_mode</code></td><td>Replies (update: To the related record, new: To the specified address)</td><td>varchar</td></tr>
+<tr><td><code>ab_testing_version_name</code></td><td>Version name in the A/B test</td><td>varchar</td></tr>
+<tr><td><code>kpi_mail_required</code></td><td>Send a results summary email?</td><td>boolean</td></tr>
+<tr><td><code>card_lang</code></td><td>Language of the marketing card [<code>marketing_card</code> module]</td><td>varchar</td></tr>
+<tr><td><code>card_campaign_id</code></td><td>Marketing card campaign [<code>marketing_card</code> module]</td><td>integer</td></tr>
+<tr><td><code>sms_force_send</code></td><td>Send SMS without queueing? [<code>mass_mailing_sms</code> module]</td><td>boolean</td></tr>
+<tr><td><code>sms_allow_unsubscribe</code></td><td>Include an unsubscribe link? [<code>mass_mailing_sms</code> module]</td><td>boolean</td></tr>
+<tr><td><code>lang</code></td><td>Language</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Sender&#x27;s email address</td><td>varchar</td></tr>
+<tr><td><code>is_template</code></td><td>Is it a template?</td><td>boolean</td></tr>
+<tr><td><code>schedule_date</code></td><td>Scheduled time</td><td>timestamp</td></tr>
+<tr><td><code>body_html</code></td><td>HTML content</td><td>text</td></tr>
+<tr><td><code>reply_to</code></td><td>Reply address</td><td>varchar</td></tr>
+<tr><td><code>mailing_model_id</code></td><td>Model the recipients are taken from</td><td>integer</td></tr>
+<tr><td><code>mailing_domain</code></td><td>Filter that selects the recipients</td><td>varchar</td></tr>
+<tr><td><code>mail_server_id</code></td><td>Outgoing mail server</td><td>integer</td></tr>
+<tr><td><code>sms_template_id</code></td><td>SMS template [<code>mass_mailing_sms</code> module]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>campaign_id</code></td><td>Marketing campaign (UTM)</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Marketing medium (UTM)</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Marketing source (UTM)</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>card_campaign_id</code></td><td><a href="card_campaign.html"><code>card_campaign</code></a></td><td>Equals card_campaign.id</td></tr>
+<tr><td><code>mailing_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>mail_server_id</code></td><td><a href="ir_mail_server.html"><code>ir_mail_server</code></a></td><td>Equals ir_mail_server.id</td></tr>
+<tr><td><code>sms_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>Equals sms_template.id</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>Equals utm_campaign.id</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>Equals utm_medium.id</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>Equals utm_source.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="utm_campaign.html"><code>utm_campaign</code></a>, <a href="link_tracker.html"><code>link_tracker</code></a>, <a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_mail.html"><code>mail_mail</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="mailing_trace.html"><code>mailing_trace</code></a>, <a href="mail_mass_mailing_filter_rel.html"><code>mail_mass_mailing_filter_rel</code></a>, <a href="mail_mass_mailing_list_rel.html"><code>mail_mass_mailing_list_rel</code></a>, <a href="mass_mailing_ir_attachments_rel.html"><code>mass_mailing_ir_attachments_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/23-anket-bulten.md#mailing_mailing">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mailing_mailing.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

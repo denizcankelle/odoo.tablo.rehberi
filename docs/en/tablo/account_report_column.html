@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_report_column table: Financial report columns | Odoo</title>
+<meta name="description" content="Odoo table account_report_column: Financial report columns. Descriptions and types of its 8 fields: name, expression_label, sortable, custom_audit_action_id, report_id, figure_type.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report_column.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report_column.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report_column.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_report_column", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report_column.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_report_column</code> table</h1>
+<p>Financial report columns. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.report.column</code>, added by the <code>account</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Column heading [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>expression_label</code></td><td>Label of the displayed expression</td><td>varchar</td></tr>
+<tr><td><code>sortable</code></td><td>Sortable?</td><td>boolean</td></tr>
+<tr><td><code>custom_audit_action_id</code></td><td>Special screen opened by clicking the cell</td><td>integer</td></tr>
+<tr><td><code>report_id</code></td><td>Report</td><td>integer</td></tr>
+<tr><td><code>figure_type</code></td><td>Display format of the value. Values: <code>monetary</code>, <code>percentage</code>, <code>integer</code>, <code>float</code>, <code>date</code>, <code>datetime</code>, <code>boolean</code>, <code>string</code>, <code>many2one</code></td><td>varchar</td></tr>
+<tr><td><code>blank_if_zero</code></td><td>Show blank if zero?</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>custom_audit_action_id</code></td><td><a href="ir_act_window.html"><code>ir_act_window</code></a></td><td>Equals ir_act_window.id</td></tr>
+<tr><td><code>report_id</code></td><td><a href="account_report.html"><code>account_report</code></a></td><td>Equals account_report.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_report_column">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_report_column.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

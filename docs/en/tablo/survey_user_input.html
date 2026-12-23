@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>survey_user_input table: Survey participations | Odoo</title>
+<meta name="description" content="Odoo table survey_user_input: Survey participations. Descriptions and types of its 22 fields: partner_id, state, test_entry, scoring_percentage, scoring_total, scoring_success.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_user_input.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_user_input.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_user_input.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "survey_user_input", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_user_input.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m22">Surveys and Mass Mailing</a></nav>
+<h1><code>survey_user_input</code> table</h1>
+<p>Survey participations. Part of the Surveys and Mass Mailing module in the Odoo database.</p>
+<p class="not">Odoo model <code>survey.user_input</code>, added by the <code>survey</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Participant</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (new: Not started, in_progress: In progress, done: Completed)</td><td>varchar</td></tr>
+<tr><td><code>test_entry</code></td><td>Is it a test?</td><td>boolean</td></tr>
+<tr><td><code>scoring_percentage</code></td><td>Score (percent)</td><td>double precision</td></tr>
+<tr><td><code>scoring_total</code></td><td>Total score</td><td>numeric</td></tr>
+<tr><td><code>scoring_success</code></td><td>Did they pass?</td><td>boolean</td></tr>
+<tr><td><code>nickname</code></td><td>Nickname</td><td>varchar</td></tr>
+<tr><td><code>last_displayed_page_id</code></td><td>Last question or page seen</td><td>integer</td></tr>
+<tr><td><code>invite_token</code></td><td>Identifier that links attempts made with the same invitation</td><td>varchar</td></tr>
+<tr><td><code>survey_first_submitted</code></td><td>Was the first submission made?</td><td>boolean</td></tr>
+<tr><td><code>is_session_answer</code></td><td>Was it answered in a live session?</td><td>boolean</td></tr>
+<tr><td><code>lead_id</code></td><td>Resulting lead [<code>survey_crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>slide_id</code></td><td>Related course content [<code>website_slides_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>slide_partner_id</code></td><td>Attendance record of the course content [<code>website_slides_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>survey_id</code></td><td>Survey</td><td>integer</td></tr>
+<tr><td><code>start_datetime</code></td><td>Start time</td><td>timestamp</td></tr>
+<tr><td><code>end_datetime</code></td><td>End time</td><td>timestamp</td></tr>
+<tr><td><code>deadline</code></td><td>Deadline</td><td>timestamp</td></tr>
+<tr><td><code>lang_id</code></td><td>Language</td><td>integer</td></tr>
+<tr><td><code>email</code></td><td>Email address</td><td>varchar</td></tr>
+<tr><td><code>applicant_id</code></td><td>Applicant [<code>hr_recruitment_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>last_displayed_page_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>Equals survey_question.id</td></tr>
+<tr><td><code>lead_id</code></td><td><a href="crm_lead.html"><code>crm_lead</code></a></td><td>Equals crm_lead.id</td></tr>
+<tr><td><code>slide_id</code></td><td><a href="slide_slide.html"><code>slide_slide</code></a></td><td>Equals slide_slide.id</td></tr>
+<tr><td><code>slide_partner_id</code></td><td><a href="slide_slide_partner.html"><code>slide_slide_partner</code></a></td><td>Equals slide_slide_partner.id</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>Equals survey_survey.id</td></tr>
+<tr><td><code>lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>Equals res_lang.id</td></tr>
+<tr><td><code>applicant_id</code></td><td><a href="hr_applicant.html"><code>hr_applicant</code></a></td><td>Equals hr_applicant.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="survey_user_input_line.html"><code>survey_user_input_line</code></a>, <a href="survey_question_survey_user_input_rel.html"><code>survey_question_survey_user_input_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/23-anket-bulten.md#survey_user_input">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/survey_user_input.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>calendar_event table: Calendar records (meetings) | Odoo</title>
+<meta name="description" content="Odoo table calendar_event: Calendar records (meetings). Descriptions and types of its 35 fields: name, user_id, start, stop, allday, start_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_event.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_event.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_event.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "calendar_event", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_event.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m19">Calendar</a></nav>
+<h1><code>calendar_event</code> table</h1>
+<p>Calendar records (meetings). Part of the Calendar module in the Odoo database.</p>
+<p class="not">Odoo model <code>calendar.event</code>, added by the <code>calendar</code> module.</p>
+<p class="not">Times are in UTC. All-day records use <code>start_date</code> and <code>stop_date</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Subject</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Organizer</td><td>integer</td></tr>
+<tr><td><code>start</code></td><td>Start time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>stop</code></td><td>End time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>allday</code></td><td>Is it all day?</td><td>boolean</td></tr>
+<tr><td><code>start_date</code></td><td>Start date (if all day)</td><td>date</td></tr>
+<tr><td><code>stop_date</code></td><td>End date (if all day)</td><td>date</td></tr>
+<tr><td><code>duration</code></td><td>Duration (hours)</td><td>double precision</td></tr>
+<tr><td><code>videocall_location</code></td><td>Video call address</td><td>varchar</td></tr>
+<tr><td><code>videocall_channel_id</code></td><td>Channel of the call</td><td>integer</td></tr>
+<tr><td><code>privacy</code></td><td>Privacy (public: Public, private: Private, confidential: Only internal users, members_only: Calendar members)</td><td>varchar</td></tr>
+<tr><td><code>show_as</code></td><td>Shown in the calendar as (free: Available, busy: Busy)</td><td>varchar</td></tr>
+<tr><td><code>is_draft</code></td><td>Is it a draft?</td><td>boolean</td></tr>
+<tr><td><code>recurrence_id</code></td><td>Recurrence rule</td><td>integer</td></tr>
+<tr><td><code>follow_recurrence</code></td><td>Does it follow the recurrence?</td><td>boolean</td></tr>
+<tr><td><code>calendar_id</code></td><td>User calendar</td><td>integer</td></tr>
+<tr><td><code>google_id</code></td><td>Record number in Google [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>need_sync</code></td><td>Does it need to be sent to Google? [<code>google_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>last_google_calendar_sync_path</code></td><td>Path of the last Google sync [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>guests_readonly</code></td><td>Prevent guests from making changes? [<code>google_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_id</code></td><td>Record number in Outlook [<code>microsoft_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>ms_universal_event_id</code></td><td>Universal record number in Outlook [<code>microsoft_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>need_sync_m</code></td><td>Does it need to be sent to Outlook? [<code>microsoft_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_recurrence_master_id</code></td><td>Recurrence record it belongs to in Outlook [<code>microsoft_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>location</code></td><td>Location</td><td>varchar</td></tr>
+<tr><td><code>notes</code></td><td>Notes</td><td>text</td></tr>
+<tr><td><code>res_id</code></td><td>Number of the related record; the model field tells its table</td><td>integer</td></tr>
+<tr><td><code>res_model_id</code></td><td>Model of the related record</td><td>integer</td></tr>
+<tr><td><code>res_model</code></td><td>Model name of the related record</td><td>varchar</td></tr>
+<tr><td><code>recurrency</code></td><td>Does it repeat?</td><td>boolean</td></tr>
+<tr><td><code>opportunity_id</code></td><td>Opportunity [<code>crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>applicant_id</code></td><td>Applicant [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>videocall_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>Equals discuss_channel.id</td></tr>
+<tr><td><code>recurrence_id</code></td><td><a href="calendar_recurrence.html"><code>calendar_recurrence</code></a></td><td>Equals calendar_recurrence.id</td></tr>
+<tr><td><code>calendar_id</code></td><td><a href="calendar_calendar.html"><code>calendar_calendar</code></a></td><td>Equals calendar_calendar.id</td></tr>
+<tr><td><code>res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>opportunity_id</code></td><td><a href="crm_lead.html"><code>crm_lead</code></a></td><td>Equals crm_lead.id</td></tr>
+<tr><td><code>applicant_id</code></td><td><a href="hr_applicant.html"><code>hr_applicant</code></a></td><td>Equals hr_applicant.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_leave.html"><code>hr_leave</code></a>, <a href="calendar_attendee.html"><code>calendar_attendee</code></a>, <a href="calendar_recurrence.html"><code>calendar_recurrence</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="calendar_event_res_partner_rel.html"><code>calendar_event_res_partner_rel</code></a>, <a href="calendar_alarm_calendar_event_rel.html"><code>calendar_alarm_calendar_event_rel</code></a>, <a href="meeting_category_rel.html"><code>meeting_category_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/20-takvim.md#calendar_event">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/calendar_event.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

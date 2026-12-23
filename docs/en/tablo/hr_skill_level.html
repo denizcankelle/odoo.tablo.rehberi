@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_skill_level table: Skill levels | Odoo</title>
+<meta name="description" content="Odoo table hr_skill_level: Skill levels. Descriptions and types of its 4 fields: name, level_progress, default_level, skill_type_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_skill_level.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_skill_level.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_skill_level.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_skill_level", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_skill_level.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m15">Recruitment and Skills</a></nav>
+<h1><code>hr_skill_level</code> table</h1>
+<p>Skill levels. Part of the Recruitment and Skills module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.skill.level</code>, added by the <code>hr_skills</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>level_progress</code></td><td>Percentage of the level</td><td>integer</td></tr>
+<tr><td><code>default_level</code></td><td>Is it the default?</td><td>boolean</td></tr>
+<tr><td><code>skill_type_id</code></td><td>Skill type</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>skill_type_id</code></td><td><a href="hr_skill_type.html"><code>hr_skill_type</code></a></td><td>Equals hr_skill_type.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_applicant_skill.html"><code>hr_applicant_skill</code></a>, <a href="hr_employee_skill.html"><code>hr_employee_skill</code></a>, <a href="hr_job_skill.html"><code>hr_job_skill</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/16-ise-alim-yetkinlik.md#hr_skill_level">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_skill_level.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

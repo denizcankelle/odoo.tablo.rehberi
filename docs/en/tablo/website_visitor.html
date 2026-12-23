@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>website_visitor table: Website visitors | Odoo</title>
+<meta name="description" content="Odoo table website_visitor: Website visitors. Descriptions and types of its 8 fields: partner_id, access_token, visit_count, last_connection_datetime, country_id, lang_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website_visitor.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/website_visitor.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website_visitor.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "website_visitor", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website_visitor.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m17">Website and eCommerce</a></nav>
+<h1><code>website_visitor</code> table</h1>
+<p>Website visitors. Part of the Website and eCommerce module in the Odoo database.</p>
+<p class="not">Odoo model <code>website.visitor</code>, added by the <code>website</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Contact</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Key that identifies the visitor; the contact number for logged-in users</td><td>varchar</td></tr>
+<tr><td><code>visit_count</code></td><td>Number of visits</td><td>integer</td></tr>
+<tr><td><code>last_connection_datetime</code></td><td>Time of the last connection</td><td>timestamp</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>lang_id</code></td><td>Language</td><td>integer</td></tr>
+<tr><td><code>timezone</code></td><td>Time zone</td><td>varchar</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>Equals res_lang.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="website_track.html"><code>website_track</code></a>, <a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_track_visitor.html"><code>event_track_visitor</code></a>, <a href="crm_lead_website_visitor_rel.html"><code>crm_lead_website_visitor_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/18-web-magaza.md#website_visitor">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/website_visitor.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

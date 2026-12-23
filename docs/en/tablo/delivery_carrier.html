@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>delivery_carrier table: Delivery methods and carriers | Odoo</title>
+<meta name="description" content="Odoo table delivery_carrier: Delivery methods and carriers. Descriptions and types of its 31 fields: name, product_id, delivery_type, allow_cash_on_delivery, integration_level, prod_environment.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/delivery_carrier.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/delivery_carrier.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/delivery_carrier.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "delivery_carrier", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/delivery_carrier.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>delivery_carrier</code> table</h1>
+<p>Delivery methods and carriers. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>delivery.carrier</code>, added by the <code>delivery</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>product_id</code></td><td>Shipping service product</td><td>integer</td></tr>
+<tr><td><code>delivery_type</code></td><td>Provider (fixed: Fixed price, base_on_rule: Based on rules, in_store: In-store pickup, gelato: Gelato)</td><td>varchar</td></tr>
+<tr><td><code>allow_cash_on_delivery</code></td><td>Offer cash on delivery?</td><td>boolean</td></tr>
+<tr><td><code>integration_level</code></td><td>Integration level (rate: Rate only, rate_and_ship: Rate and shipment)</td><td>varchar</td></tr>
+<tr><td><code>prod_environment</code></td><td>Is it the production environment?</td><td>boolean</td></tr>
+<tr><td><code>invoice_policy</code></td><td>Shipping invoice (estimated: Estimated cost, real: Real cost)</td><td>varchar</td></tr>
+<tr><td><code>tracking_url</code></td><td>Tracking link</td><td>varchar</td></tr>
+<tr><td><code>margin</code></td><td>Margin rate added to the shipping price</td><td>double precision</td></tr>
+<tr><td><code>fixed_margin</code></td><td>Margin amount added to the shipping price</td><td>double precision</td></tr>
+<tr><td><code>free_over</code></td><td>Free above a certain amount?</td><td>boolean</td></tr>
+<tr><td><code>amount</code></td><td>Free shipping threshold</td><td>double precision</td></tr>
+<tr><td><code>max_volume</code></td><td>Maximum volume</td><td>double precision</td></tr>
+<tr><td><code>carrier_description</code></td><td>Description shown to the customer [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>shipping_insurance</code></td><td>Insurance percentage</td><td>integer</td></tr>
+<tr><td><code>debug_logging</code></td><td>Log the carrier connection?</td><td>boolean</td></tr>
+<tr><td><code>return_label_on_delivery</code></td><td>Also generate a return label at delivery?</td><td>boolean</td></tr>
+<tr><td><code>get_return_label_from_portal</code></td><td>Can the customer get the return label from the portal?</td><td>boolean</td></tr>
+<tr><td><code>enable_delivery_estimate</code></td><td>Show the estimated delivery date? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>delivery_estimate_lead_days</code></td><td>Preparation time in the estimate (days) [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>delivery_estimate_range_days</code></td><td>Date range in the estimate (days) [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>delivery_calendar_id</code></td><td>Working schedule used in the estimate [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>max_weight</code></td><td>Maximum weight</td><td>double precision</td></tr>
+<tr><td><code>fixed_price</code></td><td>Fixed price</td><td>double precision</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time [<code>website_sale</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication [<code>website_sale</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>delivery_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="delivery_price_rule.html"><code>delivery_price_rule</code></a>, <a href="delivery_carrier_country_rel.html"><code>delivery_carrier_country_rel</code></a>, <a href="delivery_carrier_state_rel.html"><code>delivery_carrier_state_rel</code></a>, <a href="delivery_carrier_stock_warehouse_rel.html"><code>delivery_carrier_stock_warehouse_rel</code></a>, <a href="delivery_zip_prefix_rel.html"><code>delivery_zip_prefix_rel</code></a>, <a href="product_tag_delivery_carrier_excluded_rel.html"><code>product_tag_delivery_carrier_excluded_rel</code></a>, <a href="product_tag_delivery_carrier_must_have_rel.html"><code>product_tag_delivery_carrier_must_have_rel</code></a>, <a href="stock_route_shipping.html"><code>stock_route_shipping</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#delivery_carrier">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/delivery_carrier.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>im_livechat_channel_rule table: Rules for showing live chat on pages | Odoo</title>
+<meta name="description" content="Odoo table im_livechat_channel_rule: Rules for showing live chat on pages. Descriptions and types of its 7 fields: channel_id, regex_url, action, auto_popup_timer, chatbot_script_id, chatbot_enabled_condition.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/im_livechat_channel_rule.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/im_livechat_channel_rule.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/im_livechat_channel_rule.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "im_livechat_channel_rule", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/im_livechat_channel_rule.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m28">Live Chat</a></nav>
+<h1><code>im_livechat_channel_rule</code> table</h1>
+<p>Rules for showing live chat on pages. Part of the Live Chat module in the Odoo database.</p>
+<p class="not">Odoo model <code>im_livechat.channel.rule</code>, added by the <code>im_livechat</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>channel_id</code></td><td>Live chat channel</td><td>integer</td></tr>
+<tr><td><code>regex_url</code></td><td>Address pattern the rule applies to</td><td>varchar</td></tr>
+<tr><td><code>action</code></td><td>Button (display_button: Show, display_button_and_text: Show with a notification, auto_popup: Open automatically, hide_button: Hide)</td><td>varchar</td></tr>
+<tr><td><code>auto_popup_timer</code></td><td>Time before opening automatically (seconds)</td><td>integer</td></tr>
+<tr><td><code>chatbot_script_id</code></td><td>Chatbot</td><td>integer</td></tr>
+<tr><td><code>chatbot_enabled_condition</code></td><td>When the chatbot runs (always: Always, only_if_no_operator: If no agent is available, only_if_operator: If an agent is available)</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>channel_id</code></td><td><a href="im_livechat_channel.html"><code>im_livechat_channel</code></a></td><td>Equals im_livechat_channel.id</td></tr>
+<tr><td><code>chatbot_script_id</code></td><td><a href="chatbot_script.html"><code>chatbot_script</code></a></td><td>Equals chatbot_script.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="im_livechat_channel_country_rel.html"><code>im_livechat_channel_country_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/29-canli-destek.md#im_livechat_channel_rule">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/im_livechat_channel_rule.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

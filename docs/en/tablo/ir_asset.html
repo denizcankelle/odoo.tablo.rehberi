@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_asset table: List of front-end files (JavaScript, CSS) | Odoo</title>
+<meta name="description" content="Odoo table ir_asset: List of front-end files (JavaScript, CSS). Descriptions and types of its 10 fields: name, bundle, directive, path, theme_template_id, target.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_asset.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_asset.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_asset.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_asset", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_asset.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_asset</code> table</h1>
+<p>List of front-end files (JavaScript, CSS). Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.asset</code>, added by the <code>base</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>bundle</code></td><td>Bundle name</td><td>varchar</td></tr>
+<tr><td><code>directive</code></td><td>Operation (append: Add to the end, prepend: Add to the beginning, remove: Remove, replace: Replace, etc.)</td><td>varchar</td></tr>
+<tr><td><code>path</code></td><td>File path</td><td>varchar</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Its source in the theme [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>target</code></td><td>Target</td><td>varchar</td></tr>
+<tr><td><code>key</code></td><td>Key [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_asset">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_asset.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

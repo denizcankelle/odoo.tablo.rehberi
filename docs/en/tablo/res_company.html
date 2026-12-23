@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_company table: Companies and company settings | Odoo</title>
+<meta name="description" content="Odoo table res_company: Companies and company settings. Descriptions and types of its 193 fields: name, partner_id, parent_id, report_header, report_footer, company_details.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_company.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_company.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_company.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_company", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_company.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m0">Contacts, Companies and Users</a></nav>
+<h1><code>res_company</code> table</h1>
+<p>Companies and company settings. Part of the Contacts, Companies and Users module in the Odoo database.</p>
+<p class="not">Odoo model <code>res.company</code>, added by the <code>base</code> module.</p>
+<p class="not">The company&#x27;s name, address and tax ID are on the contact linked through <code>partner_id</code>. Branches are companies with <code>parent_id</code> set.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Company name</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Company&#x27;s own contact record (address, tax ID)</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Parent company; if set, this record is a branch</td><td>integer</td></tr>
+<tr><td><code>report_header</code></td><td>Tagline at the top of documents [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>report_footer</code></td><td>Text at the bottom of documents [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>company_details</code></td><td>Company details printed on documents [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>uses_default_logo</code></td><td>Is the default logo used?</td><td>boolean</td></tr>
+<tr><td><code>external_report_layout_id</code></td><td>Document layout</td><td>integer</td></tr>
+<tr><td><code>report_tables_id</code></td><td>Table style on documents</td><td>varchar</td></tr>
+<tr><td><code>font</code></td><td>Document font</td><td>varchar</td></tr>
+<tr><td><code>primary_color</code></td><td>Primary color on documents</td><td>varchar</td></tr>
+<tr><td><code>secondary_color</code></td><td>Secondary color on documents</td><td>varchar</td></tr>
+<tr><td><code>paperformat_id</code></td><td>Paper format</td><td>integer</td></tr>
+<tr><td><code>nomenclature_id</code></td><td>Barcode rules [<code>barcodes</code> module]</td><td>integer</td></tr>
+<tr><td><code>fiscalyear_last_day</code></td><td>Last day of the fiscal year [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>fiscalyear_last_month</code></td><td>Last month of the fiscal year (1: January, 12: December) [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>fiscalyear_lock_date</code></td><td>Global lock date; entries up to this date cannot be changed [<code>account</code> module]</td><td>date</td></tr>
+<tr><td><code>tax_lock_date</code></td><td>Tax return lock date [<code>account</code> module]</td><td>date</td></tr>
+<tr><td><code>sale_lock_date</code></td><td>Lock date of the sales journals [<code>account</code> module]</td><td>date</td></tr>
+<tr><td><code>purchase_lock_date</code></td><td>Lock date of the purchase journals [<code>account</code> module]</td><td>date</td></tr>
+<tr><td><code>hard_lock_date</code></td><td>Lock date that cannot be undone [<code>account</code> module]</td><td>date</td></tr>
+<tr><td><code>transfer_account_id</code></td><td>Inter-bank transfer account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>expects_chart_of_accounts</code></td><td>Will a chart of accounts be installed? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>bank_account_code_prefix</code></td><td>Code prefix of the bank accounts [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>cash_account_code_prefix</code></td><td>Code prefix of the cash accounts [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>transfer_account_code_prefix</code></td><td>Code prefix of the transfer accounts [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>default_cash_difference_income_account_id</code></td><td>Cash surplus account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>default_cash_difference_expense_account_id</code></td><td>Cash shortage account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_journal_suspense_account_id</code></td><td>Suspense account for bank transactions [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_journal_early_pay_discount_gain_account_id</code></td><td>Early payment discount gain account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_journal_early_pay_discount_loss_account_id</code></td><td>Early payment discount loss account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_sale_tax_id</code></td><td>Default sales tax [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_purchase_tax_id</code></td><td>Default purchase tax [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>tax_calculation_rounding_method</code></td><td>Tax rounding (round_globally: On the tax total, round_per_line: Per line) [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>tax_exigibility</code></td><td>Is cash basis tax used? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>currency_exchange_journal_id</code></td><td>Exchange difference journal [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>income_currency_exchange_account_id</code></td><td>Exchange gain account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>expense_currency_exchange_account_id</code></td><td>Exchange loss account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>anglo_saxon_accounting</code></td><td>Record the cost of goods sold with the invoice? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>qr_code</code></td><td>Show a QR code on documents? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>link_qr_code</code></td><td>Show a QR code of the payment link? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>display_invoice_amount_total_words</code></td><td>Show the amount in words on invoices? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>display_invoice_tax_company_currency</code></td><td>Show taxes in the company currency? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>account_use_credit_limit</code></td><td>Check the credit limit? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>batch_payment_sequence_id</code></td><td>Batch payment sequence [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>vat_check_vies</code></td><td>Check the tax ID in the EU VIES system? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>account_opening_move_id</code></td><td>Opening entry [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_opening_date</code></td><td>Opening date [<code>account</code> module]</td><td>date</td></tr>
+<tr><td><code>invoice_terms</code></td><td>Default terms on invoices [translatable, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>terms_type</code></td><td>Format of the terms (plain: Text, html: Web page) [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>invoice_terms_html</code></td><td>Web page content of the terms [translatable, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>account_default_pos_receivable_account_id</code></td><td>Point of sale receivable account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>expense_accrual_account_id</code></td><td>Accrued expense account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>revenue_accrual_account_id</code></td><td>Accrued revenue account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>automatic_entry_default_journal_id</code></td><td>Journal of automatic entries [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>domestic_fiscal_position_id</code></td><td>Domestic fiscal position [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_fiscal_country_id</code></td><td>Country where the company is liable for tax [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>vat_disabled</code></td><td>Not subject to VAT? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>tax_cash_basis_journal_id</code></td><td>Cash basis tax journal [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_cash_basis_base_account_id</code></td><td>Base amount account for cash basis tax [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_storno</code></td><td>Post reversals with negative amounts (storno)? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>quick_edit_mode_enabled</code></td><td>Is quick invoice encoding on? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>quick_edit_mode</code></td><td>Documents that quick encoding applies to. Values: <code>out_invoices</code>, <code>in_invoices</code>, <code>out_and_in_invoices</code> [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>document_sequence_editable</code></td><td>Can the document number be changed? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>set_to_review_documents</code></td><td>Send new documents to review? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>account_discount_income_allocation_id</code></td><td>Account where sales discounts are recorded separately [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_discount_expense_allocation_id</code></td><td>Account where purchase discounts are recorded separately [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>restrictive_audit_trail</code></td><td>Prevent deletion of posted entries? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>account_price_include</code></td><td>Default for sales prices (tax_included: Tax included, tax_excluded: Tax excluded) [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>price_difference_account_id</code></td><td>Price difference account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>inventory_period</code></td><td>Frequency of the inventory valuation entry (manual: Manual, daily: Daily, monthly: Monthly) [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>employee_properties_definition</code></td><td>Definition of the properties on employee records [<code>hr</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>contract_expiration_notice_period</code></td><td>How many days before the contract end should a reminder be sent? [<code>hr</code> module]</td><td>integer</td></tr>
+<tr><td><code>work_permit_expiration_notice_period</code></td><td>How many days before the work permit end should a reminder be sent? [<code>hr</code> module]</td><td>integer</td></tr>
+<tr><td><code>internal_transit_location_id</code></td><td>Location of goods in transit between companies and warehouses [<code>stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>stock_move_email_validation</code></td><td>Send an email when a delivery is validated? [<code>stock</code> module]</td><td>boolean</td></tr>
+<tr><td><code>stock_mail_confirmation_template_id</code></td><td>Email template for the delivery confirmation [<code>stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>annual_inventory_month</code></td><td>Month of the annual inventory count. Values: <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code>, <code>9</code>, <code>10</code>, <code>11</code>, <code>12</code> [<code>stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>annual_inventory_day</code></td><td>Day of the annual inventory count [<code>stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>horizon_days</code></td><td>Number of days considered in replenishment [<code>stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_check_printing_layout</code></td><td>Check layout [<code>account_check_printing</code> module]</td><td>varchar</td></tr>
+<tr><td><code>expense_journal_id</code></td><td>Expense journal [<code>hr_expense</code> module]</td><td>integer</td></tr>
+<tr><td><code>project_time_mode_id</code></td><td>Unit of measure for project time [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>timesheet_encode_uom_id</code></td><td>Unit used to enter timesheets [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>internal_project_id</code></td><td>Internal project [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>po_lock</code></td><td>Confirmed purchase order (edit: Can be edited, lock: Locked) [<code>purchase</code> module]</td><td>varchar</td></tr>
+<tr><td><code>po_double_validation</code></td><td>Purchase approval (one_step: One step, two_step: Two steps) [<code>purchase</code> module]</td><td>varchar</td></tr>
+<tr><td><code>po_double_validation_amount</code></td><td>Amount above which a second approval is needed [<code>purchase</code> module]</td><td>numeric</td></tr>
+<tr><td><code>account_production_wip_account_id</code></td><td>Work in progress (WIP) account [<code>stock_account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_production_wip_overhead_account_id</code></td><td>WIP overhead account [<code>stock_account</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_interco_clearing_journal_id</code></td><td>Inter-company clearing journal [<code>account_payment_interco</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_interco_payable_id</code></td><td>Inter-company payable account [<code>account_payment_interco</code> module]</td><td>integer</td></tr>
+<tr><td><code>account_interco_receivable_id</code></td><td>Inter-company receivable account [<code>account_payment_interco</code> module]</td><td>integer</td></tr>
+<tr><td><code>attendance_kiosk_mode</code></td><td>How the attendance kiosk works. Values: <code>barcode</code>, <code>barcode_manual</code>, <code>manual</code> [<code>hr_attendance</code> module]</td><td>varchar</td></tr>
+<tr><td><code>attendance_kiosk_use_pin</code></td><td>Ask for a PIN at the attendance kiosk? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_check_out</code></td><td>Check out automatically? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_check_out_mode</code></td><td>Automatic check-out method (tolerance: With tolerance, specific_time: At a set time) [<code>hr_attendance</code> module]</td><td>varchar</td></tr>
+<tr><td><code>absence_management</code></td><td>Track absences? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>attendance_validation</code></td><td>Attendance approval. Values: <code>no_validation</code>, <code>manual_validation</code>, <code>tolerance_validation</code> [<code>hr_attendance</code> module]</td><td>varchar</td></tr>
+<tr><td><code>attendance_validation_tolerance</code></td><td>Difference accepted without approval (hours) [<code>hr_attendance</code> module]</td><td>double precision</td></tr>
+<tr><td><code>subcontracting_location_id</code></td><td>Subcontracting stock location [<code>mrp_subcontracting</code> module]</td><td>integer</td></tr>
+<tr><td><code>days_to_purchase</code></td><td>How many days in advance purchases are confirmed [<code>purchase_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>portal_confirmation_sign</code></td><td>Confirm quotations with an online signature? [<code>sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>portal_confirmation_pay</code></td><td>Confirm quotations with an online payment? [<code>sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>quotation_validity_days</code></td><td>Quotation validity (days) [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>sale_discount_product_id</code></td><td>Product used for discounts [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>downpayment_account_id</code></td><td>Down payment account [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>sale_invoice_policy</code></td><td>Default invoicing policy (order: Ordered quantity, delivery: Delivered quantity) [<code>sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>sale_automatic_invoice</code></td><td>Create invoices automatically? [<code>sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>leave_timesheet_task_id</code></td><td>Task where time off is recorded [<code>project_timesheet_holidays</code> module]</td><td>integer</td></tr>
+<tr><td><code>return_validity_days</code></td><td>Return period (days) [<code>sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>security_lead</code></td><td>Sales safety lead time (days) [<code>sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>lc_journal_id</code></td><td>Landed cost journal [<code>stock_landed_costs</code> module]</td><td>integer</td></tr>
+<tr><td><code>alias_domain_id</code></td><td>Company&#x27;s email domain [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>external_code</code></td><td>External system code for payroll [<code>hr_work_entry</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_facebook</code></td><td>Facebook address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_instagram</code></td><td>Instagram address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_linkedin</code></td><td>LinkedIn address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_youtube</code></td><td>YouTube address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_twitter</code></td><td>X address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_github</code></td><td>GitHub address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_tiktok</code></td><td>TikTok address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>social_discord</code></td><td>Discord address [<code>social_media</code> module]</td><td>varchar</td></tr>
+<tr><td><code>email_primary_color</code></td><td>Button text color in emails [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>email_secondary_color</code></td><td>Button color in emails [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>lunch_minimum_threshold</code></td><td>Overdraft allowed for lunch orders [<code>lunch</code> module]</td><td>double precision</td></tr>
+<tr><td><code>lunch_notify_message</code></td><td>Message sent when lunch arrives [translatable, <code>lunch</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>iap_enrich_auto_done</code></td><td>Was the company information completed automatically? [<code>partner_autocomplete</code> module]</td><td>boolean</td></tr>
+<tr><td><code>snailmail_color</code></td><td>Print posted letters in color? [<code>snailmail</code> module]</td><td>boolean</td></tr>
+<tr><td><code>snailmail_cover</code></td><td>Add a cover page to posted letters? [<code>snailmail</code> module]</td><td>boolean</td></tr>
+<tr><td><code>snailmail_duplex</code></td><td>Print posted letters on both sides? [<code>snailmail</code> module]</td><td>boolean</td></tr>
+<tr><td><code>pay_now_label</code></td><td>Text of the pay now button [translatable, <code>payment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>pay_later_label</code></td><td>Text of the pay later button [translatable, <code>payment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>sms_provider</code></td><td>SMS provider (iap: Odoo, twilio: Twilio) [<code>sms_twilio</code> module]</td><td>varchar</td></tr>
+<tr><td><code>sms_twilio_account_sid</code></td><td>Twilio account SID [<code>sms_twilio</code> module]</td><td>varchar</td></tr>
+<tr><td><code>sms_twilio_auth_token</code></td><td>Twilio token (secret) [<code>sms_twilio</code> module]</td><td>varchar</td></tr>
+<tr><td><code>account_purchase_receipt_fiscal_position_id</code></td><td>Fiscal position used on purchase receipts [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>autopost_bills</code></td><td>Post recurring vendor bills automatically? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>hr_presence_control_login</code></td><td>Detect employee presence from the Odoo session? [<code>hr</code> module]</td><td>boolean</td></tr>
+<tr><td><code>hr_presence_control_email</code></td><td>Detect employee presence from sent emails? [<code>hr</code> module]</td><td>boolean</td></tr>
+<tr><td><code>hr_presence_control_email_amount</code></td><td>Number of emails needed to count an employee as present [<code>hr</code> module]</td><td>integer</td></tr>
+<tr><td><code>hr_presence_control_ip</code></td><td>Detect employee presence from the IP address? [<code>hr</code> module]</td><td>boolean</td></tr>
+<tr><td><code>hr_presence_control_ip_list</code></td><td>IP addresses of the workplace [<code>hr</code> module]</td><td>varchar</td></tr>
+<tr><td><code>hr_presence_control_attendance</code></td><td>Detect employee presence from attendance? [<code>hr</code> module]</td><td>boolean</td></tr>
+<tr><td><code>hr_presence_last_compute_date</code></td><td>Last time the presence status was computed [<code>hr_presence</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>stock_text_confirmation</code></td><td>Send a text message on delivery? [<code>stock</code> module]</td><td>boolean</td></tr>
+<tr><td><code>stock_confirmation_type</code></td><td>Type of the delivery message (sms: SMS) [<code>stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>stock_sms_confirmation_template_id</code></td><td>Delivery SMS template [<code>stock_sms</code> module]</td><td>integer</td></tr>
+<tr><td><code>has_received_warning_stock_sms</code></td><td>Was the SMS cost warning shown? [<code>stock_sms</code> module]</td><td>boolean</td></tr>
+<tr><td><code>account_check_printing_date_label</code></td><td>Print the date label on checks? [<code>account_check_printing</code> module]</td><td>boolean</td></tr>
+<tr><td><code>account_check_printing_multi_stub</code></td><td>Can the check stub span several pages? [<code>account_check_printing</code> module]</td><td>boolean</td></tr>
+<tr><td><code>account_check_printing_margin_top</code></td><td>Top margin of the check [<code>account_check_printing</code> module]</td><td>double precision</td></tr>
+<tr><td><code>account_check_printing_margin_left</code></td><td>Left margin of the check [<code>account_check_printing</code> module]</td><td>double precision</td></tr>
+<tr><td><code>account_check_printing_margin_right</code></td><td>Right margin of the check [<code>account_check_printing</code> module]</td><td>double precision</td></tr>
+<tr><td><code>job_properties_definition</code></td><td>Definition of the properties on job positions [<code>hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>applicant_properties_definition</code></td><td>Definition of the properties on applications [<code>hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>withholding_tax_base_account_id</code></td><td>Account that tracks the withholding tax base [<code>l10n_account_withholding_tax</code> module]</td><td>integer</td></tr>
+<tr><td><code>point_of_sale_use_ticket_qr_code</code></td><td>Print a QR code for requesting an invoice on the receipt? [<code>point_of_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>point_of_sale_ticket_unique_code</code></td><td>Print a single-use code on the receipt? [<code>point_of_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>point_of_sale_ticket_portal_url_display_mode</code></td><td>Display on the receipt (qr_code: QR code, url: Address, qr_code_and_url: QR code and address) [<code>point_of_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>point_of_sale_update_stock_quantities</code></td><td>When is stock deducted for POS sales? (closing: When the session is closed, real: Immediately) [<code>pos_stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>attendance_barcode_source</code></td><td>Badge reader (scanner: Scanner, front: Front camera, back: Back camera) [<code>hr_attendance</code> module]</td><td>varchar</td></tr>
+<tr><td><code>attendance_kiosk_delay</code></td><td>How long the message stays on the attendance kiosk (seconds) [<code>hr_attendance</code> module]</td><td>integer</td></tr>
+<tr><td><code>attendance_kiosk_key</code></td><td>Secret address key of the attendance kiosk [<code>hr_attendance</code> module]</td><td>varchar</td></tr>
+<tr><td><code>attendance_from_systray</code></td><td>Allow checking in and out from the Odoo menu? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>single_check_in</code></td><td>Is only one check-in recorded per day? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_check_out_tolerance</code></td><td>Waiting time before automatic check-out (hours) [<code>hr_attendance</code> module]</td><td>double precision</td></tr>
+<tr><td><code>auto_check_out_specific_time</code></td><td>Automatic check-out time [<code>hr_attendance</code> module]</td><td>double precision</td></tr>
+<tr><td><code>attendance_work_entry_type_id</code></td><td>Work entry type where attendance time is recorded [<code>hr_attendance</code> module]</td><td>integer</td></tr>
+<tr><td><code>attendance_device_tracking</code></td><td>Record the device and location? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>attendance_capture_check_in</code></td><td>Take a photo at check-in? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>attendance_break_management</code></td><td>Ask for the break duration at check-out? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>display_product_images_on_so</code></td><td>Show product images on orders? [<code>sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>sale_onboarding_payment_method</code></td><td>Payment method chosen during setup (digital_signature: Online signature, paypal: PayPal, stripe: Stripe, other: Other provider, manual: Manual) [<code>sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>show_sol_numbers</code></td><td>Show numbers on order lines? [<code>sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>partnership_label</code></td><td>Name given to partners (such as member or reseller) [translatable, <code>partnership</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>allow_spontaneous_returns</code></td><td>Can customers open a return from the portal? [<code>sale_stock</code> module]</td><td>boolean</td></tr>
+<tr><td><code>free_order_label</code></td><td>Button text on free orders [translatable, <code>website_sale</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>dropship_subcontractor_pick_type_id</code></td><td>Operation type for dropshipping to a subcontractor [<code>mrp_subcontracting_dropshipping</code> module]</td><td>integer</td></tr>
+<tr><td><code>parent_path</code></td><td>Numbers of the parent records separated by slashes (e.g. 1/5/12/)</td><td>varchar</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>email</code></td><td>Email address</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Phone</td><td>varchar</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td>Working schedule [<code>resource</code> module]</td><td>integer</td></tr>
+<tr><td><code>tz</code></td><td>Time zone [<code>resource</code> module]</td><td>varchar</td></tr>
+<tr><td><code>chart_template</code></td><td>Chart of accounts template in use [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>incoterm_id</code></td><td>Incoterm [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>picking_policy</code></td><td>Shipping policy (direct: As soon as possible, one: All at once) [<code>stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>attendance_based</code></td><td>Computed from attendance? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>prepayment_percent</code></td><td>Prepayment rate (0.5 = 50 percent) [<code>sale</code> module]</td><td>double precision</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>external_report_layout_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>paperformat_id</code></td><td><a href="report_paperformat.html"><code>report_paperformat</code></a></td><td>Equals report_paperformat.id</td></tr>
+<tr><td><code>nomenclature_id</code></td><td><a href="barcode_nomenclature.html"><code>barcode_nomenclature</code></a></td><td>Equals barcode_nomenclature.id</td></tr>
+<tr><td><code>transfer_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>default_cash_difference_income_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>default_cash_difference_expense_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_journal_suspense_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_journal_early_pay_discount_gain_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_journal_early_pay_discount_loss_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_sale_tax_id</code></td><td><a href="account_tax.html"><code>account_tax</code></a></td><td>Equals account_tax.id</td></tr>
+<tr><td><code>account_purchase_tax_id</code></td><td><a href="account_tax.html"><code>account_tax</code></a></td><td>Equals account_tax.id</td></tr>
+<tr><td><code>currency_exchange_journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>income_currency_exchange_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>expense_currency_exchange_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>batch_payment_sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>Equals ir_sequence.id</td></tr>
+<tr><td><code>account_opening_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>account_default_pos_receivable_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>expense_accrual_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>revenue_accrual_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>automatic_entry_default_journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>domestic_fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Equals account_fiscal_position.id</td></tr>
+<tr><td><code>account_fiscal_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>tax_cash_basis_journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>account_cash_basis_base_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_discount_income_allocation_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_discount_expense_allocation_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>price_difference_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>internal_transit_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>stock_mail_confirmation_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>expense_journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>project_time_mode_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>timesheet_encode_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>internal_project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>account_production_wip_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_production_wip_overhead_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_interco_clearing_journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>account_interco_payable_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_interco_receivable_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>subcontracting_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>sale_discount_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>downpayment_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>leave_timesheet_task_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>Equals project_task.id</td></tr>
+<tr><td><code>lc_journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>alias_domain_id</code></td><td><a href="mail_alias_domain.html"><code>mail_alias_domain</code></a></td><td>Equals mail_alias_domain.id</td></tr>
+<tr><td><code>account_purchase_receipt_fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Equals account_fiscal_position.id</td></tr>
+<tr><td><code>stock_sms_confirmation_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>Equals sms_template.id</td></tr>
+<tr><td><code>withholding_tax_base_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>attendance_work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>Equals hr_work_entry_type.id</td></tr>
+<tr><td><code>dropship_subcontractor_pick_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+<tr><td><code>incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>Equals account_incoterms.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_partner_bank.html"><code>res_partner_bank</code></a>, <a href="res_users.html"><code>res_users</code></a>, <a href="res_currency_rate.html"><code>res_currency_rate</code></a>, <a href="res_partner_grade.html"><code>res_partner_grade</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_journal.html"><code>account_journal</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_payment_term.html"><code>account_payment_term</code></a>, <a href="account_partial_reconcile.html"><code>account_partial_reconcile</code></a>, <a href="account_bank_statement.html"><code>account_bank_statement</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_reconcile_model.html"><code>account_reconcile_model</code></a>, <a href="account_reconcile_model_line.html"><code>account_reconcile_model_line</code></a>, <a href="account_tax.html"><code>account_tax</code></a>, <a href="account_tax_group.html"><code>account_tax_group</code></a>, <a href="account_tax_repartition_line.html"><code>account_tax_repartition_line</code></a>, <a href="account_fiscal_position.html"><code>account_fiscal_position</code></a>, <a href="account_fiscal_position_account.html"><code>account_fiscal_position_account</code></a>, <a href="account_cash_rounding.html"><code>account_cash_rounding</code></a>, <a href="account_lock_exception.html"><code>account_lock_exception</code></a>, <a href="account_report_external_value.html"><code>account_report_external_value</code></a>, <a href="account_edi_proxy_client_user.html"><code>account_edi_proxy_client_user</code></a>, <a href="account_payment_withholding_line.html"><code>account_payment_withholding_line</code></a>, <a href="account_analytic_account.html"><code>account_analytic_account</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="account_analytic_applicability.html"><code>account_analytic_applicability</code></a>, <a href="account_analytic_distribution_model.html"><code>account_analytic_distribution_model</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="payment_token.html"><code>payment_token</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="sale_order_template.html"><code>sale_order_template</code></a>, <a href="sale_order_template_line.html"><code>sale_order_template_line</code></a>, <a href="crm_team.html"><code>crm_team</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="purchase_requisition_line.html"><code>purchase_requisition_line</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="product_category.html"><code>product_category</code></a>, <a href="product_pricelist.html"><code>product_pricelist</code></a>, <a href="product_pricelist_item.html"><code>product_pricelist_item</code></a>, <a href="product_supplierinfo.html"><code>product_supplierinfo</code></a>, <a href="product_uom.html"><code>product_uom</code></a>, <a href="product_combo.html"><code>product_combo</code></a>, <a href="product_combo_item.html"><code>product_combo_item</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_location.html"><code>stock_location</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_lot.html"><code>stock_lot</code></a>, <a href="stock_package.html"><code>stock_package</code></a>, <a href="stock_package_type.html"><code>stock_package_type</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="stock_route.html"><code>stock_route</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="stock_putaway_rule.html"><code>stock_putaway_rule</code></a>, <a href="stock_storage_category.html"><code>stock_storage_category</code></a>, <a href="stock_landed_cost.html"><code>stock_landed_cost</code></a>, <a href="delivery_carrier.html"><code>delivery_carrier</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="mrp_bom_line.html"><code>mrp_bom_line</code></a>, <a href="mrp_bom_byproduct.html"><code>mrp_bom_byproduct</code></a>, <a href="mrp_workcenter.html"><code>mrp_workcenter</code></a>, <a href="mrp_workcenter_productivity.html"><code>mrp_workcenter_productivity</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="maintenance_equipment_category.html"><code>maintenance_equipment_category</code></a>, <a href="maintenance_request.html"><code>maintenance_request</code></a>, <a href="maintenance_team.html"><code>maintenance_team</code></a>, <a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_log_contract.html"><code>fleet_vehicle_log_contract</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="fleet_service_type.html"><code>fleet_service_type</code></a>, <a href="fleet_vehicle_model.html"><code>fleet_vehicle_model</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_project_stage.html"><code>project_project_stage</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_department.html"><code>hr_department</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_employee_type.html"><code>hr_employee_type</code></a>, <a href="hr_work_location.html"><code>hr_work_location</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="resource_calendar.html"><code>resource_calendar</code></a>, <a href="resource_calendar_leaves.html"><code>resource_calendar_leaves</code></a>, <a href="resource_resource.html"><code>resource_resource</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a>, <a href="hr_leave_accrual_plan.html"><code>hr_leave_accrual_plan</code></a>, <a href="hr_leave_mandatory_day.html"><code>hr_leave_mandatory_day</code></a>, <a href="hr_time_rule.html"><code>hr_time_rule</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a>, <a href="hr_talent_pool.html"><code>hr_talent_pool</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_payment_method.html"><code>pos_payment_method</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="loyalty_program.html"><code>loyalty_program</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="loyalty_reward.html"><code>loyalty_reward</code></a>, <a href="loyalty_rule.html"><code>loyalty_rule</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_activity_plan.html"><code>mail_activity_plan</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="digest_digest.html"><code>digest_digest</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="sms_twilio_number.html"><code>sms_twilio_number</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_lead_rule.html"><code>event_lead_rule</code></a>, <a href="ir_sequence.html"><code>ir_sequence</code></a>, <a href="ir_attachment.html"><code>ir_attachment</code></a>, <a href="ir_default.html"><code>ir_default</code></a>, <a href="certificate_certificate.html"><code>certificate_certificate</code></a>, <a href="certificate_key.html"><code>certificate_key</code></a>, <a href="res_company_ldap.html"><code>res_company_ldap</code></a>, <a href="onboarding_progress.html"><code>onboarding_progress</code></a>, <a href="onboarding_progress_step.html"><code>onboarding_progress_step</code></a>, <a href="data_recycle_record.html"><code>data_recycle_record</code></a>, <a href="account_account_res_company_rel.html"><code>account_account_res_company_rel</code></a>, <a href="res_company_users_rel.html"><code>res_company_users_rel</code></a>, <a href="account_payment_method_line_res_company_rel.html"><code>account_payment_method_line_res_company_rel</code></a>, <a href="iap_account_res_company_rel.html"><code>iap_account_res_company_rel</code></a>, <a href="res_company_spreadsheet_dashboard_rel.html"><code>res_company_spreadsheet_dashboard_rel</code></a>, <a href="lunch_order.html"><code>lunch_order</code></a>, <a href="lunch_product.html"><code>lunch_product</code></a>, <a href="lunch_product_category.html"><code>lunch_product_category</code></a>, <a href="lunch_supplier.html"><code>lunch_supplier</code></a>, <a href="lunch_topping.html"><code>lunch_topping</code></a>, <a href="lunch_location.html"><code>lunch_location</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/01-kisi-sirket-kullanici.md#res_company">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/res_company.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

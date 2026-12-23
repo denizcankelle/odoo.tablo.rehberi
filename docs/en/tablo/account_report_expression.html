@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_report_expression table: Computation expressions of financial report lines | Odoo</title>
+<meta name="description" content="Odoo table account_report_expression: Computation expressions of financial report lines. Descriptions and types of its 11 fields: report_line_id, engine, subformula, date_scope, green_on_positive, auditable.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report_expression.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report_expression.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report_expression.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_report_expression", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report_expression.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_report_expression</code> table</h1>
+<p>Computation expressions of financial report lines. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.report.expression</code>, added by the <code>account</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>report_line_id</code></td><td>Report line</td><td>integer</td></tr>
+<tr><td><code>engine</code></td><td>Computation method (domain: Odoo filter, tax_tags: Tax tags, aggregation: Other formulas, account_codes: Account code prefix, external: External value, custom: Custom function, text: Text, reference: Record)</td><td>varchar</td></tr>
+<tr><td><code>subformula</code></td><td>Subformula</td><td>text</td></tr>
+<tr><td><code>date_scope</code></td><td>Date scope. Values: <code>from_beginning</code>, <code>from_fiscalyear</code>, <code>to_beginning_of_fiscalyear</code>, <code>to_beginning_of_period</code>, <code>strict_range</code>, <code>previous_return_period</code></td><td>varchar</td></tr>
+<tr><td><code>green_on_positive</code></td><td>Is an increase favorable?</td><td>boolean</td></tr>
+<tr><td><code>auditable</code></td><td>Can its details be opened?</td><td>boolean</td></tr>
+<tr><td><code>carryover_target</code></td><td>Carryover target in the next period</td><td>varchar</td></tr>
+<tr><td><code>label</code></td><td>Label</td><td>varchar</td></tr>
+<tr><td><code>formula</code></td><td>Computation formula</td><td>text</td></tr>
+<tr><td><code>figure_type</code></td><td>Display format of the value. Values: <code>monetary</code>, <code>percentage</code>, <code>integer</code>, <code>float</code>, <code>date</code>, <code>datetime</code>, <code>boolean</code>, <code>string</code>, <code>many2one</code></td><td>varchar</td></tr>
+<tr><td><code>blank_if_zero</code></td><td>Show blank if zero?</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>report_line_id</code></td><td><a href="account_report_line.html"><code>account_report_line</code></a></td><td>Equals account_report_line.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_report_external_value.html"><code>account_report_external_value</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_report_expression">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_report_expression.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

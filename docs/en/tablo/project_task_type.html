@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_task_type table: Task stages | Odoo</title>
+<meta name="description" content="Odoo table project_task_type: Task stages. Descriptions and types of its 14 fields: name, user_id, rating_active, rating_template_id, auto_validation_state, rating_request_deadline.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_task_type.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task_type.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_task_type.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_task_type", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_task_type.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m12">Projects and Tasks</a></nav>
+<h1><code>project_task_type</code> table</h1>
+<p>Task stages. Part of the Projects and Tasks module in the Odoo database.</p>
+<p class="not">Odoo model <code>project.task.type</code>, added by the <code>project</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Owner of the personal stage; empty for project stages</td><td>integer</td></tr>
+<tr><td><code>rating_active</code></td><td>Ask the customer for a rating?</td><td>boolean</td></tr>
+<tr><td><code>rating_template_id</code></td><td>Rating request email</td><td>integer</td></tr>
+<tr><td><code>auto_validation_state</code></td><td>Change the status based on the rating?</td><td>boolean</td></tr>
+<tr><td><code>rating_request_deadline</code></td><td>Time of the next rating request</td><td>timestamp</td></tr>
+<tr><td><code>rating_status</code></td><td>When to ask for a rating (stage: On reaching this stage, periodic: Periodically)</td><td>varchar</td></tr>
+<tr><td><code>rating_status_period</code></td><td>Rating request frequency (daily: Daily, weekly: Weekly, bimonthly: Twice a month, monthly: Monthly, quarterly: Quarterly, yearly: Yearly)</td><td>varchar</td></tr>
+<tr><td><code>mail_template_id</code></td><td>Email template</td><td>integer</td></tr>
+<tr><td><code>fold</code></td><td>Is it folded in the kanban view?</td><td>boolean</td></tr>
+<tr><td><code>rotting_threshold_days</code></td><td>Number of days after which a record counts as stale</td><td>integer</td></tr>
+<tr><td><code>sms_template_id</code></td><td>SMS template [<code>project_sms</code> module]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>rating_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>sms_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>Equals sms_template.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="project_task.html"><code>project_task</code></a>, <a href="project_task_user_rel.html"><code>project_task_user_rel</code></a>, <a href="project_task_type_rel.html"><code>project_task_type_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/13-proje.md#project_task_type">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/project_task_type.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

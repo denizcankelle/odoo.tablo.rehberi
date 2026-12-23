@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>base_automation table: Automation rules | Odoo</title>
+<meta name="description" content="Odoo table base_automation: Automation rules. Descriptions and types of its 18 fields: name, model_id, trigger, trg_date_id, trg_date_range, trg_date_range_type.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/base_automation.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/base_automation.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/base_automation.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "base_automation", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/base_automation.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>base_automation</code> table</h1>
+<p>Automation rules. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>base.automation</code>, added by the <code>base_automation</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Rule name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>model_id</code></td><td>Model being watched</td><td>integer</td></tr>
+<tr><td><code>trigger</code></td><td>Triggering event (on_create_or_write: On save, on_create: On creation, on_write: On update, on_unlink: On deletion, on_time: Based on a date, on_time_created: After creation, on_time_updated: After the last update, on_change: On change on screen, on_webhook: On webhook, on_stage_set: When a stage is set, on_user_set: When a user is set, on_tag_set: When a tag is added, on_state_set: When a state is set, on_priority_set: When a priority is set, on_archive: On archiving, on_unarchive: On unarchiving, on_message_received: On incoming message, on_message_sent: On outgoing message)</td><td>varchar</td></tr>
+<tr><td><code>trg_date_id</code></td><td>Date field it is based on</td><td>integer</td></tr>
+<tr><td><code>trg_date_range</code></td><td>Duration</td><td>integer</td></tr>
+<tr><td><code>trg_date_range_type</code></td><td>Unit of the delay (minutes: Minutes, hour: Hours, day: Days, month: Months)</td><td>varchar</td></tr>
+<tr><td><code>trg_date_range_mode</code></td><td>Direction of the delay (after: After, before: Before)</td><td>varchar</td></tr>
+<tr><td><code>filter_pre_domain</code></td><td>Filter before the change</td><td>varchar</td></tr>
+<tr><td><code>filter_domain</code></td><td>Filter for applying</td><td>varchar</td></tr>
+<tr><td><code>last_run</code></td><td>Last run time</td><td>timestamp</td></tr>
+<tr><td><code>webhook_uuid</code></td><td>Webhook identifier</td><td>varchar</td></tr>
+<tr><td><code>record_getter</code></td><td>Code that finds the record for the webhook</td><td>varchar</td></tr>
+<tr><td><code>log_webhook_calls</code></td><td>Log incoming calls?</td><td>boolean</td></tr>
+<tr><td><code>trg_selection_field_id</code></td><td>Selection value that triggers it</td><td>integer</td></tr>
+<tr><td><code>trg_field_ref</code></td><td>Number of the linked record that triggers it</td><td>integer</td></tr>
+<tr><td><code>trg_date_calendar_id</code></td><td>Working schedule used to compute the delay</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>trg_date_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>Equals ir_model_fields.id</td></tr>
+<tr><td><code>trg_selection_field_id</code></td><td><a href="ir_model_fields_selection.html"><code>ir_model_fields_selection</code></a></td><td>Equals ir_model_fields_selection.id</td></tr>
+<tr><td><code>trg_date_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="base_automation_ir_model_fields_rel.html"><code>base_automation_ir_model_fields_rel</code></a>, <a href="base_automation_onchange_fields_rel.html"><code>base_automation_onchange_fields_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#base_automation">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/base_automation.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>discuss_channel table: Messaging channels and chats | Odoo</title>
+<meta name="description" content="Odoo table discuss_channel: Messaging channels and chats. Descriptions and types of its 34 fields: name, channel_type, description, is_readonly, parent_channel_id, from_message_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/discuss_channel.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/discuss_channel.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "discuss_channel", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/discuss_channel.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>discuss_channel</code> table</h1>
+<p>Messaging channels and chats. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>discuss.channel</code>, added by the <code>mail</code> module.</p>
+<p class="not">The messages of the channel are in <code>mail_message</code> with <code>model = &#x27;discuss.channel&#x27;</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Channel name</td><td>varchar</td></tr>
+<tr><td><code>channel_type</code></td><td>Type (chat: Chat, channel: Channel, group: Group chat, livechat: Live chat)</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>is_readonly</code></td><td>Is it read-only?</td><td>boolean</td></tr>
+<tr><td><code>parent_channel_id</code></td><td>Parent channel</td><td>integer</td></tr>
+<tr><td><code>from_message_id</code></td><td>Message the channel was created from</td><td>integer</td></tr>
+<tr><td><code>group_public_id</code></td><td>Access group allowed in</td><td>integer</td></tr>
+<tr><td><code>default_display_mode</code></td><td>Opening view (video_full_screen: Full screen video)</td><td>varchar</td></tr>
+<tr><td><code>discuss_category_id</code></td><td>Channel category</td><td>integer</td></tr>
+<tr><td><code>member_indices</code></td><td>Members shown in the combined image</td><td>varchar</td></tr>
+<tr><td><code>sfu_channel_uuid</code></td><td>Channel identifier on the video call server</td><td>varchar</td></tr>
+<tr><td><code>sfu_server_url</code></td><td>Address of the video call server</td><td>varchar</td></tr>
+<tr><td><code>livechat_lang_id</code></td><td>Language of the live chat visitor [<code>im_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>livechat_end_dt</code></td><td>End of the live chat session; empty if still ongoing [<code>im_livechat</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>livechat_channel_id</code></td><td>Live chat channel [<code>im_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>livechat_agent_requesting_help_history</code></td><td>Agent asking for help [<code>im_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>livechat_agent_providing_help_history</code></td><td>Agent providing help [<code>im_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>livechat_note</code></td><td>Live chat note [<code>im_livechat</code> module]</td><td>text</td></tr>
+<tr><td><code>livechat_status</code></td><td>Live chat status. Values: <code>in_progress</code>, <code>need_help</code> [<code>im_livechat</code> module]</td><td>varchar</td></tr>
+<tr><td><code>livechat_looking_for_help_since_dt</code></td><td>Time help was requested [<code>im_livechat</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>livechat_outcome</code></td><td>Outcome of the session (no_answer: Not answered, no_agent: No agent available, no_failure: Successful, escalated: Escalated) [<code>im_livechat</code> module]</td><td>varchar</td></tr>
+<tr><td><code>livechat_start_hour</code></td><td>Hour the session started [<code>im_livechat</code> module]</td><td>double precision</td></tr>
+<tr><td><code>livechat_week_day</code></td><td>Day of the session (0: Monday, 1: Tuesday, 2: Wednesday, 3: Thursday, 4: Friday, 5: Saturday, 6: Sunday) [<code>im_livechat</code> module]</td><td>varchar</td></tr>
+<tr><td><code>chatbot_current_step_id</code></td><td>Current step of the chatbot [<code>im_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>livechat_failure</code></td><td>Failure reason (no_answer: Not answered, no_agent: No agent available, no_failure: No failure) [<code>im_livechat</code> module]</td><td>varchar</td></tr>
+<tr><td><code>livechat_is_escalated</code></td><td>Was it escalated to another agent? [<code>im_livechat</code> module]</td><td>boolean</td></tr>
+<tr><td><code>livechat_rating</code></td><td>Visitor&#x27;s rating (1: Dissatisfied, 3: Neutral, 5: Satisfied) [<code>im_livechat</code> module]</td><td>varchar</td></tr>
+<tr><td><code>has_crm_lead</code></td><td>Was a lead created? [<code>crm_livechat</code> module]</td><td>boolean</td></tr>
+<tr><td><code>is_pending_chat_request</code></td><td>Is it a chat started by the agent that the visitor has not answered yet? [<code>website_livechat</code> module]</td><td>boolean</td></tr>
+<tr><td><code>livechat_visitor_id</code></td><td>Website visitor [<code>website_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>last_interest_dt</code></td><td>Time of the last interaction</td><td>timestamp</td></tr>
+<tr><td><code>uuid</code></td><td>Unique identifier</td><td>varchar (50)</td></tr>
+<tr><td><code>country_id</code></td><td>Country [<code>im_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>parent_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>Equals discuss_channel.id</td></tr>
+<tr><td><code>from_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>Equals mail_message.id</td></tr>
+<tr><td><code>group_public_id</code></td><td><a href="res_groups.html"><code>res_groups</code></a></td><td>Equals res_groups.id</td></tr>
+<tr><td><code>discuss_category_id</code></td><td><a href="discuss_category.html"><code>discuss_category</code></a></td><td>Equals discuss_category.id</td></tr>
+<tr><td><code>livechat_lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>Equals res_lang.id</td></tr>
+<tr><td><code>livechat_channel_id</code></td><td><a href="im_livechat_channel.html"><code>im_livechat_channel</code></a></td><td>Equals im_livechat_channel.id</td></tr>
+<tr><td><code>livechat_agent_requesting_help_history</code></td><td><a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a></td><td>Equals im_livechat_channel_member_history.id</td></tr>
+<tr><td><code>livechat_agent_providing_help_history</code></td><td><a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a></td><td>Equals im_livechat_channel_member_history.id</td></tr>
+<tr><td><code>chatbot_current_step_id</code></td><td><a href="chatbot_script_step.html"><code>chatbot_script_step</code></a></td><td>Equals chatbot_script_step.id</td></tr>
+<tr><td><code>livechat_visitor_id</code></td><td><a href="website_visitor.html"><code>website_visitor</code></a></td><td>Equals website_visitor.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="crm_lead.html"><code>crm_lead</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_call_history.html"><code>discuss_call_history</code></a>, <a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="discuss_channel_last_interest_update.html"><code>discuss_channel_last_interest_update</code></a>, <a href="discuss_channel_hr_department_rel.html"><code>discuss_channel_hr_department_rel</code></a>, <a href="discuss_channel_im_livechat_expertise_rel.html"><code>discuss_channel_im_livechat_expertise_rel</code></a>, <a href="discuss_channel_res_groups_rel.html"><code>discuss_channel_res_groups_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_agent_rel.html"><code>im_livechat_channel_member_history_discuss_channel_agent_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_bot_rel.html"><code>im_livechat_channel_member_history_discuss_channel_bot_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_customer_rel.html"><code>im_livechat_channel_member_history_discuss_channel_customer_rel</code></a>, <a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a>, <a href="chatbot_message.html"><code>chatbot_message</code></a>, <a href="gamification_challenge.html"><code>gamification_challenge</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#discuss_channel">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/discuss_channel.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

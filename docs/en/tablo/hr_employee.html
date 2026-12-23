@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_employee table: Employee records | Odoo</title>
+<meta name="description" content="Odoo table hr_employee: Employee records. Descriptions and types of its 62 fields: name, user_id, resource_id, current_version_id, company_id, work_contact_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_employee.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_employee.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_employee.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_employee", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_employee.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m13">Employees and Working Schedules</a></nav>
+<h1><code>hr_employee</code> table</h1>
+<p>Employee records. Part of the Employees and Working Schedules module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.employee</code>, added by the <code>hr</code> module.</p>
+<p class="not">Since 19.0 the department, job title, working schedule, wage and contract details are in <code>hr_version</code>; the current record is found through <code>current_version_id</code>. Contains personal data, so restrict access.</p>
+<p class="not">Odoo also shows <code>hr.version</code> fields on this model, but they are stored in <code>hr_version</code>, linked through <code>version_id</code>, not in this table.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Employee name</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Odoo user</td><td>integer</td></tr>
+<tr><td><code>resource_id</code></td><td>Resource record (name, schedule, user)</td><td>integer</td></tr>
+<tr><td><code>current_version_id</code></td><td>Employee record version valid today</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>work_contact_id</code></td><td>Work contact record</td><td>integer</td></tr>
+<tr><td><code>legal_name</code></td><td>Legal name</td><td>varchar</td></tr>
+<tr><td><code>place_of_birth</code></td><td>Place of birth</td><td>varchar</td></tr>
+<tr><td><code>country_of_birth</code></td><td>Country of birth</td><td>integer</td></tr>
+<tr><td><code>birthday_month</code></td><td>Month of birth. Values: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>, <code>6</code>, <code>7</code>, <code>8</code>, <code>9</code>, <code>10</code>, <code>11</code>, <code>12</code></td><td>varchar</td></tr>
+<tr><td><code>salary_distribution</code></td><td>Split of the salary over bank accounts</td><td>jsonb</td></tr>
+<tr><td><code>permit_no</code></td><td>Work permit number</td><td>varchar</td></tr>
+<tr><td><code>visa_no</code></td><td>Visa number</td><td>varchar</td></tr>
+<tr><td><code>work_permit_expiration_date</code></td><td>Work permit expiration date</td><td>date</td></tr>
+<tr><td><code>certificate</code></td><td>Education level</td><td>varchar</td></tr>
+<tr><td><code>study_field</code></td><td>Field of study</td><td>varchar</td></tr>
+<tr><td><code>first_contract_date</code></td><td>Date of the first contract</td><td>date</td></tr>
+<tr><td><code>hourly_cost</code></td><td>Cost per hour</td><td>numeric</td></tr>
+<tr><td><code>parent_id</code></td><td>Manager</td><td>integer</td></tr>
+<tr><td><code>coach_id</code></td><td>Coach</td><td>integer</td></tr>
+<tr><td><code>barcode</code></td><td>Badge number</td><td>varchar</td></tr>
+<tr><td><code>employee_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>expense_manager_id</code></td><td>Approver of expenses [<code>hr_expense</code> module]</td><td>integer</td></tr>
+<tr><td><code>attendance_manager_id</code></td><td>Approver of attendance [<code>hr_attendance</code> module]</td><td>integer</td></tr>
+<tr><td><code>leave_manager_id</code></td><td>Approver of time off [<code>hr_holidays</code> module]</td><td>integer</td></tr>
+<tr><td><code>last_attendance_id</code></td><td>Last attendance record [<code>hr_attendance</code> module]</td><td>integer</td></tr>
+<tr><td><code>last_check_in</code></td><td>Last check-in time [<code>hr_attendance</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>last_check_out</code></td><td>Last check-out time [<code>hr_attendance</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>work_permit_scheduled_activity</code></td><td>Was an activity created for the work permit expiration?</td><td>boolean</td></tr>
+<tr><td><code>id_card_name</code></td><td>Name of the ID card file</td><td>varchar</td></tr>
+<tr><td><code>driving_license_name</code></td><td>Name of the driving license file</td><td>varchar</td></tr>
+<tr><td><code>today_location_name</code></td><td>Today&#x27;s work location</td><td>varchar</td></tr>
+<tr><td><code>email_sent</code></td><td>Did the employee send enough emails today? [<code>hr_presence</code> module]</td><td>boolean</td></tr>
+<tr><td><code>ip_connected</code></td><td>Did the employee connect from the workplace IP address? [<code>hr_presence</code> module]</td><td>boolean</td></tr>
+<tr><td><code>manually_set_present</code></td><td>Marked as present manually? [<code>hr_presence</code> module]</td><td>boolean</td></tr>
+<tr><td><code>manually_set_presence</code></td><td>Was the presence status set manually? [<code>hr_presence</code> module]</td><td>boolean</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Phone converted to international format</td><td>varchar</td></tr>
+<tr><td><code>contract_template_id</code></td><td>Contract template</td><td>integer</td></tr>
+<tr><td><code>work_phone</code></td><td>Work phone</td><td>varchar</td></tr>
+<tr><td><code>mobile_phone</code></td><td>Work mobile</td><td>varchar</td></tr>
+<tr><td><code>work_email</code></td><td>Work email</td><td>varchar</td></tr>
+<tr><td><code>private_phone</code></td><td>Private phone</td><td>varchar</td></tr>
+<tr><td><code>private_email</code></td><td>Private email</td><td>varchar</td></tr>
+<tr><td><code>lang</code></td><td>Language</td><td>varchar</td></tr>
+<tr><td><code>birthday</code></td><td>Date of birth</td><td>date</td></tr>
+<tr><td><code>birthday_public_display</code></td><td>Show the birthday to employees?</td><td>boolean</td></tr>
+<tr><td><code>visa_expire</code></td><td>Visa expiration date</td><td>date</td></tr>
+<tr><td><code>emergency_contact</code></td><td>Emergency contact</td><td>varchar</td></tr>
+<tr><td><code>emergency_phone</code></td><td>Emergency phone</td><td>varchar</td></tr>
+<tr><td><code>additional_note</code></td><td>Additional note</td><td>text</td></tr>
+<tr><td><code>pin</code></td><td>Employee&#x27;s PIN code (do not include in reports)</td><td>varchar</td></tr>
+<tr><td><code>monday_location_id</code></td><td>Work location on Mondays</td><td>integer</td></tr>
+<tr><td><code>tuesday_location_id</code></td><td>Work location on Tuesdays</td><td>integer</td></tr>
+<tr><td><code>wednesday_location_id</code></td><td>Work location on Wednesdays</td><td>integer</td></tr>
+<tr><td><code>thursday_location_id</code></td><td>Work location on Thursdays</td><td>integer</td></tr>
+<tr><td><code>friday_location_id</code></td><td>Work location on Fridays</td><td>integer</td></tr>
+<tr><td><code>saturday_location_id</code></td><td>Work location on Saturdays</td><td>integer</td></tr>
+<tr><td><code>sunday_location_id</code></td><td>Work location on Sundays</td><td>integer</td></tr>
+<tr><td><code>external_code</code></td><td>Code in the external system [<code>hr_work_entry</code> module]</td><td>varchar</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td>Main attachment</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>resource_id</code></td><td><a href="resource_resource.html"><code>resource_resource</code></a></td><td>Equals resource_resource.id</td></tr>
+<tr><td><code>current_version_id</code></td><td><a href="hr_version.html"><code>hr_version</code></a></td><td>Equals hr_version.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>work_contact_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>country_of_birth</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>coach_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>expense_manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>attendance_manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>leave_manager_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>last_attendance_id</code></td><td><a href="hr_attendance.html"><code>hr_attendance</code></a></td><td>Equals hr_attendance.id</td></tr>
+<tr><td><code>contract_template_id</code></td><td><a href="hr_version.html"><code>hr_version</code></a></td><td>Equals hr_version.id</td></tr>
+<tr><td><code>monday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>tuesday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>wednesday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>thursday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>friday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>saturday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>sunday_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="account_analytic_line_calendar_employee.html"><code>account_analytic_line_calendar_employee</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="maintenance_request.html"><code>maintenance_request</code></a>, <a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_assignation_log.html"><code>fleet_vehicle_assignation_log</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_department.html"><code>hr_department</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_employee_location.html"><code>hr_employee_location</code></a>, <a href="hr_employee_departure.html"><code>hr_employee_departure</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a>, <a href="hr_attendance.html"><code>hr_attendance</code></a>, <a href="hr_user_work_entry_employee.html"><code>hr_user_work_entry_employee</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_employee_skill.html"><code>hr_employee_skill</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_session.html"><code>pos_session</code></a>, <a href="employee_category_rel.html"><code>employee_category_rel</code></a>, <a href="employee_bank_account_rel.html"><code>employee_bank_account_rel</code></a>, <a href="hr_employee_hr_skill_rel.html"><code>hr_employee_hr_skill_rel</code></a>, <a href="hr_employee_pos_session_rel.html"><code>hr_employee_pos_session_rel</code></a>, <a href="job_favorite_recruiter_rel.html"><code>job_favorite_recruiter_rel</code></a>, <a href="pos_hr_cashier_employee_hr_employee.html"><code>pos_hr_cashier_employee_hr_employee</code></a>, <a href="pos_hr_manager_employee_hr_employee.html"><code>pos_hr_manager_employee_hr_employee</code></a>, <a href="pos_hr_restrictive_employee_hr_employee.html"><code>pos_hr_restrictive_employee_hr_employee</code></a>, <a href="pos_hr_supervised_employee_hr_employee.html"><code>pos_hr_supervised_employee_hr_employee</code></a>, <a href="gamification_badge_user.html"><code>gamification_badge_user</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/14-calisan.md#hr_employee">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_employee.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

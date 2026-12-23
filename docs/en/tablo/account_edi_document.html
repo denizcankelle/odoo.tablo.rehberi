@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_edi_document table: Electronic sending records of documents | Odoo</title>
+<meta name="description" content="Odoo table account_edi_document: Electronic sending records of documents. Descriptions and types of its 6 fields: move_id, state, edi_format_id, attachment_id, error, blocking_level.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_edi_document.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_edi_document.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_edi_document.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_edi_document", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_edi_document.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_edi_document</code> table</h1>
+<p>Electronic sending records of documents. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.edi.document</code>, added by the <code>account_edi</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td>Accounting document</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (to_send: To send, sent: Sent, to_cancel: To cancel, cancelled: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>edi_format_id</code></td><td>Format</td><td>integer</td></tr>
+<tr><td><code>attachment_id</code></td><td>Generated file</td><td>integer</td></tr>
+<tr><td><code>error</code></td><td>Last error</td><td>text</td></tr>
+<tr><td><code>blocking_level</code></td><td>Error level (info: Info, warning: Warning, error: Error)</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>edi_format_id</code></td><td><a href="account_edi_format.html"><code>account_edi_format</code></a></td><td>Equals account_edi_format.id</td></tr>
+<tr><td><code>attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_edi_document">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_edi_document.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

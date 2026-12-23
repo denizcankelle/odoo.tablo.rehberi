@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_event table: Events | Odoo</title>
+<meta name="description" content="Odoo table event_event: Events. Descriptions and types of its 49 fields: name, user_id, note, organizer_id, event_type_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_event.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_event.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_event.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_event", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_event.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m21">Event</a></nav>
+<h1><code>event_event</code> table</h1>
+<p>Events. Part of the Event module in the Odoo database.</p>
+<p class="not">Odoo model <code>event.event</code>, added by the <code>event</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Event name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Internal note</td><td>text</td></tr>
+<tr><td><code>organizer_id</code></td><td>Organizer</td><td>integer</td></tr>
+<tr><td><code>event_type_id</code></td><td>Event template</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Stage</td><td>integer</td></tr>
+<tr><td><code>date_begin</code></td><td>Start time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>date_end</code></td><td>End time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>date_tz</code></td><td>Time zone or time slot of the event</td><td>varchar</td></tr>
+<tr><td><code>is_multi_slots</code></td><td>Does it have several time slots?</td><td>boolean</td></tr>
+<tr><td><code>seats_max</code></td><td>Maximum number of attendees</td><td>integer</td></tr>
+<tr><td><code>address_id</code></td><td>Venue</td><td>integer</td></tr>
+<tr><td><code>event_url</code></td><td>Online address</td><td>varchar</td></tr>
+<tr><td><code>website_visibility</code></td><td>Who can see it? (public: Everyone, link: Anyone with the link, logged_users: Logged-in users) [<code>website_event</code> module]</td><td>varchar</td></tr>
+<tr><td><code>kanban_state</code></td><td>Status (normal: In progress, done: Ready for the next stage, blocked: Blocked, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>badge_format</code></td><td>Badge size. Values: <code>A4_french_fold</code>, <code>A6</code>, <code>four_per_sheet</code></td><td>varchar</td></tr>
+<tr><td><code>cover_properties</code></td><td>Cover image settings [<code>website_event</code> module]</td><td>text</td></tr>
+<tr><td><code>registration_properties_definition</code></td><td>Definition of the properties on attendees</td><td>jsonb</td></tr>
+<tr><td><code>introduction_menu</code></td><td>Show the introduction menu? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>register_menu</code></td><td>Show the register menu? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_track</code></td><td>Is there a schedule page? [<code>website_event_track</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_track_proposal</code></td><td>Accept talk proposals? [<code>website_event_track</code> module]</td><td>boolean</td></tr>
+<tr><td><code>location_display_upcoming_track_count</code></td><td>Number of upcoming talks shown on the room screen. Values: <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code> [<code>website_event_track</code> module]</td><td>varchar</td></tr>
+<tr><td><code>header_visible</code></td><td>Show the page header? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>footer_visible</code></td><td>Show the page footer? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>breadcrumb_visible</code></td><td>Show the breadcrumb? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>seats_limited</code></td><td>Is the number of seats limited?</td><td>boolean</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>lang</code></td><td>Language</td><td>varchar</td></tr>
+<tr><td><code>ticket_instructions</code></td><td>Information printed on the ticket [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>subtitle</code></td><td>Subtitle [translatable, <code>website_event</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>menu_id</code></td><td>Menu [<code>website_event</code> module]</td><td>integer</td></tr>
+<tr><td><code>community_menu</code></td><td>Show the community menu? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>booth_menu</code></td><td>Show the booth menu? [<code>website_event_booth</code> module]</td><td>boolean</td></tr>
+<tr><td><code>exhibitor_menu</code></td><td>Show the exhibitors menu? [<code>website_event_exhibitor</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_event</code> module]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time [<code>website_event</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication [<code>website_event</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in? [<code>website_event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable, <code>website_event</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable, <code>website_event</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable, <code>website_event</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing [<code>website_event</code> module]</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable, <code>website_event</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>website_menu</code></td><td>Is there an event-specific menu? [<code>website_event</code> module]</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>organizer_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>event_type_id</code></td><td><a href="event_type.html"><code>event_type</code></a></td><td>Equals event_type.id</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="event_stage.html"><code>event_stage</code></a></td><td>Equals event_stage.id</td></tr>
+<tr><td><code>address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>menu_id</code></td><td><a href="website_menu.html"><code>website_menu</code></a></td><td>Equals website_menu.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="website_track.html"><code>website_track</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_event_ticket.html"><code>event_event_ticket</code></a>, <a href="event_slot.html"><code>event_slot</code></a>, <a href="event_mail.html"><code>event_mail</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_lead_rule.html"><code>event_lead_rule</code></a>, <a href="event_lead_request.html"><code>event_lead_request</code></a>, <a href="event_sponsor.html"><code>event_sponsor</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="event_track.html"><code>event_track</code></a>, <a href="event_quiz.html"><code>event_quiz</code></a>, <a href="event_event_event_tag_rel.html"><code>event_event_event_tag_rel</code></a>, <a href="event_allowed_track_tags_rel.html"><code>event_allowed_track_tags_rel</code></a>, <a href="event_event_event_question_rel.html"><code>event_event_event_question_rel</code></a>, <a href="event_track_tags_rel.html"><code>event_track_tags_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/22-etkinlik.md#event_event">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/event_event.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

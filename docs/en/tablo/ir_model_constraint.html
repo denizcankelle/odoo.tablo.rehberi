@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_model_constraint table: Database constraints | Odoo</title>
+<meta name="description" content="Odoo table ir_model_constraint: Database constraints. Descriptions and types of its 6 fields: name, type, definition, module, model, message.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_model_constraint.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model_constraint.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_model_constraint.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_model_constraint", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_model_constraint.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_model_constraint</code> table</h1>
+<p>Database constraints. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.model.constraint</code>, added by the <code>base</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Constraint name</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>Type (f: Foreign key, u: Other constraint, i: Index)</td><td>varchar (1)</td></tr>
+<tr><td><code>definition</code></td><td>Constraint definition</td><td>varchar</td></tr>
+<tr><td><code>module</code></td><td>Module</td><td>integer</td></tr>
+<tr><td><code>model</code></td><td>Model</td><td>integer</td></tr>
+<tr><td><code>message</code></td><td>Message [translatable]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>module</code></td><td><a href="ir_module_module.html"><code>ir_module_module</code></a></td><td>Equals ir_module_module.id</td></tr>
+<tr><td><code>model</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_model_constraint">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_model_constraint.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

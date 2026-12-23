@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>quotation_document table: Header and footer pages added to the quotation PDF | Odoo</title>
+<meta name="description" content="Odoo table quotation_document: Header and footer pages added to the quotation PDF. Descriptions and types of its 5 fields: ir_attachment_id, document_type, add_by_default, active, sequence.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/quotation_document.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/quotation_document.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/quotation_document.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "quotation_document", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/quotation_document.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m4">Sales</a></nav>
+<h1><code>quotation_document</code> table</h1>
+<p>Header and footer pages added to the quotation PDF. Part of the Sales module in the Odoo database.</p>
+<p class="not">Odoo model <code>quotation.document</code>, added by the <code>sale_pdf_quote_builder</code> module.</p>
+<p class="not">Odoo also shows <code>ir.attachment</code> fields on this model, but they are stored in <code>ir_attachment</code>, linked through <code>ir_attachment_id</code>, not in this table.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>ir_attachment_id</code></td><td>File</td><td>integer</td></tr>
+<tr><td><code>document_type</code></td><td>Position (header: Header, footer: Footer)</td><td>varchar</td></tr>
+<tr><td><code>add_by_default</code></td><td>Add by default?</td><td>boolean</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>ir_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="header_footer_quotation_template_rel.html"><code>header_footer_quotation_template_rel</code></a>, <a href="quotation_document_sale_order_rel.html"><code>quotation_document_sale_order_rel</code></a>, <a href="quotation_document_sale_pdf_form_field_rel.html"><code>quotation_document_sale_pdf_form_field_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/05-satis.md#quotation_document">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/quotation_document.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

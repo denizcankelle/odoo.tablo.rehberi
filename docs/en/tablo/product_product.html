@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_product table: Product variants (the item that is actually moved) | Odoo</title>
+<meta name="description" content="Odoo table product_product: Product variants (the item that is actually moved). Descriptions and types of its 17 fields: default_code, product_tmpl_id, barcode, standard_price, lst_price, combination_indices.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_product.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_product.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_product.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_product", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_product.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m7">Products, Prices and Units</a></nav>
+<h1><code>product_product</code> table</h1>
+<p>Product variants (the item that is actually moved). Part of the Products, Prices and Units module in the Odoo database.</p>
+<p class="not">Odoo model <code>product.product</code>, added by the <code>product</code> module.</p>
+<p class="not"><code>product_id</code> on order, stock and invoice lines points to this table. For the name and category, go to <code>product_template</code> through <code>product_tmpl_id</code>.</p>
+<p class="not">Odoo also shows <code>product.template</code> fields on this model, but they are stored in <code>product_template</code>, linked through <code>product_tmpl_id</code>, not in this table.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>default_code</code></td><td>Internal reference (item code)</td><td>varchar</td></tr>
+<tr><td><code>product_tmpl_id</code></td><td>Product template</td><td>integer</td></tr>
+<tr><td><code>barcode</code></td><td>Barcode</td><td>varchar</td></tr>
+<tr><td><code>standard_price</code></td><td>Unit cost (company currency); separate for each company [per company]</td><td>jsonb</td></tr>
+<tr><td><code>lst_price</code></td><td>Sales price of the variant</td><td>double precision</td></tr>
+<tr><td><code>combination_indices</code></td><td>Numbers of the attribute values that form the variant</td><td>varchar</td></tr>
+<tr><td><code>volume</code></td><td>Volume</td><td>numeric</td></tr>
+<tr><td><code>weight</code></td><td>Weight</td><td>numeric</td></tr>
+<tr><td><code>lot_properties_definition</code></td><td>Definition of the properties on lots [<code>stock</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>hs_code</code></td><td>HS code [<code>stock_delivery</code> module]</td><td>varchar</td></tr>
+<tr><td><code>country_of_origin</code></td><td>Country of origin [<code>stock_delivery</code> module]</td><td>integer</td></tr>
+<tr><td><code>can_image_variant_1024_be_zoomed</code></td><td>Can the variant image be zoomed?</td><td>boolean</td></tr>
+<tr><td><code>variant_ribbon_id</code></td><td>Variant-specific ribbon [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>is_favorite</code></td><td>Is it a favorite?</td><td>boolean</td></tr>
+<tr><td><code>base_unit_count</code></td><td>Quantity contained in the product, for displaying the unit price</td><td>numeric</td></tr>
+<tr><td><code>base_unit_id</code></td><td>Unit used for displaying the unit price</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>product_tmpl_id</code></td><td><a href="product_template.html"><code>product_template</code></a></td><td>Equals product_template.id</td></tr>
+<tr><td><code>country_of_origin</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>variant_ribbon_id</code></td><td><a href="product_ribbon.html"><code>product_ribbon</code></a></td><td>Equals product_ribbon.id</td></tr>
+<tr><td><code>base_unit_id</code></td><td><a href="product_base_unit.html"><code>product_base_unit</code></a></td><td>Equals product_base_unit.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="account_analytic_distribution_model.html"><code>account_analytic_distribution_model</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="sale_order_template_line.html"><code>sale_order_template_line</code></a>, <a href="customer_product_reference.html"><code>customer_product_reference</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="purchase_requisition_line.html"><code>purchase_requisition_line</code></a>, <a href="product_pricelist_item.html"><code>product_pricelist_item</code></a>, <a href="product_supplierinfo.html"><code>product_supplierinfo</code></a>, <a href="product_uom.html"><code>product_uom</code></a>, <a href="product_combo_item.html"><code>product_combo_item</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_lot.html"><code>stock_lot</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="stock_putaway_rule.html"><code>stock_putaway_rule</code></a>, <a href="stock_storage_category_capacity.html"><code>stock_storage_category_capacity</code></a>, <a href="stock_landed_cost_lines.html"><code>stock_landed_cost_lines</code></a>, <a href="stock_valuation_adjustment_lines.html"><code>stock_valuation_adjustment_lines</code></a>, <a href="delivery_carrier.html"><code>delivery_carrier</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="mrp_bom_line.html"><code>mrp_bom_line</code></a>, <a href="mrp_bom_byproduct.html"><code>mrp_bom_byproduct</code></a>, <a href="mrp_workcenter_capacity.html"><code>mrp_workcenter_capacity</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="repair_service_line.html"><code>repair_service_line</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_expense_product_job_position_limit.html"><code>hr_expense_product_job_position_limit</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="pos_preset.html"><code>pos_preset</code></a>, <a href="pos_prep_line.html"><code>pos_prep_line</code></a>, <a href="website_track.html"><code>website_track</code></a>, <a href="product_wishlist.html"><code>product_wishlist</code></a>, <a href="product_stock_notification_rel.html"><code>product_stock_notification_rel</code></a>, <a href="loyalty_reward.html"><code>loyalty_reward</code></a>, <a href="event_event_ticket.html"><code>event_event_ticket</code></a>, <a href="event_type_ticket.html"><code>event_type_ticket</code></a>, <a href="event_booth_category.html"><code>event_booth_category</code></a>, <a href="product_variant_combination.html"><code>product_variant_combination</code></a>, <a href="product_tag_product_product_rel.html"><code>product_tag_product_product_rel</code></a>, <a href="product_accessory_rel.html"><code>product_accessory_rel</code></a>, <a href="loyalty_rule_product_product_rel.html"><code>loyalty_rule_product_product_rel</code></a>, <a href="event_event_ticket_product_product_rel.html"><code>event_event_ticket_product_product_rel</code></a>, <a href="event_type_ticket_product_product_rel.html"><code>event_type_ticket_product_product_rel</code></a>, <a href="loyalty_reward_product_product_rel.html"><code>loyalty_reward_product_product_rel</code></a>, <a href="product_product_image_rel.html"><code>product_product_image_rel</code></a>, <a href="product_product_product_template_rel.html"><code>product_product_product_template_rel</code></a>, <a href="product_product_stock_landed_cost_lines_rel.html"><code>product_product_stock_landed_cost_lines_rel</code></a>, <a href="product_product_uom_uom_rel.html"><code>product_product_uom_uom_rel</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/08-urun.md#product_product">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/product_product.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

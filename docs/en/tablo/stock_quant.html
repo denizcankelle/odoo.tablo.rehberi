@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_quant table: Stock on hand by product, location, lot, package and owner | Odoo</title>
+<meta name="description" content="Odoo table stock_quant: Stock on hand by product, location, lot, package and owner. Descriptions and types of its 18 fields: product_id, user_id, quantity, reserved_quantity, in_date, inventory_quantity.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_quant.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_quant.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_quant.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_quant", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_quant.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_quant</code> table</h1>
+<p>Stock on hand by product, location, lot, package and owner. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.quant</code>, added by the <code>stock</code> module.</p>
+<p class="not">The current stock balance is here; the product record has no stock quantity column. There can be several rows for the same combination, so always use <code>SUM(quantity)</code>. Rows for customer and inventory adjustment locations may also exist.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td>Product variant</td><td>integer</td></tr>
+<tr><td><code>user_id</code></td><td>User who will do the count</td><td>integer</td></tr>
+<tr><td><code>quantity</code></td><td>Quantity on hand; in the product&#x27;s base unit</td><td>numeric</td></tr>
+<tr><td><code>reserved_quantity</code></td><td>Reserved quantity; in the product&#x27;s base unit</td><td>numeric</td></tr>
+<tr><td><code>in_date</code></td><td>Time the goods first came in (FIFO order)</td><td>timestamp</td></tr>
+<tr><td><code>inventory_quantity</code></td><td>Counted quantity</td><td>numeric</td></tr>
+<tr><td><code>inventory_diff_quantity</code></td><td>Count difference</td><td>numeric</td></tr>
+<tr><td><code>inventory_date</code></td><td>Planned count date</td><td>date</td></tr>
+<tr><td><code>inventory_quantity_set</code></td><td>Was a count entered?</td><td>boolean</td></tr>
+<tr><td><code>accounting_date</code></td><td>Accounting date of the count difference [<code>stock_account</code> module]</td><td>date</td></tr>
+<tr><td><code>location_id</code></td><td>Stock location</td><td>integer</td></tr>
+<tr><td><code>lot_id</code></td><td>Lot or serial number</td><td>integer</td></tr>
+<tr><td><code>lot_properties</code></td><td>Values of the lot properties</td><td>jsonb</td></tr>
+<tr><td><code>package_id</code></td><td>Package</td><td>integer</td></tr>
+<tr><td><code>owner_id</code></td><td>Owner of the goods (set for consignment stock)</td><td>integer</td></tr>
+<tr><td><code>expiration_date</code></td><td>Expiration or end-of-validity date [<code>product_expiry</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>removal_date</code></td><td>Date by which it should be removed from stock [<code>product_expiry</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>lot_id</code></td><td><a href="stock_lot.html"><code>stock_lot</code></a></td><td>Equals stock_lot.id</td></tr>
+<tr><td><code>package_id</code></td><td><a href="stock_package.html"><code>stock_package</code></a></td><td>Equals stock_package.id</td></tr>
+<tr><td><code>owner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_quant">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_quant.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

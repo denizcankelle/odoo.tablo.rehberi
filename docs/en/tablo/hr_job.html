@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_job table: Job positions | Odoo</title>
+<meta name="description" content="Odoo table hr_job: Job positions. Descriptions and types of its 35 fields: name, no_of_recruitment, no_of_hired_employee, expected_degree, description, salary_min.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_job.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_job.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_job.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_job", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_job.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m13">Employees and Working Schedules</a></nav>
+<h1><code>hr_job</code> table</h1>
+<p>Job positions. Part of the Employees and Working Schedules module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.job</code>, added by the <code>hr</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Position name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>no_of_recruitment</code></td><td>Number of people to hire</td><td>integer</td></tr>
+<tr><td><code>no_of_hired_employee</code></td><td>Number of people hired [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>expected_degree</code></td><td>Expected education level [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Job description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>salary_min</code></td><td>Minimum salary [<code>hr_recruitment</code> module]</td><td>numeric</td></tr>
+<tr><td><code>salary_max</code></td><td>Maximum salary [<code>hr_recruitment</code> module]</td><td>numeric</td></tr>
+<tr><td><code>payment_interval</code></td><td>Pay period. Values: <code>hourly</code>, <code>daily</code>, <code>weekly</code>, <code>biweekly</code>, <code>monthly</code>, <code>yearly</code> [<code>hr_recruitment</code> module]</td><td>varchar</td></tr>
+<tr><td><code>job_properties</code></td><td>Values of the properties [<code>hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_rating</code></td><td>Rating section of the job page [translatable, <code>website_hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>job_details</code></td><td>Process details on the job page [translatable, <code>website_hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>requirements</code></td><td>Requirements</td><td>text</td></tr>
+<tr><td><code>recruiter_id</code></td><td>Recruiter</td><td>integer</td></tr>
+<tr><td><code>department_id</code></td><td>Department</td><td>integer</td></tr>
+<tr><td><code>employee_type_id</code></td><td>Employee type</td><td>integer</td></tr>
+<tr><td><code>alias_id</code></td><td>Linked email alias [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>address_id</code></td><td>Address (contact record) [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>manager_id</code></td><td>Manager [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>industry_id</code></td><td>Industry [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>survey_id</code></td><td>Survey [<code>hr_recruitment_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website? [<code>website_hr_recruitment</code> module]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time [<code>website_hr_recruitment</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication [<code>website_hr_recruitment</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in? [<code>website_hr_recruitment</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable, <code>website_hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable, <code>website_hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable, <code>website_hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing [<code>website_hr_recruitment</code> module]</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable, <code>website_hr_recruitment</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen [<code>hr_recruitment</code> module]</td><td>integer</td></tr>
+<tr><td><code>website_description</code></td><td>Description shown on the website [translatable, <code>website_hr_recruitment</code> module]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>expected_degree</code></td><td><a href="hr_recruitment_degree.html"><code>hr_recruitment_degree</code></a></td><td>Equals hr_recruitment_degree.id</td></tr>
+<tr><td><code>recruiter_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>employee_type_id</code></td><td><a href="hr_employee_type.html"><code>hr_employee_type</code></a></td><td>Equals hr_employee_type.id</td></tr>
+<tr><td><code>alias_id</code></td><td><a href="mail_alias.html"><code>mail_alias</code></a></td><td>Equals mail_alias.id</td></tr>
+<tr><td><code>address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>manager_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>industry_id</code></td><td><a href="res_partner_industry.html"><code>res_partner_industry</code></a></td><td>Equals res_partner_industry.id</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>Equals survey_survey.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_recruitment_source.html"><code>hr_recruitment_source</code></a>, <a href="hr_job_skill.html"><code>hr_job_skill</code></a>, <a href="hr_expense_product_job_position_limit_hr_job_rel.html"><code>hr_expense_product_job_position_limit_hr_job_rel</code></a>, <a href="hr_job_extended_interviewer_res_users.html"><code>hr_job_extended_interviewer_res_users</code></a>, <a href="hr_job_hr_job_tag_rel.html"><code>hr_job_hr_job_tag_rel</code></a>, <a href="hr_job_hr_leave_mandatory_day_rel.html"><code>hr_job_hr_leave_mandatory_day_rel</code></a>, <a href="hr_job_hr_recruitment_stage_rel.html"><code>hr_job_hr_recruitment_stage_rel</code></a>, <a href="hr_job_hr_skill_rel.html"><code>hr_job_hr_skill_rel</code></a>, <a href="hr_job_res_users_rel.html"><code>hr_job_res_users_rel</code></a>, <a href="job_favorite_recruiter_rel.html"><code>job_favorite_recruiter_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/14-calisan.md#hr_job">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_job.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

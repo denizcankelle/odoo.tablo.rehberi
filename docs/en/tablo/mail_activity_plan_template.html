@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_activity_plan_template table: Steps of the activity plan | Odoo</title>
+<meta name="description" content="Odoo table mail_activity_plan_template: Steps of the activity plan. Descriptions and types of its 11 fields: responsible_type, plan_id, delay_count, delay_unit, delay_from, summary.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity_plan_template.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_activity_plan_template.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity_plan_template.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_activity_plan_template", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity_plan_template.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>mail_activity_plan_template</code> table</h1>
+<p>Steps of the activity plan. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>mail.activity.plan.template</code>, added by the <code>mail</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>responsible_type</code></td><td>Responsible (on_demand: Asked at launch, other: Specific user, role: Role, manager: Manager, employee: Employee)</td><td>varchar</td></tr>
+<tr><td><code>plan_id</code></td><td>Plan</td><td>integer</td></tr>
+<tr><td><code>delay_count</code></td><td>Duration</td><td>integer</td></tr>
+<tr><td><code>delay_unit</code></td><td>Unit of the delay. Values: <code>days</code>, <code>weeks</code>, <code>months</code></td><td>varchar</td></tr>
+<tr><td><code>delay_from</code></td><td>Moment the delay starts from. Values: <code>before_plan_date</code>, <code>after_plan_date</code></td><td>varchar</td></tr>
+<tr><td><code>summary</code></td><td>Summary</td><td>varchar</td></tr>
+<tr><td><code>responsible_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>role_id</code></td><td>Role</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>activity_type_id</code></td><td>Activity type</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>plan_id</code></td><td><a href="mail_activity_plan.html"><code>mail_activity_plan</code></a></td><td>Equals mail_activity_plan.id</td></tr>
+<tr><td><code>responsible_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>role_id</code></td><td><a href="res_role.html"><code>res_role</code></a></td><td>Equals res_role.id</td></tr>
+<tr><td><code>activity_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>Equals mail_activity_type.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="mail_activity.html"><code>mail_activity</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#mail_activity_plan_template">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mail_activity_plan_template.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

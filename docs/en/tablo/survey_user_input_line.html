@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>survey_user_input_line table: Survey answers | Odoo</title>
+<meta name="description" content="Odoo table survey_user_input_line: Survey answers. Descriptions and types of its 16 fields: user_input_id, skipped, answer_type, value_char_box, value_numerical_box, value_scale.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_user_input_line.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_user_input_line.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_user_input_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "survey_user_input_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_user_input_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m22">Surveys and Mass Mailing</a></nav>
+<h1><code>survey_user_input_line</code> table</h1>
+<p>Survey answers. Part of the Surveys and Mass Mailing module in the Odoo database.</p>
+<p class="not">Odoo model <code>survey.user_input.line</code>, added by the <code>survey</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>user_input_id</code></td><td>Participation</td><td>integer</td></tr>
+<tr><td><code>skipped</code></td><td>Was it skipped?</td><td>boolean</td></tr>
+<tr><td><code>answer_type</code></td><td>Answer type. Values: <code>text_box</code>, <code>char_box</code>, <code>numerical_box</code>, <code>scale</code>, <code>date</code>, <code>datetime</code>, <code>suggestion</code></td><td>varchar</td></tr>
+<tr><td><code>value_char_box</code></td><td>Short text answer</td><td>varchar</td></tr>
+<tr><td><code>value_numerical_box</code></td><td>Numeric answer</td><td>double precision</td></tr>
+<tr><td><code>value_scale</code></td><td>Scale answer</td><td>integer</td></tr>
+<tr><td><code>value_date</code></td><td>Date answer</td><td>date</td></tr>
+<tr><td><code>value_datetime</code></td><td>Date and time answer</td><td>timestamp</td></tr>
+<tr><td><code>suggested_answer_id</code></td><td>Selected answer</td><td>integer</td></tr>
+<tr><td><code>matrix_row_id</code></td><td>Matrix row</td><td>integer</td></tr>
+<tr><td><code>answer_is_correct</code></td><td>Is it correct?</td><td>boolean</td></tr>
+<tr><td><code>question_sequence</code></td><td>Position of the question</td><td>integer</td></tr>
+<tr><td><code>survey_id</code></td><td>Survey</td><td>integer</td></tr>
+<tr><td><code>question_id</code></td><td>Question</td><td>integer</td></tr>
+<tr><td><code>value_text_box</code></td><td>Free text answer</td><td>text</td></tr>
+<tr><td><code>answer_score</code></td><td>Points</td><td>double precision</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_input_id</code></td><td><a href="survey_user_input.html"><code>survey_user_input</code></a></td><td>Equals survey_user_input.id</td></tr>
+<tr><td><code>suggested_answer_id</code></td><td><a href="survey_question_answer.html"><code>survey_question_answer</code></a></td><td>Equals survey_question_answer.id</td></tr>
+<tr><td><code>matrix_row_id</code></td><td><a href="survey_question_answer.html"><code>survey_question_answer</code></a></td><td>Equals survey_question_answer.id</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>Equals survey_survey.id</td></tr>
+<tr><td><code>question_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>Equals survey_question.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/23-anket-bulten.md#survey_user_input_line">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/survey_user_input_line.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

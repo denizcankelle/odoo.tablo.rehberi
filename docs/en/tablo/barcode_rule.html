@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>barcode_rule table: Barcode rules | Odoo</title>
+<meta name="description" content="Odoo table barcode_rule: Barcode rules. Descriptions and types of its 10 fields: name, type, barcode_nomenclature_id, encoding, pattern, alias.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/barcode_rule.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/barcode_rule.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/barcode_rule.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "barcode_rule", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/barcode_rule.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m7">Products, Prices and Units</a></nav>
+<h1><code>barcode_rule</code> table</h1>
+<p>Barcode rules. Part of the Products, Prices and Units module in the Odoo database.</p>
+<p class="not">Odoo model <code>barcode.rule</code>, added by the <code>barcodes</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>What the barcode represents</td><td>varchar</td></tr>
+<tr><td><code>barcode_nomenclature_id</code></td><td>Rule set</td><td>integer</td></tr>
+<tr><td><code>encoding</code></td><td>Barcode type. Values: <code>any</code>, <code>ean13</code>, <code>ean8</code>, <code>upca</code>, <code>gs1-128</code></td><td>varchar</td></tr>
+<tr><td><code>pattern</code></td><td>Barcode pattern</td><td>varchar</td></tr>
+<tr><td><code>alias</code></td><td>Replacement barcode</td><td>varchar</td></tr>
+<tr><td><code>gs1_content_type</code></td><td>GS1 content type. Values: <code>date</code>, <code>measure</code>, <code>identifier</code>, <code>alpha</code> [<code>barcodes_gs1_nomenclature</code> module]</td><td>varchar</td></tr>
+<tr><td><code>associated_uom_id</code></td><td>Unit of measure [<code>barcodes_gs1_nomenclature</code> module]</td><td>integer</td></tr>
+<tr><td><code>gs1_decimal_usage</code></td><td>Does the number in the barcode have decimals? [<code>barcodes_gs1_nomenclature</code> module]</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>barcode_nomenclature_id</code></td><td><a href="barcode_nomenclature.html"><code>barcode_nomenclature</code></a></td><td>Equals barcode_nomenclature.id</td></tr>
+<tr><td><code>associated_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/08-urun.md#barcode_rule">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/barcode_rule.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

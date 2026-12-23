@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>discuss_channel_member table: Channel members | Odoo</title>
+<meta name="description" content="Odoo table discuss_channel_member: Channel members. Descriptions and types of its 14 fields: partner_id, channel_role, seen_message_id, last_seen_dt, mute_until_dt, unpin_dt.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/discuss_channel_member.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel_member.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/discuss_channel_member.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "discuss_channel_member", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/discuss_channel_member.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>discuss_channel_member</code> table</h1>
+<p>Channel members. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>discuss.channel.member</code>, added by the <code>mail</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Member</td><td>integer</td></tr>
+<tr><td><code>channel_role</code></td><td>Role (owner: Owner, admin: Administrator)</td><td>varchar</td></tr>
+<tr><td><code>seen_message_id</code></td><td>Last message seen</td><td>integer</td></tr>
+<tr><td><code>last_seen_dt</code></td><td>Time last seen</td><td>timestamp</td></tr>
+<tr><td><code>mute_until_dt</code></td><td>Muted until</td><td>timestamp</td></tr>
+<tr><td><code>unpin_dt</code></td><td>Time it was removed from the list</td><td>timestamp</td></tr>
+<tr><td><code>custom_notifications</code></td><td>Notifications (all: All messages, mentions: Mentions only, no_notif: Nothing)</td><td>varchar</td></tr>
+<tr><td><code>new_message_separator</code></td><td>Number of the first message below the new messages line</td><td>integer</td></tr>
+<tr><td><code>invitation_sent_dt</code></td><td>Time the invitation was sent</td><td>timestamp</td></tr>
+<tr><td><code>rtc_inviting_session_id</code></td><td>Session that invited the member to the call</td><td>integer</td></tr>
+<tr><td><code>guest_id</code></td><td>Guest user</td><td>integer</td></tr>
+<tr><td><code>channel_id</code></td><td>Messaging channel</td><td>integer</td></tr>
+<tr><td><code>is_favorite</code></td><td>Is it a favorite?</td><td>boolean</td></tr>
+<tr><td><code>last_interest_dt</code></td><td>Time of the last interaction</td><td>timestamp</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>seen_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>Equals mail_message.id</td></tr>
+<tr><td><code>rtc_inviting_session_id</code></td><td><a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a></td><td>Equals discuss_channel_rtc_session.id</td></tr>
+<tr><td><code>guest_id</code></td><td><a href="mail_guest.html"><code>mail_guest</code></a></td><td>Equals mail_guest.id</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>Equals discuss_channel.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#discuss_channel_member">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/discuss_channel_member.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

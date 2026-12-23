@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_warehouse_orderpoint table: Minimum and maximum stock rules (replenishment) | Odoo</title>
+<meta name="description" content="Odoo table stock_warehouse_orderpoint: Minimum and maximum stock rules (replenishment). Descriptions and types of its 20 fields: name, bom_id, product_id, trigger, product_min_qty, product_max_qty.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_warehouse_orderpoint.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_warehouse_orderpoint.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_warehouse_orderpoint.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_warehouse_orderpoint", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_warehouse_orderpoint.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_warehouse_orderpoint</code> table</h1>
+<p>Minimum and maximum stock rules (replenishment). Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.warehouse.orderpoint</code>, added by the <code>stock</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Rule number</td><td>varchar</td></tr>
+<tr><td><code>bom_id</code></td><td>Bill of materials to use [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Product variant</td><td>integer</td></tr>
+<tr><td><code>trigger</code></td><td>Trigger (auto: Automatic, manual: Manual)</td><td>varchar</td></tr>
+<tr><td><code>product_min_qty</code></td><td>Minimum stock</td><td>numeric</td></tr>
+<tr><td><code>product_max_qty</code></td><td>Maximum stock</td><td>numeric</td></tr>
+<tr><td><code>qty_to_order_computed</code></td><td>Computed quantity to order</td><td>numeric</td></tr>
+<tr><td><code>qty_to_order_manual</code></td><td>Quantity to order entered manually</td><td>numeric</td></tr>
+<tr><td><code>daily_demand</code></td><td>Daily demand</td><td>numeric</td></tr>
+<tr><td><code>min_max_based_on</code></td><td>Period used to compute minimum and maximum stock. Values: <code>one_week</code>, <code>one_month</code>, <code>three_months</code>, <code>one_year</code>, <code>last_year</code>, <code>last_year_2</code>, <code>last_year_3</code>, <code>last_year_quarter</code>, <code>custom</code></td><td>varchar</td></tr>
+<tr><td><code>snoozed_until</code></td><td>Snoozed until</td><td>date</td></tr>
+<tr><td><code>deadline_date</code></td><td>Latest order date</td><td>date</td></tr>
+<tr><td><code>replenishment_uom_id</code></td><td>Order multiple</td><td>integer</td></tr>
+<tr><td><code>supplier_id</code></td><td>Vendor price line [<code>purchase_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>min_max_based_on_factor</code></td><td>Percentage applied to the computed demand</td><td>integer</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Warehouse</td><td>integer</td></tr>
+<tr><td><code>location_id</code></td><td>Stock location</td><td>integer</td></tr>
+<tr><td><code>route_id</code></td><td>Stock route</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>bom_id</code></td><td><a href="mrp_bom.html"><code>mrp_bom</code></a></td><td>Equals mrp_bom.id</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>replenishment_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>supplier_id</code></td><td><a href="product_supplierinfo.html"><code>product_supplierinfo</code></a></td><td>Equals product_supplierinfo.id</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>Equals stock_route.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_warehouse_orderpoint">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_warehouse_orderpoint.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

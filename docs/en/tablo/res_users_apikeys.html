@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_users_apikeys table: API keys | Odoo</title>
+<meta name="description" content="Odoo table res_users_apikeys: API keys. Descriptions and types of its 6 fields: name, user_id, scope, expiration_date, index, key.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_users_apikeys.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_users_apikeys.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_users_apikeys.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_users_apikeys", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_users_apikeys.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>res_users_apikeys</code> table</h1>
+<p>API keys. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>res.users.apikeys</code>, added by the <code>base</code> module.</p>
+<p class="not">Odoo creates this table with a separate SQL command; it has no <code>create_uid</code>, <code>write_uid</code> or <code>write_date</code> columns. It contains key hashes, do not export it.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name given by the user</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>User</td><td>integer</td></tr>
+<tr><td><code>scope</code></td><td>Scope the key is valid for; empty means all</td><td>varchar</td></tr>
+<tr><td><code>expiration_date</code></td><td>End of validity</td><td>timestamp</td></tr>
+<tr><td><code>index</code></td><td>First characters of the key; speeds up the lookup</td><td>varchar (8)</td></tr>
+<tr><td><code>key</code></td><td>Hash of the key (do not query)</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#res_users_apikeys">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/res_users_apikeys.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

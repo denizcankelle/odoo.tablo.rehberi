@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>resource_calendar_attendance table: Days and hours of the working schedule | Odoo</title>
+<meta name="description" content="Odoo table resource_calendar_attendance: Days and hours of the working schedule. Descriptions and types of its 17 fields: date, dayofweek, day_period, duration_hours, duration_based, recurrency_type.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/resource_calendar_attendance.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/resource_calendar_attendance.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/resource_calendar_attendance.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "resource_calendar_attendance", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/resource_calendar_attendance.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m13">Employees and Working Schedules</a></nav>
+<h1><code>resource_calendar_attendance</code> table</h1>
+<p>Days and hours of the working schedule. Part of the Employees and Working Schedules module in the Odoo database.</p>
+<p class="not">Odoo model <code>resource.calendar.attendance</code>, added by the <code>resource</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>date</code></td><td>Date</td><td>date</td></tr>
+<tr><td><code>dayofweek</code></td><td>Day (0: Monday, 1: Tuesday, 2: Wednesday, 3: Thursday, 4: Friday, 5: Saturday, 6: Sunday)</td><td>varchar</td></tr>
+<tr><td><code>day_period</code></td><td>Part of the day (morning: Morning, afternoon: Afternoon, full_day: Full day)</td><td>varchar</td></tr>
+<tr><td><code>duration_hours</code></td><td>Duration (hours)</td><td>double precision</td></tr>
+<tr><td><code>duration_based</code></td><td>Defined by duration instead of a time range?</td><td>boolean</td></tr>
+<tr><td><code>recurrency_type</code></td><td>Recurrence type (days: Days, weeks: Weeks)</td><td>varchar</td></tr>
+<tr><td><code>recurrency_interval</code></td><td>Repeat interval</td><td>integer</td></tr>
+<tr><td><code>recurrency_end_type</code></td><td>End of the recurrence (forever: Forever, times: Number of repetitions, date: Date)</td><td>varchar</td></tr>
+<tr><td><code>recurrency_count</code></td><td>Number of repetitions</td><td>integer</td></tr>
+<tr><td><code>recurrency_until</code></td><td>Date the recurrence ends</td><td>date</td></tr>
+<tr><td><code>recurrency_excluded_occurences</code></td><td>Days excluded from the recurrence</td><td>jsonb</td></tr>
+<tr><td><code>hour_from</code></td><td>Start hour (9.5 = 09:30)</td><td>double precision</td></tr>
+<tr><td><code>hour_to</code></td><td>End hour (17.5 = 17:30)</td><td>double precision</td></tr>
+<tr><td><code>calendar_id</code></td><td>Working schedule</td><td>integer</td></tr>
+<tr><td><code>recurrency</code></td><td>Does it repeat?</td><td>boolean</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td>Work entry type [<code>hr_work_entry</code> module]</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>Equals hr_work_entry_type.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/14-calisan.md#resource_calendar_attendance">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/resource_calendar_attendance.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

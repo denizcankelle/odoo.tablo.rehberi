@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>website table: Websites and shop settings | Odoo</title>
+<meta name="description" content="Odoo table website: Websites and shop settings. Descriptions and types of its 73 fields: name, user_id, domain, company_id, default_lang_id, auto_redirect_lang.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/website.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "website", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m17">Website and eCommerce</a></nav>
+<h1><code>website</code> table</h1>
+<p>Websites and shop settings. Part of the Website and eCommerce module in the Odoo database.</p>
+<p class="not">Odoo model <code>website</code>, added by the <code>base</code> module.</p>
+<p class="not">In 20.0 the table comes with <code>base</code>; it exists even if the website module is not installed.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Website name</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>User record for visitors who are not logged in</td><td>integer</td></tr>
+<tr><td><code>domain</code></td><td>Name of the domain or field</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>default_lang_id</code></td><td>Default language [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>auto_redirect_lang</code></td><td>Redirect to the visitor&#x27;s language? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>cookies_bar</code></td><td>Show the cookie banner? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>homepage_url</code></td><td>Home page address [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_analytics_key</code></td><td>Google Analytics identifier [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>custom_code_head</code></td><td>Code added at the top of the page [<code>website</code> module]</td><td>text</td></tr>
+<tr><td><code>custom_code_footer</code></td><td>Code added at the end of the page [<code>website</code> module]</td><td>text</td></tr>
+<tr><td><code>robots_txt</code></td><td>Content of robots.txt [<code>website</code> module]</td><td>text</td></tr>
+<tr><td><code>theme_id</code></td><td>Theme module [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>auth_signup_uninvited</code></td><td>Customer account (b2b: By invitation, b2c: Free sign-up) [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>specific_user_account</code></td><td>Are accounts specific to the website? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Warehouse that sales are made from [<code>website_sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>salesperson_id</code></td><td>Salesperson for shop orders [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>salesteam_id</code></td><td>Sales team for shop orders [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>show_line_subtotals_tax_selection</code></td><td>Shop prices (tax_excluded: Tax excluded, tax_included: Tax included) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>account_on_checkout</code></td><td>Account at checkout (optional: Optional, disabled: Disabled, mandatory: Mandatory) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>cart_abandoned_delay</code></td><td>Time after which a cart counts as abandoned (hours) [<code>website_sale</code> module]</td><td>double precision</td></tr>
+<tr><td><code>send_abandoned_cart_followup</code></td><td>Send abandoned cart emails? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>ecommerce_access</code></td><td>Access to the shop (everyone: Everyone, logged_in: Logged-in users) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>prevent_sale</code></td><td>Hide the add to cart button? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>shop_ppg</code></td><td>Number of products on the shop page [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>shop_ppr</code></td><td>Number of columns in the shop [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>shop_default_sort</code></td><td>Default sort order in the shop. Values: <code>website_sequence asc</code>, <code>publish_date desc</code>, <code>name asc</code>, <code>list_price asc</code>, <code>list_price desc</code> [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>confirmation_email_template_id</code></td><td>Order confirmation email template [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>newsletter_id</code></td><td>Newsletter list [<code>website_sale_mass_mailing</code> module]</td><td>integer</td></tr>
+<tr><td><code>crm_default_team_id</code></td><td>Sales team for the contact form [<code>website_crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>crm_default_user_id</code></td><td>Salesperson for the contact form [<code>website_crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>domain_punycode</code></td><td>Technical equivalent (Punycode) of a domain name with special characters</td><td>varchar</td></tr>
+<tr><td><code>cookie_policy_id</code></td><td>Cookie policy page [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>configurator_done</code></td><td>Is the setup wizard finished? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>block_third_party_domains</code></td><td>Block code from third-party sites until consent is given? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>custom_blocked_third_party_domains</code></td><td>List of blocked third-party domains [<code>website</code> module]</td><td>text</td></tr>
+<tr><td><code>has_social_default_image</code></td><td>Is there a default sharing image? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>google_search_console</code></td><td>Google Search Console verification code [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_maps_api_key</code></td><td>Google Maps key [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_places_api_key</code></td><td>Address autocomplete key [<code>website_address_autocomplete</code> module]</td><td>varchar</td></tr>
+<tr><td><code>plausible_shared_key</code></td><td>Plausible shared key [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>plausible_site</code></td><td>Site name in Plausible [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>cdn_activated</code></td><td>Use a content delivery network (CDN)? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>cdn_url</code></td><td>CDN address [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>cdn_filters</code></td><td>Address patterns to send to the CDN [<code>website</code> module]</td><td>text</td></tr>
+<tr><td><code>llms_txt</code></td><td>Content of llms.txt for AI crawlers [<code>website</code> module]</td><td>text</td></tr>
+<tr><td><code>header_search_type</code></td><td>Scope of the header search [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>header_search_order_by</code></td><td>Sort order of the header search [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>header_search_limit</code></td><td>Number of suggestions shown in the header search [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>karma_profile_min</code></td><td>Points needed to view another user&#x27;s profile [<code>website_profile</code> module]</td><td>integer</td></tr>
+<tr><td><code>events_app_name</code></td><td>Name of the event app [<code>website_event_track</code> module]</td><td>varchar</td></tr>
+<tr><td><code>forum_count</code></td><td>Number of forums [<code>website_forum</code> module]</td><td>integer</td></tr>
+<tr><td><code>website_slide_google_app_key</code></td><td>Google document key in eLearning [<code>website_slides</code> module]</td><td>varchar</td></tr>
+<tr><td><code>cart_recovery_mail_template_id</code></td><td>Abandoned cart email template [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>contact_us_link_url</code></td><td>Contact address for products not for sale [translatable, <code>website_sale</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>send_abandoned_cart_email_activation_time</code></td><td>Time the abandoned cart email was turned on [<code>website_sale</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>send_order_rating_emails</code></td><td>Ask for a rating after the order? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>rating_email_delay</code></td><td>Number of days after which the rating email is sent [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>rating_email_template_id</code></td><td>Rating request email template [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>shop_page_container</code></td><td>Shop page width (regular: Regular, fluid: Full width) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>shop_gap</code></td><td>Gap between products in the shop [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>product_page_container</code></td><td>Product page width (unset: Not set, regular: Regular, fluid: Full width) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>product_page_cols_order</code></td><td>Column order on the product page (regular: Regular, inverse: Reversed) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>product_page_image_layout</code></td><td>Product images (carousel: Carousel, grid: Grid) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>product_page_image_width</code></td><td>Product image width (none: Hidden, 33_pc: 33 percent, 50_pc: 50 percent, 66_pc: 66 percent, 100_pc: 100 percent) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>product_page_grid_columns</code></td><td>Number of image columns on the product page [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>prevent_sale_for</code></td><td>Products that cannot be added to the cart (zero_price: Those priced at zero, specific_categories: Selected categories) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>show_product_reference_price</code></td><td>Show the unit price? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>show_category_title</code></td><td>Show the category name? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>show_category_description</code></td><td>Show the category description? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>channel_id</code></td><td>Messaging channel [<code>website_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>journal_id</code></td><td>Journal [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>default_lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>Equals res_lang.id</td></tr>
+<tr><td><code>theme_id</code></td><td><a href="ir_module_module.html"><code>ir_module_module</code></a></td><td>Equals ir_module_module.id</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>salesperson_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>salesteam_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+<tr><td><code>confirmation_email_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>newsletter_id</code></td><td><a href="mailing_list.html"><code>mailing_list</code></a></td><td>Equals mailing_list.id</td></tr>
+<tr><td><code>crm_default_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+<tr><td><code>crm_default_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>cookie_policy_id</code></td><td><a href="website_page.html"><code>website_page</code></a></td><td>Equals website_page.id</td></tr>
+<tr><td><code>cart_recovery_mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>rating_email_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="im_livechat_channel.html"><code>im_livechat_channel</code></a></td><td>Equals im_livechat_channel.id</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_users.html"><code>res_users</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="crm_reveal_rule.html"><code>crm_reveal_rule</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="product_pricelist.html"><code>product_pricelist</code></a>, <a href="product_tag.html"><code>product_tag</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="delivery_carrier.html"><code>delivery_carrier</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="website_page.html"><code>website_page</code></a>, <a href="website_controller_page.html"><code>website_controller_page</code></a>, <a href="website_menu.html"><code>website_menu</code></a>, <a href="website_rewrite.html"><code>website_rewrite</code></a>, <a href="website_snippet_filter.html"><code>website_snippet_filter</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="website_checkout_step.html"><code>website_checkout_step</code></a>, <a href="website_sale_extra_field.html"><code>website_sale_extra_field</code></a>, <a href="product_public_category.html"><code>product_public_category</code></a>, <a href="product_feed.html"><code>product_feed</code></a>, <a href="product_wishlist.html"><code>product_wishlist</code></a>, <a href="product_stock_notification_rel.html"><code>product_stock_notification_rel</code></a>, <a href="loyalty_program.html"><code>loyalty_program</code></a>, <a href="loyalty_rule.html"><code>loyalty_rule</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="event_tag.html"><code>event_tag</code></a>, <a href="event_tag_category.html"><code>event_tag_category</code></a>, <a href="ir_attachment.html"><code>ir_attachment</code></a>, <a href="ir_ui_view.html"><code>ir_ui_view</code></a>, <a href="ir_asset.html"><code>ir_asset</code></a>, <a href="product_public_category_website_rel.html"><code>product_public_category_website_rel</code></a>, <a href="uom_uom_website_rel.html"><code>uom_uom_website_rel</code></a>, <a href="website_extra_step_category_rel.html"><code>website_extra_step_category_rel</code></a>, <a href="website_lang_rel.html"><code>website_lang_rel</code></a>, <a href="blog_blog.html"><code>blog_blog</code></a>, <a href="blog_post.html"><code>blog_post</code></a>, <a href="forum_forum.html"><code>forum_forum</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/18-web-magaza.md#website">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/website.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

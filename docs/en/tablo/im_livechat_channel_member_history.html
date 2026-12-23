@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>im_livechat_channel_member_history table: Participant history of live chat sessions | Odoo</title>
+<meta name="description" content="Odoo table im_livechat_channel_member_history: Participant history of live chat sessions. Descriptions and types of its 13 fields: partner_id, channel_id, member_id, livechat_member_type, guest_id, chatbot_script_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/im_livechat_channel_member_history.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/im_livechat_channel_member_history.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/im_livechat_channel_member_history.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "im_livechat_channel_member_history", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/im_livechat_channel_member_history.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m28">Live Chat</a></nav>
+<h1><code>im_livechat_channel_member_history</code> table</h1>
+<p>Participant history of live chat sessions. Part of the Live Chat module in the Odoo database.</p>
+<p class="not">Odoo model <code>im_livechat.channel.member.history</code>, added by the <code>im_livechat</code> module.</p>
+<p class="not">The session itself is the <code>discuss_channel</code> record with <code>channel_type = &#x27;livechat&#x27;</code>. Agent time and response speed reports come from this table.</p>
+<p class="not">New in 19.0, not present in 18.0.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Participant&#x27;s contact record</td><td>integer</td></tr>
+<tr><td><code>channel_id</code></td><td>Conversation</td><td>integer</td></tr>
+<tr><td><code>member_id</code></td><td>Channel member record</td><td>integer</td></tr>
+<tr><td><code>livechat_member_type</code></td><td>Participant type (agent: Agent, visitor: Visitor, bot: Chatbot)</td><td>varchar</td></tr>
+<tr><td><code>guest_id</code></td><td>Guest visitor</td><td>integer</td></tr>
+<tr><td><code>chatbot_script_id</code></td><td>Chatbot</td><td>integer</td></tr>
+<tr><td><code>session_duration_hour</code></td><td>Session duration (hours)</td><td>double precision</td></tr>
+<tr><td><code>rating</code></td><td>Visitor&#x27;s rating (1: Dissatisfied, 3: Neutral, 5: Satisfied)</td><td>varchar</td></tr>
+<tr><td><code>has_call</code></td><td>Voice call ratio (1: Yes, 0: No)</td><td>double precision</td></tr>
+<tr><td><code>call_duration_hour</code></td><td>Voice call duration (hours)</td><td>double precision</td></tr>
+<tr><td><code>message_count</code></td><td>Number of messages</td><td>integer</td></tr>
+<tr><td><code>help_status</code></td><td>Help status (requested: Requested, provided: Provided)</td><td>varchar</td></tr>
+<tr><td><code>response_time_hour</code></td><td>First response time (hours)</td><td>double precision</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>Equals discuss_channel.id</td></tr>
+<tr><td><code>member_id</code></td><td><a href="discuss_channel_member.html"><code>discuss_channel_member</code></a></td><td>Equals discuss_channel_member.id</td></tr>
+<tr><td><code>guest_id</code></td><td><a href="mail_guest.html"><code>mail_guest</code></a></td><td>Equals mail_guest.id</td></tr>
+<tr><td><code>chatbot_script_id</code></td><td><a href="chatbot_script.html"><code>chatbot_script</code></a></td><td>Equals chatbot_script.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="discuss_call_history_im_livechat_channel_member_history_rel.html"><code>discuss_call_history_im_livechat_channel_member_history_rel</code></a>, <a href="im_livechat_channel_member_history_im_livechat_expertise_rel.html"><code>im_livechat_channel_member_history_im_livechat_expertise_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/29-canli-destek.md#im_livechat_channel_member_history">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/im_livechat_channel_member_history.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

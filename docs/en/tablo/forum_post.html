@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>forum_post table: Forum questions and answers | Odoo</title>
+<meta name="description" content="Odoo table forum_post: Forum questions and answers. Descriptions and types of its 28 fields: name, state, forum_id, parent_id, content, plain_content.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/forum_post.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/forum_post.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/forum_post.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "forum_post", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/forum_post.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m26">Blog and Forum</a></nav>
+<h1><code>forum_post</code> table</h1>
+<p>Forum questions and answers. Part of the Blog and Forum module in the Odoo database.</p>
+<p class="not">Odoo model <code>forum.post</code>, added by the <code>website_forum</code> module.</p>
+<p class="not">If <code>parent_id</code> is empty it is a question; if set, it is an answer to that question. The person who asked or answered is in <code>create_uid</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Title (can be empty on answers)</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Status (active: Active, pending: Pending approval, close: Closed, offensive: Offensive, flagged: Flagged)</td><td>varchar</td></tr>
+<tr><td><code>forum_id</code></td><td>Forum</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Question being answered</td><td>integer</td></tr>
+<tr><td><code>content</code></td><td>HTML content</td><td>text</td></tr>
+<tr><td><code>plain_content</code></td><td>Plain text content</td><td>text</td></tr>
+<tr><td><code>views</code></td><td>Number of views</td><td>integer</td></tr>
+<tr><td><code>write_date_content</code></td><td>Time the content last changed</td><td>timestamp</td></tr>
+<tr><td><code>last_activity_date</code></td><td>Time of the last activity</td><td>timestamp</td></tr>
+<tr><td><code>relevancy</code></td><td>Relevance score</td><td>double precision</td></tr>
+<tr><td><code>vote_count</code></td><td>Total votes</td><td>integer</td></tr>
+<tr><td><code>favourite_count</code></td><td>Number of users who added it to their favorites</td><td>integer</td></tr>
+<tr><td><code>is_correct</code></td><td>Was it chosen as the correct answer?</td><td>boolean</td></tr>
+<tr><td><code>self_reply</code></td><td>Did they answer their own question?</td><td>boolean</td></tr>
+<tr><td><code>child_count</code></td><td>Number of answers</td><td>integer</td></tr>
+<tr><td><code>has_validated_answer</code></td><td>Does it have an accepted answer?</td><td>boolean</td></tr>
+<tr><td><code>flag_user_id</code></td><td>Flagged as offensive by</td><td>integer</td></tr>
+<tr><td><code>moderator_id</code></td><td>Reviewed by</td><td>integer</td></tr>
+<tr><td><code>closed_reason_id</code></td><td>Closing reason</td><td>integer</td></tr>
+<tr><td><code>closed_uid</code></td><td>Closed by</td><td>integer</td></tr>
+<tr><td><code>closed_date</code></td><td>Closing time</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>forum_id</code></td><td><a href="forum_forum.html"><code>forum_forum</code></a></td><td>Equals forum_forum.id</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="forum_post.html"><code>forum_post</code></a></td><td>Equals forum_post.id</td></tr>
+<tr><td><code>flag_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>moderator_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>closed_reason_id</code></td><td><a href="forum_post_reason.html"><code>forum_post_reason</code></a></td><td>Equals forum_post_reason.id</td></tr>
+<tr><td><code>closed_uid</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="forum_post_follower_rel.html"><code>forum_post_follower_rel</code></a>, <a href="forum_post_res_users_rel.html"><code>forum_post_res_users_rel</code></a>, <a href="forum_tag_rel.html"><code>forum_tag_rel</code></a>, <a href="forum_post_comment.html"><code>forum_post_comment</code></a>, <a href="forum_post_vote.html"><code>forum_post_vote</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/27-blog-forum.md#forum_post">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/forum_post.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

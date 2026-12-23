@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>calendar_recurrence table: Meeting recurrence rules | Odoo</title>
+<meta name="description" content="Odoo table calendar_recurrence: Meeting recurrence rules. Descriptions and types of its 28 fields: name, base_event_id, rrule, rrule_type, end_type, until.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_recurrence.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_recurrence.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_recurrence.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "calendar_recurrence", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_recurrence.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m19">Calendar</a></nav>
+<h1><code>calendar_recurrence</code> table</h1>
+<p>Meeting recurrence rules. Part of the Calendar module in the Odoo database.</p>
+<p class="not">Odoo model <code>calendar.recurrence</code>, added by the <code>calendar</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>base_event_id</code></td><td>First meeting</td><td>integer</td></tr>
+<tr><td><code>rrule</code></td><td>Recurrence rule (iCalendar format)</td><td>varchar</td></tr>
+<tr><td><code>rrule_type</code></td><td>Frequency (daily: Daily, weekly: Weekly, monthly: Monthly, yearly: Yearly)</td><td>varchar</td></tr>
+<tr><td><code>end_type</code></td><td>End (count: Number of repetitions, end_date: Date, forever: Forever)</td><td>varchar</td></tr>
+<tr><td><code>until</code></td><td>End date</td><td>date</td></tr>
+<tr><td><code>event_tz</code></td><td>Time zone</td><td>varchar</td></tr>
+<tr><td><code>mon</code></td><td>Monday</td><td>boolean</td></tr>
+<tr><td><code>tue</code></td><td>Tuesday</td><td>boolean</td></tr>
+<tr><td><code>wed</code></td><td>Wednesday</td><td>boolean</td></tr>
+<tr><td><code>thu</code></td><td>Thursday</td><td>boolean</td></tr>
+<tr><td><code>fri</code></td><td>Friday</td><td>boolean</td></tr>
+<tr><td><code>sat</code></td><td>Saturday</td><td>boolean</td></tr>
+<tr><td><code>sun</code></td><td>Sunday</td><td>boolean</td></tr>
+<tr><td><code>month_by</code></td><td>Monthly recurrence (date: Day of the month, day: Day of the week)</td><td>varchar</td></tr>
+<tr><td><code>day</code></td><td>Day of the month</td><td>integer</td></tr>
+<tr><td><code>weekday</code></td><td>Day of the week. Values: <code>MON</code>, <code>TUE</code>, <code>WED</code>, <code>THU</code>, <code>FRI</code>, <code>SAT</code>, <code>SUN</code></td><td>varchar</td></tr>
+<tr><td><code>byday</code></td><td>Week of the month (1: First, 2: Second, 3: Third, 4: Fourth, -1: Last)</td><td>varchar</td></tr>
+<tr><td><code>count</code></td><td>Number of repetitions</td><td>integer</td></tr>
+<tr><td><code>interval</code></td><td>Repeat interval</td><td>integer</td></tr>
+<tr><td><code>google_id</code></td><td>Record number in Google [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>need_sync</code></td><td>Does it need to be sent to Google? [<code>google_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>last_google_calendar_sync_path</code></td><td>Path of the last Google sync [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_id</code></td><td>Record number in Outlook [<code>microsoft_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>ms_universal_event_id</code></td><td>Universal record number in Outlook [<code>microsoft_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>need_sync_m</code></td><td>Does it need to be sent to Outlook? [<code>microsoft_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>trigger_id</code></td><td>Trigger of the next reminder</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens [<code>google_calendar</code> module]</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>base_event_id</code></td><td><a href="calendar_event.html"><code>calendar_event</code></a></td><td>Equals calendar_event.id</td></tr>
+<tr><td><code>trigger_id</code></td><td><a href="ir_cron_trigger.html"><code>ir_cron_trigger</code></a></td><td>Equals ir_cron_trigger.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="calendar_event.html"><code>calendar_event</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/20-takvim.md#calendar_recurrence">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/calendar_recurrence.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

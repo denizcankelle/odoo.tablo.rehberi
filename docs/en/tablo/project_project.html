@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_project table: Projects | Odoo</title>
+<meta name="description" content="Odoo table project_project: Projects. Descriptions and types of its 33 fields: name, partner_id, date, user_id, account_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_project.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_project.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_project.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_project", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_project.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m12">Projects and Tasks</a></nav>
+<h1><code>project_project</code> table</h1>
+<p>Projects. Part of the Projects and Tasks module in the Odoo database.</p>
+<p class="not">Odoo model <code>project.project</code>, added by the <code>project</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Project name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>End date</td><td>date</td></tr>
+<tr><td><code>user_id</code></td><td>Project manager</td><td>integer</td></tr>
+<tr><td><code>account_id</code></td><td>Analytic account of the project</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Project stage</td><td>integer</td></tr>
+<tr><td><code>date_start</code></td><td>Start date</td><td>date</td></tr>
+<tr><td><code>allocated_hours</code></td><td>Allocated time [<code>hr_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>label_tasks</code></td><td>Name used for tasks in the project [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>privacy_visibility</code></td><td>Who can see it? (followers: Team, invited_users: Team and invited users, employees: All employees, portal: Employees and portal users)</td><td>varchar</td></tr>
+<tr><td><code>allow_task_dependencies</code></td><td>Can tasks depend on each other?</td><td>boolean</td></tr>
+<tr><td><code>allow_milestones</code></td><td>Use milestones?</td><td>boolean</td></tr>
+<tr><td><code>allow_recurring_tasks</code></td><td>Allow recurring tasks?</td><td>boolean</td></tr>
+<tr><td><code>allow_timesheets</code></td><td>Use timesheets? [<code>hr_timesheet</code> module]</td><td>boolean</td></tr>
+<tr><td><code>allow_billable</code></td><td>Is it billable? [<code>sale_project</code> module]</td><td>boolean</td></tr>
+<tr><td><code>task_properties_definition</code></td><td>Definition of the properties on tasks</td><td>jsonb</td></tr>
+<tr><td><code>last_update_id</code></td><td>Last status update</td><td>integer</td></tr>
+<tr><td><code>last_update_status</code></td><td>Last status (on_track: On track, at_risk: At risk, off_track: Off track, on_hold: On hold, done: Done, to_define: Not set)</td><td>varchar</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Sales order line [<code>sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>reinvoiced_sale_order_id</code></td><td>Order that expenses are reinvoiced to [<code>sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>timesheet_product_id</code></td><td>Product used when invoicing timesheets [<code>sale_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>lead_id</code></td><td>Source opportunity [<code>crm_sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>billing_type</code></td><td>Billing (not_billable: Not billable, manually: Billed manually) [<code>sale_timesheet</code> module]</td><td>varchar</td></tr>
+<tr><td><code>alias_id</code></td><td>Linked email alias</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Time of the last stage change</td><td>timestamp</td></tr>
+<tr><td><code>is_template</code></td><td>Is it a template?</td><td>boolean</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Time spent in each stage</td><td>jsonb</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>account_id</code></td><td><a href="account_analytic_account.html"><code>account_analytic_account</code></a></td><td>Equals account_analytic_account.id</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="project_project_stage.html"><code>project_project_stage</code></a></td><td>Equals project_project_stage.id</td></tr>
+<tr><td><code>last_update_id</code></td><td><a href="project_update.html"><code>project_update</code></a></td><td>Equals project_update.id</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>Equals sale_order_line.id</td></tr>
+<tr><td><code>reinvoiced_sale_order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>Equals sale_order.id</td></tr>
+<tr><td><code>timesheet_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>lead_id</code></td><td><a href="crm_lead.html"><code>crm_lead</code></a></td><td>Equals crm_lead.id</td></tr>
+<tr><td><code>alias_id</code></td><td><a href="mail_alias.html"><code>mail_alias</code></a></td><td>Equals mail_alias.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_update.html"><code>project_update</code></a>, <a href="project_collaborator.html"><code>project_collaborator</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_task_type_rel.html"><code>project_task_type_rel</code></a>, <a href="project_allowed_internal_users_rel.html"><code>project_allowed_internal_users_rel</code></a>, <a href="project_favorite_user_rel.html"><code>project_favorite_user_rel</code></a>, <a href="project_project_project_tags_rel.html"><code>project_project_project_tags_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/13-proje.md#project_project">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/project_project.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

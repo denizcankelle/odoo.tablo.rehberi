@@ -295,7 +295,7 @@ Kayıtların dış kimlikleri (XML ID)
 
 > Odoo modeli `ir.model.data`, `base` modülüyle gelir.
 
-> `module 
+> Tam dış kimlik, `module` ve `name` değerlerinin noktayla birleşmiş hâlidir (ör. `base.main_company`).
 
 **Birincil anahtar:** `id`
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_public_category table: Shop categories | Odoo</title>
+<meta name="description" content="Odoo table product_public_category: Shop categories. Descriptions and types of its 16 fields: name, not_in_shop, website_footer, parent_id, parent_path, website_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_public_category.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_public_category.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_public_category.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_public_category", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_public_category.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m17">Website and eCommerce</a></nav>
+<h1><code>product_public_category</code> table</h1>
+<p>Shop categories. Part of the Website and eCommerce module in the Odoo database.</p>
+<p class="not">Odoo model <code>product.public.category</code>, added by the <code>website_sale</code> module.</p>
+<p class="not">Separate from the product&#x27;s accounting category (<code>product_category</code>); a product can be in several shop categories (<code>product_public_category_product_template_rel</code>).</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>not_in_shop</code></td><td>Is it hidden in the shop?</td><td>boolean</td></tr>
+<tr><td><code>website_footer</code></td><td>Footer text of the category page [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>parent_id</code></td><td>Parent record</td><td>integer</td></tr>
+<tr><td><code>parent_path</code></td><td>Numbers of the parent records separated by slashes (e.g. 1/5/12/)</td><td>varchar</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all</td><td>integer</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>website_description</code></td><td>Description shown on the website [translatable]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>parent_id</code></td><td><a href="product_public_category.html"><code>product_public_category</code></a></td><td>Equals product_public_category.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="product_public_category_product_template_rel.html"><code>product_public_category_product_template_rel</code></a>, <a href="product_feed_product_public_category_rel.html"><code>product_feed_product_public_category_rel</code></a>, <a href="product_public_category_website_rel.html"><code>product_public_category_website_rel</code></a>, <a href="website_extra_step_category_rel.html"><code>website_extra_step_category_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/18-web-magaza.md#product_public_category">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/product_public_category.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

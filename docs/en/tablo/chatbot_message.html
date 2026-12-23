@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chatbot_message table: Answers in chatbot conversations | Odoo</title>
+<meta name="description" content="Odoo table chatbot_message: Answers in chatbot conversations. Descriptions and types of its 6 fields: discuss_channel_id, mail_message_id, script_step_id, user_script_answer_id, user_raw_script_answer_id, user_raw_answer.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/chatbot_message.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/chatbot_message.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/chatbot_message.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "chatbot_message", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/chatbot_message.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m28">Live Chat</a></nav>
+<h1><code>chatbot_message</code> table</h1>
+<p>Answers in chatbot conversations. Part of the Live Chat module in the Odoo database.</p>
+<p class="not">Odoo model <code>chatbot.message</code>, added by the <code>im_livechat</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>discuss_channel_id</code></td><td>Conversation</td><td>integer</td></tr>
+<tr><td><code>mail_message_id</code></td><td>Message</td><td>integer</td></tr>
+<tr><td><code>script_step_id</code></td><td>Step of the chatbot</td><td>integer</td></tr>
+<tr><td><code>user_script_answer_id</code></td><td>Selected answer</td><td>integer</td></tr>
+<tr><td><code>user_raw_script_answer_id</code></td><td>Number of the selected answer; kept even if the option is deleted</td><td>integer</td></tr>
+<tr><td><code>user_raw_answer</code></td><td>Answer typed</td><td>text</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>discuss_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>Equals discuss_channel.id</td></tr>
+<tr><td><code>mail_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>Equals mail_message.id</td></tr>
+<tr><td><code>script_step_id</code></td><td><a href="chatbot_script_step.html"><code>chatbot_script_step</code></a></td><td>Equals chatbot_script_step.id</td></tr>
+<tr><td><code>user_script_answer_id</code></td><td><a href="chatbot_script_answer.html"><code>chatbot_script_answer</code></a></td><td>Equals chatbot_script_answer.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/29-canli-destek.md#chatbot_message">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/chatbot_message.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>survey_survey table: Surveys, quizzes and certifications | Odoo</title>
+<meta name="description" content="Odoo table survey_survey: Surveys, quizzes and certifications. Descriptions and types of its 37 fields: user_id, title, survey_type, access_mode, questions_layout, questions_selection.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_survey.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_survey.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_survey.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "survey_survey", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_survey.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m22">Surveys and Mass Mailing</a></nav>
+<h1><code>survey_survey</code> table</h1>
+<p>Surveys, quizzes and certifications. Part of the Surveys and Mass Mailing module in the Odoo database.</p>
+<p class="not">Odoo model <code>survey.survey</code>, added by the <code>survey</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td>User (responsible)</td><td>integer</td></tr>
+<tr><td><code>title</code></td><td>Title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>survey_type</code></td><td>Type (survey: Survey, live_session: Live session, assessment: Assessment, custom: Custom, recruitment: Recruitment)</td><td>varchar</td></tr>
+<tr><td><code>access_mode</code></td><td>Access (public: Anyone with the link, token: Invited people)</td><td>varchar</td></tr>
+<tr><td><code>questions_layout</code></td><td>Page layout (page_per_question: One page per question, page_per_section: One page per section, one_page: One page)</td><td>varchar</td></tr>
+<tr><td><code>questions_selection</code></td><td>Question selection (all: All, random: Random per section)</td><td>varchar</td></tr>
+<tr><td><code>users_login_required</code></td><td>Is login required?</td><td>boolean</td></tr>
+<tr><td><code>users_can_go_back</code></td><td>Can participants go back?</td><td>boolean</td></tr>
+<tr><td><code>scoring_type</code></td><td>Scoring. Values: <code>no_scoring</code>, <code>scoring_with_answers_after_page</code>, <code>scoring_with_answers</code>, <code>scoring_without_answers</code></td><td>varchar</td></tr>
+<tr><td><code>scoring_success_min</code></td><td>Passing score (percent)</td><td>double precision</td></tr>
+<tr><td><code>is_attempts_limited</code></td><td>Is the number of attempts limited?</td><td>boolean</td></tr>
+<tr><td><code>attempts_limit</code></td><td>Maximum number of attempts</td><td>integer</td></tr>
+<tr><td><code>certification</code></td><td>Is it a certification?</td><td>boolean</td></tr>
+<tr><td><code>session_state</code></td><td>Live session status (ready: Ready, in_progress: In progress)</td><td>varchar</td></tr>
+<tr><td><code>session_code</code></td><td>Live session code</td><td>varchar</td></tr>
+<tr><td><code>description_done</code></td><td>Closing message [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>background_image_filename</code></td><td>Name of the background image</td><td>varchar</td></tr>
+<tr><td><code>progression_mode</code></td><td>Progress display (percent: Percentage, number: Number)</td><td>varchar</td></tr>
+<tr><td><code>certification_mail_template_id</code></td><td>Certification email template</td><td>integer</td></tr>
+<tr><td><code>certification_report_layout</code></td><td>Certificate design. Values: <code>modern_company</code>, <code>modern_black</code>, <code>minimal_company</code>, <code>minimal_black</code>, <code>classic-1_company</code>, <code>classic-1_black</code>, <code>classic-2_company</code>, <code>classic-2_black</code></td><td>varchar</td></tr>
+<tr><td><code>certification_give_badge</code></td><td>Award a badge?</td><td>boolean</td></tr>
+<tr><td><code>certification_badge_id</code></td><td>Badge to award</td><td>integer</td></tr>
+<tr><td><code>certification_validity_months</code></td><td>Validity of the certification (months) [<code>hr_skills_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>session_question_id</code></td><td>Current question in the live session</td><td>integer</td></tr>
+<tr><td><code>session_question_can_answer</code></td><td>Can the live question be answered?</td><td>boolean</td></tr>
+<tr><td><code>session_start_time</code></td><td>Start of the live session</td><td>timestamp</td></tr>
+<tr><td><code>session_question_start_time</code></td><td>Time the live question was opened</td><td>timestamp</td></tr>
+<tr><td><code>session_speed_rating</code></td><td>Reward quick answers?</td><td>boolean</td></tr>
+<tr><td><code>session_speed_rating_time_limit</code></td><td>Time limit for full points (seconds)</td><td>integer</td></tr>
+<tr><td><code>generate_lead</code></td><td>Does it create leads? [<code>survey_crm</code> module]</td><td>boolean</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>is_time_limited</code></td><td>Is the time limited?</td><td>boolean</td></tr>
+<tr><td><code>time_limit</code></td><td>Time limit</td><td>double precision</td></tr>
+<tr><td><code>team_id</code></td><td>Sales team [<code>survey_crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>certification_mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>certification_badge_id</code></td><td><a href="gamification_badge.html"><code>gamification_badge</code></a></td><td>Equals gamification_badge.id</td></tr>
+<tr><td><code>session_question_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>Equals survey_question.id</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="survey_question.html"><code>survey_question</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="survey_user_input_line.html"><code>survey_user_input_line</code></a>, <a href="res_lang_survey_survey_rel.html"><code>res_lang_survey_survey_rel</code></a>, <a href="res_users_survey_survey_rel.html"><code>res_users_survey_survey_rel</code></a>, <a href="slide_slide.html"><code>slide_slide</code></a>, <a href="gamification_badge.html"><code>gamification_badge</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/23-anket-bulten.md#survey_survey">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/survey_survey.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

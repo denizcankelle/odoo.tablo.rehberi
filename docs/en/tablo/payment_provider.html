@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>payment_provider table: Online payment providers | Odoo</title>
+<meta name="description" content="Odoo table payment_provider: Online payment providers. Descriptions and types of its 29 fields: name, code, allow_tokenization, allow_express_checkout, capture_manually, maximum_amount.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/payment_provider.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_provider.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/payment_provider.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "payment_provider", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/payment_provider.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m3">Online Payments</a></nav>
+<h1><code>payment_provider</code> table</h1>
+<p>Online payment providers. Part of the Online Payments module in the Odoo database.</p>
+<p class="not">Odoo model <code>payment.provider</code>, added by the <code>payment</code> module.</p>
+<p class="not">The table also contains the providers&#x27; secret keys as columns; they are not listed in this guide. Do not read the table with <code>SELECT *</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Technical code of the provider</td><td>varchar</td></tr>
+<tr><td><code>allow_tokenization</code></td><td>Is saving cards allowed?</td><td>boolean</td></tr>
+<tr><td><code>allow_express_checkout</code></td><td>Is express checkout allowed?</td><td>boolean</td></tr>
+<tr><td><code>capture_manually</code></td><td>Is the capture confirmed manually?</td><td>boolean</td></tr>
+<tr><td><code>maximum_amount</code></td><td>Maximum payment amount</td><td>numeric</td></tr>
+<tr><td><code>minimum_amount</code></td><td>Minimum payment amount</td><td>numeric</td></tr>
+<tr><td><code>custom_mode</code></td><td>Custom method (wire_transfer: Wire transfer, cash_on_delivery: Cash on delivery, on_site: On site, pay_on_invoice: On invoice) [<code>payment_custom</code> module]</td><td>varchar</td></tr>
+<tr><td><code>pre_msg</code></td><td>Message shown before payment [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>pending_msg</code></td><td>Pending payment message [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>done_msg</code></td><td>Successful payment message [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>cancel_msg</code></td><td>Cancellation message [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>auth_msg</code></td><td>Authorization message [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>redirect_form_view_id</code></td><td>Template of the redirect form</td><td>integer</td></tr>
+<tr><td><code>inline_form_view_id</code></td><td>Template of the inline payment form</td><td>integer</td></tr>
+<tr><td><code>token_inline_form_view_id</code></td><td>Template of the saved card form</td><td>integer</td></tr>
+<tr><td><code>express_checkout_form_view_id</code></td><td>Template of the express checkout form</td><td>integer</td></tr>
+<tr><td><code>iyzico_key_id</code></td><td>iyzico API key (secret) [<code>payment_iyzico</code> module]</td><td>varchar</td></tr>
+<tr><td><code>iyzico_key_secret</code></td><td>iyzico secret key (do not query) [<code>payment_iyzico</code> module]</td><td>varchar</td></tr>
+<tr><td><code>so_reference_type</code></td><td>Wire transfer reference (so_name: Document number, partner: Customer number) [<code>sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>is_live</code></td><td>Is it the live environment? false means test</td><td>boolean</td></tr>
+<tr><td><code>module_id</code></td><td>Module</td><td>integer</td></tr>
+<tr><td><code>qr_code</code></td><td>QR code [<code>payment_custom</code> module]</td><td>boolean</td></tr>
+<tr><td><code>partner_bank_id</code></td><td>Bank account [<code>payment_custom</code> module]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website?</td><td>boolean</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_payment</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>redirect_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>inline_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>token_inline_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>express_checkout_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>module_id</code></td><td><a href="ir_module_module.html"><code>ir_module_module</code></a></td><td>Equals ir_module_module.id</td></tr>
+<tr><td><code>partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>Equals res_partner_bank.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_method.html"><code>payment_method</code></a>, <a href="payment_token.html"><code>payment_token</code></a>, <a href="payment_country_rel.html"><code>payment_country_rel</code></a>, <a href="payment_currency_rel.html"><code>payment_currency_rel</code></a>, <a href="payment_provider_pos_payment_method_rel.html"><code>payment_provider_pos_payment_method_rel</code></a>, <a href="payment_provider_product_pricelist_rel.html"><code>payment_provider_product_pricelist_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/04-cevrimici-odeme.md#payment_provider">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/payment_provider.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

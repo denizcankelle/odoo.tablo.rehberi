@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crm_iap_lead_mining_request table: Lead search requests | Odoo</title>
+<meta name="description" content="Odoo table crm_iap_lead_mining_request: Lead search requests. Descriptions and types of its 10 fields: name, state, user_id, lead_number, error_type, lead_type.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_iap_lead_mining_request.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_iap_lead_mining_request.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_iap_lead_mining_request.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "crm_iap_lead_mining_request", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_iap_lead_mining_request.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m5">CRM and Campaigns</a></nav>
+<h1><code>crm_iap_lead_mining_request</code> table</h1>
+<p>Lead search requests. Part of the CRM and Campaigns module in the Odoo database.</p>
+<p class="not">Odoo model <code>crm.iap.lead.mining.request</code>, added by the <code>crm_iap_mine</code> module.</p>
+<p class="not">Fetches companies matching the criteria through a paid Odoo service.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Request number</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, error: Error, done: Done)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>User (responsible)</td><td>integer</td></tr>
+<tr><td><code>lead_number</code></td><td>Number of leads requested</td><td>integer</td></tr>
+<tr><td><code>error_type</code></td><td>Error (credits: Insufficient credits, no_result: No result)</td><td>varchar</td></tr>
+<tr><td><code>lead_type</code></td><td>Record to create (lead: Lead, opportunity: Opportunity)</td><td>varchar</td></tr>
+<tr><td><code>filter_on_size</code></td><td>Filter by number of employees?</td><td>boolean</td></tr>
+<tr><td><code>company_size_min</code></td><td>Minimum number of employees</td><td>integer</td></tr>
+<tr><td><code>company_size_max</code></td><td>Maximum number of employees</td><td>integer</td></tr>
+<tr><td><code>team_id</code></td><td>Sales team</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="crm_lead.html"><code>crm_lead</code></a>, <a href="crm_iap_lead_industry_crm_iap_lead_mining_request_rel.html"><code>crm_iap_lead_industry_crm_iap_lead_mining_request_rel</code></a>, <a href="crm_iap_lead_mining_request_crm_tag_rel.html"><code>crm_iap_lead_mining_request_crm_tag_rel</code></a>, <a href="crm_iap_lead_mining_request_res_country_rel.html"><code>crm_iap_lead_mining_request_res_country_rel</code></a>, <a href="crm_iap_lead_mining_request_res_country_state_rel.html"><code>crm_iap_lead_mining_request_res_country_state_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/06-crm.md#crm_iap_lead_mining_request">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/crm_iap_lead_mining_request.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

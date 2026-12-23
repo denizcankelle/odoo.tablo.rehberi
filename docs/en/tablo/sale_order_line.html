@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sale_order_line table: Sales order lines | Odoo</title>
+<meta name="description" content="Odoo table sale_order_line: Sales order lines. Descriptions and types of its 63 fields: name, order_id, product_id, state, order_partner_id, salesman_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order_line.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sale_order_line.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "sale_order_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m4">Sales</a></nav>
+<h1><code>sale_order_line</code> table</h1>
+<p>Sales order lines. Part of the Sales module in the Odoo database.</p>
+<p class="not">Odoo model <code>sale.order.line</code>, added by the <code>sale</code> module.</p>
+<p class="not">Section and note lines have <code>display_type</code> set and no product; use the condition <code>display_type IS NULL</code> in amount reports.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Line description</td><td>text</td></tr>
+<tr><td><code>order_id</code></td><td>Order</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Product variant</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Order status (draft: Quotation, sent: Quotation sent, sale: Sales order, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>order_partner_id</code></td><td>Customer</td><td>integer</td></tr>
+<tr><td><code>salesman_id</code></td><td>Salesperson</td><td>integer</td></tr>
+<tr><td><code>display_type</code></td><td>Empty on product lines (line_section: Section, line_subsection: Subsection, line_note: Note)</td><td>varchar</td></tr>
+<tr><td><code>product_uom_qty</code></td><td>Ordered quantity; in the line&#x27;s unit of measure</td><td>numeric</td></tr>
+<tr><td><code>price_unit</code></td><td>Unit price (order currency)</td><td>double precision</td></tr>
+<tr><td><code>is_expense</code></td><td>Is it a reinvoiced expense line?</td><td>boolean</td></tr>
+<tr><td><code>linked_line_id</code></td><td>Line it is linked to</td><td>integer</td></tr>
+<tr><td><code>price_reduce_taxexcl</code></td><td>Unit price after discount (tax excluded)</td><td>numeric</td></tr>
+<tr><td><code>price_reduce_taxinc</code></td><td>Unit price after discount (tax included)</td><td>numeric</td></tr>
+<tr><td><code>customer_lead</code></td><td>Lead time (days)</td><td>integer</td></tr>
+<tr><td><code>qty_delivered_method</code></td><td>Source of the delivered quantity (manual: Manual, stock_move: Stock move, timesheet: Timesheet, milestones: Project milestone, analytic: Expense)</td><td>varchar</td></tr>
+<tr><td><code>qty_delivered</code></td><td>Delivered quantity; in the line&#x27;s unit of measure</td><td>numeric</td></tr>
+<tr><td><code>invoice_status</code></td><td>Invoice status (to invoice: To invoice, invoiced: Fully invoiced, upselling: Upselling opportunity, no: Nothing to invoice)</td><td>varchar</td></tr>
+<tr><td><code>untaxed_amount_invoiced</code></td><td>Invoiced amount (tax excluded)</td><td>numeric</td></tr>
+<tr><td><code>untaxed_amount_to_invoice</code></td><td>Amount to invoice (tax excluded)</td><td>numeric</td></tr>
+<tr><td><code>is_delivery</code></td><td>Is it a shipping cost line? [<code>delivery</code> module]</td><td>boolean</td></tr>
+<tr><td><code>is_service</code></td><td>Is it a service line? [<code>sale_service</code> module]</td><td>boolean</td></tr>
+<tr><td><code>purchase_price</code></td><td>Unit cost (order currency) [<code>sale_margin</code> module]</td><td>double precision</td></tr>
+<tr><td><code>reward_identifier_code</code></td><td>Code that links lines coming from the same reward [<code>sale_loyalty</code> module]</td><td>varchar</td></tr>
+<tr><td><code>event_booth_category_id</code></td><td>Booth category [<code>event_booth_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Source warehouse [<code>sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>project_id</code></td><td>Project created from the line [<code>sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>task_id</code></td><td>Task created from the line [<code>sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>edi_customer_product_ref</code></td><td>Customer&#x27;s product code [<code>sale_edi_ubl</code> module]</td><td>varchar</td></tr>
+<tr><td><code>virtual_id</code></td><td>Temporary identifier of an unsaved line</td><td>varchar</td></tr>
+<tr><td><code>linked_virtual_id</code></td><td>Temporary identifier of the linked line</td><td>varchar</td></tr>
+<tr><td><code>has_displayed_warning_upsell</code></td><td>Was the upsell warning shown? [<code>sale_timesheet</code> module]</td><td>boolean</td></tr>
+<tr><td><code>alerts</code></td><td>Alerts on the document [<code>website_sale</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>analytic_distribution</code></td><td>Analytic distribution: pairs of analytic account number and percentage</td><td>jsonb</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>is_downpayment</code></td><td>Is it a down payment line?</td><td>boolean</td></tr>
+<tr><td><code>product_uom_id</code></td><td>Unit of measure</td><td>integer</td></tr>
+<tr><td><code>combo_item_id</code></td><td>Selected combo item</td><td>integer</td></tr>
+<tr><td><code>technical_price_unit</code></td><td>Last price computed by the system; used to detect manual changes</td><td>double precision</td></tr>
+<tr><td><code>discount</code></td><td>Discount percentage</td><td>double precision</td></tr>
+<tr><td><code>price_subtotal</code></td><td>Line amount excluding tax</td><td>numeric</td></tr>
+<tr><td><code>price_tax</code></td><td>Tax amount of the line</td><td>double precision</td></tr>
+<tr><td><code>price_total</code></td><td>Line amount including tax</td><td>numeric</td></tr>
+<tr><td><code>qty_invoiced</code></td><td>Invoiced quantity</td><td>numeric</td></tr>
+<tr><td><code>qty_to_invoice</code></td><td>Quantity to invoice</td><td>numeric</td></tr>
+<tr><td><code>extra_tax_data</code></td><td>Extra data used in the tax computation</td><td>jsonb</td></tr>
+<tr><td><code>collapse_prices</code></td><td>Hide the section&#x27;s prices on the document?</td><td>boolean</td></tr>
+<tr><td><code>collapse_composition</code></td><td>Hide the section&#x27;s content on the document?</td><td>boolean</td></tr>
+<tr><td><code>section_qty</code></td><td>Section quantity</td><td>numeric</td></tr>
+<tr><td><code>section_uom_id</code></td><td>Unit of measure of the section</td><td>integer</td></tr>
+<tr><td><code>reward_id</code></td><td>Applied reward [<code>sale_loyalty</code> module]</td><td>integer</td></tr>
+<tr><td><code>coupon_id</code></td><td>Coupon or loyalty card [<code>sale_loyalty</code> module]</td><td>integer</td></tr>
+<tr><td><code>points_cost</code></td><td>Points spent [<code>sale_loyalty</code> module]</td><td>double precision</td></tr>
+<tr><td><code>is_optional</code></td><td>Is it an optional line? [<code>sale_management</code> module]</td><td>boolean</td></tr>
+<tr><td><code>event_id</code></td><td>Event [<code>event_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>event_slot_id</code></td><td>Time zone or time slot of the event [<code>event_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>event_ticket_id</code></td><td>Event ticket [<code>event_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>repair_service_line_id</code></td><td>Repair service line [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>margin</code></td><td>Margin [<code>sale_margin</code> module]</td><td>double precision</td></tr>
+<tr><td><code>margin_percent</code></td><td>Margin rate (0.25 = 25 percent) [<code>sale_margin</code> module]</td><td>double precision</td></tr>
+<tr><td><code>expense_id</code></td><td>Expense record [<code>sale_expense_margin</code> module]</td><td>integer</td></tr>
+<tr><td><code>remaining_hours</code></td><td>Remaining time (hours) [<code>sale_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>Equals sale_order.id</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>order_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>salesman_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>linked_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>Equals sale_order_line.id</td></tr>
+<tr><td><code>event_booth_category_id</code></td><td><a href="event_booth_category.html"><code>event_booth_category</code></a></td><td>Equals event_booth_category.id</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>task_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>Equals project_task.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>product_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>combo_item_id</code></td><td><a href="product_combo_item.html"><code>product_combo_item</code></a></td><td>Equals product_combo_item.id</td></tr>
+<tr><td><code>section_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>reward_id</code></td><td><a href="loyalty_reward.html"><code>loyalty_reward</code></a></td><td>Equals loyalty_reward.id</td></tr>
+<tr><td><code>coupon_id</code></td><td><a href="loyalty_card.html"><code>loyalty_card</code></a></td><td>Equals loyalty_card.id</td></tr>
+<tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>Equals event_event.id</td></tr>
+<tr><td><code>event_slot_id</code></td><td><a href="event_slot.html"><code>event_slot</code></a></td><td>Equals event_slot.id</td></tr>
+<tr><td><code>event_ticket_id</code></td><td><a href="event_event_ticket.html"><code>event_event_ticket</code></a></td><td>Equals event_event_ticket.id</td></tr>
+<tr><td><code>repair_service_line_id</code></td><td><a href="repair_service_line.html"><code>repair_service_line</code></a></td><td>Equals repair_service_line.id</td></tr>
+<tr><td><code>expense_id</code></td><td><a href="hr_expense.html"><code>hr_expense</code></a></td><td>Equals hr_expense.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_booth_registration.html"><code>event_booth_registration</code></a>, <a href="sale_order_line_invoice_rel.html"><code>sale_order_line_invoice_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a>, <a href="product_template_attribute_value_sale_order_line_rel.html"><code>product_template_attribute_value_sale_order_line_rel</code></a>, <a href="sale_order_line_accrual_move_rel.html"><code>sale_order_line_accrual_move_rel</code></a>, <a href="sale_order_line_product_document_rel.html"><code>sale_order_line_product_document_rel</code></a>, <a href="sale_order_line_stock_route_rel.html"><code>sale_order_line_stock_route_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/05-satis.md#sale_order_line">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/sale_order_line.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

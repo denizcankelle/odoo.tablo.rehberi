@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>purchase_order table: Requests for quotation and purchase orders | Odoo</title>
+<meta name="description" content="Odoo table purchase_order: Requests for quotation and purchase orders. Descriptions and types of its 39 fields: name, partner_id, date_order, state, user_id, partner_ref.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/purchase_order.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/purchase_order.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/purchase_order.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "purchase_order", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/purchase_order.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m6">Purchasing</a></nav>
+<h1><code>purchase_order</code> table</h1>
+<p>Requests for quotation and purchase orders. Part of the Purchasing module in the Odoo database.</p>
+<p class="not">Odoo model <code>purchase.order</code>, added by the <code>purchase</code> module.</p>
+<p class="not"><code>draft</code> and <code>sent</code> are RFQs, <code>purchase</code> is a confirmed order. The <code>done</code> status has not existed since 19.0; check <code>locked</code> for locked orders.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Order number</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Vendor</td><td>integer</td></tr>
+<tr><td><code>date_order</code></td><td>Order deadline of the RFQ; the order should be placed by this date</td><td>timestamp</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: RFQ, sent: Sent, to approve: To approve, purchase: Purchase order, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Buyer</td><td>integer</td></tr>
+<tr><td><code>partner_ref</code></td><td>Vendor&#x27;s order or quotation number</td><td>varchar</td></tr>
+<tr><td><code>origin</code></td><td>Source document</td><td>varchar</td></tr>
+<tr><td><code>date_approve</code></td><td>Time the order was confirmed</td><td>timestamp</td></tr>
+<tr><td><code>date_calendar_start</code></td><td>Time shown in the calendar</td><td>timestamp</td></tr>
+<tr><td><code>dest_address_id</code></td><td>Dropship address</td><td>integer</td></tr>
+<tr><td><code>invoice_count</code></td><td>Number of vendor bills</td><td>integer</td></tr>
+<tr><td><code>invoice_status</code></td><td>Billing status (no: Nothing to bill, to invoice: Waiting for bills, invoiced: Fully billed)</td><td>varchar</td></tr>
+<tr><td><code>amount_total_cc</code></td><td>Total amount (company currency)</td><td>numeric</td></tr>
+<tr><td><code>currency_rate</code></td><td>Order rate: value of 1 unit of the company currency in the foreign currency</td><td>numeric</td></tr>
+<tr><td><code>receipt_status</code></td><td>Receipt status (pending: Not received, partial: Partially received, full: Fully received)</td><td>varchar</td></tr>
+<tr><td><code>effective_date</code></td><td>Time of the first receipt [<code>purchase_stock</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>acknowledged</code></td><td>Did the vendor acknowledge it?</td><td>boolean</td></tr>
+<tr><td><code>purchase_group_id</code></td><td>Group of alternative orders [<code>purchase_alternative</code> module]</td><td>integer</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Receipt operation type (which warehouse) [<code>purchase_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Priority (0: Normal, 1: Urgent)</td><td>varchar</td></tr>
+<tr><td><code>document_tax_mode</code></td><td>Line prices (tax_excluded: Tax excluded, tax_included: Tax included)</td><td>varchar</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>locked</code></td><td>Is it locked? A locked document cannot be changed</td><td>boolean</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>date_planned</code></td><td>Expected arrival time</td><td>timestamp</td></tr>
+<tr><td><code>amount_untaxed</code></td><td>Total excluding tax</td><td>numeric</td></tr>
+<tr><td><code>amount_tax</code></td><td>Total tax</td><td>numeric</td></tr>
+<tr><td><code>amount_total</code></td><td>Total including tax</td><td>numeric</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td>Tax and account mapping rule (fiscal position)</td><td>integer</td></tr>
+<tr><td><code>payment_term_id</code></td><td>Payment terms</td><td>integer</td></tr>
+<tr><td><code>incoterm_id</code></td><td>Incoterm</td><td>integer</td></tr>
+<tr><td><code>incoterm_location</code></td><td>Location stated in the incoterm</td><td>varchar</td></tr>
+<tr><td><code>receipt_reminder_email</code></td><td>Send a reminder email before the receipt?</td><td>boolean</td></tr>
+<tr><td><code>reminder_date_before_receipt</code></td><td>Number of days before the receipt to send the reminder</td><td>integer</td></tr>
+<tr><td><code>project_id</code></td><td>Project [<code>project_purchase</code> module]</td><td>integer</td></tr>
+<tr><td><code>requisition_id</code></td><td>Purchase agreement [<code>purchase_requisition</code> module]</td><td>integer</td></tr>
+<tr><td><code>date_promised</code></td><td>Promised delivery time [<code>purchase_stock</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>dest_address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>purchase_group_id</code></td><td><a href="purchase_order_group.html"><code>purchase_order_group</code></a></td><td>Equals purchase_order_group.id</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Equals account_fiscal_position.id</td></tr>
+<tr><td><code>payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>Equals account_payment_term.id</td></tr>
+<tr><td><code>incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>Equals account_incoterms.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>requisition_id</code></td><td><a href="purchase_requisition.html"><code>purchase_requisition</code></a></td><td>Equals purchase_requisition.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="account_move_purchase_order_rel.html"><code>account_move_purchase_order_rel</code></a>, <a href="purchase_order_stock_picking_rel.html"><code>purchase_order_stock_picking_rel</code></a>, <a href="stock_reference_purchase_rel.html"><code>stock_reference_purchase_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/07-satinalma.md#purchase_order">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/purchase_order.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

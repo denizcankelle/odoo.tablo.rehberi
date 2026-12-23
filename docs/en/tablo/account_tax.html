@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_tax table: Taxes | Odoo</title>
+<meta name="description" content="Odoo table account_tax: Taxes. Descriptions and types of its 26 fields: name, type_tax_use, tax_scope, amount_type, amount, invoice_label.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_tax.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_tax.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_tax.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_tax", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_tax.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_tax</code> table</h1>
+<p>Taxes. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.tax</code>, added by the <code>account</code> module.</p>
+<p class="not">Taxes such as VAT with withholding are usually a group of several taxes (<code>amount_type = &#x27;group&#x27;</code>).</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Tax name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>type_tax_use</code></td><td>Used for (sale: Sales, purchase: Purchases, none: Only inside a group)</td><td>varchar</td></tr>
+<tr><td><code>tax_scope</code></td><td>Scope (service: Services, consu: Goods)</td><td>varchar</td></tr>
+<tr><td><code>amount_type</code></td><td>Computation method (percent: Percentage, fixed: Fixed amount, group: Group of taxes, division: Percentage included in price, code: Formula)</td><td>varchar</td></tr>
+<tr><td><code>amount</code></td><td>Rate or amount (20 for 20 percent)</td><td>numeric</td></tr>
+<tr><td><code>invoice_label</code></td><td>Name printed on the invoice [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>price_include_override</code></td><td>Price (tax_included: Tax included, tax_excluded: Tax excluded)</td><td>varchar</td></tr>
+<tr><td><code>include_base_amount</code></td><td>Add to the base of subsequent taxes?</td><td>boolean</td></tr>
+<tr><td><code>is_base_affected</code></td><td>Do previous taxes affect its base?</td><td>boolean</td></tr>
+<tr><td><code>analytic</code></td><td>Include in the analytic cost?</td><td>boolean</td></tr>
+<tr><td><code>cash_basis_transition_account_id</code></td><td>Transition account for cash basis tax</td><td>integer</td></tr>
+<tr><td><code>invoice_legal_notes</code></td><td>Legal note printed on the invoice [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>ubl_cii_tax_category_code</code></td><td>Tax category code in the electronic invoice. Values: <code>AE</code>, <code>E</code>, <code>S</code>, <code>Z</code>, <code>G</code>, <code>O</code>, <code>K</code>, <code>L</code>, <code>M</code>, <code>B</code> [<code>account_edi_ubl_cii</code> module]</td><td>varchar</td></tr>
+<tr><td><code>ubl_cii_tax_exemption_reason</code></td><td>Exemption reason [<code>account_edi_ubl_cii</code> module]</td><td>varchar</td></tr>
+<tr><td><code>ubl_cii_tax_exemption_reason_code</code></td><td>Exemption code [<code>account_edi_ubl_cii</code> module]</td><td>varchar</td></tr>
+<tr><td><code>is_withholding_tax</code></td><td>Is it withholding tax? Deducted at the time of payment [<code>l10n_account_withholding_tax</code> module]</td><td>boolean</td></tr>
+<tr><td><code>withholding_sequence_id</code></td><td>Withholding document sequence [<code>l10n_account_withholding_tax</code> module]</td><td>integer</td></tr>
+<tr><td><code>is_domestic</code></td><td>Is it domestic?</td><td>boolean</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>tax_group_id</code></td><td>Tax group</td><td>integer</td></tr>
+<tr><td><code>tax_exigibility</code></td><td>When the tax becomes due (on_invoice: On invoice, on_payment: On payment)</td><td>varchar</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>formula</code></td><td>Computation formula [<code>account_tax_python</code> module]</td><td>text</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>cash_basis_transition_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>withholding_sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>Equals ir_sequence.id</td></tr>
+<tr><td><code>tax_group_id</code></td><td><a href="account_tax_group.html"><code>account_tax_group</code></a></td><td>Equals account_tax_group.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_tax_repartition_line.html"><code>account_tax_repartition_line</code></a>, <a href="account_payment_withholding_line.html"><code>account_payment_withholding_line</code></a>, <a href="account_move_line_account_tax_rel.html"><code>account_move_line_account_tax_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a>, <a href="account_tax_purchase_order_line_rel.html"><code>account_tax_purchase_order_line_rel</code></a>, <a href="account_tax_pos_order_line_rel.html"><code>account_tax_pos_order_line_rel</code></a>, <a href="expense_tax.html"><code>expense_tax</code></a>, <a href="account_tax_filiation_rel.html"><code>account_tax_filiation_rel</code></a>, <a href="product_taxes_rel.html"><code>product_taxes_rel</code></a>, <a href="product_supplier_taxes_rel.html"><code>product_supplier_taxes_rel</code></a>, <a href="account_account_tax_default_rel.html"><code>account_account_tax_default_rel</code></a>, <a href="account_fiscal_position_account_tax_rel.html"><code>account_fiscal_position_account_tax_rel</code></a>, <a href="account_reconcile_model_line_account_tax_rel.html"><code>account_reconcile_model_line_account_tax_rel</code></a>, <a href="account_tax_alternatives.html"><code>account_tax_alternatives</code></a>, <a href="account_tax_sale_order_template_line_rel.html"><code>account_tax_sale_order_template_line_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_tax">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_tax.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

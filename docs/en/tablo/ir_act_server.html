@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_act_server table: Server actions (automated steps) | Odoo</title>
+<meta name="description" content="Odoo table ir_act_server: Server actions (automated steps). Descriptions and types of its 50 fields: name, code, state, type, usage, model_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_server.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_server.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_server.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_act_server", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_server.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_act_server</code> table</h1>
+<p>Server actions (automated steps). Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.actions.server</code>, added by the <code>base</code> module. The table name differs from the model name.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Python code</td><td>text</td></tr>
+<tr><td><code>state</code></td><td>What it does (object_write: Update a record, object_create: Create a record, object_copy: Duplicate a record, code: Python code, webhook: Webhook notification, multi: Multiple actions, next_activity: Create an activity, mail_post: Send a message, log_note: Write a note, followers: Add followers, remove_followers: Remove followers, sms: Send an SMS)</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>Model name of the action</td><td>varchar</td></tr>
+<tr><td><code>usage</code></td><td>Usage (ir_actions_server: Server action, ir_cron: Scheduled action, base_automation: Automation rule)</td><td>varchar</td></tr>
+<tr><td><code>model_id</code></td><td>Model it runs on</td><td>integer</td></tr>
+<tr><td><code>crud_model_id</code></td><td>Model of the record to create</td><td>integer</td></tr>
+<tr><td><code>update_path</code></td><td>Field to update</td><td>varchar</td></tr>
+<tr><td><code>value</code></td><td>Value to write</td><td>text</td></tr>
+<tr><td><code>evaluation_type</code></td><td>Type of the value (value: Fixed, sequence: Number sequence, equation: Computation)</td><td>varchar</td></tr>
+<tr><td><code>base_automation_id</code></td><td>Linked automation rule [<code>base_automation</code> module]</td><td>integer</td></tr>
+<tr><td><code>webhook_url</code></td><td>Webhook address</td><td>varchar</td></tr>
+<tr><td><code>activity_user_id</code></td><td>Responsible user of the activity to create [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>activity_summary</code></td><td>Summary of the activity to create [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>activity_note</code></td><td>Note of the activity to create [<code>mail</code> module]</td><td>text</td></tr>
+<tr><td><code>activity_date_deadline_range</code></td><td>How many units later the activity is due [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>activity_date_deadline_range_type</code></td><td>Unit of the activity delay (days: Days, weeks: Weeks, months: Months) [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>activity_user_type</code></td><td>How the activity&#x27;s responsible user is chosen (specific: Specific user, role: Specific role, generic: From a field on the record) [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>activity_user_field_name</code></td><td>Field the responsible user is taken from [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>activity_role_id</code></td><td>Role responsible for the activity [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>automated_name</code></td><td>Name given by the system</td><td>varchar</td></tr>
+<tr><td><code>link_field_id</code></td><td>Field the new record is linked to</td><td>integer</td></tr>
+<tr><td><code>update_field_id</code></td><td>Field to update</td><td>integer</td></tr>
+<tr><td><code>update_property</code></td><td>Property to update</td><td>varchar</td></tr>
+<tr><td><code>update_related_model_id</code></td><td>Model the updated field belongs to</td><td>integer</td></tr>
+<tr><td><code>update_m2m_operation</code></td><td>Operation on multiple links (add: Add, remove: Remove, set: Replace with this, clear: Clear)</td><td>varchar</td></tr>
+<tr><td><code>update_boolean_value</code></td><td>Value to write to a boolean field (true: Yes, false: No)</td><td>varchar</td></tr>
+<tr><td><code>html_value</code></td><td>Value to write to an HTML field</td><td>text</td></tr>
+<tr><td><code>resource_ref</code></td><td>Record to write to a link field (model,number)</td><td>varchar</td></tr>
+<tr><td><code>selection_value</code></td><td>Value to write to a selection field</td><td>integer</td></tr>
+<tr><td><code>property_selection</code></td><td>Value to write to a selection property</td><td>varchar</td></tr>
+<tr><td><code>followers_type</code></td><td>Followers to add (specific: Specific people, generic: From a field on the record) [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>followers_partner_field_name</code></td><td>Field the followers are taken from [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>mail_post_autofollow</code></td><td>Should recipients become followers of the record? [<code>mail</code> module]</td><td>boolean</td></tr>
+<tr><td><code>log_note_note</code></td><td>Internal note to write [translatable, <code>mail</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_path</code></td><td>Web address that calls the action [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>website_published</code></td><td>Can it be called from the website? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>path</code></td><td>Path</td><td>varchar</td></tr>
+<tr><td><code>help</code></td><td>Help text [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>explanation</code></td><td>Text explaining what the record is for</td><td>text</td></tr>
+<tr><td><code>binding_model_id</code></td><td>Model in whose menu the action appears</td><td>integer</td></tr>
+<tr><td><code>binding_type</code></td><td>Which menu it appears in (action: Action, report: Print)</td><td>varchar</td></tr>
+<tr><td><code>binding_view_types</code></td><td>Screen types where the link appears</td><td>varchar</td></tr>
+<tr><td><code>parent_id</code></td><td>Parent record</td><td>integer</td></tr>
+<tr><td><code>sequence_id</code></td><td>Number sequence</td><td>integer</td></tr>
+<tr><td><code>template_id</code></td><td>Email template [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>sms_template_id</code></td><td>SMS template [<code>sms</code> module]</td><td>integer</td></tr>
+<tr><td><code>activity_type_id</code></td><td>Activity type [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>activity_plan_id</code></td><td>Activity plan [<code>mail</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>crud_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>base_automation_id</code></td><td><a href="base_automation.html"><code>base_automation</code></a></td><td>Equals base_automation.id</td></tr>
+<tr><td><code>activity_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>activity_role_id</code></td><td><a href="res_role.html"><code>res_role</code></a></td><td>Equals res_role.id</td></tr>
+<tr><td><code>link_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>Equals ir_model_fields.id</td></tr>
+<tr><td><code>update_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>Equals ir_model_fields.id</td></tr>
+<tr><td><code>update_related_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>selection_value</code></td><td><a href="ir_model_fields_selection.html"><code>ir_model_fields_selection</code></a></td><td>Equals ir_model_fields_selection.id</td></tr>
+<tr><td><code>binding_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="ir_act_server.html"><code>ir_act_server</code></a></td><td>Equals ir_act_server.id</td></tr>
+<tr><td><code>sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>Equals ir_sequence.id</td></tr>
+<tr><td><code>template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>sms_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>Equals sms_template.id</td></tr>
+<tr><td><code>activity_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>Equals mail_activity_type.id</td></tr>
+<tr><td><code>activity_plan_id</code></td><td><a href="mail_activity_plan.html"><code>mail_activity_plan</code></a></td><td>Equals mail_activity_plan.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="website_snippet_filter.html"><code>website_snippet_filter</code></a>, <a href="ir_cron.html"><code>ir_cron</code></a>, <a href="ir_actions_server_history.html"><code>ir_actions_server_history</code></a>, <a href="ir_act_server_group_rel.html"><code>ir_act_server_group_rel</code></a>, <a href="ir_act_server_mail_message_subtype_rel.html"><code>ir_act_server_mail_message_subtype_rel</code></a>, <a href="ir_act_server_res_partner_rel.html"><code>ir_act_server_res_partner_rel</code></a>, <a href="ir_act_server_webhook_field_rel.html"><code>ir_act_server_webhook_field_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_act_server">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_act_server.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_ui_view table: Screen views | Odoo</title>
+<meta name="description" content="Odoo table ir_ui_view: Screen views. Descriptions and types of its 26 fields: name, type, model, key, arch_db, arch_fs.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_ui_view.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_ui_view.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_ui_view.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_ui_view", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_ui_view.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_ui_view</code> table</h1>
+<p>Screen views. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.ui.view</code>, added by the <code>base</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>View name</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>View type. Values: <code>list</code>, <code>form</code>, <code>graph</code>, <code>pivot</code>, <code>calendar</code>, <code>kanban</code>, <code>search</code>, <code>card</code>, <code>qweb</code>, <code>hierarchy</code>, <code>activity</code></td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Name of the model</td><td>varchar</td></tr>
+<tr><td><code>key</code></td><td>Technical key</td><td>varchar</td></tr>
+<tr><td><code>arch_db</code></td><td>XML content of the view [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>arch_fs</code></td><td>Source file</td><td>varchar</td></tr>
+<tr><td><code>inherit_id</code></td><td>View that it modifies</td><td>integer</td></tr>
+<tr><td><code>mode</code></td><td>Mode (primary: Base view, extension: Extension)</td><td>varchar</td></tr>
+<tr><td><code>priority</code></td><td>Priority; the lowest comes first</td><td>integer</td></tr>
+<tr><td><code>visibility</code></td><td>Who can see the page (public: Everyone, connected: Logged-in users, restricted_group: Access group, password: Those who know the password) [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>arch_updated</code></td><td>Was it modified from the screen?</td><td>boolean</td></tr>
+<tr><td><code>arch_prev</code></td><td>Content before the last change</td><td>text</td></tr>
+<tr><td><code>customize_show</code></td><td>Can it be toggled in the website editor? [<code>portal</code> module]</td><td>boolean</td></tr>
+<tr><td><code>track</code></td><td>Record page visits? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>visibility_password</code></td><td>Page password; holds a password hash, do not export it [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Its source in the theme [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>notes</code></td><td>Notes</td><td>text</td></tr>
+<tr><td><code>technical_usage</code></td><td>Technical usage type. Values: <code>mail_post_source</code>, <code>mass_mailing</code></td><td>varchar</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable, <code>website</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable, <code>website</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable, <code>website</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable, <code>website</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>inherit_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="res_country.html"><code>res_country</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="website_page.html"><code>website_page</code></a>, <a href="website_controller_page.html"><code>website_controller_page</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="ir_ui_view_custom.html"><code>ir_ui_view_custom</code></a>, <a href="ir_act_window.html"><code>ir_act_window</code></a>, <a href="ir_act_window_view.html"><code>ir_act_window_view</code></a>, <a href="report_layout.html"><code>report_layout</code></a>, <a href="ir_ui_view_group_rel.html"><code>ir_ui_view_group_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_ui_view">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_ui_view.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>website_controller_page table: Pages that list the records of a model | Odoo</title>
+<meta name="description" content="Odoo table website_controller_page: Pages that list the records of a model. Descriptions and types of its 10 fields: name, name_slugified, record_domain, default_layout, record_view_id, view_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website_controller_page.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/website_controller_page.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website_controller_page.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "website_controller_page", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/website_controller_page.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m17">Website and eCommerce</a></nav>
+<h1><code>website_controller_page</code> table</h1>
+<p>Pages that list the records of a model. Part of the Website and eCommerce module in the Odoo database.</p>
+<p class="not">Odoo model <code>website.controller.page</code>, added by the <code>website</code> module.</p>
+<p class="not">Odoo also shows <code>ir.ui.view</code> fields on this model, but they are stored in <code>ir_ui_view</code>, linked through <code>view_id</code>, not in this table.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>name_slugified</code></td><td>Page address</td><td>varchar</td></tr>
+<tr><td><code>record_domain</code></td><td>Filter of the records to show</td><td>varchar</td></tr>
+<tr><td><code>default_layout</code></td><td>Layout (grid: Grid, list: List)</td><td>varchar</td></tr>
+<tr><td><code>record_view_id</code></td><td>View of the record page</td><td>integer</td></tr>
+<tr><td><code>view_id</code></td><td>Screen view</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication</td><td>timestamp</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>record_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="website_menu.html"><code>website_menu</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/18-web-magaza.md#website_controller_page">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/website_controller_page.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

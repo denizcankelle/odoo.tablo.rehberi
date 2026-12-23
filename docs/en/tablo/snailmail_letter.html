@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>snailmail_letter table: Documents sent by post | Odoo</title>
+<meta name="description" content="Odoo table snailmail_letter: Documents sent by post. Descriptions and types of its 21 fields: partner_id, state, user_id, model, res_id, report_template.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/snailmail_letter.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/snailmail_letter.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/snailmail_letter.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "snailmail_letter", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/snailmail_letter.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>snailmail_letter</code> table</h1>
+<p>Documents sent by post. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>snailmail.letter</code>, added by the <code>snailmail</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Recipient</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (pending: Outgoing, process: Processing, sent: Sent, error: Error, canceled: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>User (responsible)</td><td>integer</td></tr>
+<tr><td><code>model</code></td><td>Model of the document</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Number of the document</td><td>integer</td></tr>
+<tr><td><code>report_template</code></td><td>Printed report</td><td>integer</td></tr>
+<tr><td><code>attachment_id</code></td><td>File</td><td>integer</td></tr>
+<tr><td><code>cover</code></td><td>Does it have a cover page?</td><td>boolean</td></tr>
+<tr><td><code>duplex</code></td><td>Is it printed on both sides?</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Is it in color?</td><td>boolean</td></tr>
+<tr><td><code>error_code</code></td><td>Error code</td><td>varchar</td></tr>
+<tr><td><code>info_msg</code></td><td>Information message</td><td>text</td></tr>
+<tr><td><code>letter_uid</code></td><td>Number at the postal service</td><td>varchar</td></tr>
+<tr><td><code>street</code></td><td>Address</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Address 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>ZIP code</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>City or district</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>State / province</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>message_id</code></td><td>Message</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>report_template</code></td><td><a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a></td><td>Equals ir_act_report_xml.id</td></tr>
+<tr><td><code>attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>Equals res_country_state.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>Equals mail_message.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="mail_notification.html"><code>mail_notification</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#snailmail_letter">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/snailmail_letter.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

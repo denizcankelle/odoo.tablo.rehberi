@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_payment table: Point of sale payments | Odoo</title>
+<meta name="description" content="Odoo table pos_payment: Point of sale payments. Descriptions and types of its 27 fields: name, employee_id, pos_order_id, amount, payment_method_id, payment_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_payment.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_payment.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_payment.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_payment", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_payment.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m16">Point of Sale (POS)</a></nav>
+<h1><code>pos_payment</code> table</h1>
+<p>Point of sale payments. Part of the Point of Sale (POS) module in the Odoo database.</p>
+<p class="not">Odoo model <code>pos.payment</code>, added by the <code>point_of_sale</code> module.</p>
+<p class="not">Change is a separate line with a negative amount, marked with <code>is_change</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Label</td><td>varchar</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee [<code>pos_hr</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_order_id</code></td><td>POS order</td><td>integer</td></tr>
+<tr><td><code>amount</code></td><td>Amount</td><td>numeric</td></tr>
+<tr><td><code>payment_method_id</code></td><td>Payment method</td><td>integer</td></tr>
+<tr><td><code>payment_date</code></td><td>Payment time</td><td>timestamp</td></tr>
+<tr><td><code>is_change</code></td><td>Is it change?</td><td>boolean</td></tr>
+<tr><td><code>card_type</code></td><td>Card type</td><td>varchar</td></tr>
+<tr><td><code>card_brand</code></td><td>Card brand</td><td>varchar</td></tr>
+<tr><td><code>card_no</code></td><td>Last four digits of the card</td><td>varchar</td></tr>
+<tr><td><code>cardholder_name</code></td><td>Cardholder</td><td>varchar</td></tr>
+<tr><td><code>payment_ref_no</code></td><td>Payment reference number</td><td>varchar</td></tr>
+<tr><td><code>payment_method_authcode</code></td><td>Authorization code</td><td>varchar</td></tr>
+<tr><td><code>payment_method_issuer_bank</code></td><td>Card issuer bank</td><td>varchar</td></tr>
+<tr><td><code>payment_status</code></td><td>Status received from the payment terminal</td><td>varchar</td></tr>
+<tr><td><code>ticket</code></td><td>Payment terminal receipt</td><td>varchar</td></tr>
+<tr><td><code>transaction_id</code></td><td>Payment terminal transaction number</td><td>varchar</td></tr>
+<tr><td><code>account_move_id</code></td><td>Journal entry</td><td>integer</td></tr>
+<tr><td><code>session_id</code></td><td>POS session</td><td>integer</td></tr>
+<tr><td><code>payment_method_payment_mode</code></td><td>Method on the payment terminal</td><td>varchar</td></tr>
+<tr><td><code>online_account_payment_id</code></td><td>Accounting record of the online payment [<code>pos_online_payment</code> module]</td><td>integer</td></tr>
+<tr><td><code>amount_currency</code></td><td>Amount in the transaction currency</td><td>numeric</td></tr>
+<tr><td><code>foreign_currency_id</code></td><td>Transaction&#x27;s own currency</td><td>integer</td></tr>
+<tr><td><code>currency_rate</code></td><td>Exchange rate on the document date</td><td>double precision</td></tr>
+<tr><td><code>uuid</code></td><td>Unique identifier</td><td>varchar</td></tr>
+<tr><td><code>qr_code</code></td><td>QR code</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>Equals pos_order.id</td></tr>
+<tr><td><code>payment_method_id</code></td><td><a href="pos_payment_method.html"><code>pos_payment_method</code></a></td><td>Equals pos_payment_method.id</td></tr>
+<tr><td><code>account_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>Equals pos_session.id</td></tr>
+<tr><td><code>online_account_payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>Equals account_payment.id</td></tr>
+<tr><td><code>foreign_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/17-satis-noktasi.md#pos_payment">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/pos_payment.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>
