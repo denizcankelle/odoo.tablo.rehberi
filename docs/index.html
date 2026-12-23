@@ -129,7 +129,7 @@ function ara(){
   // account_move.state veya "account_move durum": tablo adı ve o tablodaki alan.
   const tam=k.length>1&&k.includes(t.ad),w1=tam?k.filter(w=>w!==t.ad):k,w2=w1.map(kars);
   const a=t.a.filter(x=>var_(w2,x.s));
-  const p=tekil===t.t||t.ad===k.join('')?0:tam?(a.length?.5:1.2):w1.every(w=>t.ad.includes(w))?1:w1.every(w=>t.s.includes(w))?1.5:var_(w2,t.s)?2:a.length?3:var_(w2,t.s+' '+t.h)?4:-1;
+  const p=tekil===t.t||t.ad===k.join('')?0:tam?(a.length?.5:1.2):w1.every(w=>t.ad.includes(w))?1:w1.every(w=>(' '+t.s).includes(' '+w))?1.5:var_(w2,t.s)?2:w1.every(w=>t.s.includes(w))?2.5:a.length?3:var_(w2,t.s+' '+t.h)?4:-1;
   if(p>=0)r.push([tekil===t.t?-1:p,t,a]);
  }
  r.sort((x,y)=>x[0]-y[0]||(ANA.has(y[1].t)-ANA.has(x[1].t)));
