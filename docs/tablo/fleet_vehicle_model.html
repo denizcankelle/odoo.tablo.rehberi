@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>fleet_vehicle_model tablosu: Araç modelleri | Odoo</title>
-<meta name="description" content="Odoo fleet_vehicle_model tablosu: Araç modelleri. 20 alanın Türkçe açıklaması ve tipi: name, vehicle_type, default_co2, default_fuel_type, drive_type, brand_id.">
+<meta name="description" content="Odoo fleet_vehicle_model tablosu: Araç modelleri. 21 alanın Türkçe açıklaması ve tipi: name, vehicle_type, default_co2, default_fuel_type, drive_type, vehicle_properties_definition.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fleet_vehicle_model.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,6 +24,7 @@
 <tr><td><code>default_co2</code></td><td>CO2 salımı</td><td>double precision</td></tr>
 <tr><td><code>default_fuel_type</code></td><td>Yakıt türü. Değerler: <code>diesel</code>, <code>gasoline</code>, <code>full_hybrid</code>, <code>plug_in_hybrid_diesel</code>, <code>plug_in_hybrid_gasoline</code>, <code>cng</code>, <code>lpg</code>, <code>hydrogen</code>, <code>electric</code></td><td>varchar</td></tr>
 <tr><td><code>drive_type</code></td><td>Çekiş (fwd: Önden, rwd: Arkadan, awd: Dört çeker, 4wd: 4x4)</td><td>varchar</td></tr>
+<tr><td><code>vehicle_properties_definition</code></td><td>Araçlardaki ek alanların tanımı</td><td>jsonb</td></tr>
 <tr><td><code>brand_id</code></td><td>Marka</td><td>integer</td></tr>
 <tr><td><code>category_id</code></td><td>Kategori</td><td>integer</td></tr>
 <tr><td><code>transmission</code></td><td>Vites türü (manual: Düz, automatic: Otomatik, semi_automatic: Yarı otomatik)</td><td>varchar</td></tr>
@@ -47,7 +48,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a></p>
+<p><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="fleet_vehicle_model_vendors.html"><code>fleet_vehicle_model_vendors</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/12-filo.md#fleet_vehicle_model">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

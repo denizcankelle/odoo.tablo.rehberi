@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_act_report_xml tablosu: Yazdırılan raporlar | Odoo</title>
-<meta name="description" content="Odoo ir_act_report_xml tablosu: Yazdırılan raporlar. 18 alanın Türkçe açıklaması ve tipi: name, type, report_name, report_type, model, print_report_name.">
+<meta name="description" content="Odoo ir_act_report_xml tablosu: Yazdırılan raporlar. 19 alanın Türkçe açıklaması ve tipi: name, type, report_name, report_type, model, print_report_name.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_report_xml.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -28,6 +28,7 @@
 <tr><td><code>attachment</code></td><td>Ek olarak saklanırken kullanılan ad</td><td>varchar</td></tr>
 <tr><td><code>attachment_use</code></td><td>Saklanan kopya kullanılsın mı?</td><td>boolean</td></tr>
 <tr><td><code>is_invoice_report</code></td><td>Fatura çıktısı mı? [<code>account</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>save_as_attachment</code></td><td>Çıktı ek olarak saklansın mı?</td><td>boolean</td></tr>
 <tr><td><code>path</code></td><td>Yol</td><td>varchar</td></tr>
 <tr><td><code>help</code></td><td>Yardım metni [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>explanation</code></td><td>Kaydın ne işe yaradığını anlatan metin</td><td>text</td></tr>
@@ -44,7 +45,7 @@
 <tr><td><code>paperformat_id</code></td><td><a href="report_paperformat.html"><code>report_paperformat</code></a></td><td>report_paperformat.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="account_journal.html"><code>account_journal</code></a></p>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="account_journal.html"><code>account_journal</code></a>, <a href="loyalty_mail.html"><code>loyalty_mail</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="ir_act_report_xml_printer_printer_rel.html"><code>ir_act_report_xml_printer_printer_rel</code></a>, <a href="mail_template_ir_actions_report_rel.html"><code>mail_template_ir_actions_report_rel</code></a>, <a href="res_groups_report_rel.html"><code>res_groups_report_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_act_report_xml">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

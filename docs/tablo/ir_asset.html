@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_asset tablosu: Ekran dosyaları (JavaScript, CSS) listesi | Odoo</title>
-<meta name="description" content="Odoo ir_asset tablosu: Ekran dosyaları (JavaScript, CSS) listesi. 9 alanın Türkçe açıklaması ve tipi: name, bundle, directive, path, target, key.">
+<meta name="description" content="Odoo ir_asset tablosu: Ekran dosyaları (JavaScript, CSS) listesi. 10 alanın Türkçe açıklaması ve tipi: name, bundle, directive, path, theme_template_id, target.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_asset.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -23,6 +23,7 @@
 <tr><td><code>bundle</code></td><td>Paket adı</td><td>varchar</td></tr>
 <tr><td><code>directive</code></td><td>İşlem (append: Sona ekle, prepend: Başa ekle, remove: Çıkar, replace: Değiştir gibi)</td><td>varchar</td></tr>
 <tr><td><code>path</code></td><td>Dosya yolu</td><td>varchar</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Temadaki kaynağı [<code>website</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>target</code></td><td>Hedef</td><td>varchar</td></tr>
 <tr><td><code>key</code></td><td>Anahtar [<code>website</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>

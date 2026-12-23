@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_model tablosu: Modeller: Odoo&#x27;nun kendi veri sözlüğü | Odoo</title>
-<meta name="description" content="Odoo ir_model tablosu: Modeller: Odoo&#x27;nun kendi veri sözlüğü. 11 alanın Türkçe açıklaması ve tipi: name, state, model, order, info, abstract.">
+<meta name="description" content="Odoo ir_model tablosu: Modeller: Odoo&#x27;nun kendi veri sözlüğü. 16 alanın Türkçe açıklaması ve tipi: name, state, model, order, info, abstract.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -30,10 +30,19 @@
 <tr><td><code>is_mail_thread</code></td><td>Mesajlaşma kullanıyor mu? [<code>mail</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>is_mail_activity</code></td><td>Aktivite kullanıyor mu? [<code>mail</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>website_form_access</code></td><td>Web formunda kullanılabilir mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>fold_name</code></td><td>Kanban sütununun kapalı gösterileceğini belirleyen alan</td><td>varchar</td></tr>
+<tr><td><code>is_mail_blacklist</code></td><td>E-posta engel listesi denetleniyor mu? [<code>mail</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_form_default_field_id</code></td><td>Web formundaki tanımsız bilgilerin yazıldığı alan [<code>website</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_form_label</code></td><td>Web formunda işlemin adı [çevrilebilir, <code>website</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_form_key</code></td><td>Web formunda modeli tanıtan kısa ad [<code>website</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>explanation</code></td><td>Kaydın ne işe yaradığını anlatan metin</td><td>text</td></tr>
 </tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>website_form_default_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+</tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="calendar_event.html"><code>calendar_event</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="mail_activity_plan.html"><code>mail_activity_plan</code></a>, <a href="mail_template.html"><code>mail_template</code></a>, <a href="mail_alias.html"><code>mail_alias</code></a>, <a href="fetchmail_server.html"><code>fetchmail_server</code></a>, <a href="sms_template.html"><code>sms_template</code></a>, <a href="rating_rating.html"><code>rating_rating</code></a>, <a href="mailing_mailing.html"><code>mailing_mailing</code></a>, <a href="mailing_filter.html"><code>mailing_filter</code></a>, <a href="ir_model_fields.html"><code>ir_model_fields</code></a>, <a href="ir_model_inherit.html"><code>ir_model_inherit</code></a>, <a href="ir_model_constraint.html"><code>ir_model_constraint</code></a>, <a href="ir_model_relation.html"><code>ir_model_relation</code></a>, <a href="ir_access.html"><code>ir_access</code></a>, <a href="ir_actions.html"><code>ir_actions</code></a>, <a href="ir_act_window.html"><code>ir_act_window</code></a>, <a href="ir_act_url.html"><code>ir_act_url</code></a>, <a href="ir_act_client.html"><code>ir_act_client</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a>, <a href="base_automation.html"><code>base_automation</code></a></p>
+<p><a href="calendar_event.html"><code>calendar_event</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="mail_activity_plan.html"><code>mail_activity_plan</code></a>, <a href="mail_template.html"><code>mail_template</code></a>, <a href="mail_alias.html"><code>mail_alias</code></a>, <a href="fetchmail_server.html"><code>fetchmail_server</code></a>, <a href="sms_template.html"><code>sms_template</code></a>, <a href="rating_rating.html"><code>rating_rating</code></a>, <a href="mailing_mailing.html"><code>mailing_mailing</code></a>, <a href="mailing_filter.html"><code>mailing_filter</code></a>, <a href="ir_model_fields.html"><code>ir_model_fields</code></a>, <a href="ir_model_inherit.html"><code>ir_model_inherit</code></a>, <a href="ir_model_constraint.html"><code>ir_model_constraint</code></a>, <a href="ir_model_relation.html"><code>ir_model_relation</code></a>, <a href="ir_access.html"><code>ir_access</code></a>, <a href="ir_actions.html"><code>ir_actions</code></a>, <a href="ir_act_window.html"><code>ir_act_window</code></a>, <a href="ir_act_url.html"><code>ir_act_url</code></a>, <a href="ir_act_client.html"><code>ir_act_client</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a>, <a href="base_automation.html"><code>base_automation</code></a>, <a href="data_recycle_model.html"><code>data_recycle_model</code></a>, <a href="data_recycle_record.html"><code>data_recycle_record</code></a>, <a href="ir_model_spreadsheet_dashboard_rel.html"><code>ir_model_spreadsheet_dashboard_rel</code></a>, <a href="gamification_goal_definition.html"><code>gamification_goal_definition</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_model">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

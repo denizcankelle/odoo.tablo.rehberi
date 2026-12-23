@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_module_module tablosu: Modüller | Odoo</title>
-<meta name="description" content="Odoo ir_module_module tablosu: Modüller. 17 alanın Türkçe açıklaması ve tipi: name, state, shortdesc, latest_version, author, auto_install.">
+<meta name="description" content="Odoo ir_module_module tablosu: Modüller. 25 alanın Türkçe açıklaması ve tipi: name, state, shortdesc, latest_version, author, auto_install.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_module_module.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -31,6 +31,14 @@
 <tr><td><code>to_buy</code></td><td>Enterprise modülü mü?</td><td>boolean</td></tr>
 <tr><td><code>website</code></td><td>Web sitesi</td><td>varchar</td></tr>
 <tr><td><code>demo</code></td><td>Örnek veri yüklü mü?</td><td>boolean</td></tr>
+<tr><td><code>maintainer</code></td><td>Bakımını yapan</td><td>varchar</td></tr>
+<tr><td><code>contributors</code></td><td>Katkıda bulunanlar</td><td>text</td></tr>
+<tr><td><code>published_version</code></td><td>Depoda yayımlanan sürüm</td><td>varchar</td></tr>
+<tr><td><code>test_data</code></td><td>Deneme verisi yüklü mü?</td><td>boolean</td></tr>
+<tr><td><code>menus_by_module</code></td><td>Modülün menüleri</td><td>text</td></tr>
+<tr><td><code>reports_by_module</code></td><td>Modülün raporları</td><td>text</td></tr>
+<tr><td><code>views_by_module</code></td><td>Modülün görünümleri</td><td>text</td></tr>
+<tr><td><code>iap_paid_service</code></td><td>Ücretli çevrim içi hizmet kullanıyor mu?</td><td>boolean</td></tr>
 <tr><td><code>category_id</code></td><td>Kategori</td><td>integer</td></tr>
 <tr><td><code>summary</code></td><td>Özet [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
@@ -43,7 +51,7 @@
 <tr><td><code>category_id</code></td><td><a href="ir_module_category.html"><code>ir_module_category</code></a></td><td>ir_module_category.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="payment_provider.html"><code>payment_provider</code></a>, <a href="website.html"><code>website</code></a>, <a href="ir_model_constraint.html"><code>ir_model_constraint</code></a>, <a href="ir_model_relation.html"><code>ir_model_relation</code></a>, <a href="ir_module_module_dependency.html"><code>ir_module_module_dependency</code></a>, <a href="ir_module_module_exclusion.html"><code>ir_module_module_exclusion</code></a></p>
+<p><a href="payment_provider.html"><code>payment_provider</code></a>, <a href="website.html"><code>website</code></a>, <a href="ir_model_constraint.html"><code>ir_model_constraint</code></a>, <a href="ir_model_relation.html"><code>ir_model_relation</code></a>, <a href="ir_module_module_dependency.html"><code>ir_module_module_dependency</code></a>, <a href="ir_module_module_exclusion.html"><code>ir_module_module_exclusion</code></a>, <a href="module_country.html"><code>module_country</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_module_module">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

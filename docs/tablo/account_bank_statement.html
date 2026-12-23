@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>account_bank_statement tablosu: Banka ve kasa ekstreleri | Odoo</title>
-<meta name="description" content="Odoo account_bank_statement tablosu: Banka ve kasa ekstreleri. 11 alanın Türkçe açıklaması ve tipi: name, reference, date, first_line_index, balance_start, balance_end.">
+<meta name="description" content="Odoo account_bank_statement tablosu: Banka ve kasa ekstreleri. 12 alanın Türkçe açıklaması ve tipi: name, reference, date, first_line_index, balance_start, balance_end.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_bank_statement.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -27,6 +27,7 @@
 <tr><td><code>balance_end</code></td><td>Hareketlerden hesaplanan kapanış bakiyesi</td><td>numeric</td></tr>
 <tr><td><code>balance_end_real</code></td><td>Ekstrede yazan kapanış bakiyesi</td><td>numeric</td></tr>
 <tr><td><code>is_complete</code></td><td>Hesaplanan bakiye ekstreyle tutuyor mu?</td><td>boolean</td></tr>
+<tr><td><code>is_statement_posted</code></td><td>Bütün hareketleri kaydedildi mi?</td><td>boolean</td></tr>
 <tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
 <tr><td><code>journal_id</code></td><td>Yevmiye (muhasebe günlüğü)</td><td>integer</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
@@ -38,7 +39,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="pos_session.html"><code>pos_session</code></a></p>
+<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="pos_payment_method.html"><code>pos_payment_method</code></a>, <a href="pos_session.html"><code>pos_session</code></a>, <a href="account_bank_statement_ir_attachment_rel.html"><code>account_bank_statement_ir_attachment_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_bank_statement">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

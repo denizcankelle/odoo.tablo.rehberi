@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>im_livechat_channel_member_history tablosu: Canlı destek görüşmelerinin katılımcı geçmişi | Odoo</title>
+<meta name="description" content="Odoo im_livechat_channel_member_history tablosu: Canlı destek görüşmelerinin katılımcı geçmişi. 13 alanın Türkçe açıklaması ve tipi: partner_id, channel_id, member_id, livechat_member_type, guest_id, chatbot_script_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/im_livechat_channel_member_history.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "im_livechat_channel_member_history", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/im_livechat_channel_member_history.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m28">Canlı Destek</a></nav>
+<h1><code>im_livechat_channel_member_history</code> tablosu</h1>
+<p>Canlı destek görüşmelerinin katılımcı geçmişi. Odoo veritabanında, Canlı Destek modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>im_livechat.channel.member.history</code>, <code>im_livechat</code> modülüyle gelir.</p>
+<p class="not">Görüşmenin kendisi <code>discuss_channel</code> tablosunda <code>channel_type = &#x27;livechat&#x27;</code> kaydıdır. Temsilci süresi ve yanıt hızı raporları bu tablodan çıkar.</p>
+<p class="not">19.0&#x27;da geldi, 18.0&#x27;da yoktur.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Katılımcının cari kartı</td><td>integer</td></tr>
+<tr><td><code>channel_id</code></td><td>Görüşme</td><td>integer</td></tr>
+<tr><td><code>member_id</code></td><td>Kanal üyesi kaydı</td><td>integer</td></tr>
+<tr><td><code>livechat_member_type</code></td><td>Katılımcı türü (agent: Temsilci, visitor: Ziyaretçi, bot: Sohbet robotu)</td><td>varchar</td></tr>
+<tr><td><code>guest_id</code></td><td>Misafir ziyaretçi</td><td>integer</td></tr>
+<tr><td><code>chatbot_script_id</code></td><td>Sohbet robotu</td><td>integer</td></tr>
+<tr><td><code>session_duration_hour</code></td><td>Görüşme süresi (saat)</td><td>double precision</td></tr>
+<tr><td><code>rating</code></td><td>Ziyaretçinin puanı (1: Memnun değil, 3: Orta, 5: Memnun)</td><td>varchar</td></tr>
+<tr><td><code>has_call</code></td><td>Sesli görüşme oranı (1: Var, 0: Yok)</td><td>double precision</td></tr>
+<tr><td><code>call_duration_hour</code></td><td>Sesli görüşme süresi (saat)</td><td>double precision</td></tr>
+<tr><td><code>message_count</code></td><td>Mesaj sayısı</td><td>integer</td></tr>
+<tr><td><code>help_status</code></td><td>Yardım durumu (requested: İstedi, provided: Yardım etti)</td><td>varchar</td></tr>
+<tr><td><code>response_time_hour</code></td><td>İlk yanıt süresi (saat)</td><td>double precision</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
+<tr><td><code>member_id</code></td><td><a href="discuss_channel_member.html"><code>discuss_channel_member</code></a></td><td>discuss_channel_member.id alanına eşit</td></tr>
+<tr><td><code>guest_id</code></td><td><a href="mail_guest.html"><code>mail_guest</code></a></td><td>mail_guest.id alanına eşit</td></tr>
+<tr><td><code>chatbot_script_id</code></td><td><a href="chatbot_script.html"><code>chatbot_script</code></a></td><td>chatbot_script.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="discuss_call_history_im_livechat_channel_member_history_rel.html"><code>discuss_call_history_im_livechat_channel_member_history_rel</code></a>, <a href="im_livechat_channel_member_history_im_livechat_expertise_rel.html"><code>im_livechat_channel_member_history_im_livechat_expertise_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/29-canli-destek.md#im_livechat_channel_member_history">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

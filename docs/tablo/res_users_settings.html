@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>res_users_settings tablosu: Kullanıcı ekran tercihleri | Odoo</title>
-<meta name="description" content="Odoo res_users_settings tablosu: Kullanıcı ekran tercihleri. 3 alanın Türkçe açıklaması ve tipi: user_id, channel_notifications, calendar_show_activities.">
+<meta name="description" content="Odoo res_users_settings tablosu: Kullanıcı ekran tercihleri. 14 alanın Türkçe açıklaması ve tipi: user_id, channel_notifications, calendar_show_activities, google_account_email, google_calendar_rtoken, google_calendar_token.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_users_settings.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -22,13 +22,24 @@
 <tr><td><code>user_id</code></td><td>Kullanıcı (sorumlu)</td><td>integer</td></tr>
 <tr><td><code>channel_notifications</code></td><td>Kanal bildirimleri. Değerler: <code>all</code>, <code>no_notif</code> [<code>mail</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>calendar_show_activities</code></td><td>Aktiviteler takvimde gösterilsin mi? [<code>calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>google_account_email</code></td><td>Google hesabı [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_calendar_rtoken</code></td><td>Google yenileme anahtarı (gizli) [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_calendar_token</code></td><td>Google erişim anahtarı (gizli) [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_calendar_token_validity</code></td><td>Google anahtarının bitiş zamanı [<code>google_calendar</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>google_calendar_sync_token</code></td><td>Google eşitlemesinin kaldığı yer [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_synchronization_stopped</code></td><td>Google eşitlemesi durduruldu mu? [<code>google_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_account_email</code></td><td>Microsoft hesabı [<code>microsoft_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_calendar_sync_token</code></td><td>Microsoft eşitlemesinin kaldığı yer [<code>microsoft_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_synchronization_stopped</code></td><td>Outlook eşitlemesi durduruldu mu? [<code>microsoft_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_last_sync_date</code></td><td>Son Outlook eşitlemesi [<code>microsoft_calendar</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>livechat_username</code></td><td>Canlı destekte görünen ad [<code>im_livechat</code> modülü]</td><td>varchar</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_users_settings_volumes.html"><code>res_users_settings_volumes</code></a></p>
+<p><a href="res_users_settings_volumes.html"><code>res_users_settings_volumes</code></a>, <a href="res_users_settings_embedded_action.html"><code>res_users_settings_embedded_action</code></a>, <a href="im_livechat_expertise_res_users_settings_rel.html"><code>im_livechat_expertise_res_users_settings_rel</code></a>, <a href="res_lang_res_users_settings_rel.html"><code>res_lang_res_users_settings_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/01-kisi-sirket-kullanici.md#res_users_settings">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>loyalty_rule tablosu: Puan kazanma kuralları | Odoo</title>
-<meta name="description" content="Odoo loyalty_rule tablosu: Puan kazanma kuralları. 15 alanın Türkçe açıklaması ve tipi: code, product_domain, product_category_id, product_tag_id, reward_point_amount, reward_point_split.">
+<meta name="description" content="Odoo loyalty_rule tablosu: Puan kazanma kuralları. 16 alanın Türkçe açıklaması ve tipi: code, product_domain, product_category_id, product_tag_id, reward_point_amount, reward_point_split.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/loyalty_rule.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -30,6 +30,7 @@
 <tr><td><code>minimum_amount</code></td><td>En az tutar</td><td>numeric</td></tr>
 <tr><td><code>minimum_amount_tax_mode</code></td><td>En az tutarın vergisi (incl: Dahil, excl: Hariç)</td><td>varchar</td></tr>
 <tr><td><code>mode</code></td><td>Uygulanma (auto: Kendiliğinden, with_code: Kodla)</td><td>varchar</td></tr>
+<tr><td><code>promo_barcode</code></td><td>İndirim kodunun barkodu [<code>pos_loyalty</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>program_id</code></td><td>Sadakat programı</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
@@ -44,7 +45,7 @@
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="loyalty_rule_product_product_rel.html"><code>loyalty_rule_product_product_rel</code></a></p>
+<p><a href="loyalty_rule_product_product_rel.html"><code>loyalty_rule_product_product_rel</code></a>, <a href="loyalty_rule_sale_order_rel.html"><code>loyalty_rule_sale_order_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/19-sadakat.md#loyalty_rule">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

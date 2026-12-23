@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>calendar_event tablosu: Takvim kayıtları (toplantılar) | Odoo</title>
-<meta name="description" content="Odoo calendar_event tablosu: Takvim kayıtları (toplantılar). 27 alanın Türkçe açıklaması ve tipi: name, user_id, start, stop, allday, start_date.">
+<meta name="description" content="Odoo calendar_event tablosu: Takvim kayıtları (toplantılar). 35 alanın Türkçe açıklaması ve tipi: name, user_id, start, stop, allday, start_date.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_event.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -36,6 +36,14 @@
 <tr><td><code>recurrence_id</code></td><td>Tekrar kuralı</td><td>integer</td></tr>
 <tr><td><code>follow_recurrence</code></td><td>Tekrara uyuyor mu?</td><td>boolean</td></tr>
 <tr><td><code>calendar_id</code></td><td>Kullanıcı takvimi</td><td>integer</td></tr>
+<tr><td><code>google_id</code></td><td>Google&#x27;daki kayıt numarası [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>need_sync</code></td><td>Google&#x27;a gönderilmesi gerekiyor mu? [<code>google_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>last_google_calendar_sync_path</code></td><td>Son Google eşitlemesinin yolu [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>guests_readonly</code></td><td>Katılımcılar değiştiremesin mi? [<code>google_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_id</code></td><td>Outlook&#x27;taki kayıt numarası [<code>microsoft_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>ms_universal_event_id</code></td><td>Outlook&#x27;taki evrensel kayıt numarası [<code>microsoft_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>need_sync_m</code></td><td>Outlook&#x27;a gönderilmesi gerekiyor mu? [<code>microsoft_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_recurrence_master_id</code></td><td>Outlook&#x27;ta bağlı olduğu tekrar kaydı [<code>microsoft_calendar</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
 <tr><td><code>location</code></td><td>Yer</td><td>varchar</td></tr>
 <tr><td><code>notes</code></td><td>Notlar</td><td>text</td></tr>
@@ -59,7 +67,7 @@
 <tr><td><code>applicant_id</code></td><td><a href="hr_applicant.html"><code>hr_applicant</code></a></td><td>hr_applicant.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="hr_leave.html"><code>hr_leave</code></a>, <a href="calendar_attendee.html"><code>calendar_attendee</code></a>, <a href="calendar_recurrence.html"><code>calendar_recurrence</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="calendar_event_res_partner_rel.html"><code>calendar_event_res_partner_rel</code></a></p>
+<p><a href="hr_leave.html"><code>hr_leave</code></a>, <a href="calendar_attendee.html"><code>calendar_attendee</code></a>, <a href="calendar_recurrence.html"><code>calendar_recurrence</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="calendar_event_res_partner_rel.html"><code>calendar_event_res_partner_rel</code></a>, <a href="calendar_alarm_calendar_event_rel.html"><code>calendar_alarm_calendar_event_rel</code></a>, <a href="meeting_category_rel.html"><code>meeting_category_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/20-takvim.md#calendar_event">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

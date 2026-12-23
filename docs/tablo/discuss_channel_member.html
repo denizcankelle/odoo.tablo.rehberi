@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>discuss_channel_member tablosu: Kanal üyeleri | Odoo</title>
-<meta name="description" content="Odoo discuss_channel_member tablosu: Kanal üyeleri. 11 alanın Türkçe açıklaması ve tipi: partner_id, channel_role, seen_message_id, last_seen_dt, mute_until_dt, unpin_dt.">
+<meta name="description" content="Odoo discuss_channel_member tablosu: Kanal üyeleri. 14 alanın Türkçe açıklaması ve tipi: partner_id, channel_role, seen_message_id, last_seen_dt, mute_until_dt, unpin_dt.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel_member.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -26,6 +26,9 @@
 <tr><td><code>mute_until_dt</code></td><td>Sessizde kalacağı zaman</td><td>timestamp</td></tr>
 <tr><td><code>unpin_dt</code></td><td>Listeden kaldırdığı zaman</td><td>timestamp</td></tr>
 <tr><td><code>custom_notifications</code></td><td>Bildirim (all: Bütün mesajlar, mentions: Adı geçenler, no_notif: Yok)</td><td>varchar</td></tr>
+<tr><td><code>new_message_separator</code></td><td>Yeni mesajlar çizgisinin altındaki ilk mesajın numarası</td><td>integer</td></tr>
+<tr><td><code>invitation_sent_dt</code></td><td>Davetin gönderildiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>rtc_inviting_session_id</code></td><td>Üyeyi görüşmeye çağıran oturum</td><td>integer</td></tr>
 <tr><td><code>guest_id</code></td><td>Misafir kullanıcı</td><td>integer</td></tr>
 <tr><td><code>channel_id</code></td><td>Mesajlaşma kanalı</td><td>integer</td></tr>
 <tr><td><code>is_favorite</code></td><td>Sık kullanılan mı?</td><td>boolean</td></tr>
@@ -35,11 +38,12 @@
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>seen_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
+<tr><td><code>rtc_inviting_session_id</code></td><td><a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a></td><td>discuss_channel_rtc_session.id alanına eşit</td></tr>
 <tr><td><code>guest_id</code></td><td><a href="mail_guest.html"><code>mail_guest</code></a></td><td>mail_guest.id alanına eşit</td></tr>
 <tr><td><code>channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a></p>
+<p><a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#discuss_channel_member">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

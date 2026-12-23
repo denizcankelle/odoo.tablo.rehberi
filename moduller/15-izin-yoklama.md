@@ -4,14 +4,14 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`hr_leave`](#hr_leave) | İzin istekleri | 27 |
-| [`hr_leave_allocation`](#hr_leave_allocation) | İzin hakları | 20 |
-| [`hr_work_entry_type`](#hr_work_entry_type) | Süre türleri: çalışma, fazla mesai ve izin türleri | 24 |
-| [`hr_leave_accrual_plan`](#hr_leave_accrual_plan) | İzin hak ediş planları | 10 |
-| [`hr_leave_accrual_level`](#hr_leave_accrual_level) | İzin hak ediş düzeyleri | 13 |
+| [`hr_leave`](#hr_leave) | İzin istekleri | 28 |
+| [`hr_leave_allocation`](#hr_leave_allocation) | İzin hakları | 21 |
+| [`hr_work_entry_type`](#hr_work_entry_type) | Süre türleri: çalışma, fazla mesai ve izin türleri | 31 |
+| [`hr_leave_accrual_plan`](#hr_leave_accrual_plan) | İzin hak ediş planları | 12 |
+| [`hr_leave_accrual_level`](#hr_leave_accrual_level) | İzin hak ediş düzeyleri | 27 |
 | [`hr_leave_mandatory_day`](#hr_leave_mandatory_day) | Zorunlu çalışma günleri (izin alınamayan günler) | 6 |
-| [`hr_attendance`](#hr_attendance) | Yoklama: giriş ve çıkış kayıtları | 16 |
-| [`hr_time_rule`](#hr_time_rule) | Süre kuralları (fazla mesai gibi) | 20 |
+| [`hr_attendance`](#hr_attendance) | Yoklama: giriş ve çıkış kayıtları | 24 |
+| [`hr_time_rule`](#hr_time_rule) | Süre kuralları (fazla mesai gibi) | 30 |
 | [`hr_time_rule_allocation_log`](#hr_time_rule_allocation_log) | Süre kurallarıyla verilen izin hakları | 4 |
 | [`hr_user_work_entry_employee`](#hr_user_work_entry_employee) | Kullanıcının süre takviminde izlediği çalışanlar | 4 |
 
@@ -48,6 +48,7 @@
 | `first_approver_id` | integer |  | İlk onayı veren |
 | `source_leave_id` | integer |  | Bölünen asıl izin |
 | `notes` | text |  | İK notları |
+| `is_time_rule_trimmed` | boolean |  | Süre kuralı izni kısalttı mı? |
 | `work_entry_type_id` | integer |  | Süre türü |
 | `employee_company_id` | integer |  | Çalışanın şirketi |
 | `department_id` | integer |  | Departman |
@@ -58,8 +59,6 @@
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `employee_id`, `work_entry_type_id`
-
-**Açıklanmayan diğer sütunlar:** `is_time_rule_trimmed`
 
 **İlişkiler**
 
@@ -105,6 +104,7 @@
 | `nextcall` | date |  | Sonraki hak ediş hesabının tarihi |
 | `yearly_accrued_days` | double precision |  | Yıl içinde kazanılan gün |
 | `carried_over_days_expiration_date` | date |  | Devreden günlerin bitiş tarihi |
+| `previous_carryover_number_of_days` | double precision |  | Önceki devirdeki gün sayısı |
 | `work_entry_type_id` | integer |  | Süre türü |
 | `employee_company_id` | integer |  | Çalışanın şirketi |
 | `manager_id` | integer |  | Yönetici |
@@ -115,8 +115,6 @@
 | `accrual_plan_id` | integer |  | İzin hak ediş planı |
 
 **Boş olamaz:** `employee_id`, `date_from`, `work_entry_type_id`
-
-**Açıklanmayan diğer sütunlar:** `previous_carryover_number_of_days`
 
 **İlişkiler**
 
@@ -162,6 +160,13 @@ Süre türleri: çalışma, fazla mesai ve izin türleri
 | `max_allowed_negative` | integer |  | En çok eksi bakiye [`hr_holidays` modülü] |
 | `time_off_selectable` | boolean |  | İzin olarak seçilebilir mi? [`hr_holidays` modülü] |
 | `amount_rate` | double precision |  | Ücret çarpanı |
+| `display_code` | jsonb | 3 | Takvimde gösterilen kısa kod [çevrilebilir] |
+| `resource_calendar_selectable` | boolean |  | Çalışma takviminde seçilebilir mi? |
+| `create_calendar_meeting` | boolean |  | İzin takvimde gösterilsin mi? [`hr_holidays` modülü] |
+| `hide_on_dashboard` | boolean |  | İzin panosunda gizlensin mi? [`hr_holidays` modülü] |
+| `leave_notif_subtype_id` | integer |  | İzin bildiriminin alt türü [`hr_holidays` modülü] |
+| `allocation_notif_subtype_id` | integer |  | İzin hakkı bildiriminin alt türü [`hr_holidays` modülü] |
+| `allow_request_on_top` | boolean |  | Başka iznin üstüne istenebilir mi? [`hr_holidays` modülü] |
 | `external_code` | varchar |  | Dış sistemdeki kodu |
 | `country_id` | integer |  | Ülke |
 | `description` | jsonb |  | Açıklama [çevrilebilir] |
@@ -172,12 +177,12 @@ Süre türleri: çalışma, fazla mesai ve izin türleri
 
 **Boş olamaz:** `name`, `code`, `count_as`, `request_unit`, `unit_of_measure`, `requires_allocation`, `employee_requests`
 
-**Açıklanmayan diğer sütunlar:** `display_code`, `resource_calendar_selectable`, `create_calendar_meeting`, `hide_on_dashboard`, `leave_notif_subtype_id`, `allocation_notif_subtype_id`, `allow_request_on_top`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
+| `leave_notif_subtype_id` | [`mail_message_subtype`](21-mesajlasma.md#mail_message_subtype) | `mail_message_subtype.id` alanına eşit |
+| `allocation_notif_subtype_id` | [`mail_message_subtype`](21-mesajlasma.md#mail_message_subtype) | `mail_message_subtype.id` alanına eşit |
 | `country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
 
 ## hr_leave_accrual_plan
@@ -198,14 +203,14 @@ Süre türleri: çalışma, fazla mesai ve izin türleri
 | `accrued_gain_time` | varchar |  | Kazanma anı (start: Dönem başı, end: Dönem sonu) |
 | `can_be_carryover` | boolean |  | Sonraki yıla devreder mi? |
 | `carryover_date` | varchar |  | Devir zamanı (year_start: Yıl başı, allocation: Hak verildiği gün, other: Belirli gün) |
+| `carryover_day` | varchar |  | Devrin yapıldığı gün |
+| `carryover_month` | varchar |  | Devrin yapıldığı ay (1: Ocak, 2: Şubat, 3: Mart, 4: Nisan, 5: Mayıs, 6: Haziran, 7: Temmuz, 8: Ağustos, 9: Eylül, 10: Ekim, 11: Kasım, 12: Aralık) |
 | `work_entry_type_id` | integer |  | Süre türü |
 | `added_value_type` | varchar |  | Hak edişin birimi. Değerler: `day`, `hour` |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `transition_mode`, `accrued_gain_time`, `carryover_date`
-
-**Açıklanmayan diğer sütunlar:** `carryover_day`, `carryover_month`
 
 **İlişkiler**
 
@@ -237,12 +242,24 @@ Süre türleri: çalışma, fazla mesai ve izin türleri
 | `maximum_leave_yearly` | numeric |  | Yılda en çok kazanılacak miktar |
 | `action_with_unused_accruals` | varchar |  | Kullanılmayan hak (lost: Yanar, all: Devreder) |
 | `max_carriedover_duration` | integer |  | En çok devreden süre |
+| `milestone_date` | varchar |  | Düzeyin başlangıcı (creation: Hak verildiğinde, after: Belirli süre sonra) |
+| `week_day` | varchar |  | Haftalık kazanımın günü (0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar) |
+| `first_day` | varchar |  | Ayda iki kazanımda ilk gün |
+| `second_day` | varchar |  | Ayda iki kazanımda ikinci gün |
+| `first_month` | varchar |  | Yılda iki kazanımda ilk ay (1: Ocak, 2: Şubat, 3: Mart, 4: Nisan, 5: Mayıs, 6: Haziran) |
+| `first_month_day` | varchar |  | Yılda iki kazanımda ilk ayın günü |
+| `second_month` | varchar |  | Yılda iki kazanımda ikinci ay (7: Temmuz, 8: Ağustos, 9: Eylül, 10: Ekim, 11: Kasım, 12: Aralık) |
+| `second_month_day` | varchar |  | Yılda iki kazanımda ikinci ayın günü |
+| `yearly_month` | varchar |  | Yıllık kazanımın ayı (1: Ocak, 2: Şubat, 3: Mart, 4: Nisan, 5: Mayıs, 6: Haziran, 7: Temmuz, 8: Ağustos, 9: Eylül, 10: Ekim, 11: Kasım, 12: Aralık) |
+| `yearly_day` | varchar |  | Yıllık kazanımın günü |
+| `carryover_options` | varchar |  | Devir sınırı (unlimited: Sınırsız, limited: Sınırlı) |
+| `accrual_validity` | boolean |  | Devreden günlerin süresi dolar mı? |
+| `accrual_validity_count` | integer |  | Devreden günlerin geçerlilik süresi |
+| `accrual_validity_type` | varchar |  | Geçerlilik süresinin birimi (day: Gün, month: Ay) |
 | `accrual_plan_id` | integer |  | İzin hak ediş planı |
 | `sequence` | integer |  | Sıra |
 
-**Boş olamaz:** `start_type`, `added_value`, `added_value_type`, `frequency`, `action_with_unused_accruals`, `accrual_plan_id`
-
-**Açıklanmayan diğer sütunlar:** `milestone_date`, `week_day`, `first_day`, `second_day`, `first_month_day`, `first_month`, `second_month_day`, `second_month`, `yearly_month`, `yearly_day`, `carryover_options`, `accrual_validity`, `accrual_validity_count`, `accrual_validity_type`
+**Boş olamaz:** `start_type`, `added_value`, `added_value_type`, `frequency`, `action_with_unused_accruals`, `milestone_date`, `week_day`, `carryover_options`, `accrual_validity_type`, `accrual_plan_id`
 
 **İlişkiler**
 
@@ -278,7 +295,7 @@ Zorunlu çalışma günleri (izin alınamayan günler)
 | `resource_calendar_id` | [`resource_calendar`](14-calisan.md#resource_calendar) | `resource_calendar.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `hr_department_hr_leave_mandatory_day_rel` (`hr_leave_mandatory_day_id`, `hr_department_id` → [`hr_department`](14-calisan.md#hr_department)); `hr_job_hr_leave_mandatory_day_rel` (`hr_leave_mandatory_day_id`, `hr_job_id` → [`hr_job`](14-calisan.md#hr_job))
+**Çoktan çoğa ilişki tabloları:** [`hr_department_hr_leave_mandatory_day_rel`](25-iliski-tablolari.md#hr_department_hr_leave_mandatory_day_rel) (`hr_leave_mandatory_day_id`, `hr_department_id` → [`hr_department`](14-calisan.md#hr_department)); [`hr_job_hr_leave_mandatory_day_rel`](25-iliski-tablolari.md#hr_job_hr_leave_mandatory_day_rel) (`hr_leave_mandatory_day_id`, `hr_job_id` → [`hr_job`](14-calisan.md#hr_job))
 
 ## hr_attendance
 
@@ -308,12 +325,18 @@ Yoklama: giriş ve çıkış kayıtları
 | `in_location` | varchar |  | Girişteki konum |
 | `out_location` | varchar |  | Çıkıştaki konum |
 | `source_attendance_id` | integer |  | Kaynak yoklama kaydı |
+| `in_latitude` | numeric |  | Girişteki enlem |
+| `in_longitude` | numeric |  | Girişteki boylam |
+| `in_browser` | varchar |  | Girişteki tarayıcı |
+| `out_latitude` | numeric |  | Çıkıştaki enlem |
+| `out_longitude` | numeric |  | Çıkıştaki boylam |
+| `out_browser` | varchar |  | Çıkıştaki tarayıcı |
+| `day_of_date` | varchar |  | Haftanın günü (0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar) |
+| `source_stale` | boolean |  | Kaynak kayıt sonradan değişti mi? |
 | `work_entry_type_id` | integer |  | Süre türü |
 | `time_rule_id` | integer |  | Uygulanan süre kuralı |
 
 **Boş olamaz:** `employee_id`, `date`, `state`, `check_in`, `work_entry_type_id`
-
-**Açıklanmayan diğer sütunlar:** `in_latitude`, `in_longitude`, `in_browser`, `out_latitude`, `out_longitude`, `out_browser`, `day_of_date`, `source_stale`
 
 **İlişkiler**
 
@@ -350,6 +373,16 @@ Süre kuralları (fazla mesai gibi)
 | `apply_on_public_holidays` | boolean |  | Resmî tatilde uygulansın mı? |
 | `leave_compensation_rate` | double precision |  | İzin olarak verilecek oran [`hr_holidays` modülü] |
 | `allocation_type_id` | integer |  | Karşılığında verilen izin türü [`hr_holidays` modülü] |
+| `employee_domain` | varchar |  | Kuralın geçerli olduğu çalışanların süzgeci |
+| `working_hours_mode` | varchar |  | Olağan sürenin dayanağı (schedule_day: Takvimdeki gün, schedule_week: Takvimdeki hafta, day: Sabit günlük süre, week: Sabit haftalık süre) |
+| `calendar_source` | varchar |  | Karşılaştırılan takvim (employee: Çalışanın takvimi, reference: Belirtilen takvim) |
+| `apply_monday` | boolean |  | Pazartesi uygulansın mı? |
+| `apply_tuesday` | boolean |  | Salı uygulansın mı? |
+| `apply_wednesday` | boolean |  | Çarşamba uygulansın mı? |
+| `apply_thursday` | boolean |  | Perşembe uygulansın mı? |
+| `apply_friday` | boolean |  | Cuma uygulansın mı? |
+| `apply_saturday` | boolean |  | Cumartesi uygulansın mı? |
+| `apply_sunday` | boolean |  | Pazar uygulansın mı? |
 | `description` | text |  | Açıklama |
 | `country_id` | integer |  | Ülke |
 | `resource_calendar_id` | integer |  | Çalışma takvimi |
@@ -359,9 +392,7 @@ Süre kuralları (fazla mesai gibi)
 | `sequence` | integer |  | Sıra |
 | `company_id` | integer |  | Şirket |
 
-**Boş olamaz:** `name`, `threshold_operator`
-
-**Açıklanmayan diğer sütunlar:** `employee_domain`, `working_hours_mode`, `calendar_source`, `apply_monday`, `apply_tuesday`, `apply_wednesday`, `apply_thursday`, `apply_friday`, `apply_saturday`, `apply_sunday`
+**Boş olamaz:** `name`, `threshold_operator`, `working_hours_mode`
 
 **İlişkiler**
 
@@ -373,7 +404,7 @@ Süre kuralları (fazla mesai gibi)
 | `work_entry_type_id` | [`hr_work_entry_type`](#hr_work_entry_type) | `hr_work_entry_type.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `hr_time_rule_condition_work_entry_type_rel` (`hr_time_rule_id`, `hr_work_entry_type_id` → [`hr_work_entry_type`](#hr_work_entry_type))
+**Çoktan çoğa ilişki tabloları:** [`hr_time_rule_condition_work_entry_type_rel`](25-iliski-tablolari.md#hr_time_rule_condition_work_entry_type_rel) (`hr_time_rule_id`, `hr_work_entry_type_id` → [`hr_work_entry_type`](#hr_work_entry_type))
 
 ## hr_time_rule_allocation_log
 

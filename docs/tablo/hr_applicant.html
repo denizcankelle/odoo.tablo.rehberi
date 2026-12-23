@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_applicant tablosu: İş başvuruları | Odoo</title>
-<meta name="description" content="Odoo hr_applicant tablosu: İş başvuruları. 40 alanın Türkçe açıklaması ve tipi: partner_id, employee_id, partner_name, email_from, partner_phone, stage_id.">
+<meta name="description" content="Odoo hr_applicant tablosu: İş başvuruları. 47 alanın Türkçe açıklaması ve tipi: partner_id, employee_id, partner_name, email_from, partner_phone, stage_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_applicant.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -41,6 +41,13 @@
 <tr><td><code>matching_score</code></td><td>Pozisyona uygunluk puanı [<code>hr_recruitment_skills</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>probability</code></td><td>İşe alınma olasılığı (yüzde)</td><td>double precision</td></tr>
 <tr><td><code>kanban_state</code></td><td>Durum (normal: Sürüyor, done: Hazır, waiting: Bekliyor, blocked: Engelli)</td><td>varchar</td></tr>
+<tr><td><code>partner_phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon</td><td>varchar</td></tr>
+<tr><td><code>salary_proposed_extra</code></td><td>Önerilen yan haklar</td><td>varchar</td></tr>
+<tr><td><code>salary_expected_extra</code></td><td>İstenen yan haklar</td><td>varchar</td></tr>
+<tr><td><code>schedule_pay</code></td><td>Ücretin dönemi (hourly: Saatlik, daily: Günlük, weekly: Haftalık, biweekly: İki haftalık, monthly: Aylık, yearly: Yıllık)</td><td>varchar</td></tr>
+<tr><td><code>applicant_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>degree_score</code></td><td>Öğrenim puanı [<code>hr_recruitment_skills</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>skills_score</code></td><td>Yetkinlik puanı [<code>hr_recruitment_skills</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon</td><td>varchar</td></tr>
 <tr><td><code>email_normalized</code></td><td>Karşılaştırma için sadeleştirilmiş e-posta adresi</td><td>varchar</td></tr>
 <tr><td><code>recruiter_id</code></td><td>İşe alım sorumlusu</td><td>integer</td></tr>
@@ -80,7 +87,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="hr_applicant_skill.html"><code>hr_applicant_skill</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="hr_applicant_hr_applicant_category_rel.html"><code>hr_applicant_hr_applicant_category_rel</code></a></p>
+<p><a href="hr_applicant_skill.html"><code>hr_applicant_skill</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="hr_applicant_hr_applicant_category_rel.html"><code>hr_applicant_hr_applicant_category_rel</code></a>, <a href="hr_applicant_hr_skill_rel.html"><code>hr_applicant_hr_skill_rel</code></a>, <a href="hr_applicant_hr_talent_pool_rel.html"><code>hr_applicant_hr_talent_pool_rel</code></a>, <a href="hr_applicant_res_users_interviewers_rel.html"><code>hr_applicant_res_users_interviewers_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/16-ise-alim-yetkinlik.md#hr_applicant">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

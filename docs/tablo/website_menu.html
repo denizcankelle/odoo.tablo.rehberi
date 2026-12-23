@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>website_menu tablosu: Site menüleri | Odoo</title>
-<meta name="description" content="Odoo website_menu tablosu: Site menüleri. 9 alanın Türkçe açıklaması ve tipi: name, manual_url, new_window, mega_menu_content, page_id, parent_id.">
+<meta name="description" content="Odoo website_menu tablosu: Site menüleri. 12 alanın Türkçe açıklaması ve tipi: name, manual_url, new_window, mega_menu_content, page_id, controller_page_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/website_menu.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,6 +24,9 @@
 <tr><td><code>new_window</code></td><td>Yeni pencerede açılsın mı?</td><td>boolean</td></tr>
 <tr><td><code>mega_menu_content</code></td><td>Geniş menünün içeriği [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>page_id</code></td><td>Site sayfası</td><td>integer</td></tr>
+<tr><td><code>controller_page_id</code></td><td>Bağlı model sayfası</td><td>integer</td></tr>
+<tr><td><code>mega_menu_classes</code></td><td>Geniş menünün CSS sınıfları</td><td>varchar</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Temadaki kaynağı</td><td>integer</td></tr>
 <tr><td><code>parent_id</code></td><td>Üst kayıt</td><td>integer</td></tr>
 <tr><td><code>parent_path</code></td><td>Üst kayıtların numaraları, eğik çizgiyle (ör. 1/5/12/)</td><td>varchar</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
@@ -32,11 +35,12 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>page_id</code></td><td><a href="website_page.html"><code>website_page</code></a></td><td>website_page.id alanına eşit</td></tr>
+<tr><td><code>controller_page_id</code></td><td><a href="website_controller_page.html"><code>website_controller_page</code></a></td><td>website_controller_page.id alanına eşit</td></tr>
 <tr><td><code>parent_id</code></td><td><a href="website_menu.html"><code>website_menu</code></a></td><td>website_menu.id alanına eşit</td></tr>
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="event_event.html"><code>event_event</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a></p>
+<p><a href="event_event.html"><code>event_event</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="res_groups_website_menu_rel.html"><code>res_groups_website_menu_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/18-web-magaza.md#website_menu">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

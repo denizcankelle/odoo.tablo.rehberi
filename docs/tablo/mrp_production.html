@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mrp_production tablosu: Üretim emirleri | Odoo</title>
-<meta name="description" content="Odoo mrp_production tablosu: Üretim emirleri. 38 alanın Türkçe açıklaması ve tipi: name, bom_id, product_id, state, user_id, backorder_sequence.">
+<meta name="description" content="Odoo mrp_production tablosu: Üretim emirleri. 39 alanın Türkçe açıklaması ve tipi: name, bom_id, product_id, state, user_id, backorder_sequence.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_production.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -49,6 +49,7 @@
 <tr><td><code>subcontractor_id</code></td><td>Fason üretici [<code>mrp_subcontracting</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>previous_date_start</code></td><td>Önceki planlanan başlangıç</td><td>timestamp</td></tr>
 <tr><td><code>project_id</code></td><td>Proje [<code>project_mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>subcontract_extra_move_id</code></td><td>Fason ek maliyet fişi [<code>mrp_subcontracting_purchase</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>production_group_id</code></td><td>Üretim emri grubu</td><td>integer</td></tr>
 <tr><td><code>picking_type_id</code></td><td>Stok işlem türü</td><td>integer</td></tr>
 <tr><td><code>forecasted_location_id</code></td><td>İhtiyacın hesaplandığı son konum</td><td>integer</td></tr>
@@ -70,6 +71,7 @@
 <tr><td><code>production_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
 <tr><td><code>subcontractor_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>project_project.id alanına eşit</td></tr>
+<tr><td><code>subcontract_extra_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
 <tr><td><code>production_group_id</code></td><td><a href="mrp_production_group.html"><code>mrp_production_group</code></a></td><td>mrp_production_group.id alanına eşit</td></tr>
 <tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
 <tr><td><code>forecasted_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
@@ -78,7 +80,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="mrp_workorder.html"><code>mrp_workorder</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="stock_reference_production_rel.html"><code>stock_reference_production_rel</code></a>, <a href="mrp_production_stock_lot_rel.html"><code>mrp_production_stock_lot_rel</code></a></p>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="mrp_workorder.html"><code>mrp_workorder</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="stock_reference_production_rel.html"><code>stock_reference_production_rel</code></a>, <a href="mrp_production_stock_lot_rel.html"><code>mrp_production_stock_lot_rel</code></a>, <a href="account_analytic_account_mrp_production_rel.html"><code>account_analytic_account_mrp_production_rel</code></a>, <a href="mrp_production_stock_landed_cost_rel.html"><code>mrp_production_stock_landed_cost_rel</code></a>, <a href="template_attribute_value_mrp_production_rel.html"><code>template_attribute_value_mrp_production_rel</code></a>, <a href="wip_move_production_rel.html"><code>wip_move_production_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/10-uretim.md#mrp_production">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

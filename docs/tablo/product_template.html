@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>product_template tablosu: Ürün şablonları (ürün kartı) | Odoo</title>
-<meta name="description" content="Odoo product_template tablosu: Ürün şablonları (ürün kartı). 80 alanın Türkçe açıklaması ve tipi: name, default_code, type, description, description_purchase, description_sale.">
+<meta name="description" content="Odoo product_template tablosu: Ürün şablonları (ürün kartı). 94 alanın Türkçe açıklaması ve tipi: name, default_code, type, description, description_purchase, description_sale.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_template.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -78,6 +78,20 @@
 <tr><td><code>task_template_id</code></td><td>Görev şablonu [şirkete göre, <code>sale_project</code> modülü]</td><td>jsonb</td></tr>
 <tr><td><code>split_method_landed_cost</code></td><td>Ek maliyetin dağıtım yöntemi [<code>stock_landed_costs</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>invoice_policy</code></td><td>Faturalama esası (order: Sipariş miktarı, delivery: Teslim miktarı) [<code>sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>pos_sequence</code></td><td>Kasadaki sırası [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>email_template_id</code></td><td>Faturayla birlikte gönderilen ürün e-postası [<code>product_email_template</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>grade_id</code></td><td>Satın alana verilen iş ortaklığı düzeyi [<code>partnership</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>self_order_available</code></td><td>Müşterinin kendi siparişinde görünsün mü? [<code>pos_self_order</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>product_add_mode</code></td><td>Siparişte varyant seçimi (configurator: Tek tek, matrix: Tablo üzerinden) [<code>sale_product_matrix</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>suggest_optional_products</code></td><td>İsteğe bağlı ürünler kendiliğinden önerilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>suggest_accessory_products</code></td><td>Aksesuarlar kendiliğinden önerilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>suggest_alternative_products</code></td><td>Benzer ürünler kendiliğinden önerilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>suggested_products_last_update</code></td><td>Önerilerin son hesaplandığı zaman [<code>website_sale</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>website_size_x</code></td><td>Mağazada kapladığı genişlik [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_size_y</code></td><td>Mağazada kapladığı yükseklik [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>minimum_quantity</code></td><td>Mağazada en az sipariş miktarı [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>variants_default_code</code></td><td>Varyantların stok kodları (arama için) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>service_upsell_threshold</code></td><td>Ek satış uyarısının verildiği tüketim oranı [<code>sale_timesheet</code> modülü]</td><td>double precision</td></tr>
 <tr><td><code>barcode</code></td><td>Barkod</td><td>varchar</td></tr>
 <tr><td><code>can_image_1024_be_zoomed</code></td><td>Görsel yakınlaştırılabilir mi?</td><td>boolean</td></tr>
 <tr><td><code>is_favorite</code></td><td>Sık kullanılan mı?</td><td>boolean</td></tr>
@@ -115,13 +129,15 @@
 <tr><td><code>website_ribbon_id</code></td><td><a href="product_ribbon.html"><code>product_ribbon</code></a></td><td>product_ribbon.id alanına eşit</td></tr>
 <tr><td><code>project_template_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Şirkete göre jsonb içindeki değer project_project.id alanına eşit</td></tr>
 <tr><td><code>task_template_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>Şirkete göre jsonb içindeki değer project_task.id alanına eşit</td></tr>
+<tr><td><code>email_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
+<tr><td><code>grade_id</code></td><td><a href="res_partner_grade.html"><code>res_partner_grade</code></a></td><td>res_partner_grade.id alanına eşit</td></tr>
 <tr><td><code>base_unit_id</code></td><td><a href="product_base_unit.html"><code>product_base_unit</code></a></td><td>product_base_unit.id alanına eşit</td></tr>
 <tr><td><code>l10n_tr_default_sales_return_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Şirkete göre jsonb içindeki değer account_account.id alanına eşit</td></tr>
 <tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Şirkete göre jsonb içindeki değer project_project.id alanına eşit</td></tr>
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="product_product.html"><code>product_product</code></a>, <a href="product_template_attribute_line.html"><code>product_template_attribute_line</code></a>, <a href="product_template_attribute_value.html"><code>product_template_attribute_value</code></a>, <a href="product_pricelist_item.html"><code>product_pricelist_item</code></a>, <a href="product_supplierinfo.html"><code>product_supplierinfo</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="mrp_bom_line.html"><code>mrp_bom_line</code></a>, <a href="pos_snooze.html"><code>pos_snooze</code></a>, <a href="product_image.html"><code>product_image</code></a>, <a href="product_taxes_rel.html"><code>product_taxes_rel</code></a>, <a href="product_supplier_taxes_rel.html"><code>product_supplier_taxes_rel</code></a>, <a href="product_tag_product_template_rel.html"><code>product_tag_product_template_rel</code></a>, <a href="product_optional_rel.html"><code>product_optional_rel</code></a>, <a href="product_accessory_rel.html"><code>product_accessory_rel</code></a>, <a href="product_alternative_rel.html"><code>product_alternative_rel</code></a>, <a href="product_public_category_product_template_rel.html"><code>product_public_category_product_template_rel</code></a>, <a href="pos_category_product_template_rel.html"><code>pos_category_product_template_rel</code></a>, <a href="stock_route_product.html"><code>stock_route_product</code></a></p>
+<p><a href="product_product.html"><code>product_product</code></a>, <a href="product_template_attribute_line.html"><code>product_template_attribute_line</code></a>, <a href="product_template_attribute_value.html"><code>product_template_attribute_value</code></a>, <a href="product_pricelist_item.html"><code>product_pricelist_item</code></a>, <a href="product_supplierinfo.html"><code>product_supplierinfo</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="mrp_bom_line.html"><code>mrp_bom_line</code></a>, <a href="pos_snooze.html"><code>pos_snooze</code></a>, <a href="product_image.html"><code>product_image</code></a>, <a href="product_taxes_rel.html"><code>product_taxes_rel</code></a>, <a href="product_supplier_taxes_rel.html"><code>product_supplier_taxes_rel</code></a>, <a href="product_tag_product_template_rel.html"><code>product_tag_product_template_rel</code></a>, <a href="product_optional_rel.html"><code>product_optional_rel</code></a>, <a href="product_accessory_rel.html"><code>product_accessory_rel</code></a>, <a href="product_alternative_rel.html"><code>product_alternative_rel</code></a>, <a href="product_public_category_product_template_rel.html"><code>product_public_category_product_template_rel</code></a>, <a href="pos_category_product_template_rel.html"><code>pos_category_product_template_rel</code></a>, <a href="stock_route_product.html"><code>stock_route_product</code></a>, <a href="account_account_tag_product_template_rel.html"><code>account_account_tag_product_template_rel</code></a>, <a href="pos_product_optional_rel.html"><code>pos_product_optional_rel</code></a>, <a href="product_attribute_product_template_rel.html"><code>product_attribute_product_template_rel</code></a>, <a href="product_combo_product_template_rel.html"><code>product_combo_product_template_rel</code></a>, <a href="product_product_product_template_rel.html"><code>product_product_product_template_rel</code></a>, <a href="product_template_uom_uom_rel.html"><code>product_template_uom_uom_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/08-urun.md#product_template">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

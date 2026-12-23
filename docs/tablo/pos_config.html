@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pos_config tablosu: Satış noktaları (kasa tanımları) | Odoo</title>
-<meta name="description" content="Odoo pos_config tablosu: Satış noktaları (kasa tanımları). 45 alanın Türkçe açıklaması ve tipi: name, picking_type_id, journal_id, closing_journal_id, currency_id, default_partner_id.">
+<meta name="description" content="Odoo pos_config tablosu: Satış noktaları (kasa tanımları). 100 alanın Türkçe açıklaması ve tipi: name, picking_type_id, journal_id, closing_journal_id, currency_id, default_partner_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_config.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -53,6 +53,61 @@
 <tr><td><code>default_screen</code></td><td>Açılış ekranı (tables: Masalar, register: Kasa) [<code>pos_restaurant</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>down_payment_product_id</code></td><td>Avans ürünü [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>last_data_change</code></td><td>Ayarların son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>use_order_printer</code></td><td>Sipariş yazıcısı kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>session_closing_daily_hour</code></td><td>Günlük kapanış saati</td><td>double precision</td></tr>
+<tr><td><code>order_seq_id</code></td><td>Sipariş numara serisi</td><td>integer</td></tr>
+<tr><td><code>order_backend_seq_id</code></td><td>Arka ofis sipariş numara serisi</td><td>integer</td></tr>
+<tr><td><code>order_line_seq_id</code></td><td>Sipariş satırı numara serisi</td><td>integer</td></tr>
+<tr><td><code>device_seq_id</code></td><td>Cihaz numara serisi</td><td>integer</td></tr>
+<tr><td><code>iface_big_scrollbars</code></td><td>Büyük kaydırma çubuğu kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>iface_group_by_categ</code></td><td>Ürünler kategoriye göre gruplansın mı?</td><td>boolean</td></tr>
+<tr><td><code>customer_display_bg_img_name</code></td><td>Müşteri ekranı arka plan dosyası</td><td>varchar</td></tr>
+<tr><td><code>is_margins_costs_accessible_to_every_user</code></td><td>Kâr ve maliyeti herkes görebilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>basic_receipt</code></td><td>Fiyatsız hediye fişi basılabilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>group_pos_manager_id</code></td><td>Kasa yöneticisi grubu</td><td>integer</td></tr>
+<tr><td><code>group_pos_user_id</code></td><td>Kasa kullanıcısı grubu</td><td>integer</td></tr>
+<tr><td><code>set_tip_after_payment</code></td><td>Bahşiş ödemeden sonra girilebilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>tip_percentage_1</code></td><td>Önerilen birinci bahşiş yüzdesi</td><td>integer</td></tr>
+<tr><td><code>tip_percentage_2</code></td><td>Önerilen ikinci bahşiş yüzdesi</td><td>integer</td></tr>
+<tr><td><code>tip_percentage_3</code></td><td>Önerilen üçüncü bahşiş yüzdesi</td><td>integer</td></tr>
+<tr><td><code>tax_regime_selection</code></td><td>Satışta mali konum seçilebilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>module_pos_avatax</code></td><td>AvaTax kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>module_pos_appointment</code></td><td>Çevrim içi rezervasyon kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>module_pos_sms</code></td><td>SMS kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>use_header_or_footer</code></td><td>Fişe özel üst ve alt yazı eklensin mi?</td><td>boolean</td></tr>
+<tr><td><code>other_devices</code></td><td>Bağlı başka cihaz var mı?</td><td>boolean</td></tr>
+<tr><td><code>preparation_devices</code></td><td>Hazırlık yazıcısı veya ekranı var mı?</td><td>boolean</td></tr>
+<tr><td><code>auto_validate_electronic_payment</code></td><td>Kart ödemesi onaylanınca sipariş kendiliğinden kapansın mı?</td><td>boolean</td></tr>
+<tr><td><code>show_product_images</code></td><td>Ürün görselleri gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>show_category_images</code></td><td>Kategori görselleri gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>use_closing_entry_by_product</code></td><td>Kapanış belgesi ürün bazında mı olsun?</td><td>boolean</td></tr>
+<tr><td><code>fallback_nomenclature_id</code></td><td>Yedek barkod kuralları</td><td>integer</td></tr>
+<tr><td><code>use_custom_receipt_info</code></td><td>Fişte şirketten farklı bilgi yazılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>custom_email</code></td><td>Fişte yazan e-posta</td><td>varchar</td></tr>
+<tr><td><code>custom_website</code></td><td>Fişte yazan web sitesi</td><td>varchar</td></tr>
+<tr><td><code>custom_receipt_address</code></td><td>Fişte yazan özel adres</td><td>varchar</td></tr>
+<tr><td><code>receipt_address</code></td><td>Fişe basılan adres</td><td>varchar</td></tr>
+<tr><td><code>custom_logo_name</code></td><td>Fiş logosunun dosya adı</td><td>varchar</td></tr>
+<tr><td><code>custom_phone</code></td><td>Fişte yazan telefon</td><td>varchar</td></tr>
+<tr><td><code>use_fast_payment</code></td><td>Tek dokunuşla ödeme kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>iface_printbill</code></td><td>Ödemeden önce hesap yazdırılabilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>use_download_invoice</code></td><td>Fatura kasada indirilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>iface_discount</code></td><td>Siparişe iskonto yapılabilsin mi? [<code>pos_discount</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>discount_pc</code></td><td>Varsayılan iskonto yüzdesi [<code>pos_discount</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>discount_product_id</code></td><td>İskonto ürünü [<code>pos_discount</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>use_show_items_on_course_ticket</code></td><td>Servis fişinde ürünler yazılsın mı? [<code>pos_restaurant</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>floor_plan_settings</code></td><td>Salon planı ayarları [<code>pos_restaurant</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>sms_receipt_template_id</code></td><td>Fiş SMS şablonu [<code>pos_sms</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>self_ordering_mode</code></td><td>Müşterinin kendi siparişi (nothing: Kapalı, consultation: QR menü, mobile: QR menü ve sipariş, kiosk: Kiosk) [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>self_ordering_service_mode</code></td><td>Kendi siparişinde teslim (counter: Teslim noktası, table: Masaya, dynamic_qr: Her müşteriye ayrı QR) [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>self_ordering_default_language_id</code></td><td>Kendi siparişinde varsayılan dil [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>self_ordering_default_user_id</code></td><td>Kendi siparişlerinin yazıldığı kullanıcı [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>self_ordering_pay_after</code></td><td>Kendi siparişinde ödeme zamanı (ör. meal: Yemekten sonra) [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>self_ordering_image_brand_name</code></td><td>Kiosk logosunun dosya adı [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>has_paper</code></td><td>Kiosk yazıcısında kâğıt var mı? [<code>pos_self_order</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>self_ordering_primary_color</code></td><td>Kiosk ana rengi [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>self_order_online_payment_method_id</code></td><td>Kendi siparişinde çevrim içi ödeme yöntemi [<code>pos_online_payment_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>default_product_id</code></td><td>Satış siparişi aktarılırken kullanılan yedek ürün [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar</td></tr>
 <tr><td><code>pricelist_id</code></td><td>Fiyat listesi</td><td>integer</td></tr>
 <tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
@@ -78,13 +133,26 @@
 <tr><td><code>default_preset_id</code></td><td><a href="pos_preset.html"><code>pos_preset</code></a></td><td>pos_preset.id alanına eşit</td></tr>
 <tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>stock_warehouse.id alanına eşit</td></tr>
 <tr><td><code>down_payment_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>order_seq_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
+<tr><td><code>order_backend_seq_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
+<tr><td><code>order_line_seq_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
+<tr><td><code>device_seq_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
+<tr><td><code>group_pos_manager_id</code></td><td><a href="res_groups.html"><code>res_groups</code></a></td><td>res_groups.id alanına eşit</td></tr>
+<tr><td><code>group_pos_user_id</code></td><td><a href="res_groups.html"><code>res_groups</code></a></td><td>res_groups.id alanına eşit</td></tr>
+<tr><td><code>fallback_nomenclature_id</code></td><td><a href="barcode_nomenclature.html"><code>barcode_nomenclature</code></a></td><td>barcode_nomenclature.id alanına eşit</td></tr>
+<tr><td><code>discount_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>sms_receipt_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>sms_template.id alanına eşit</td></tr>
+<tr><td><code>self_ordering_default_language_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>res_lang.id alanına eşit</td></tr>
+<tr><td><code>self_ordering_default_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>self_order_online_payment_method_id</code></td><td><a href="pos_payment_method.html"><code>pos_payment_method</code></a></td><td>pos_payment_method.id alanına eşit</td></tr>
+<tr><td><code>default_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
 <tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>product_pricelist.id alanına eşit</td></tr>
 <tr><td><code>route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>stock_route.id alanına eşit</td></tr>
 <tr><td><code>crm_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_session.html"><code>pos_session</code></a>, <a href="pos_snooze.html"><code>pos_snooze</code></a>, <a href="pos_config_pos_payment_method_rel.html"><code>pos_config_pos_payment_method_rel</code></a></p>
+<p><a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_session.html"><code>pos_session</code></a>, <a href="pos_snooze.html"><code>pos_snooze</code></a>, <a href="pos_config_pos_payment_method_rel.html"><code>pos_config_pos_payment_method_rel</code></a>, <a href="account_fiscal_position_pos_config_rel.html"><code>account_fiscal_position_pos_config_rel</code></a>, <a href="ir_attachment_pos_config_rel.html"><code>ir_attachment_pos_config_rel</code></a>, <a href="loyalty_program_pos_config_rel.html"><code>loyalty_program_pos_config_rel</code></a>, <a href="pos_bill_pos_config_rel.html"><code>pos_bill_pos_config_rel</code></a>, <a href="pos_category_pos_config_rel.html"><code>pos_category_pos_config_rel</code></a>, <a href="pos_config_pos_note_rel.html"><code>pos_config_pos_note_rel</code></a>, <a href="pos_config_pos_preset_rel.html"><code>pos_config_pos_preset_rel</code></a>, <a href="pos_config_pos_self_order_custom_link_rel.html"><code>pos_config_pos_self_order_custom_link_rel</code></a>, <a href="pos_config_printer_rel.html"><code>pos_config_printer_rel</code></a>, <a href="pos_config_product_pricelist_rel.html"><code>pos_config_product_pricelist_rel</code></a>, <a href="pos_config_receipt_printer_rel.html"><code>pos_config_receipt_printer_rel</code></a>, <a href="pos_config_res_lang_rel.html"><code>pos_config_res_lang_rel</code></a>, <a href="pos_config_restaurant_floor_rel.html"><code>pos_config_restaurant_floor_rel</code></a>, <a href="pos_config_trust_relation.html"><code>pos_config_trust_relation</code></a>, <a href="pos_hr_cashier_employee_hr_employee.html"><code>pos_hr_cashier_employee_hr_employee</code></a>, <a href="pos_hr_manager_employee_hr_employee.html"><code>pos_hr_manager_employee_hr_employee</code></a>, <a href="pos_hr_restrictive_employee_hr_employee.html"><code>pos_hr_restrictive_employee_hr_employee</code></a>, <a href="pos_hr_supervised_employee_hr_employee.html"><code>pos_hr_supervised_employee_hr_employee</code></a>, <a href="pos_payment_method_config_fast_validation_relation.html"><code>pos_payment_method_config_fast_validation_relation</code></a>, <a href="pos_self_order_background_rels.html"><code>pos_self_order_background_rels</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_config">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

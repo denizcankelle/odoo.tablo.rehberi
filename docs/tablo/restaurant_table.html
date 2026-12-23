@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>restaurant_table tablosu: Restoran masaları | Odoo</title>
-<meta name="description" content="Odoo restaurant_table tablosu: Restoran masaları. 7 alanın Türkçe açıklaması ve tipi: floor_id, table_number, parent_id, parent_side, seats, floor_plan_layout.">
+<meta name="description" content="Odoo restaurant_table tablosu: Restoran masaları. 8 alanın Türkçe açıklaması ve tipi: floor_id, table_number, parent_id, parent_side, seats, identifier.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/restaurant_table.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,6 +24,7 @@
 <tr><td><code>parent_id</code></td><td>Birleştirildiği masa</td><td>integer</td></tr>
 <tr><td><code>parent_side</code></td><td>Birleştirilen yön (left: Sol, right: Sağ, top: Üst, bottom: Alt)</td><td>varchar</td></tr>
 <tr><td><code>seats</code></td><td>Kişi sayısı</td><td>integer</td></tr>
+<tr><td><code>identifier</code></td><td>Masanın QR kodundaki güvenlik anahtarı [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>floor_plan_layout</code></td><td>Salon planındaki yerleşim</td><td>jsonb</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
 </tbody></table>

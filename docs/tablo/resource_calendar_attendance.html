@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>resource_calendar_attendance tablosu: Çalışma takviminin gün ve saatleri | Odoo</title>
-<meta name="description" content="Odoo resource_calendar_attendance tablosu: Çalışma takviminin gün ve saatleri. 11 alanın Türkçe açıklaması ve tipi: date, dayofweek, day_period, duration_hours, duration_based, hour_from.">
+<meta name="description" content="Odoo resource_calendar_attendance tablosu: Çalışma takviminin gün ve saatleri. 17 alanın Türkçe açıklaması ve tipi: date, dayofweek, day_period, duration_hours, duration_based, recurrency_type.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/resource_calendar_attendance.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,6 +24,12 @@
 <tr><td><code>day_period</code></td><td>Günün bölümü (morning: Sabah, afternoon: Öğleden sonra, full_day: Tam gün)</td><td>varchar</td></tr>
 <tr><td><code>duration_hours</code></td><td>Süre (saat)</td><td>double precision</td></tr>
 <tr><td><code>duration_based</code></td><td>Saat aralığı yerine süreyle mi tanımlı?</td><td>boolean</td></tr>
+<tr><td><code>recurrency_type</code></td><td>Tekrar türü (days: Gün, weeks: Hafta)</td><td>varchar</td></tr>
+<tr><td><code>recurrency_interval</code></td><td>Tekrar aralığı</td><td>integer</td></tr>
+<tr><td><code>recurrency_end_type</code></td><td>Tekrarın bitişi (forever: Sürekli, times: Tekrar sayısı, date: Tarih)</td><td>varchar</td></tr>
+<tr><td><code>recurrency_count</code></td><td>Tekrar sayısı</td><td>integer</td></tr>
+<tr><td><code>recurrency_until</code></td><td>Tekrarın bittiği tarih</td><td>date</td></tr>
+<tr><td><code>recurrency_excluded_occurences</code></td><td>Tekrardan çıkarılan günler</td><td>jsonb</td></tr>
 <tr><td><code>hour_from</code></td><td>Başlangıç saati (9,5 = 09.30)</td><td>double precision</td></tr>
 <tr><td><code>hour_to</code></td><td>Bitiş saati (17,5 = 17.30)</td><td>double precision</td></tr>
 <tr><td><code>calendar_id</code></td><td>Çalışma takvimi</td><td>integer</td></tr>

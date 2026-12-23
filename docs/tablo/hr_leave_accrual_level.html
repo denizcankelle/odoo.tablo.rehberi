@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_leave_accrual_level tablosu: İzin hak ediş düzeyleri | Odoo</title>
-<meta name="description" content="Odoo hr_leave_accrual_level tablosu: İzin hak ediş düzeyleri. 13 alanın Türkçe açıklaması ve tipi: start_count, start_type, added_value, added_value_type, frequency, cap_accrued_time.">
+<meta name="description" content="Odoo hr_leave_accrual_level tablosu: İzin hak ediş düzeyleri. 27 alanın Türkçe açıklaması ve tipi: start_count, start_type, added_value, added_value_type, frequency, cap_accrued_time.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_accrual_level.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -30,6 +30,20 @@
 <tr><td><code>maximum_leave_yearly</code></td><td>Yılda en çok kazanılacak miktar</td><td>numeric</td></tr>
 <tr><td><code>action_with_unused_accruals</code></td><td>Kullanılmayan hak (lost: Yanar, all: Devreder)</td><td>varchar</td></tr>
 <tr><td><code>max_carriedover_duration</code></td><td>En çok devreden süre</td><td>integer</td></tr>
+<tr><td><code>milestone_date</code></td><td>Düzeyin başlangıcı (creation: Hak verildiğinde, after: Belirli süre sonra)</td><td>varchar</td></tr>
+<tr><td><code>week_day</code></td><td>Haftalık kazanımın günü (0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar)</td><td>varchar</td></tr>
+<tr><td><code>first_day</code></td><td>Ayda iki kazanımda ilk gün</td><td>varchar</td></tr>
+<tr><td><code>second_day</code></td><td>Ayda iki kazanımda ikinci gün</td><td>varchar</td></tr>
+<tr><td><code>first_month</code></td><td>Yılda iki kazanımda ilk ay (1: Ocak, 2: Şubat, 3: Mart, 4: Nisan, 5: Mayıs, 6: Haziran)</td><td>varchar</td></tr>
+<tr><td><code>first_month_day</code></td><td>Yılda iki kazanımda ilk ayın günü</td><td>varchar</td></tr>
+<tr><td><code>second_month</code></td><td>Yılda iki kazanımda ikinci ay (7: Temmuz, 8: Ağustos, 9: Eylül, 10: Ekim, 11: Kasım, 12: Aralık)</td><td>varchar</td></tr>
+<tr><td><code>second_month_day</code></td><td>Yılda iki kazanımda ikinci ayın günü</td><td>varchar</td></tr>
+<tr><td><code>yearly_month</code></td><td>Yıllık kazanımın ayı (1: Ocak, 2: Şubat, 3: Mart, 4: Nisan, 5: Mayıs, 6: Haziran, 7: Temmuz, 8: Ağustos, 9: Eylül, 10: Ekim, 11: Kasım, 12: Aralık)</td><td>varchar</td></tr>
+<tr><td><code>yearly_day</code></td><td>Yıllık kazanımın günü</td><td>varchar</td></tr>
+<tr><td><code>carryover_options</code></td><td>Devir sınırı (unlimited: Sınırsız, limited: Sınırlı)</td><td>varchar</td></tr>
+<tr><td><code>accrual_validity</code></td><td>Devreden günlerin süresi dolar mı?</td><td>boolean</td></tr>
+<tr><td><code>accrual_validity_count</code></td><td>Devreden günlerin geçerlilik süresi</td><td>integer</td></tr>
+<tr><td><code>accrual_validity_type</code></td><td>Geçerlilik süresinin birimi (day: Gün, month: Ay)</td><td>varchar</td></tr>
 <tr><td><code>accrual_plan_id</code></td><td>İzin hak ediş planı</td><td>integer</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 </tbody></table>

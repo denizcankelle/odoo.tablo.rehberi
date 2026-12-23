@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>product_image tablosu: Ek ürün görselleri | Odoo</title>
-<meta name="description" content="Odoo product_image tablosu: Ek ürün görselleri. 6 alanın Türkçe açıklaması ve tipi: name, product_tmpl_id, type, video_url, can_image_1024_be_zoomed, sequence.">
+<meta name="description" content="Odoo product_image tablosu: Ek ürün görselleri. 7 alanın Türkçe açıklaması ve tipi: name, product_tmpl_id, type, video_url, has_attribute_value, can_image_1024_be_zoomed.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_image.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -23,6 +23,7 @@
 <tr><td><code>product_tmpl_id</code></td><td>Ürün şablonu</td><td>integer</td></tr>
 <tr><td><code>type</code></td><td>Tür (primary: Ana, secondary: İkinci)</td><td>varchar</td></tr>
 <tr><td><code>video_url</code></td><td>Video adresi</td><td>varchar</td></tr>
+<tr><td><code>has_attribute_value</code></td><td>Belirli varyantlara mı ait?</td><td>boolean</td></tr>
 <tr><td><code>can_image_1024_be_zoomed</code></td><td>Görsel yakınlaştırılabilir mi?</td><td>boolean</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 </tbody></table>
@@ -30,6 +31,8 @@
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>product_tmpl_id</code></td><td><a href="product_template.html"><code>product_template</code></a></td><td>product_template.id alanına eşit</td></tr>
 </tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="product_image_attribute_value_rel.html"><code>product_image_attribute_value_rel</code></a>, <a href="product_product_image_rel.html"><code>product_product_image_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/18-web-magaza.md#product_image">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

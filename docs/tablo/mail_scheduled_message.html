@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mail_scheduled_message tablosu: İleri tarihli mesajlar | Odoo</title>
-<meta name="description" content="Odoo mail_scheduled_message tablosu: İleri tarihli mesajlar. 9 alanın Türkçe açıklaması ve tipi: is_note, composition_comment_option, model, subject, body, scheduled_date.">
+<meta name="description" content="Odoo mail_scheduled_message tablosu: İleri tarihli mesajlar. 11 alanın Türkçe açıklaması ve tipi: is_note, composition_comment_option, model, send_context, send_method, subject.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_scheduled_message.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -22,6 +22,8 @@
 <tr><td><code>is_note</code></td><td>Not mu?</td><td>boolean</td></tr>
 <tr><td><code>composition_comment_option</code></td><td>Biçim (reply_all: Hepsini yanıtla, forward: İlet)</td><td>varchar</td></tr>
 <tr><td><code>model</code></td><td>Belgenin modeli</td><td>varchar</td></tr>
+<tr><td><code>send_context</code></td><td>Gönderimde kullanılacak ek bilgiler</td><td>jsonb</td></tr>
+<tr><td><code>send_method</code></td><td>Gönderim yolu (email: E-posta, sms: SMS) [<code>sms</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>subject</code></td><td>Konu</td><td>varchar</td></tr>
 <tr><td><code>body</code></td><td>İçerik</td><td>text</td></tr>
 <tr><td><code>scheduled_date</code></td><td>Planlanan zaman</td><td>timestamp</td></tr>
@@ -33,6 +35,8 @@
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>author_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 </tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="mail_scheduled_message_res_partner_cc_rel.html"><code>mail_scheduled_message_res_partner_cc_rel</code></a>, <a href="mail_scheduled_message_res_partner_rel.html"><code>mail_scheduled_message_res_partner_rel</code></a>, <a href="scheduled_message_attachment_rel.html"><code>scheduled_message_attachment_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_scheduled_message">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

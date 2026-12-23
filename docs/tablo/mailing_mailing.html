@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mailing_mailing tablosu: Toplu e-posta ve SMS gönderimleri | Odoo</title>
-<meta name="description" content="Odoo mailing_mailing tablosu: Toplu e-posta ve SMS gönderimleri. 27 alanın Türkçe açıklaması ve tipi: state, user_id, subject, mailing_type, schedule_type, sent_date.">
+<meta name="description" content="Odoo mailing_mailing tablosu: Toplu e-posta ve SMS gönderimleri. 36 alanın Türkçe açıklaması ve tipi: state, user_id, subject, mailing_type, schedule_type, sent_date.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_mailing.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -31,6 +31,15 @@
 <tr><td><code>ab_testing_enabled</code></td><td>A/B denemesi mi?</td><td>boolean</td></tr>
 <tr><td><code>ab_testing_pc</code></td><td>A/B denemesinin yüzdesi</td><td>integer</td></tr>
 <tr><td><code>body_plaintext</code></td><td>SMS metni [<code>mass_mailing_sms</code> modülü]</td><td>text</td></tr>
+<tr><td><code>body_arch</code></td><td>Düzenleyicideki içerik</td><td>text</td></tr>
+<tr><td><code>keep_archives</code></td><td>Gönderilen e-postalar saklansın mı?</td><td>boolean</td></tr>
+<tr><td><code>reply_to_mode</code></td><td>Yanıtlar (update: İlgili kayda, new: Belirtilen adrese)</td><td>varchar</td></tr>
+<tr><td><code>ab_testing_version_name</code></td><td>A/B denemesindeki sürüm adı</td><td>varchar</td></tr>
+<tr><td><code>kpi_mail_required</code></td><td>Sonuç özeti e-postası gönderilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>card_lang</code></td><td>Paylaşım kartının dili [<code>marketing_card</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>card_campaign_id</code></td><td>Paylaşım kartı kampanyası [<code>marketing_card</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>sms_force_send</code></td><td>SMS kuyruğa girmeden gönderilsin mi? [<code>mass_mailing_sms</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>sms_allow_unsubscribe</code></td><td>Listeden çıkma bağlantısı eklensin mi? [<code>mass_mailing_sms</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>lang</code></td><td>Dil</td><td>varchar</td></tr>
 <tr><td><code>email_from</code></td><td>Gönderen e-posta adresi</td><td>varchar</td></tr>
 <tr><td><code>is_template</code></td><td>Şablon mu?</td><td>boolean</td></tr>
@@ -50,6 +59,7 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>card_campaign_id</code></td><td><a href="card_campaign.html"><code>card_campaign</code></a></td><td>card_campaign.id alanına eşit</td></tr>
 <tr><td><code>mailing_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
 <tr><td><code>mail_server_id</code></td><td><a href="ir_mail_server.html"><code>ir_mail_server</code></a></td><td>ir_mail_server.id alanına eşit</td></tr>
 <tr><td><code>sms_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>sms_template.id alanına eşit</td></tr>
@@ -58,7 +68,7 @@
 <tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>utm_source.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="link_tracker.html"><code>link_tracker</code></a>, <a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="mail_mail.html"><code>mail_mail</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="mailing_trace.html"><code>mailing_trace</code></a></p>
+<p><a href="utm_campaign.html"><code>utm_campaign</code></a>, <a href="link_tracker.html"><code>link_tracker</code></a>, <a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_mail.html"><code>mail_mail</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="mailing_trace.html"><code>mailing_trace</code></a>, <a href="mail_mass_mailing_filter_rel.html"><code>mail_mass_mailing_filter_rel</code></a>, <a href="mail_mass_mailing_list_rel.html"><code>mail_mass_mailing_list_rel</code></a>, <a href="mass_mailing_ir_attachments_rel.html"><code>mass_mailing_ir_attachments_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#mailing_mailing">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

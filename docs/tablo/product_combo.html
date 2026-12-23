@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>product_combo tablosu: Kombo seçenek grupları | Odoo</title>
-<meta name="description" content="Odoo product_combo tablosu: Kombo seçenek grupları. 5 alanın Türkçe açıklaması ve tipi: name, qty_max, qty_free, sequence, company_id.">
+<meta name="description" content="Odoo product_combo tablosu: Kombo seçenek grupları. 6 alanın Türkçe açıklaması ve tipi: name, qty_max, qty_free, is_upsell, sequence, company_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_combo.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -22,6 +22,7 @@
 <tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>qty_max</code></td><td>En çok seçim [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>qty_free</code></td><td>Ücretsiz seçim sayısı [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>is_upsell</code></td><td>Ek satış grubu mu? [<code>point_of_sale</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
 </tbody></table>
@@ -30,7 +31,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="product_combo_item.html"><code>product_combo_item</code></a></p>
+<p><a href="product_combo_item.html"><code>product_combo_item</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="product_combo_product_template_rel.html"><code>product_combo_product_template_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/08-urun.md#product_combo">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

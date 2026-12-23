@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_attendance tablosu: Yoklama: giriş ve çıkış kayıtları | Odoo</title>
-<meta name="description" content="Odoo hr_attendance tablosu: Yoklama: giriş ve çıkış kayıtları. 16 alanın Türkçe açıklaması ve tipi: employee_id, date, state, check_in, check_out, worked_hours.">
+<meta name="description" content="Odoo hr_attendance tablosu: Yoklama: giriş ve çıkış kayıtları. 24 alanın Türkçe açıklaması ve tipi: employee_id, date, state, check_in, check_out, worked_hours.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_attendance.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -34,6 +34,14 @@
 <tr><td><code>in_location</code></td><td>Girişteki konum</td><td>varchar</td></tr>
 <tr><td><code>out_location</code></td><td>Çıkıştaki konum</td><td>varchar</td></tr>
 <tr><td><code>source_attendance_id</code></td><td>Kaynak yoklama kaydı</td><td>integer</td></tr>
+<tr><td><code>in_latitude</code></td><td>Girişteki enlem</td><td>numeric</td></tr>
+<tr><td><code>in_longitude</code></td><td>Girişteki boylam</td><td>numeric</td></tr>
+<tr><td><code>in_browser</code></td><td>Girişteki tarayıcı</td><td>varchar</td></tr>
+<tr><td><code>out_latitude</code></td><td>Çıkıştaki enlem</td><td>numeric</td></tr>
+<tr><td><code>out_longitude</code></td><td>Çıkıştaki boylam</td><td>numeric</td></tr>
+<tr><td><code>out_browser</code></td><td>Çıkıştaki tarayıcı</td><td>varchar</td></tr>
+<tr><td><code>day_of_date</code></td><td>Haftanın günü (0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar)</td><td>varchar</td></tr>
+<tr><td><code>source_stale</code></td><td>Kaynak kayıt sonradan değişti mi?</td><td>boolean</td></tr>
 <tr><td><code>work_entry_type_id</code></td><td>Süre türü</td><td>integer</td></tr>
 <tr><td><code>time_rule_id</code></td><td>Uygulanan süre kuralı</td><td>integer</td></tr>
 </tbody></table>

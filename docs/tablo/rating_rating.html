@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>rating_rating tablosu: Müşteri puanları | Odoo</title>
-<meta name="description" content="Odoo rating_rating tablosu: Müşteri puanları. 17 alanın Türkçe açıklaması ve tipi: partner_id, rating, rating_text, res_id, rated_partner_id, parent_res_model.">
+<meta name="description" content="Odoo rating_rating tablosu: Müşteri puanları. 21 alanın Türkçe açıklaması ve tipi: partner_id, rating, rating_text, res_id, rated_partner_id, parent_res_model.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/rating_rating.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -29,6 +29,10 @@
 <tr><td><code>consumed</code></td><td>Puan verildi mi?</td><td>boolean</td></tr>
 <tr><td><code>rated_on</code></td><td>Puanlama zamanı</td><td>timestamp</td></tr>
 <tr><td><code>publisher_comment</code></td><td>Şirketin yanıtı [<code>portal_rating</code> modülü]</td><td>text</td></tr>
+<tr><td><code>parent_res_name</code></td><td>Üst kaydın adı</td><td>varchar</td></tr>
+<tr><td><code>parent_res_model_id</code></td><td>Üst kaydın model kaydı</td><td>integer</td></tr>
+<tr><td><code>publisher_id</code></td><td>Yanıtı yazan [<code>portal_rating</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>publisher_datetime</code></td><td>Yanıtın yazıldığı zaman [<code>portal_rating</code> modülü]</td><td>timestamp</td></tr>
 <tr><td><code>res_name</code></td><td>Bağlı kaydın adı</td><td>varchar</td></tr>
 <tr><td><code>res_model_id</code></td><td>Bağlı kaydın modeli</td><td>integer</td></tr>
 <tr><td><code>res_model</code></td><td>Bağlı kaydın model adı</td><td>varchar</td></tr>
@@ -41,6 +45,8 @@
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>rated_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>parent_res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>publisher_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
 <tr><td><code>message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
 </tbody></table>

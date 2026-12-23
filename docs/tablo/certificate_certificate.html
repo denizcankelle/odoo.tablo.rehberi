@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>certificate_certificate tablosu: Elektronik sertifikalar | Odoo</title>
-<meta name="description" content="Odoo certificate_certificate tablosu: Elektronik sertifikalar. 12 alanın Türkçe açıklaması ve tipi: name, subject_common_name, serial_number, date_start, date_end, content_format.">
+<meta name="description" content="Odoo certificate_certificate tablosu: Elektronik sertifikalar. 13 alanın Türkçe açıklaması ve tipi: name, subject_common_name, serial_number, date_start, date_end, content_format.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/certificate_certificate.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -28,6 +28,7 @@
 <tr><td><code>content_format</code></td><td>Dosya biçimi. Değerler: <code>der</code>, <code>pem</code>, <code>pkcs12</code></td><td>varchar</td></tr>
 <tr><td><code>public_key_id</code></td><td>Açık anahtar</td><td>integer</td></tr>
 <tr><td><code>scope</code></td><td>Kullanım (general: Genel, ca: Sertifika makamı)</td><td>varchar</td></tr>
+<tr><td><code>pkcs12_password</code></td><td>Sertifika parolası (sorgulamayın)</td><td>varchar</td></tr>
 <tr><td><code>private_key_id</code></td><td>Özel anahtar</td><td>integer</td></tr>
 <tr><td><code>loading_error</code></td><td>Dosya okunurken oluşan hata</td><td>text</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>

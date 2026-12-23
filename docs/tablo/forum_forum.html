@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>forum_forum tablosu: Forumlar | Odoo</title>
+<meta name="description" content="Odoo forum_forum tablosu: Forumlar. 55 alanın Türkçe açıklaması ve tipi: name, mode, privacy, authorized_group_id, faq, welcome_message.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/forum_forum.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "forum_forum", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/forum_forum.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m26">Blog ve Forum</a></nav>
+<h1><code>forum_forum</code> tablosu</h1>
+<p>Forumlar. Odoo veritabanında, Blog ve Forum modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>forum.forum</code>, <code>website_forum</code> modülüyle gelir.</p>
+<p class="not"><code>karma_</code> ile başlayan alanlar o işlem için gereken puanı, <code>karma_gen_</code> ile başlayanlar o işlemin kazandırdığı veya kaybettirdiği puanı gösterir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Forum adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>mode</code></td><td>Tür (questions: Soru ve yanıt, discussions: Tartışma)</td><td>varchar</td></tr>
+<tr><td><code>privacy</code></td><td>Kimler görür? (public: Herkes, connected: Giriş yapanlar, private: Seçilen grup)</td><td>varchar</td></tr>
+<tr><td><code>authorized_group_id</code></td><td>Özel forumu görebilen grup</td><td>integer</td></tr>
+<tr><td><code>faq</code></td><td>Kurallar sayfası [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>welcome_message</code></td><td>Karşılama metni [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>default_order</code></td><td>Varsayılan sıralama (create_date desc: En yeni, last_activity_date desc: Son güncellenen, vote_count desc: En çok oy, relevancy desc: İlgililik, child_count desc: En çok yanıt)</td><td>varchar</td></tr>
+<tr><td><code>relevancy_post_vote</code></td><td>İlgililik hesabında oyların etkisi</td><td>double precision</td></tr>
+<tr><td><code>relevancy_time_decay</code></td><td>İlgililik hesabında zamanın etkisi</td><td>double precision</td></tr>
+<tr><td><code>allow_share</code></td><td>Paylaşım önerilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>karma_gen_question_new</code></td><td>Soru sormanın puanı</td><td>integer</td></tr>
+<tr><td><code>karma_gen_question_upvote</code></td><td>Sorusu artı oy alana puan</td><td>integer</td></tr>
+<tr><td><code>karma_gen_question_downvote</code></td><td>Sorusu eksi oy alana puan</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_upvote</code></td><td>Yanıtı artı oy alana puan</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_downvote</code></td><td>Yanıtı eksi oy alana puan</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_accept</code></td><td>Bir yanıtı kabul edene puan</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_accepted</code></td><td>Yanıtı kabul edilene puan</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_flagged</code></td><td>Yanıtı uygunsuz bulunana puan</td><td>integer</td></tr>
+<tr><td><code>karma_ask</code></td><td>Soru sormak için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_answer</code></td><td>Yanıt yazmak için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_edit_own</code></td><td>Kendi yazısını düzenlemek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_edit_all</code></td><td>Bütün yazıları düzenlemek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_edit_retag</code></td><td>Etiket değiştirmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_close_own</code></td><td>Kendi yazısını kapatmak için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_close_all</code></td><td>Bütün yazıları kapatmak için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_unlink_own</code></td><td>Kendi yazısını silmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_unlink_all</code></td><td>Bütün yazıları silmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_tag_create</code></td><td>Etiket açmak için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_upvote</code></td><td>Artı oy vermek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_downvote</code></td><td>Eksi oy vermek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_answer_accept_own</code></td><td>Kendi sorusunda yanıt kabul etmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_answer_accept_all</code></td><td>Bütün sorularda yanıt kabul etmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_comment_own</code></td><td>Kendi yazısına yorum için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_comment_all</code></td><td>Bütün yazılara yorum için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_comment_convert_own</code></td><td>Kendi yorumunu yanıta çevirmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_comment_convert_all</code></td><td>Bütün yorumları yanıta çevirmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_comment_unlink_own</code></td><td>Kendi yorumunu silmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_comment_unlink_all</code></td><td>Bütün yorumları silmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_flag</code></td><td>Yazıyı uygunsuz bildirmek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_dofollow</code></td><td>Bağlantılarının arama motorunca izlenmesi için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_editor</code></td><td>Görsel ve bağlantı eklemek için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_user_bio</code></td><td>Tanıtım yazısının görünmesi için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_post</code></td><td>Onaysız yazmak için gereken puan</td><td>integer</td></tr>
+<tr><td><code>karma_moderate</code></td><td>Yazıları onaylamak için gereken puan</td><td>integer</td></tr>
+<tr><td><code>slide_channel_id</code></td><td>Bağlı kurs [<code>website_slides_forum</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi</td><td>integer</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>authorized_group_id</code></td><td><a href="res_groups.html"><code>res_groups</code></a></td><td>res_groups.id alanına eşit</td></tr>
+<tr><td><code>slide_channel_id</code></td><td><a href="slide_channel.html"><code>slide_channel</code></a></td><td>slide_channel.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="forum_post.html"><code>forum_post</code></a>, <a href="forum_post_vote.html"><code>forum_post_vote</code></a>, <a href="forum_tag.html"><code>forum_tag</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/27-blog-forum.md#forum_forum">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

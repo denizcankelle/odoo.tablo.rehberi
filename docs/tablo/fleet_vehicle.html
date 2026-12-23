@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>fleet_vehicle tablosu: Araçlar | Odoo</title>
-<meta name="description" content="Odoo fleet_vehicle tablosu: Araçlar. 42 alanın Türkçe açıklaması ve tipi: name, license_plate, vin_sn, driver_id, future_driver_id, manager_id.">
+<meta name="description" content="Odoo fleet_vehicle tablosu: Araçlar. 45 alanın Türkçe açıklaması ve tipi: name, license_plate, vin_sn, driver_id, future_driver_id, manager_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fleet_vehicle.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -43,6 +43,9 @@
 <tr><td><code>location</code></td><td>Bulunduğu yer (metin)</td><td>varchar</td></tr>
 <tr><td><code>vehicle_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
 <tr><td><code>future_driver_employee_id</code></td><td>Sonraki sürücü (çalışan) [<code>hr_fleet</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>co2_emission_unit</code></td><td>CO2 salımının birimi. Değerler: <code>g/km</code>, <code>g/mi</code></td><td>varchar</td></tr>
+<tr><td><code>frame_type</code></td><td>Bisiklet kadro türü (diamant: Elmas, trapez: Trapez, wave: Dalga)</td><td>varchar</td></tr>
+<tr><td><code>frame_size</code></td><td>Bisiklet kadro ölçüsü</td><td>double precision</td></tr>
 <tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
 <tr><td><code>brand_id</code></td><td>Marka</td><td>integer</td></tr>
 <tr><td><code>contract_date_start</code></td><td>Sözleşme başlangıç tarihi</td><td>date</td></tr>
@@ -76,7 +79,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="fleet_vehicle_assignation_log.html"><code>fleet_vehicle_assignation_log</code></a>, <a href="fleet_vehicle_log_contract.html"><code>fleet_vehicle_log_contract</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="fleet_vehicle_odometer.html"><code>fleet_vehicle_odometer</code></a></p>
+<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="fleet_vehicle_assignation_log.html"><code>fleet_vehicle_assignation_log</code></a>, <a href="fleet_vehicle_log_contract.html"><code>fleet_vehicle_log_contract</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="fleet_vehicle_odometer.html"><code>fleet_vehicle_odometer</code></a>, <a href="fleet_vehicle_vehicle_tag_rel.html"><code>fleet_vehicle_vehicle_tag_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/12-filo.md#fleet_vehicle">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

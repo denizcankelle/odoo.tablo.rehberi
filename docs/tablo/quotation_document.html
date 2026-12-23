@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>quotation_document tablosu: Teklif PDF&#x27;ine eklenen kapak ve kapanış sayfaları | Odoo</title>
+<meta name="description" content="Odoo quotation_document tablosu: Teklif PDF&#x27;ine eklenen kapak ve kapanış sayfaları. 5 alanın Türkçe açıklaması ve tipi: ir_attachment_id, document_type, add_by_default, active, sequence.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/quotation_document.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "quotation_document", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/quotation_document.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m4">Satış</a></nav>
+<h1><code>quotation_document</code> tablosu</h1>
+<p>Teklif PDF&#x27;ine eklenen kapak ve kapanış sayfaları. Odoo veritabanında, Satış modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>quotation.document</code>, <code>sale_pdf_quote_builder</code> modülüyle gelir.</p>
+<p class="not">Odoo bu modelde <code>ir.attachment</code> alanlarını da gösterir, ama onlar bu tabloda değil, <code>ir_attachment_id</code> ile bağlı <code>ir_attachment</code> tablosundadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>ir_attachment_id</code></td><td>Dosya</td><td>integer</td></tr>
+<tr><td><code>document_type</code></td><td>Yeri (header: Başta, footer: Sonda)</td><td>varchar</td></tr>
+<tr><td><code>add_by_default</code></td><td>Kendiliğinden eklensin mi?</td><td>boolean</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>ir_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>ir_attachment.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="header_footer_quotation_template_rel.html"><code>header_footer_quotation_template_rel</code></a>, <a href="quotation_document_sale_order_rel.html"><code>quotation_document_sale_order_rel</code></a>, <a href="quotation_document_sale_pdf_form_field_rel.html"><code>quotation_document_sale_pdf_form_field_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/05-satis.md#quotation_document">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chatbot_message tablosu: Sohbet robotu görüşmelerindeki yanıtlar | Odoo</title>
+<meta name="description" content="Odoo chatbot_message tablosu: Sohbet robotu görüşmelerindeki yanıtlar. 6 alanın Türkçe açıklaması ve tipi: discuss_channel_id, mail_message_id, script_step_id, user_script_answer_id, user_raw_script_answer_id, user_raw_answer.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/chatbot_message.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "chatbot_message", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/chatbot_message.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m28">Canlı Destek</a></nav>
+<h1><code>chatbot_message</code> tablosu</h1>
+<p>Sohbet robotu görüşmelerindeki yanıtlar. Odoo veritabanında, Canlı Destek modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>chatbot.message</code>, <code>im_livechat</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>discuss_channel_id</code></td><td>Görüşme</td><td>integer</td></tr>
+<tr><td><code>mail_message_id</code></td><td>Mesaj</td><td>integer</td></tr>
+<tr><td><code>script_step_id</code></td><td>Robotun adımı</td><td>integer</td></tr>
+<tr><td><code>user_script_answer_id</code></td><td>Seçilen yanıt</td><td>integer</td></tr>
+<tr><td><code>user_raw_script_answer_id</code></td><td>Seçilen yanıtın numarası; seçenek silinse de kalır</td><td>integer</td></tr>
+<tr><td><code>user_raw_answer</code></td><td>Yazılan yanıt</td><td>text</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>discuss_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
+<tr><td><code>mail_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
+<tr><td><code>script_step_id</code></td><td><a href="chatbot_script_step.html"><code>chatbot_script_step</code></a></td><td>chatbot_script_step.id alanına eşit</td></tr>
+<tr><td><code>user_script_answer_id</code></td><td><a href="chatbot_script_answer.html"><code>chatbot_script_answer</code></a></td><td>chatbot_script_answer.id alanına eşit</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/29-canli-destek.md#chatbot_message">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

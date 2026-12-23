@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>payment_transaction tablosu: Çevrim içi ödeme işlemleri | Odoo</title>
-<meta name="description" content="Odoo payment_transaction tablosu: Çevrim içi ödeme işlemleri. 27 alanın Türkçe açıklaması ve tipi: reference, partner_id, state, provider_reference, state_message, last_state_change.">
+<meta name="description" content="Odoo payment_transaction tablosu: Çevrim içi ödeme işlemleri. 29 alanın Türkçe açıklaması ve tipi: reference, partner_id, state, provider_reference, state_message, last_state_change.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_transaction.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -38,6 +38,7 @@
 <tr><td><code>partner_state_id</code></td><td>İl</td><td>integer</td></tr>
 <tr><td><code>partner_country_id</code></td><td>Ülke</td><td>integer</td></tr>
 <tr><td><code>payment_id</code></td><td>Oluşan ödeme kaydı [<code>account_payment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>partner_lang</code></td><td>Müşterinin dili</td><td>varchar</td></tr>
 <tr><td><code>provider_id</code></td><td>Ödeme sağlayıcısı</td><td>integer</td></tr>
 <tr><td><code>payment_method_id</code></td><td>Ödeme yöntemi</td><td>integer</td></tr>
 <tr><td><code>amount</code></td><td>Tutar</td><td>numeric</td></tr>
@@ -45,6 +46,7 @@
 <tr><td><code>is_live</code></td><td>Gerçek ortam mı? false ise deneme</td><td>boolean</td></tr>
 <tr><td><code>partner_name</code></td><td>Kişinin adı</td><td>varchar</td></tr>
 <tr><td><code>partner_phone</code></td><td>Kişinin telefonu</td><td>varchar</td></tr>
+<tr><td><code>pos_order_id</code></td><td>Satış noktası siparişi [<code>pos_online_payment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
@@ -58,6 +60,7 @@
 <tr><td><code>provider_id</code></td><td><a href="payment_provider.html"><code>payment_provider</code></a></td><td>payment_provider.id alanına eşit</td></tr>
 <tr><td><code>payment_method_id</code></td><td><a href="payment_method.html"><code>payment_method</code></a></td><td>payment_method.id alanına eşit</td></tr>
 <tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>pos_order.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>

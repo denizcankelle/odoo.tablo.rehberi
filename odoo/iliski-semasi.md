@@ -106,3 +106,44 @@ erDiagram
     pos_payment_method ||--o{ pos_payment : "payment_method_id"
     pos_session ||--o{ account_move : "pos_session_sales_id"
 ```
+
+## Pazarlama
+
+```mermaid
+erDiagram
+    utm_campaign ||--o{ mailing_mailing : "campaign_id"
+    mailing_list ||--o{ mailing_subscription : "list_id"
+    mailing_contact ||--o{ mailing_subscription : "contact_id"
+    mailing_mailing ||--o{ mailing_trace : "mass_mailing_id"
+    mailing_mailing ||--o{ link_tracker : "mass_mailing_id"
+    link_tracker ||--o{ link_tracker_click : "link_id"
+```
+
+## Etkinlik
+
+```mermaid
+erDiagram
+    event_event ||--o{ event_event_ticket : "event_id"
+    event_event ||--o{ event_registration : "event_id"
+    event_event_ticket ||--o{ event_registration : "event_ticket_id"
+    event_event ||--o{ event_track : "event_id"
+    event_track ||--o{ event_track_visitor : "track_id"
+    event_event ||--o{ event_booth : "event_id"
+    sale_order ||--o{ event_registration : "sale_order_id"
+```
+
+## Kurs, forum ve canlı destek
+
+```mermaid
+erDiagram
+    slide_channel ||--o{ slide_slide : "channel_id"
+    slide_channel ||--o{ slide_channel_partner : "channel_id"
+    slide_slide ||--o{ slide_slide_partner : "slide_id"
+    slide_slide ||--o{ slide_question : "slide_id"
+    slide_question ||--o{ slide_answer : "question_id"
+    forum_forum ||--o{ forum_post : "forum_id"
+    forum_post ||--o{ forum_post_vote : "post_id"
+    im_livechat_channel ||--o{ discuss_channel : "livechat_channel_id"
+    discuss_channel ||--o{ im_livechat_channel_member_history : "channel_id"
+    chatbot_script ||--o{ chatbot_script_step : "chatbot_script_id"
+```

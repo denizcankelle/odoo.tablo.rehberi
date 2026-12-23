@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>website tablosu: Web siteleri ve mağaza ayarları | Odoo</title>
-<meta name="description" content="Odoo website tablosu: Web siteleri ve mağaza ayarları. 33 alanın Türkçe açıklaması ve tipi: name, user_id, domain, company_id, default_lang_id, auto_redirect_lang.">
+<meta name="description" content="Odoo website tablosu: Web siteleri ve mağaza ayarları. 73 alanın Türkçe açıklaması ve tipi: name, user_id, domain, company_id, default_lang_id, auto_redirect_lang.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/website.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -51,6 +51,46 @@
 <tr><td><code>newsletter_id</code></td><td>Bülten listesi [<code>website_sale_mass_mailing</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>crm_default_team_id</code></td><td>İletişim formunun satış ekibi [<code>website_crm</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>crm_default_user_id</code></td><td>İletişim formunun satış temsilcisi [<code>website_crm</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>domain_punycode</code></td><td>Türkçe karakterli alan adının teknik karşılığı</td><td>varchar</td></tr>
+<tr><td><code>cookie_policy_id</code></td><td>Çerez politikası sayfası [<code>website</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>configurator_done</code></td><td>Kurulum sihirbazı bitti mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>block_third_party_domains</code></td><td>Dış sitelerin kodları onaya kadar engellensin mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>custom_blocked_third_party_domains</code></td><td>Engellenen dış alan adlarının listesi [<code>website</code> modülü]</td><td>text</td></tr>
+<tr><td><code>has_social_default_image</code></td><td>Varsayılan paylaşım görseli var mı? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>google_search_console</code></td><td>Google Search Console doğrulama kodu [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_maps_api_key</code></td><td>Google Haritalar anahtarı [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_places_api_key</code></td><td>Adres tamamlama anahtarı [<code>website_address_autocomplete</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>plausible_shared_key</code></td><td>Plausible paylaşım anahtarı [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>plausible_site</code></td><td>Plausible&#x27;daki site adı [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>cdn_activated</code></td><td>İçerik dağıtım ağı (CDN) kullanılsın mı? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>cdn_url</code></td><td>CDN adresi [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>cdn_filters</code></td><td>CDN&#x27;e gönderilecek adres kalıpları [<code>website</code> modülü]</td><td>text</td></tr>
+<tr><td><code>llms_txt</code></td><td>Yapay zekâ robotları için llms.txt içeriği [<code>website</code> modülü]</td><td>text</td></tr>
+<tr><td><code>header_search_type</code></td><td>Üst menü aramasının kapsamı [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>header_search_order_by</code></td><td>Üst menü aramasının sıralaması [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>header_search_limit</code></td><td>Üst menü aramasında gösterilen öneri sayısı [<code>website</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>karma_profile_min</code></td><td>Başkasının profilini görmek için gereken puan [<code>website_profile</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>events_app_name</code></td><td>Etkinlik uygulamasının adı [<code>website_event_track</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>forum_count</code></td><td>Forum sayısı [<code>website_forum</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_slide_google_app_key</code></td><td>E-öğrenmede Google belge anahtarı [<code>website_slides</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>cart_recovery_mail_template_id</code></td><td>Terk edilen sepet e-posta şablonu [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>contact_us_link_url</code></td><td>Satışa kapalı ürünlerde iletişim adresi [çevrilebilir, <code>website_sale</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>send_abandoned_cart_email_activation_time</code></td><td>Terk edilen sepet e-postasının açıldığı zaman [<code>website_sale</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>send_order_rating_emails</code></td><td>Siparişten sonra puan istensin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>rating_email_delay</code></td><td>Puan e-postasının kaç gün sonra gideceği [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>rating_email_template_id</code></td><td>Puan isteme e-posta şablonu [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>shop_page_container</code></td><td>Mağaza sayfası genişliği (regular: Normal, fluid: Tam) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>shop_gap</code></td><td>Mağazada ürünler arası boşluk [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>product_page_container</code></td><td>Ürün sayfası genişliği (unset: Seçilmedi, regular: Normal, fluid: Tam) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>product_page_cols_order</code></td><td>Ürün sayfasında sütun sırası (regular: Normal, inverse: Ters) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>product_page_image_layout</code></td><td>Ürün görselleri (carousel: Kaydırmalı, grid: Izgara) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>product_page_image_width</code></td><td>Ürün görseli genişliği (none: Gizli, 33_pc: Yüzde 33, 50_pc: Yüzde 50, 66_pc: Yüzde 66, 100_pc: Yüzde 100) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>product_page_grid_columns</code></td><td>Ürün sayfasında görsel sütunu sayısı [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>prevent_sale_for</code></td><td>Sepete ekleme kapalı ürünler (zero_price: Fiyatı sıfır olanlar, specific_categories: Seçilen kategoriler) [<code>website_sale</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>show_product_reference_price</code></td><td>Birim fiyat gösterilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>show_category_title</code></td><td>Kategori adı gösterilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>show_category_description</code></td><td>Kategori açıklaması gösterilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>channel_id</code></td><td>Mesajlaşma kanalı [<code>website_livechat</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>journal_id</code></td><td>Yevmiye (muhasebe günlüğü) [<code>website_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 </tbody></table>
@@ -67,10 +107,14 @@
 <tr><td><code>newsletter_id</code></td><td><a href="mailing_list.html"><code>mailing_list</code></a></td><td>mailing_list.id alanına eşit</td></tr>
 <tr><td><code>crm_default_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
 <tr><td><code>crm_default_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>cookie_policy_id</code></td><td><a href="website_page.html"><code>website_page</code></a></td><td>website_page.id alanına eşit</td></tr>
+<tr><td><code>cart_recovery_mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
+<tr><td><code>rating_email_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="im_livechat_channel.html"><code>im_livechat_channel</code></a></td><td>im_livechat_channel.id alanına eşit</td></tr>
 <tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_users.html"><code>res_users</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="product_pricelist.html"><code>product_pricelist</code></a>, <a href="product_tag.html"><code>product_tag</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="delivery_carrier.html"><code>delivery_carrier</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="website_page.html"><code>website_page</code></a>, <a href="website_controller_page.html"><code>website_controller_page</code></a>, <a href="website_menu.html"><code>website_menu</code></a>, <a href="website_rewrite.html"><code>website_rewrite</code></a>, <a href="website_snippet_filter.html"><code>website_snippet_filter</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="website_checkout_step.html"><code>website_checkout_step</code></a>, <a href="website_sale_extra_field.html"><code>website_sale_extra_field</code></a>, <a href="product_public_category.html"><code>product_public_category</code></a>, <a href="product_feed.html"><code>product_feed</code></a>, <a href="product_wishlist.html"><code>product_wishlist</code></a>, <a href="product_stock_notification_rel.html"><code>product_stock_notification_rel</code></a>, <a href="loyalty_program.html"><code>loyalty_program</code></a>, <a href="loyalty_rule.html"><code>loyalty_rule</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="event_tag.html"><code>event_tag</code></a>, <a href="event_tag_category.html"><code>event_tag_category</code></a>, <a href="ir_attachment.html"><code>ir_attachment</code></a>, <a href="ir_ui_view.html"><code>ir_ui_view</code></a>, <a href="ir_asset.html"><code>ir_asset</code></a></p>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_users.html"><code>res_users</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="crm_reveal_rule.html"><code>crm_reveal_rule</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="product_pricelist.html"><code>product_pricelist</code></a>, <a href="product_tag.html"><code>product_tag</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="delivery_carrier.html"><code>delivery_carrier</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="website_page.html"><code>website_page</code></a>, <a href="website_controller_page.html"><code>website_controller_page</code></a>, <a href="website_menu.html"><code>website_menu</code></a>, <a href="website_rewrite.html"><code>website_rewrite</code></a>, <a href="website_snippet_filter.html"><code>website_snippet_filter</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="website_checkout_step.html"><code>website_checkout_step</code></a>, <a href="website_sale_extra_field.html"><code>website_sale_extra_field</code></a>, <a href="product_public_category.html"><code>product_public_category</code></a>, <a href="product_feed.html"><code>product_feed</code></a>, <a href="product_wishlist.html"><code>product_wishlist</code></a>, <a href="product_stock_notification_rel.html"><code>product_stock_notification_rel</code></a>, <a href="loyalty_program.html"><code>loyalty_program</code></a>, <a href="loyalty_rule.html"><code>loyalty_rule</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="event_tag.html"><code>event_tag</code></a>, <a href="event_tag_category.html"><code>event_tag_category</code></a>, <a href="ir_attachment.html"><code>ir_attachment</code></a>, <a href="ir_ui_view.html"><code>ir_ui_view</code></a>, <a href="ir_asset.html"><code>ir_asset</code></a>, <a href="product_public_category_website_rel.html"><code>product_public_category_website_rel</code></a>, <a href="uom_uom_website_rel.html"><code>uom_uom_website_rel</code></a>, <a href="website_extra_step_category_rel.html"><code>website_extra_step_category_rel</code></a>, <a href="website_lang_rel.html"><code>website_lang_rel</code></a>, <a href="blog_blog.html"><code>blog_blog</code></a>, <a href="blog_post.html"><code>blog_post</code></a>, <a href="forum_forum.html"><code>forum_forum</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/18-web-magaza.md#website">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

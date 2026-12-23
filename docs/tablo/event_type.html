@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>event_type tablosu: Etkinlik şablonları | Odoo</title>
-<meta name="description" content="Odoo event_type tablosu: Etkinlik şablonları. 11 alanın Türkçe açıklaması ve tipi: name, has_seats_limitation, default_timezone, note, seats_max, ticket_instructions.">
+<meta name="description" content="Odoo event_type tablosu: Etkinlik şablonları. 13 alanın Türkçe açıklaması ve tipi: name, has_seats_limitation, default_timezone, website_track, website_track_proposal, note.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_type.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -22,6 +22,8 @@
 <tr><td><code>name</code></td><td>Ad [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>has_seats_limitation</code></td><td>Kontenjan sınırlı mı?</td><td>boolean</td></tr>
 <tr><td><code>default_timezone</code></td><td>Saat dilimi</td><td>varchar</td></tr>
+<tr><td><code>website_track</code></td><td>Program sayfası olsun mu? [<code>website_event_track</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_track_proposal</code></td><td>Konuşma önerisi alınsın mı? [<code>website_event_track</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>note</code></td><td>Not</td><td>text</td></tr>
 <tr><td><code>seats_max</code></td><td>En çok katılımcı sayısı</td><td>integer</td></tr>
 <tr><td><code>ticket_instructions</code></td><td>Bilette yazan bilgiler [çevrilebilir]</td><td>jsonb</td></tr>
@@ -32,7 +34,7 @@
 <tr><td><code>website_menu</code></td><td>Etkinliğe özel menü olsun mu? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="event_event.html"><code>event_event</code></a>, <a href="event_event_ticket.html"><code>event_event_ticket</code></a>, <a href="event_type_ticket.html"><code>event_type_ticket</code></a>, <a href="event_type_mail.html"><code>event_type_mail</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_type_booth.html"><code>event_type_booth</code></a></p>
+<p><a href="event_event.html"><code>event_event</code></a>, <a href="event_event_ticket.html"><code>event_event_ticket</code></a>, <a href="event_type_ticket.html"><code>event_type_ticket</code></a>, <a href="event_type_mail.html"><code>event_type_mail</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_type_booth.html"><code>event_type_booth</code></a>, <a href="event_lead_rule_event_type_rel.html"><code>event_lead_rule_event_type_rel</code></a>, <a href="event_question_event_type_rel.html"><code>event_question_event_type_rel</code></a>, <a href="event_tag_event_type_rel.html"><code>event_tag_event_type_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_type">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>survey_user_input tablosu: Anket katılımları | Odoo</title>
-<meta name="description" content="Odoo survey_user_input tablosu: Anket katılımları. 14 alanın Türkçe açıklaması ve tipi: partner_id, state, test_entry, scoring_percentage, scoring_total, scoring_success.">
+<meta name="description" content="Odoo survey_user_input tablosu: Anket katılımları. 22 alanın Türkçe açıklaması ve tipi: partner_id, state, test_entry, scoring_percentage, scoring_total, scoring_success.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_user_input.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -26,22 +26,35 @@
 <tr><td><code>scoring_total</code></td><td>Toplam puan</td><td>numeric</td></tr>
 <tr><td><code>scoring_success</code></td><td>Geçti mi?</td><td>boolean</td></tr>
 <tr><td><code>nickname</code></td><td>Takma ad</td><td>varchar</td></tr>
+<tr><td><code>last_displayed_page_id</code></td><td>Son görülen soru veya sayfa</td><td>integer</td></tr>
+<tr><td><code>invite_token</code></td><td>Aynı davetle yapılan denemeleri bağlayan kimlik</td><td>varchar</td></tr>
+<tr><td><code>survey_first_submitted</code></td><td>İlk gönderimi yapıldı mı?</td><td>boolean</td></tr>
+<tr><td><code>is_session_answer</code></td><td>Canlı oturumda mı yanıtlandı?</td><td>boolean</td></tr>
+<tr><td><code>lead_id</code></td><td>Oluşan müşteri adayı [<code>survey_crm</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>slide_id</code></td><td>Bağlı kurs içeriği [<code>website_slides_survey</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>slide_partner_id</code></td><td>Kurs içeriği katılım kaydı [<code>website_slides_survey</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>survey_id</code></td><td>Anket</td><td>integer</td></tr>
 <tr><td><code>start_datetime</code></td><td>Başlangıç zamanı</td><td>timestamp</td></tr>
 <tr><td><code>end_datetime</code></td><td>Bitiş zamanı</td><td>timestamp</td></tr>
 <tr><td><code>deadline</code></td><td>Son tarih</td><td>timestamp</td></tr>
 <tr><td><code>lang_id</code></td><td>Dil</td><td>integer</td></tr>
 <tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
+<tr><td><code>applicant_id</code></td><td>Aday [<code>hr_recruitment_survey</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>last_displayed_page_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>survey_question.id alanına eşit</td></tr>
+<tr><td><code>lead_id</code></td><td><a href="crm_lead.html"><code>crm_lead</code></a></td><td>crm_lead.id alanına eşit</td></tr>
+<tr><td><code>slide_id</code></td><td><a href="slide_slide.html"><code>slide_slide</code></a></td><td>slide_slide.id alanına eşit</td></tr>
+<tr><td><code>slide_partner_id</code></td><td><a href="slide_slide_partner.html"><code>slide_slide_partner</code></a></td><td>slide_slide_partner.id alanına eşit</td></tr>
 <tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>survey_survey.id alanına eşit</td></tr>
 <tr><td><code>lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>res_lang.id alanına eşit</td></tr>
+<tr><td><code>applicant_id</code></td><td><a href="hr_applicant.html"><code>hr_applicant</code></a></td><td>hr_applicant.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="survey_user_input_line.html"><code>survey_user_input_line</code></a></p>
+<p><a href="survey_user_input_line.html"><code>survey_user_input_line</code></a>, <a href="survey_question_survey_user_input_rel.html"><code>survey_question_survey_user_input_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#survey_user_input">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

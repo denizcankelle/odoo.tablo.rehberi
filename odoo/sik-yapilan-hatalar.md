@@ -100,10 +100,21 @@ FROM sale_order s;
 
 Fatura numarası (`account_move.name`) taslakta boştur ve farklı şirketlerde aynı olabilir. Kayıtları her zaman `id` ile bağlayın.
 
-## 17. Tablolara doğrudan yazmak
+## 17. Kurs bölümünü, forum yanıtını veya anket denemesini saymak
+
+Aynı tabloda farklı türden satırlar durur:
+
+- `slide_slide`: `is_category = true` olan satır kurs içeriği değil bölüm başlığıdır.
+- `forum_post`: `parent_id` doluysa soru değil yanıttır.
+- `survey_question`: `is_page = true` olan satır soru değil bölümdür.
+- `survey_user_input`: `test_entry = true` olan satır denemedir.
+- `mailing_trace`: `is_test_trace = true` olan satır deneme gönderimidir.
+- `account_analytic_line`: `project_id` boşsa zaman çizelgesi değil muhasebe kaydıdır.
+
+## 18. Tablolara doğrudan yazmak
 
 `INSERT`, `UPDATE` ve `DELETE` ile Odoo tablolarını değiştirmeyin. Saklanan hesaplama alanları, stok bakiyesi ve muhasebe zinciri güncellenmez, veri bozulur. Kayıt atmak için içe aktarma ekranını, API'yi veya sunucu işlemlerini kullanın. Rapor için yalnızca okuma yetkisi olan ayrı bir PostgreSQL kullanıcısı açın.
 
-## 18. Gizli bilgileri dışa aktarmak
+## 19. Gizli bilgileri dışa aktarmak
 
-`res_users`, `ir_mail_server`, `fetchmail_server`, `payment_provider`, `ir_config_parameter` ve `certificate_key` tablolarında parola özeti, parola veya anahtar bulunur. Raporlarda `SELECT *` yerine gereken sütunları yazın.
+`res_users`, `ir_mail_server`, `fetchmail_server`, `payment_provider`, `ir_config_parameter`, `res_users_settings`, `res_users_apikeys`, `res_company_ldap`, `iap_account` ve `certificate_key` tablolarında parola özeti, parola veya anahtar bulunur. Raporlarda `SELECT *` yerine gereken sütunları yazın.

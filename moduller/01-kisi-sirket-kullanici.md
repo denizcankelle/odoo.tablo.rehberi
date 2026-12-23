@@ -1,23 +1,23 @@
 # Kişi, Şirket ve Kullanıcı Modülü
 
-[← Ana sayfa](../README.md) · 22 tablo
+[← Ana sayfa](../README.md) · 26 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`res_partner`](#res_partner) | Kişi ve şirket kartları: müşteri, tedarikçi (cari kart) | 95 |
-| [`res_partner_bank`](#res_partner_bank) | Banka hesapları | 22 |
+| [`res_partner`](#res_partner) | Kişi ve şirket kartları: müşteri, tedarikçi (cari kart) | 110 |
+| [`res_partner_bank`](#res_partner_bank) | Banka hesapları | 23 |
 | [`res_partner_category`](#res_partner_category) | Kişi etiketleri | 5 |
 | [`res_partner_industry`](#res_partner_industry) | Sektörler | 3 |
-| [`res_company`](#res_company) | Şirketler ve şirket ayarları | 134 |
-| [`res_users`](#res_users) | Kullanıcılar | 19 |
-| [`res_groups`](#res_groups) | Yetki grupları | 8 |
+| [`res_company`](#res_company) | Şirketler ve şirket ayarları | 193 |
+| [`res_users`](#res_users) | Kullanıcılar | 30 |
+| [`res_groups`](#res_groups) | Yetki grupları | 10 |
 | [`res_groups_privilege`](#res_groups_privilege) | Yetki gruplarının ayrıcalık başlıkları | 5 |
-| [`res_users_settings`](#res_users_settings) | Kullanıcı ekran tercihleri | 3 |
+| [`res_users_settings`](#res_users_settings) | Kullanıcı ekran tercihleri | 14 |
 | [`res_users_log`](#res_users_log) | Kullanıcı girişleri | 1 |
 | [`res_users_deletion`](#res_users_deletion) | Hesap silme istekleri | 3 |
 | [`res_device_log`](#res_device_log) | Oturum açılan cihazlar | 9 |
 | [`res_role`](#res_role) | Mesajlaşmada kullanılan roller | 2 |
-| [`res_country`](#res_country) | Ülkeler | 10 |
+| [`res_country`](#res_country) | Ülkeler | 11 |
 | [`res_country_state`](#res_country_state) | İller ve eyaletler | 3 |
 | [`res_country_group`](#res_country_group) | Ülke grupları | 2 |
 | [`res_city`](#res_city) | Şehir ve ilçe listesi | 4 |
@@ -25,6 +25,10 @@
 | [`res_currency_rate`](#res_currency_rate) | Günlük döviz kuru kayıtları | 4 |
 | [`res_lang`](#res_lang) | Diller ve sayı/tarih biçimleri | 12 |
 | [`decimal_precision`](#decimal_precision) | Ondalık hassasiyetleri | 2 |
+| [`res_partner_grade`](#res_partner_grade) | İş ortaklığı ve üyelik düzeyleri | 9 |
+| [`res_partner_activation`](#res_partner_activation) | İş ortağı etkinlik durumları | 3 |
+| [`res_partner_tag`](#res_partner_tag) | Web sitesindeki referans etiketleri | 6 |
+| [`clearing_label`](#clearing_label) | Banka takas numarasının ülkelere göre adı | 2 |
 | [`l10n_tr_tax_office`](#l10n_tr_tax_office) | Türkiye vergi daireleri | 3 |
 
 ## res_partner
@@ -98,6 +102,21 @@ Kişi ve şirket kartları: müşteri, tedarikçi (cari kart)
 | `signup_type` | varchar |  | Kayıt bağlantısının türü [`auth_signup` modülü] |
 | `suggest_days` | integer |  | Satınalma önerisinde bakılan gün sayısı [`purchase_stock` modülü] |
 | `group_rfq` | varchar |  | Tekliflerin birleştirilme aralığı (default: Siparişe göre, day: Günlük, week: Haftalık, all: Her zaman) [`purchase_stock` modülü] |
+| `should_be_geolocalized` | boolean |  | Haritadaki konumu yeniden bulunmalı mı? [`base_geolocalize` modülü] |
+| `suggest_based_on` | varchar |  | Satınalma önerisinin dayandığı satış dönemi (ör. 30_days) [`purchase_stock` modülü] |
+| `suggest_percent` | integer |  | Satınalma önerisine uygulanan yüzde [`purchase_stock` modülü] |
+| `group_on` | varchar |  | Teklifin gönderileceği hafta günü (default: Beklenen tarih, 1: Pazartesi, 2: Salı, 3: Çarşamba, 4: Perşembe, 5: Cuma, 6: Cumartesi, 7: Pazar) [`purchase_stock` modülü] |
+| `grade_id` | integer |  | İş ortaklığı düzeyi [`partnership` modülü] |
+| `grade_sequence` | integer |  | İş ortaklığı düzeyinin sırası [`website_crm_partner_assign` modülü] |
+| `partner_weight` | integer |  | Müşteri adayı dağıtımındaki ağırlığı; sıfırsa aday verilmez [`website_crm_partner_assign` modülü] |
+| `activation` | integer |  | İş ortağının etkinlik durumu [`website_crm_partner_assign` modülü] |
+| `date_partnership` | date |  | İş ortaklığının başladığı tarih [`website_crm_partner_assign` modülü] |
+| `date_review` | date |  | Son değerlendirme tarihi [`website_crm_partner_assign` modülü] |
+| `date_review_next` | date |  | Sonraki değerlendirme tarihi [`website_crm_partner_assign` modülü] |
+| `assigned_partner_id` | integer |  | Müşteriye kurulumu yapan iş ortağı [`website_crm_partner_assign` modülü] |
+| `implemented_partner_count` | integer |  | İş ortağının yayımlanan referans sayısı [`website_crm_partner_assign` modülü] |
+| `pickup_location_data` | jsonb |  | Seçilen teslim noktasının bilgileri [`stock_delivery` modülü] |
+| `pickup_delivery_method_id` | integer |  | Teslim noktasının bağlı olduğu teslimat yöntemi [`website_sale_stock` modülü] |
 | `complete_name` | varchar |  | Üst kayıtlarla birlikte tam ad |
 | `comment` | text |  | Not |
 | `function` | varchar |  | Görevi |
@@ -137,9 +156,7 @@ Kişi ve şirket kartları: müşteri, tedarikçi (cari kart)
 | `message_bounce` | integer |  | Geri dönen e-posta sayısı [`mail` modülü] |
 | `website_description` | jsonb |  | Web sitesinde gösterilen açıklama [çevrilebilir, `website_partner` modülü] |
 
-**Boş olamaz:** `autopost_bills`, `group_rfq`
-
-**Açıklanmayan diğer sütunlar:** `should_be_geolocalized`, `suggest_based_on`, `suggest_percent`, `group_on`, `pickup_location_data`, `pickup_delivery_method_id`
+**Boş olamaz:** `autopost_bills`, `group_rfq`, `group_on`
 
 **İlişkiler**
 
@@ -164,6 +181,10 @@ Kişi ve şirket kartları: müşteri, tedarikçi (cari kart)
 | `purchase_incoterm_id` | [`account_incoterms`](02-muhasebe.md#account_incoterms) | `account_incoterms.id` alanına eşit |
 | `property_stock_subcontractor` | [`stock_location`](09-stok.md#stock_location) | Şirkete göre jsonb içindeki değer `stock_location.id` alanına eşit |
 | `property_delivery_carrier_id` | [`delivery_carrier`](09-stok.md#delivery_carrier) | Şirkete göre jsonb içindeki değer `delivery_carrier.id` alanına eşit |
+| `grade_id` | [`res_partner_grade`](#res_partner_grade) | `res_partner_grade.id` alanına eşit |
+| `activation` | [`res_partner_activation`](#res_partner_activation) | `res_partner_activation.id` alanına eşit |
+| `assigned_partner_id` | [`res_partner`](#res_partner) | `res_partner.id` alanına eşit |
+| `pickup_delivery_method_id` | [`delivery_carrier`](09-stok.md#delivery_carrier) | `delivery_carrier.id` alanına eşit |
 | `state_id` | [`res_country_state`](#res_country_state) | `res_country_state.id` alanına eşit |
 | `country_id` | [`res_country`](#res_country) | `res_country.id` alanına eşit |
 | `industry_id` | [`res_partner_industry`](#res_partner_industry) | `res_partner_industry.id` alanına eşit |
@@ -173,7 +194,7 @@ Kişi ve şirket kartları: müşteri, tedarikçi (cari kart)
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 | `company_id` | [`res_company`](#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`res_partner_res_partner_category_rel`](25-iliski-tablolari.md#res_partner_res_partner_category_rel) (`partner_id`, `category_id` → [`res_partner_category`](#res_partner_category)); [`calendar_event_res_partner_rel`](25-iliski-tablolari.md#calendar_event_res_partner_rel) (`res_partner_id`, `calendar_event_id` → [`calendar_event`](20-takvim.md#calendar_event))
+**Çoktan çoğa ilişki tabloları:** [`res_partner_res_partner_category_rel`](25-iliski-tablolari.md#res_partner_res_partner_category_rel) (`partner_id`, `category_id` → [`res_partner_category`](#res_partner_category)); [`calendar_event_res_partner_rel`](25-iliski-tablolari.md#calendar_event_res_partner_rel) (`res_partner_id`, `calendar_event_id` → [`calendar_event`](20-takvim.md#calendar_event)); [`res_partner_res_partner_tag_rel`](25-iliski-tablolari.md#res_partner_res_partner_tag_rel) (`partner_id`, `tag_id` → [`res_partner_tag`](#res_partner_tag))
 
 ## res_partner_bank
 
@@ -201,6 +222,7 @@ Banka hesapları
 | `include_reference` | boolean |  | QR koda ödeme açıklaması eklensin mi? [`account_qr_code_emv` modülü] |
 | `proxy_type` | varchar |  | Hesap yerine kullanılan kimlik türü [`account_qr_code_emv` modülü] |
 | `proxy_value` | varchar |  | Hesap yerine kullanılan kimlik değeri [`account_qr_code_emv` modülü] |
+| `clearing_label_id` | integer |  | Takas numarasının o ülkedeki adı |
 | `street` | varchar |  | Adres |
 | `street2` | varchar |  | Adres 2 |
 | `zip` | varchar |  | Posta kodu |
@@ -212,15 +234,14 @@ Banka hesapları
 | `sequence` | integer |  | Sıra |
 | `company_id` | integer |  | Şirket |
 
-**Boş olamaz:** `partner_id`, `account_number`
-
-**Açıklanmayan diğer sütunlar:** `clearing_label_id`
+**Boş olamaz:** `partner_id`, `account_number`, `clearing_label_id`
 
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `partner_id` | [`res_partner`](#res_partner) | `res_partner.id` alanına eşit |
+| `clearing_label_id` | [`clearing_label`](#clearing_label) | `clearing_label.id` alanına eşit |
 | `state_id` | [`res_country_state`](#res_country_state) | `res_country_state.id` alanına eşit |
 | `country_id` | [`res_country`](#res_country) | `res_country.id` alanına eşit |
 | `company_id` | [`res_company`](#res_company) | `res_company.id` alanına eşit |
@@ -403,6 +424,65 @@ Sektörler
 | `social_linkedin` | varchar |  | LinkedIn adresi [`social_media` modülü] |
 | `social_youtube` | varchar |  | YouTube adresi [`social_media` modülü] |
 | `social_twitter` | varchar |  | X adresi [`social_media` modülü] |
+| `social_github` | varchar |  | GitHub adresi [`social_media` modülü] |
+| `social_tiktok` | varchar |  | TikTok adresi [`social_media` modülü] |
+| `social_discord` | varchar |  | Discord adresi [`social_media` modülü] |
+| `email_primary_color` | varchar |  | E-postalarda düğme yazısı rengi [`mail` modülü] |
+| `email_secondary_color` | varchar |  | E-postalarda düğme rengi [`mail` modülü] |
+| `lunch_minimum_threshold` | double precision |  | Yemek siparişinde izin verilen eksi bakiye [`lunch` modülü] |
+| `lunch_notify_message` | jsonb |  | Yemek geldiğinde gönderilen mesaj [çevrilebilir, `lunch` modülü] |
+| `iap_enrich_auto_done` | boolean |  | Şirket bilgileri otomatik tamamlandı mı? [`partner_autocomplete` modülü] |
+| `snailmail_color` | boolean |  | Posta çıktıları renkli mi? [`snailmail` modülü] |
+| `snailmail_cover` | boolean |  | Postaya kapak sayfası eklensin mi? [`snailmail` modülü] |
+| `snailmail_duplex` | boolean |  | Posta çıktıları iki yüzlü mü? [`snailmail` modülü] |
+| `pay_now_label` | jsonb |  | Hemen öde düğmesinin yazısı [çevrilebilir, `payment` modülü] |
+| `pay_later_label` | jsonb |  | Sonra öde düğmesinin yazısı [çevrilebilir, `payment` modülü] |
+| `sms_provider` | varchar |  | SMS sağlayıcısı (iap: Odoo, twilio: Twilio) [`sms_twilio` modülü] |
+| `sms_twilio_account_sid` | varchar |  | Twilio hesap numarası [`sms_twilio` modülü] |
+| `sms_twilio_auth_token` | varchar |  | Twilio anahtarı (gizli) [`sms_twilio` modülü] |
+| `account_purchase_receipt_fiscal_position_id` | integer |  | Alış makbuzlarında kullanılan mali konum [`account` modülü] |
+| `autopost_bills` | boolean |  | Düzenli gelen alış faturaları kendiliğinden kaydedilsin mi? [`account` modülü] |
+| `hr_presence_control_login` | boolean |  | Çalışanın varlığı Odoo oturumundan anlaşılsın mı? [`hr` modülü] |
+| `hr_presence_control_email` | boolean |  | Çalışanın varlığı gönderdiği e-postalardan anlaşılsın mı? [`hr` modülü] |
+| `hr_presence_control_email_amount` | integer |  | Çalışanın burada sayılması için gereken e-posta sayısı [`hr` modülü] |
+| `hr_presence_control_ip` | boolean |  | Çalışanın varlığı IP adresinden anlaşılsın mı? [`hr` modülü] |
+| `hr_presence_control_ip_list` | varchar |  | İş yerine ait IP adresleri [`hr` modülü] |
+| `hr_presence_control_attendance` | boolean |  | Çalışanın varlığı yoklamadan anlaşılsın mı? [`hr` modülü] |
+| `hr_presence_last_compute_date` | timestamp |  | Varlık durumunun son hesaplandığı zaman [`hr_presence` modülü] |
+| `stock_text_confirmation` | boolean |  | Teslimatta kısa mesaj gönderilsin mi? [`stock` modülü] |
+| `stock_confirmation_type` | varchar |  | Teslimat mesajının türü (sms: SMS) [`stock` modülü] |
+| `stock_sms_confirmation_template_id` | integer |  | Teslimat SMS şablonu [`stock_sms` modülü] |
+| `has_received_warning_stock_sms` | boolean |  | SMS ücreti uyarısı gösterildi mi? [`stock_sms` modülü] |
+| `account_check_printing_date_label` | boolean |  | Çekte tarih etiketi basılsın mı? [`account_check_printing` modülü] |
+| `account_check_printing_multi_stub` | boolean |  | Çek koçanı birden çok sayfa olabilir mi? [`account_check_printing` modülü] |
+| `account_check_printing_margin_top` | double precision |  | Çekin üst boşluğu [`account_check_printing` modülü] |
+| `account_check_printing_margin_left` | double precision |  | Çekin sol boşluğu [`account_check_printing` modülü] |
+| `account_check_printing_margin_right` | double precision |  | Çekin sağ boşluğu [`account_check_printing` modülü] |
+| `job_properties_definition` | jsonb |  | İş pozisyonlarındaki ek alanların tanımı [`hr_recruitment` modülü] |
+| `applicant_properties_definition` | jsonb |  | Başvurulardaki ek alanların tanımı [`hr_recruitment` modülü] |
+| `withholding_tax_base_account_id` | integer |  | Stopaj matrahının izlendiği hesap [`l10n_account_withholding_tax` modülü] |
+| `point_of_sale_use_ticket_qr_code` | boolean |  | Fişe fatura isteme QR kodu basılsın mı? [`point_of_sale` modülü] |
+| `point_of_sale_ticket_unique_code` | boolean |  | Fişe tek kullanımlık kod yazılsın mı? [`point_of_sale` modülü] |
+| `point_of_sale_ticket_portal_url_display_mode` | varchar |  | Fişte gösterim (qr_code: QR kod, url: Adres, qr_code_and_url: QR kod ve adres) [`point_of_sale` modülü] |
+| `point_of_sale_update_stock_quantities` | varchar |  | Kasa satışında stok ne zaman düşer? (closing: Oturum kapanınca, real: Hemen) [`pos_stock` modülü] |
+| `attendance_barcode_source` | varchar |  | Yaka kartını okuyan (scanner: Okuyucu, front: Ön kamera, back: Arka kamera) [`hr_attendance` modülü] |
+| `attendance_kiosk_delay` | integer |  | Yoklama ekranında mesajın kaldığı süre (saniye) [`hr_attendance` modülü] |
+| `attendance_kiosk_key` | varchar |  | Yoklama ekranının gizli adres anahtarı [`hr_attendance` modülü] |
+| `attendance_from_systray` | boolean |  | Odoo menüsünden giriş çıkış yapılabilsin mi? [`hr_attendance` modülü] |
+| `single_check_in` | boolean |  | Günde yalnızca giriş kaydı mı tutulur? [`hr_attendance` modülü] |
+| `auto_check_out_tolerance` | double precision |  | Otomatik çıkıştan önce beklenen süre (saat) [`hr_attendance` modülü] |
+| `auto_check_out_specific_time` | double precision |  | Otomatik çıkış saati [`hr_attendance` modülü] |
+| `attendance_work_entry_type_id` | integer |  | Yoklama süresinin yazıldığı süre türü [`hr_attendance` modülü] |
+| `attendance_device_tracking` | boolean |  | Cihaz ve konum kaydedilsin mi? [`hr_attendance` modülü] |
+| `attendance_capture_check_in` | boolean |  | Girişte fotoğraf çekilsin mi? [`hr_attendance` modülü] |
+| `attendance_break_management` | boolean |  | Çıkışta mola süresi sorulsun mu? [`hr_attendance` modülü] |
+| `display_product_images_on_so` | boolean |  | Siparişte ürün görselleri gösterilsin mi? [`sale` modülü] |
+| `sale_onboarding_payment_method` | varchar |  | Kurulumda seçilen ödeme yöntemi (digital_signature: Çevrim içi imza, paypal: PayPal, stripe: Stripe, other: Diğer sağlayıcı, manual: Elle) [`sale` modülü] |
+| `show_sol_numbers` | boolean |  | Sipariş satırlarında numara gösterilsin mi? [`sale` modülü] |
+| `partnership_label` | jsonb |  | İş ortaklarına verilen ad (üye, bayi gibi) [çevrilebilir, `partnership` modülü] |
+| `allow_spontaneous_returns` | boolean |  | Müşteri portaldan iade açabilsin mi? [`sale_stock` modülü] |
+| `free_order_label` | jsonb |  | Bedelsiz siparişte düğmenin yazısı [çevrilebilir, `website_sale` modülü] |
+| `dropship_subcontractor_pick_type_id` | integer |  | Fasoncuya doğrudan sevkiyat işlem türü [`mrp_subcontracting_dropshipping` modülü] |
 | `parent_path` | varchar |  | Üst kayıtların numaraları, eğik çizgiyle (ör. 1/5/12/) |
 | `currency_id` | integer |  | Para birimi |
 | `email` | varchar |  | E-posta adresi |
@@ -418,9 +498,7 @@ Sektörler
 | `sequence` | integer |  | Sıra |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website` modülü] |
 
-**Boş olamaz:** `name`, `partner_id`, `fiscalyear_last_day`, `fiscalyear_last_month`, `account_price_include`, `inventory_period`, `horizon_days`, `sale_invoice_policy`, `security_lead`, `currency_id`, `picking_policy`
-
-**Açıklanmayan diğer sütunlar:** `social_github`, `social_tiktok`, `social_discord`, `email_primary_color`, `email_secondary_color`, `pay_now_label`, `pay_later_label`, `account_purchase_receipt_fiscal_position_id`, `autopost_bills`, `hr_presence_control_email_amount`, `hr_presence_control_ip_list`, `hr_presence_control_login`, `hr_presence_control_email`, `hr_presence_control_ip`, `hr_presence_control_attendance`, `stock_text_confirmation`, `stock_confirmation_type`, `account_check_printing_date_label`, `account_check_printing_multi_stub`, `account_check_printing_margin_top`, `account_check_printing_margin_left`, `account_check_printing_margin_right`, `job_properties_definition`, `applicant_properties_definition`, `point_of_sale_use_ticket_qr_code`, `point_of_sale_ticket_unique_code`, `point_of_sale_ticket_portal_url_display_mode`, `stock_sms_confirmation_template_id`, `has_received_warning_stock_sms`, `attendance_barcode_source`, `attendance_kiosk_delay`, `attendance_kiosk_key`, `attendance_from_systray`, `single_check_in`, `auto_check_out_tolerance`, `auto_check_out_specific_time`, `attendance_work_entry_type_id`, `attendance_device_tracking`, `attendance_capture_check_in`, `attendance_break_management`, `point_of_sale_update_stock_quantities`, `display_product_images_on_so`, `sale_onboarding_payment_method`, `show_sol_numbers`, `hr_presence_last_compute_date`, `allow_spontaneous_returns`, `free_order_label`, `dropship_subcontractor_pick_type_id`
+**Boş olamaz:** `name`, `partner_id`, `fiscalyear_last_day`, `fiscalyear_last_month`, `account_price_include`, `inventory_period`, `horizon_days`, `sale_invoice_policy`, `security_lead`, `point_of_sale_ticket_portal_url_display_mode`, `currency_id`, `picking_policy`
 
 **İlişkiler**
 
@@ -472,12 +550,17 @@ Sektörler
 | `leave_timesheet_task_id` | [`project_task`](13-proje.md#project_task) | `project_task.id` alanına eşit |
 | `lc_journal_id` | [`account_journal`](02-muhasebe.md#account_journal) | `account_journal.id` alanına eşit |
 | `alias_domain_id` | [`mail_alias_domain`](21-mesajlasma.md#mail_alias_domain) | `mail_alias_domain.id` alanına eşit |
+| `account_purchase_receipt_fiscal_position_id` | [`account_fiscal_position`](02-muhasebe.md#account_fiscal_position) | `account_fiscal_position.id` alanına eşit |
+| `stock_sms_confirmation_template_id` | [`sms_template`](21-mesajlasma.md#sms_template) | `sms_template.id` alanına eşit |
+| `withholding_tax_base_account_id` | [`account_account`](02-muhasebe.md#account_account) | `account_account.id` alanına eşit |
+| `attendance_work_entry_type_id` | [`hr_work_entry_type`](15-izin-yoklama.md#hr_work_entry_type) | `hr_work_entry_type.id` alanına eşit |
+| `dropship_subcontractor_pick_type_id` | [`stock_picking_type`](09-stok.md#stock_picking_type) | `stock_picking_type.id` alanına eşit |
 | `currency_id` | [`res_currency`](#res_currency) | `res_currency.id` alanına eşit |
 | `resource_calendar_id` | [`resource_calendar`](14-calisan.md#resource_calendar) | `resource_calendar.id` alanına eşit |
 | `incoterm_id` | [`account_incoterms`](02-muhasebe.md#account_incoterms) | `account_incoterms.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`res_company_users_rel`](25-iliski-tablolari.md#res_company_users_rel) (`cid`, `user_id` → [`res_users`](#res_users)); `account_payment_method_line_res_company_rel` (`res_company_id`, `account_payment_method_line_id` → [`account_payment_method_line`](02-muhasebe.md#account_payment_method_line))
+**Çoktan çoğa ilişki tabloları:** [`res_company_users_rel`](25-iliski-tablolari.md#res_company_users_rel) (`cid`, `user_id` → [`res_users`](#res_users)); [`account_payment_method_line_res_company_rel`](25-iliski-tablolari.md#account_payment_method_line_res_company_rel) (`res_company_id`, `account_payment_method_line_id` → [`account_payment_method_line`](02-muhasebe.md#account_payment_method_line))
 
 ## res_users
 
@@ -511,13 +594,22 @@ Kullanıcılar
 | `oauth_provider_id` | integer |  | Dış kimlik sağlayıcı [`auth_oauth` modülü] |
 | `oauth_uid` | varchar |  | Dış kimlik sağlayıcıdaki kullanıcı numarası [`auth_oauth` modülü] |
 | `property_warehouse_id` | jsonb |  | Varsayılan depo [şirkete göre, `sale_stock` modülü] |
+| `totp_last_counter` | integer |  | İki aşamalı doğrulamada kullanılan son kodun sayacı [`auth_totp` modülü] |
+| `tour_enabled` | boolean |  | Tanıtım turları gösterilsin mi? [`web_tour` modülü] |
+| `microsoft_calendar_rtoken` | varchar |  | Microsoft yenileme anahtarı (gizli) [`microsoft_account` modülü] |
+| `microsoft_calendar_token` | varchar |  | Microsoft erişim anahtarı (gizli) [`microsoft_account` modülü] |
+| `microsoft_calendar_token_validity` | timestamp |  | Microsoft anahtarının bitiş zamanı [`microsoft_account` modülü] |
+| `karma` | integer |  | Kullanıcının topladığı puan (oyunlaştırma) [`gamification` modülü] |
+| `rank_id` | integer |  | Puanına göre rütbesi [`gamification` modülü] |
+| `next_rank_id` | integer |  | Sonraki rütbesi [`gamification` modülü] |
+| `last_lunch_location_id` | integer |  | Son yemek siparişinin teslim yeri [`lunch` modülü] |
+| `odoobot_failed` | boolean |  | OdooBot tanıtımında yanlış yanıt verdi mi? [`mail_bot` modülü] |
+| `oauth_access_token` | varchar |  | Dış kimlik sağlayıcı anahtarı (gizli) [`auth_oauth` modülü] |
 | `notification_type` | varchar |  | Bildirim yöntemi (email: E-posta, inbox: Odoo gelen kutusu) [`mail` modülü] |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website` modülü] |
 
 **Boş olamaz:** `partner_id`, `login`, `company_id`, `notification_type`
-
-**Açıklanmayan diğer sütunlar:** `totp_last_counter`, `tour_enabled`, `odoobot_failed`, `oauth_access_token`
 
 **İlişkiler**
 
@@ -530,9 +622,12 @@ Kullanıcılar
 | `sale_team_id` | [`crm_team`](05-satis.md#crm_team) | `crm_team.id` alanına eşit |
 | `oauth_provider_id` | [`auth_oauth_provider`](24-sistem.md#auth_oauth_provider) | `auth_oauth_provider.id` alanına eşit |
 | `property_warehouse_id` | [`stock_warehouse`](09-stok.md#stock_warehouse) | Şirkete göre jsonb içindeki değer `stock_warehouse.id` alanına eşit |
+| `rank_id` | [`gamification_karma_rank`](30-oyunlastirma.md#gamification_karma_rank) | `gamification_karma_rank.id` alanına eşit |
+| `next_rank_id` | [`gamification_karma_rank`](30-oyunlastirma.md#gamification_karma_rank) | `gamification_karma_rank.id` alanına eşit |
+| `last_lunch_location_id` | [`lunch_location`](31-yemek.md#lunch_location) | `lunch_location.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`res_company_users_rel`](25-iliski-tablolari.md#res_company_users_rel) (`user_id`, `cid` → [`res_company`](#res_company)); [`res_groups_users_rel`](25-iliski-tablolari.md#res_groups_users_rel) (`uid`, `gid` → [`res_groups`](#res_groups)); `res_role_res_users_rel` (`res_users_id`, `res_role_id` → [`res_role`](#res_role)); `digest_digest_res_users_rel` (`res_users_id`, `digest_digest_id` → [`digest_digest`](21-mesajlasma.md#digest_digest)); `project_favorite_user_rel` (`user_id`, `project_id` → [`project_project`](13-proje.md#project_project)); `project_role_res_users_rel` (`res_users_id`, `project_role_id` → [`project_role`](13-proje.md#project_role))
+**Çoktan çoğa ilişki tabloları:** [`res_company_users_rel`](25-iliski-tablolari.md#res_company_users_rel) (`user_id`, `cid` → [`res_company`](#res_company)); [`res_groups_users_rel`](25-iliski-tablolari.md#res_groups_users_rel) (`uid`, `gid` → [`res_groups`](#res_groups)); [`res_role_res_users_rel`](25-iliski-tablolari.md#res_role_res_users_rel) (`res_users_id`, `res_role_id` → [`res_role`](#res_role)); [`lunch_product_favorite_user_rel`](25-iliski-tablolari.md#lunch_product_favorite_user_rel) (`user_id`, `product_id` → [`lunch_product`](31-yemek.md#lunch_product)); [`digest_digest_res_users_rel`](25-iliski-tablolari.md#digest_digest_res_users_rel) (`res_users_id`, `digest_digest_id` → [`digest_digest`](21-mesajlasma.md#digest_digest)); [`im_livechat_channel_im_user`](25-iliski-tablolari.md#im_livechat_channel_im_user) (`user_id`, `channel_id` → [`im_livechat_channel`](29-canli-destek.md#im_livechat_channel)); [`project_favorite_user_rel`](25-iliski-tablolari.md#project_favorite_user_rel) (`user_id`, `project_id` → [`project_project`](13-proje.md#project_project)); [`project_role_res_users_rel`](25-iliski-tablolari.md#project_role_res_users_rel) (`res_users_id`, `project_role_id` → [`project_role`](13-proje.md#project_role))
 
 ## res_groups
 
@@ -555,11 +650,11 @@ Yetki grupları
 | `share` | boolean |  | Dış kullanıcılar için mi? |
 | `lock_timeout` | integer |  | Oturumun kapanma süresi [`auth_timeout` modülü] |
 | `lock_timeout_inactivity` | integer |  | İşlem yapılmayınca kapanma süresi [`auth_timeout` modülü] |
+| `lock_timeout_mfa` | boolean |  | Oturum dolunca iki aşamalı doğrulama istensin mi? [`auth_timeout` modülü] |
+| `lock_timeout_inactivity_mfa` | boolean |  | Hareketsizlikten sonra iki aşamalı doğrulama istensin mi? [`auth_timeout` modülü] |
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`
-
-**Açıklanmayan diğer sütunlar:** `lock_timeout_mfa`, `lock_timeout_inactivity_mfa`
 
 **İlişkiler**
 
@@ -567,7 +662,7 @@ Yetki grupları
 |---|---|---|
 | `privilege_id` | [`res_groups_privilege`](#res_groups_privilege) | `res_groups_privilege.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`ir_ui_menu_group_rel`](25-iliski-tablolari.md#ir_ui_menu_group_rel) (`gid`, `menu_id` → [`ir_ui_menu`](24-sistem.md#ir_ui_menu)); `ir_ui_view_group_rel` (`group_id`, `view_id` → [`ir_ui_view`](24-sistem.md#ir_ui_view)); [`res_groups_users_rel`](25-iliski-tablolari.md#res_groups_users_rel) (`gid`, `uid` → [`res_users`](#res_users)); [`res_groups_implied_rel`](25-iliski-tablolari.md#res_groups_implied_rel) (`gid`, `hid` → [`res_groups`](#res_groups))
+**Çoktan çoğa ilişki tabloları:** [`ir_ui_menu_group_rel`](25-iliski-tablolari.md#ir_ui_menu_group_rel) (`gid`, `menu_id` → [`ir_ui_menu`](24-sistem.md#ir_ui_menu)); [`ir_ui_view_group_rel`](25-iliski-tablolari.md#ir_ui_view_group_rel) (`group_id`, `view_id` → [`ir_ui_view`](24-sistem.md#ir_ui_view)); [`res_groups_users_rel`](25-iliski-tablolari.md#res_groups_users_rel) (`gid`, `uid` → [`res_users`](#res_users)); [`res_groups_implied_rel`](25-iliski-tablolari.md#res_groups_implied_rel) (`gid`, `hid` → [`res_groups`](#res_groups))
 
 ## res_groups_privilege
 
@@ -612,6 +707,17 @@ Kullanıcı ekran tercihleri
 | `user_id` | integer |  | Kullanıcı (sorumlu) |
 | `channel_notifications` | varchar |  | Kanal bildirimleri. Değerler: `all`, `no_notif` [`mail` modülü] |
 | `calendar_show_activities` | boolean |  | Aktiviteler takvimde gösterilsin mi? [`calendar` modülü] |
+| `google_account_email` | varchar |  | Google hesabı [`google_calendar` modülü] |
+| `google_calendar_rtoken` | varchar |  | Google yenileme anahtarı (gizli) [`google_calendar` modülü] |
+| `google_calendar_token` | varchar |  | Google erişim anahtarı (gizli) [`google_calendar` modülü] |
+| `google_calendar_token_validity` | timestamp |  | Google anahtarının bitiş zamanı [`google_calendar` modülü] |
+| `google_calendar_sync_token` | varchar |  | Google eşitlemesinin kaldığı yer [`google_calendar` modülü] |
+| `google_synchronization_stopped` | boolean |  | Google eşitlemesi durduruldu mu? [`google_calendar` modülü] |
+| `microsoft_account_email` | varchar |  | Microsoft hesabı [`microsoft_calendar` modülü] |
+| `microsoft_calendar_sync_token` | varchar |  | Microsoft eşitlemesinin kaldığı yer [`microsoft_calendar` modülü] |
+| `microsoft_synchronization_stopped` | boolean |  | Outlook eşitlemesi durduruldu mu? [`microsoft_calendar` modülü] |
+| `microsoft_last_sync_date` | timestamp |  | Son Outlook eşitlemesi [`microsoft_calendar` modülü] |
+| `livechat_username` | varchar |  | Canlı destekte görünen ad [`im_livechat` modülü] |
 
 **Boş olamaz:** `user_id`
 
@@ -620,6 +726,8 @@ Kullanıcı ekran tercihleri
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `user_id` | [`res_users`](#res_users) | `res_users.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`res_lang_res_users_settings_rel`](25-iliski-tablolari.md#res_lang_res_users_settings_rel) (`res_users_settings_id`, `res_lang_id` → [`res_lang`](#res_lang)); [`im_livechat_expertise_res_users_settings_rel`](25-iliski-tablolari.md#im_livechat_expertise_res_users_settings_rel) (`res_users_settings_id`, `im_livechat_expertise_id` → [`im_livechat_expertise`](29-canli-destek.md#im_livechat_expertise))
 
 ## res_users_log
 
@@ -704,7 +812,7 @@ Mesajlaşmada kullanılan roller
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** `res_role_res_users_rel` (`res_role_id`, `res_users_id` → [`res_users`](#res_users))
+**Çoktan çoğa ilişki tabloları:** [`res_role_res_users_rel`](25-iliski-tablolari.md#res_role_res_users_rel) (`res_role_id`, `res_users_id` → [`res_users`](#res_users))
 
 ## res_country
 
@@ -727,16 +835,16 @@ Mesajlaşmada kullanılan roller
 | `state_required` | boolean |  | İl zorunlu mu? |
 | `zip_applicability` | varchar |  | Posta kodu gerekli mi? (required: Zorunlu, optional: İsteğe bağlı, not_applicable: Kullanılmaz) |
 | `enforce_cities` | boolean |  | Şehir listeden mi seçilsin? [`base_address_extended` modülü] |
+| `address_view_id` | integer |  | Adres girişinde kullanılan görünüm |
 | `currency_id` | integer |  | Para birimi |
 
 **Boş olamaz:** `name`, `code`, `zip_applicability`
-
-**Açıklanmayan diğer sütunlar:** `address_view_id`
 
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
+| `address_view_id` | [`ir_ui_view`](24-sistem.md#ir_ui_view) | `ir_ui_view.id` alanına eşit |
 | `currency_id` | [`res_currency`](#res_currency) | `res_currency.id` alanına eşit |
 
 **Çoktan çoğa ilişki tabloları:** [`res_country_res_country_group_rel`](25-iliski-tablolari.md#res_country_res_country_group_rel) (`res_country_id`, `res_country_group_id` → [`res_country_group`](#res_country_group))
@@ -782,7 +890,7 @@ Mesajlaşmada kullanılan roller
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** [`res_country_res_country_group_rel`](25-iliski-tablolari.md#res_country_res_country_group_rel) (`res_country_group_id`, `res_country_id` → [`res_country`](#res_country)); `res_country_group_pricelist_rel` (`res_country_group_id`, `pricelist_id` → [`product_pricelist`](08-urun.md#product_pricelist)); `res_country_group_res_country_state_rel` (`res_country_group_id`, `res_country_state_id` → [`res_country_state`](#res_country_state))
+**Çoktan çoğa ilişki tabloları:** [`res_country_res_country_group_rel`](25-iliski-tablolari.md#res_country_res_country_group_rel) (`res_country_group_id`, `res_country_id` → [`res_country`](#res_country)); [`res_country_group_pricelist_rel`](25-iliski-tablolari.md#res_country_group_pricelist_rel) (`res_country_group_id`, `pricelist_id` → [`product_pricelist`](08-urun.md#product_pricelist)); [`res_country_group_res_country_state_rel`](25-iliski-tablolari.md#res_country_group_res_country_state_rel) (`res_country_group_id`, `res_country_state_id` → [`res_country_state`](#res_country_state))
 
 ## res_city
 
@@ -906,6 +1014,103 @@ Ondalık hassasiyetleri
 | `digits` | integer |  | Ondalık basamak sayısı |
 
 **Boş olamaz:** `name`, `digits`
+
+## res_partner_grade
+
+İş ortaklığı ve üyelik düzeyleri
+
+> Odoo modeli `res.partner.grade`, `partnership` modülüyle gelir.
+
+> 18.0'daki `membership` modülünün yerini 19.0'da `partnership` modülü aldı.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Düzey adı [çevrilebilir] |
+| `default_pricelist_id` | integer |  | Düzeyin fiyat listesi |
+| `partner_weight` | integer |  | Müşteri adayı dağıtımındaki ağırlık [`website_crm_partner_assign` modülü] |
+| `is_published` | boolean |  | Web sitesinde yayımlandı mı? [`website_partnership` modülü] |
+| `publish_on` | timestamp |  | Yayımlanması planlanan zaman [`website_partnership` modülü] |
+| `published_date` | timestamp |  | Yayımlandığı zaman [`website_partnership` modülü] |
+| `sequence` | integer |  | Sıra |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+| `company_id` | integer |  | Şirket |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `default_pricelist_id` | [`product_pricelist`](08-urun.md#product_pricelist) | `product_pricelist.id` alanına eşit |
+| `company_id` | [`res_company`](#res_company) | `res_company.id` alanına eşit |
+
+## res_partner_activation
+
+İş ortağı etkinlik durumları
+
+> Odoo modeli `res.partner.activation`, `website_crm_partner_assign` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `sequence` | integer |  | Sıra |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+
+**Boş olamaz:** `name`
+
+## res_partner_tag
+
+Web sitesindeki referans etiketleri
+
+> Odoo modeli `res.partner.tag`, `website_customer` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Ad [çevrilebilir] |
+| `classname` | varchar |  | Etiketin renk sınıfı |
+| `is_published` | boolean |  | Web sitesinde yayımlandı mı? |
+| `publish_on` | timestamp |  | Yayımlanması planlanan zaman |
+| `published_date` | timestamp |  | Yayımlandığı zaman |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+
+**Boş olamaz:** `name`, `classname`
+
+**Çoktan çoğa ilişki tabloları:** [`res_partner_res_partner_tag_rel`](25-iliski-tablolari.md#res_partner_res_partner_tag_rel) (`tag_id`, `partner_id` → [`res_partner`](#res_partner))
+
+## clearing_label
+
+Banka takas numarasının ülkelere göre adı
+
+> Odoo modeli `clearing.label`, `base` modülüyle gelir.
+
+> 20.0'da geldi, 18.0 ve 19.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Numaranın adı |
+| `country_id` | integer |  | Ülke |
+
+**Boş olamaz:** `name`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `country_id` | [`res_country`](#res_country) | `res_country.id` alanına eşit |
 
 ## l10n_tr_tax_office
 

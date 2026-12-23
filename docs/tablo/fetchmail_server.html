@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>fetchmail_server tablosu: Gelen e-posta sunucuları | Odoo</title>
-<meta name="description" content="Odoo fetchmail_server tablosu: Gelen e-posta sunucuları. 16 alanın Türkçe açıklaması ve tipi: name, date, state, server, port, server_type.">
+<meta name="description" content="Odoo fetchmail_server tablosu: Gelen e-posta sunucuları. 24 alanın Türkçe açıklaması ve tipi: name, date, state, server, port, server_type.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fetchmail_server.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -33,6 +33,14 @@
 <tr><td><code>original</code></td><td>Özgün e-posta saklansın mı?</td><td>boolean</td></tr>
 <tr><td><code>error_date</code></td><td>Son hata zamanı</td><td>timestamp</td></tr>
 <tr><td><code>error_message</code></td><td>Son hata</td><td>text</td></tr>
+<tr><td><code>google_gmail_refresh_token</code></td><td>Gmail yenileme anahtarı (gizli) [<code>google_gmail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token</code></td><td>Gmail erişim anahtarı (gizli) [<code>google_gmail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token_expiration</code></td><td>Gmail anahtarının bitişi (Unix zamanı) [<code>google_gmail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>microsoft_outlook_refresh_token</code></td><td>Outlook yenileme anahtarı (gizli) [<code>microsoft_outlook</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token</code></td><td>Outlook erişim anahtarı (gizli) [<code>microsoft_outlook</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token_expiration</code></td><td>Outlook anahtarının bitişi (Unix zamanı) [<code>microsoft_outlook</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>configuration</code></td><td>Yerel sunucu için kurulum örneği</td><td>text</td></tr>
+<tr><td><code>script</code></td><td>Yerel sunucuda e-postayı aktaran betik</td><td>varchar</td></tr>
 <tr><td><code>password</code></td><td>Parola (rapora almayın)</td><td>varchar</td></tr>
 <tr><td><code>priority</code></td><td>Öncelik</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>

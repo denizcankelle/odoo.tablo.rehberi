@@ -4,9 +4,9 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`mrp_production`](#mrp_production) | Üretim emirleri | 38 |
+| [`mrp_production`](#mrp_production) | Üretim emirleri | 39 |
 | [`mrp_production_group`](#mrp_production_group) | Üretim emri grupları | 1 |
-| [`mrp_workorder`](#mrp_workorder) | İş emirleri: üretim emrinin operasyonları | 20 |
+| [`mrp_workorder`](#mrp_workorder) | İş emirleri: üretim emrinin operasyonları | 22 |
 | [`mrp_bom`](#mrp_bom) | Ürün reçeteleri | 20 |
 | [`mrp_bom_line`](#mrp_bom_line) | Reçete bileşenleri | 9 |
 | [`mrp_bom_byproduct`](#mrp_bom_byproduct) | Reçetenin yan ürünleri | 8 |
@@ -62,6 +62,7 @@
 | `subcontractor_id` | integer |  | Fason üretici [`mrp_subcontracting` modülü] |
 | `previous_date_start` | timestamp |  | Önceki planlanan başlangıç |
 | `project_id` | integer |  | Proje [`project_mrp` modülü] |
+| `subcontract_extra_move_id` | integer |  | Fason ek maliyet fişi [`mrp_subcontracting_purchase` modülü] |
 | `production_group_id` | integer |  | Üretim emri grubu |
 | `picking_type_id` | integer |  | Stok işlem türü |
 | `forecasted_location_id` | integer |  | İhtiyacın hesaplandığı son konum |
@@ -73,8 +74,6 @@
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `product_id`, `product_qty`, `uom_id`, `date_start`, `location_src_id`, `location_dest_id`, `picking_type_id`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `subcontract_extra_move_id`
 
 **İlişkiler**
 
@@ -89,6 +88,7 @@
 | `production_location_id` | [`stock_location`](09-stok.md#stock_location) | `stock_location.id` alanına eşit |
 | `subcontractor_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `project_id` | [`project_project`](13-proje.md#project_project) | `project_project.id` alanına eşit |
+| `subcontract_extra_move_id` | [`account_move`](02-muhasebe.md#account_move) | `account_move.id` alanına eşit |
 | `production_group_id` | [`mrp_production_group`](#mrp_production_group) | `mrp_production_group.id` alanına eşit |
 | `picking_type_id` | [`stock_picking_type`](09-stok.md#stock_picking_type) | `stock_picking_type.id` alanına eşit |
 | `forecasted_location_id` | [`stock_location`](09-stok.md#stock_location) | `stock_location.id` alanına eşit |
@@ -96,7 +96,7 @@
 | `sale_line_id` | [`sale_order_line`](05-satis.md#sale_order_line) | `sale_order_line.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `wip_move_production_rel` (`production_id`, `move_id` → [`account_move`](02-muhasebe.md#account_move)); [`stock_reference_production_rel`](25-iliski-tablolari.md#stock_reference_production_rel) (`production_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference)); `template_attribute_value_mrp_production_rel` (`production_id`, `template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`mrp_production_stock_lot_rel`](25-iliski-tablolari.md#mrp_production_stock_lot_rel) (`mrp_production_id`, `stock_lot_id` → [`stock_lot`](09-stok.md#stock_lot))
+**Çoktan çoğa ilişki tabloları:** [`wip_move_production_rel`](25-iliski-tablolari.md#wip_move_production_rel) (`production_id`, `move_id` → [`account_move`](02-muhasebe.md#account_move)); [`stock_reference_production_rel`](25-iliski-tablolari.md#stock_reference_production_rel) (`production_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference)); [`template_attribute_value_mrp_production_rel`](25-iliski-tablolari.md#template_attribute_value_mrp_production_rel) (`production_id`, `template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`mrp_production_stock_lot_rel`](25-iliski-tablolari.md#mrp_production_stock_lot_rel) (`mrp_production_id`, `stock_lot_id` → [`stock_lot`](09-stok.md#stock_lot))
 
 ## mrp_production_group
 
@@ -147,6 +147,8 @@
 | `costs_hour` | double precision |  | İş merkezinin o andaki saatlik maliyeti |
 | `leave_id` | integer |  | Takvimde ayrılan zaman |
 | `barcode` | varchar |  | Barkod |
+| `production_date` | timestamp |  | Üretim emrinin başlangıcı |
+| `qty_reported_from_previous_wo` | numeric |  | Önceki iş emrinden devreden miktar |
 | `operation_id` | integer |  | Reçetedeki operasyon |
 | `cost_mode` | varchar |  | İşçilik maliyetinin hesap biçimi. Değerler: `actual`, `estimated` |
 | `cost` | double precision |  | Maliyet |
@@ -154,8 +156,6 @@
 | `properties` | jsonb |  | Kullanıcının tanımladığı ek alanların değerleri |
 
 **Boş olamaz:** `name`, `workcenter_id`, `production_id`
-
-**Açıklanmayan diğer sütunlar:** `production_date`, `qty_reported_from_previous_wo`
 
 **İlişkiler**
 
@@ -166,7 +166,7 @@
 | `leave_id` | [`resource_calendar_leaves`](14-calisan.md#resource_calendar_leaves) | `resource_calendar_leaves.id` alanına eşit |
 | `operation_id` | [`mrp_routing_workcenter`](#mrp_routing_workcenter) | `mrp_routing_workcenter.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`mrp_workorder_dependencies_rel`](25-iliski-tablolari.md#mrp_workorder_dependencies_rel) (`workorder_id`, `blocked_by_id` → [`mrp_workorder`](#mrp_workorder)); `mrp_workorder_mo_analytic_rel` (`mrp_workorder_id`, `account_analytic_line_id` → [`account_analytic_line`](03-analitik.md#account_analytic_line)); `mrp_workorder_wc_analytic_rel` (`mrp_workorder_id`, `account_analytic_line_id` → [`account_analytic_line`](03-analitik.md#account_analytic_line))
+**Çoktan çoğa ilişki tabloları:** [`mrp_workorder_dependencies_rel`](25-iliski-tablolari.md#mrp_workorder_dependencies_rel) (`workorder_id`, `blocked_by_id` → [`mrp_workorder`](#mrp_workorder)); [`mrp_workorder_mo_analytic_rel`](25-iliski-tablolari.md#mrp_workorder_mo_analytic_rel) (`mrp_workorder_id`, `account_analytic_line_id` → [`account_analytic_line`](03-analitik.md#account_analytic_line)); [`mrp_workorder_wc_analytic_rel`](25-iliski-tablolari.md#mrp_workorder_wc_analytic_rel) (`mrp_workorder_id`, `account_analytic_line_id` → [`account_analytic_line`](03-analitik.md#account_analytic_line))
 
 ## mrp_bom
 
@@ -214,7 +214,7 @@
 | `project_id` | [`project_project`](13-proje.md#project_project) | `project_project.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `mrp_bom_subcontractor` (`mrp_bom_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
+**Çoktan çoğa ilişki tabloları:** [`mrp_bom_subcontractor`](25-iliski-tablolari.md#mrp_bom_subcontractor) (`mrp_bom_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## mrp_bom_line
 
@@ -286,7 +286,7 @@ Reçetenin yan ürünleri
 | `uom_id` | [`uom_uom`](08-urun.md#uom_uom) | `uom_uom.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `mrp_bom_byproduct_product_template_attribute_value_rel` (`mrp_bom_byproduct_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
+**Çoktan çoğa ilişki tabloları:** [`mrp_bom_byproduct_product_template_attribute_value_rel`](25-iliski-tablolari.md#mrp_bom_byproduct_product_template_attribute_value_rel) (`mrp_bom_byproduct_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
 
 ## mrp_routing_workcenter
 
@@ -321,7 +321,7 @@ Reçete operasyonları (rota)
 | `bom_id` | [`mrp_bom`](#mrp_bom) | `mrp_bom.id` alanına eşit |
 | `workcenter_id` | [`mrp_workcenter`](#mrp_workcenter) | `mrp_workcenter.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `mrp_routing_workcenter_product_template_attribute_value_rel` (`mrp_routing_workcenter_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); `mrp_routing_workcenter_dependencies_rel` (`operation_id`, `blocked_by_id` → [`mrp_routing_workcenter`](#mrp_routing_workcenter))
+**Çoktan çoğa ilişki tabloları:** [`mrp_routing_workcenter_product_template_attribute_value_rel`](25-iliski-tablolari.md#mrp_routing_workcenter_product_template_attribute_value_rel) (`mrp_routing_workcenter_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`mrp_routing_workcenter_dependencies_rel`](25-iliski-tablolari.md#mrp_routing_workcenter_dependencies_rel) (`operation_id`, `blocked_by_id` → [`mrp_routing_workcenter`](#mrp_routing_workcenter))
 
 ## mrp_workcenter
 
@@ -367,7 +367,7 @@ Reçete operasyonları (rota)
 | `resource_calendar_id` | [`resource_calendar`](14-calisan.md#resource_calendar) | `resource_calendar.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_analytic_account_mrp_workcenter_rel` (`mrp_workcenter_id`, `account_analytic_account_id` → [`account_analytic_account`](03-analitik.md#account_analytic_account)); `mrp_workcenter_alternative_rel` (`workcenter_id`, `alternative_workcenter_id` → [`mrp_workcenter`](#mrp_workcenter)); `mrp_workcenter_mrp_workcenter_tag_rel` (`mrp_workcenter_id`, `mrp_workcenter_tag_id` → [`mrp_workcenter_tag`](#mrp_workcenter_tag))
+**Çoktan çoğa ilişki tabloları:** [`account_analytic_account_mrp_workcenter_rel`](25-iliski-tablolari.md#account_analytic_account_mrp_workcenter_rel) (`mrp_workcenter_id`, `account_analytic_account_id` → [`account_analytic_account`](03-analitik.md#account_analytic_account)); [`mrp_workcenter_alternative_rel`](25-iliski-tablolari.md#mrp_workcenter_alternative_rel) (`workcenter_id`, `alternative_workcenter_id` → [`mrp_workcenter`](#mrp_workcenter)); [`mrp_workcenter_mrp_workcenter_tag_rel`](25-iliski-tablolari.md#mrp_workcenter_mrp_workcenter_tag_rel) (`mrp_workcenter_id`, `mrp_workcenter_tag_id` → [`mrp_workcenter_tag`](#mrp_workcenter_tag))
 
 ## mrp_workcenter_tag
 
@@ -529,4 +529,4 @@ Söküm emirleri
 | `uom_id` | [`uom_uom`](08-urun.md#uom_uom) | `uom_uom.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `mrp_unbuild_stock_lot_rel` (`mrp_unbuild_id`, `stock_lot_id` → [`stock_lot`](09-stok.md#stock_lot))
+**Çoktan çoğa ilişki tabloları:** [`mrp_unbuild_stock_lot_rel`](25-iliski-tablolari.md#mrp_unbuild_stock_lot_rel) (`mrp_unbuild_id`, `stock_lot_id` → [`stock_lot`](09-stok.md#stock_lot))

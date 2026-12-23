@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mail_activity tablosu: Yapılacak aktiviteler (arama, toplantı, hatırlatma) | Odoo</title>
-<meta name="description" content="Odoo mail_activity tablosu: Yapılacak aktiviteler (arama, toplantı, hatırlatma). 19 alanın Türkçe açıklaması ve tipi: user_id, summary, date_deadline, date_done, role_id, automated.">
+<meta name="description" content="Odoo mail_activity tablosu: Yapılacak aktiviteler (arama, toplantı, hatırlatma). 21 alanın Türkçe açıklaması ve tipi: user_id, summary, date_deadline, date_done, role_id, automated.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_activity.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -28,6 +28,8 @@
 <tr><td><code>automated</code></td><td>Kendiliğinden mi oluştu?</td><td>boolean</td></tr>
 <tr><td><code>calendar_event_id</code></td><td>Takvim kaydı [<code>calendar</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>activity_template_id</code></td><td>Plandaki kaynağı</td><td>integer</td></tr>
+<tr><td><code>user_tz</code></td><td>Sorumlunun saat dilimi</td><td>varchar</td></tr>
+<tr><td><code>request_partner_id</code></td><td>İsteği yapan kişi (ör. kursa katılmak isteyen) [<code>website_slides</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>res_model_id</code></td><td>Bağlı kaydın modeli</td><td>integer</td></tr>
 <tr><td><code>res_model</code></td><td>Bağlı kaydın model adı</td><td>varchar</td></tr>
 <tr><td><code>res_id</code></td><td>Bağlı kaydın numarası; tablosunu model alanı söyler</td><td>integer</td></tr>
@@ -46,10 +48,13 @@
 <tr><td><code>role_id</code></td><td><a href="res_role.html"><code>res_role</code></a></td><td>res_role.id alanına eşit</td></tr>
 <tr><td><code>calendar_event_id</code></td><td><a href="calendar_event.html"><code>calendar_event</code></a></td><td>calendar_event.id alanına eşit</td></tr>
 <tr><td><code>activity_template_id</code></td><td><a href="mail_activity_plan_template.html"><code>mail_activity_plan_template</code></a></td><td>mail_activity_plan_template.id alanına eşit</td></tr>
+<tr><td><code>request_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
 <tr><td><code>activity_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>mail_activity_type.id alanına eşit</td></tr>
 <tr><td><code>activity_plan_id</code></td><td><a href="mail_activity_plan.html"><code>mail_activity_plan</code></a></td><td>mail_activity_plan.id alanına eşit</td></tr>
 </tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="activity_attachment_rel.html"><code>activity_attachment_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_activity">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

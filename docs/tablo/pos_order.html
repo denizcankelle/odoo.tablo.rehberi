@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pos_order tablosu: Kasa siparişleri (fişler) | Odoo</title>
-<meta name="description" content="Odoo pos_order tablosu: Kasa siparişleri (fişler). 43 alanın Türkçe açıklaması ve tipi: name, partner_id, employee_id, date_order, state, user_id.">
+<meta name="description" content="Odoo pos_order tablosu: Kasa siparişleri (fişler). 54 alanın Türkçe açıklaması ve tipi: name, partner_id, employee_id, date_order, state, user_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_order.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -55,6 +55,17 @@
 <tr><td><code>currency_rate</code></td><td>Kur</td><td>numeric</td></tr>
 <tr><td><code>ticket_code</code></td><td>Fişten fatura istemek için kod</td><td>varchar</td></tr>
 <tr><td><code>crm_team_id</code></td><td>Satış ekibi [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>print_history</code></td><td>Mutfağa yazdırılanların geçmişi</td><td>jsonb</td></tr>
+<tr><td><code>has_deleted_line</code></td><td>Silinen satırı var mı?</td><td>boolean</td></tr>
+<tr><td><code>defer_invoice_pdf</code></td><td>Fatura PDF&#x27;i sonra mı üretilsin?</td><td>boolean</td></tr>
+<tr><td><code>applied_codes</code></td><td>Uygulanan indirim kodları [<code>pos_loyalty</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>active_rewards</code></td><td>Uygulanan ödüller [<code>pos_loyalty</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>active_payment_programs</code></td><td>Ödemede kullanılan hediye kartı veya cüzdan programları [<code>pos_loyalty</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>disabled_program_ids</code></td><td>Kasiyerin kapattığı programlar [<code>pos_loyalty</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>next_online_payment_amount</code></td><td>Çevrim içi ödenecek sonraki tutar [<code>pos_online_payment</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>table_stand_number</code></td><td>Müşteriye verilen masa numaratörü [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>self_ordering_table_id</code></td><td>Kendi siparişinin verildiği masa [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>use_self_order_online_payment</code></td><td>Kendi siparişi çevrim içi ödenecek mi? [<code>pos_online_payment_self_order</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>pricelist_id</code></td><td>Fiyat listesi</td><td>integer</td></tr>
 <tr><td><code>sequence_number</code></td><td>Numaranın sayı bölümü</td><td>integer</td></tr>
 <tr><td><code>fiscal_position_id</code></td><td>Vergi ve hesap eşleme kuralı (mali konum)</td><td>integer</td></tr>
@@ -76,12 +87,13 @@
 <tr><td><code>preset_id</code></td><td><a href="pos_preset.html"><code>pos_preset</code></a></td><td>pos_preset.id alanına eşit</td></tr>
 <tr><td><code>table_id</code></td><td><a href="restaurant_table.html"><code>restaurant_table</code></a></td><td>restaurant_table.id alanına eşit</td></tr>
 <tr><td><code>crm_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
+<tr><td><code>self_ordering_table_id</code></td><td><a href="restaurant_table.html"><code>restaurant_table</code></a></td><td>restaurant_table.id alanına eşit</td></tr>
 <tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>product_pricelist.id alanına eşit</td></tr>
 <tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>account_fiscal_position.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move.html"><code>account_move</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_prep_order.html"><code>pos_prep_order</code></a>, <a href="restaurant_order_course.html"><code>restaurant_order_course</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a></p>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_prep_order.html"><code>pos_prep_order</code></a>, <a href="restaurant_order_course.html"><code>restaurant_order_course</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="stock_reference_pos_order_rel.html"><code>stock_reference_pos_order_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_order">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

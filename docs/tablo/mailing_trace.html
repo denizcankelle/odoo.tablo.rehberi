@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mailing_trace tablosu: Gönderim sonuçları (açma, tıklama, hata) | Odoo</title>
-<meta name="description" content="Odoo mailing_trace tablosu: Gönderim sonuçları (açma, tıklama, hata). 18 alanın Türkçe açıklaması ve tipi: trace_type, model, res_id, trace_status, sent_datetime, open_datetime.">
+<meta name="description" content="Odoo mailing_trace tablosu: Gönderim sonuçları (açma, tıklama, hata). 20 alanın Türkçe açıklaması ve tipi: trace_type, model, res_id, trace_status, sent_datetime, open_datetime.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mailing_trace.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -28,6 +28,8 @@
 <tr><td><code>reply_datetime</code></td><td>Yanıtlanma zamanı</td><td>timestamp</td></tr>
 <tr><td><code>links_click_datetime</code></td><td>Tıklanma zamanı</td><td>timestamp</td></tr>
 <tr><td><code>is_test_trace</code></td><td>Deneme gönderimi mi?</td><td>boolean</td></tr>
+<tr><td><code>mail_mail_id_int</code></td><td>E-postanın numarası; e-posta silinse de kalır</td><td>integer</td></tr>
+<tr><td><code>sms_code</code></td><td>SMS bağlantısındaki kısa kod [<code>mass_mailing_sms</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>mail_mail_id</code></td><td>Giden e-posta kaydı</td><td>integer</td></tr>
 <tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
 <tr><td><code>mass_mailing_id</code></td><td>Toplu gönderim</td><td>integer</td></tr>

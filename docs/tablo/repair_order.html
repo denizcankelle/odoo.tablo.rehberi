@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>repair_order tablosu: Onarım emirleri | Odoo</title>
-<meta name="description" content="Odoo repair_order tablosu: Onarım emirleri. 26 alanın Türkçe açıklaması ve tipi: name, move_id, picking_id, product_id, partner_id, state.">
+<meta name="description" content="Odoo repair_order tablosu: Onarım emirleri. 27 alanın Türkçe açıklaması ve tipi: name, move_id, picking_id, product_id, partner_id, state.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/repair_order.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -41,6 +41,7 @@
 <tr><td><code>recycle_location_id</code></td><td>Geri kazanılan parçaların konumu</td><td>integer</td></tr>
 <tr><td><code>is_parts_available</code></td><td>Bütün parçalar hazır mı?</td><td>boolean</td></tr>
 <tr><td><code>is_parts_late</code></td><td>Geciken parça var mı?</td><td>boolean</td></tr>
+<tr><td><code>repair_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
 <tr><td><code>uom_id</code></td><td>Ölçü birimi</td><td>integer</td></tr>
 <tr><td><code>lot_id</code></td><td>Lot veya seri numarası</td><td>integer</td></tr>
 <tr><td><code>picking_type_id</code></td><td>Stok işlem türü</td><td>integer</td></tr>
@@ -68,7 +69,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move.html"><code>account_move</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="repair_service_line.html"><code>repair_service_line</code></a></p>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="repair_service_line.html"><code>repair_service_line</code></a>, <a href="repair_order_repair_tags_rel.html"><code>repair_order_repair_tags_rel</code></a>, <a href="stock_reference_repair_rel.html"><code>stock_reference_repair_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/11-onarim-bakim.md#repair_order">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

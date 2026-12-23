@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>event_event tablosu: Etkinlikler | Odoo</title>
-<meta name="description" content="Odoo event_event tablosu: Etkinlikler. 42 alanın Türkçe açıklaması ve tipi: name, user_id, note, organizer_id, event_type_id, stage_id.">
+<meta name="description" content="Odoo event_event tablosu: Etkinlikler. 49 alanın Türkçe açıklaması ve tipi: name, user_id, note, organizer_id, event_type_id, stage_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_event.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -35,6 +35,13 @@
 <tr><td><code>website_visibility</code></td><td>Kimler görür? (public: Herkes, link: Bağlantısı olan, logged_users: Giriş yapanlar) [<code>website_event</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>kanban_state</code></td><td>Durum (normal: Sürüyor, done: Sonraki aşamaya hazır, blocked: Engelli, cancel: İptal)</td><td>varchar</td></tr>
 <tr><td><code>badge_format</code></td><td>Yaka kartı ölçüsü. Değerler: <code>A4_french_fold</code>, <code>A6</code>, <code>four_per_sheet</code></td><td>varchar</td></tr>
+<tr><td><code>cover_properties</code></td><td>Kapak görseli ayarları [<code>website_event</code> modülü]</td><td>text</td></tr>
+<tr><td><code>registration_properties_definition</code></td><td>Katılımcılardaki ek alanların tanımı</td><td>jsonb</td></tr>
+<tr><td><code>introduction_menu</code></td><td>Tanıtım menüsü gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>register_menu</code></td><td>Kayıt menüsü gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_track</code></td><td>Program sayfası olsun mu? [<code>website_event_track</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>website_track_proposal</code></td><td>Konuşma önerisi alınsın mı? [<code>website_event_track</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>location_display_upcoming_track_count</code></td><td>Salon ekranında gösterilen sonraki oturum sayısı. Değerler: <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code> [<code>website_event_track</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>header_visible</code></td><td>Sayfa başlığı gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>footer_visible</code></td><td>Sayfa altlığı gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>breadcrumb_visible</code></td><td>Gezinme yolu gösterilsin mi? [<code>website_event</code> modülü]</td><td>boolean</td></tr>
@@ -75,7 +82,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="website_track.html"><code>website_track</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_event_ticket.html"><code>event_event_ticket</code></a>, <a href="event_slot.html"><code>event_slot</code></a>, <a href="event_mail.html"><code>event_mail</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_lead_rule.html"><code>event_lead_rule</code></a>, <a href="event_lead_request.html"><code>event_lead_request</code></a>, <a href="event_sponsor.html"><code>event_sponsor</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="event_event_event_tag_rel.html"><code>event_event_event_tag_rel</code></a></p>
+<p><a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="website_track.html"><code>website_track</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_event_ticket.html"><code>event_event_ticket</code></a>, <a href="event_slot.html"><code>event_slot</code></a>, <a href="event_mail.html"><code>event_mail</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_lead_rule.html"><code>event_lead_rule</code></a>, <a href="event_lead_request.html"><code>event_lead_request</code></a>, <a href="event_sponsor.html"><code>event_sponsor</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="event_track.html"><code>event_track</code></a>, <a href="event_quiz.html"><code>event_quiz</code></a>, <a href="event_event_event_tag_rel.html"><code>event_event_event_tag_rel</code></a>, <a href="event_allowed_track_tags_rel.html"><code>event_allowed_track_tags_rel</code></a>, <a href="event_event_event_question_rel.html"><code>event_event_event_question_rel</code></a>, <a href="event_track_tags_rel.html"><code>event_track_tags_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_event">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

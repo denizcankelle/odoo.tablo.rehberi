@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crm_reveal_rule tablosu: Site ziyaretçisinden müşteri adayı üretme kuralları | Odoo</title>
+<meta name="description" content="Odoo crm_reveal_rule tablosu: Site ziyaretçisinden müşteri adayı üretme kuralları. 18 alanın Türkçe açıklaması ve tipi: name, user_id, regex_url, filter_on_size, company_size_min, company_size_max.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_reveal_rule.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "crm_reveal_rule", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_reveal_rule.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m5">CRM ve Kampanya</a></nav>
+<h1><code>crm_reveal_rule</code> tablosu</h1>
+<p>Site ziyaretçisinden müşteri adayı üretme kuralları. Odoo veritabanında, CRM ve Kampanya modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>crm.reveal.rule</code>, <code>website_crm_iap_reveal</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Kural adı</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Kullanıcı (sorumlu)</td><td>integer</td></tr>
+<tr><td><code>regex_url</code></td><td>İzlenen sayfa adresi kalıbı</td><td>varchar</td></tr>
+<tr><td><code>filter_on_size</code></td><td>Çalışan sayısına göre süzülsün mü?</td><td>boolean</td></tr>
+<tr><td><code>company_size_min</code></td><td>En az çalışan</td><td>integer</td></tr>
+<tr><td><code>company_size_max</code></td><td>En çok çalışan</td><td>integer</td></tr>
+<tr><td><code>contact_filter_type</code></td><td>Kişi süzgeci (role: Görev, seniority: Kıdem)</td><td>varchar</td></tr>
+<tr><td><code>preferred_role_id</code></td><td>Öncelikli görev</td><td>integer</td></tr>
+<tr><td><code>seniority_id</code></td><td>Kıdem</td><td>integer</td></tr>
+<tr><td><code>extra_contacts</code></td><td>İstenen kişi sayısı</td><td>integer</td></tr>
+<tr><td><code>lead_for</code></td><td>Getirilecek bilgi (companies: Şirketler, people: Şirketler ve kişileri)</td><td>varchar</td></tr>
+<tr><td><code>lead_type</code></td><td>Açılacak kayıt (lead: Müşteri adayı, opportunity: Fırsat)</td><td>varchar</td></tr>
+<tr><td><code>suffix</code></td><td>Aday adına eklenecek son ek</td><td>varchar</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik</td><td>varchar</td></tr>
+<tr><td><code>team_id</code></td><td>Satış ekibi</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>preferred_role_id</code></td><td><a href="crm_iap_lead_role.html"><code>crm_iap_lead_role</code></a></td><td>crm_iap_lead_role.id alanına eşit</td></tr>
+<tr><td><code>seniority_id</code></td><td><a href="crm_iap_lead_seniority.html"><code>crm_iap_lead_seniority</code></a></td><td>crm_iap_lead_seniority.id alanına eşit</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="crm_lead.html"><code>crm_lead</code></a>, <a href="crm_reveal_view.html"><code>crm_reveal_view</code></a>, <a href="crm_iap_lead_industry_crm_reveal_rule_rel.html"><code>crm_iap_lead_industry_crm_reveal_rule_rel</code></a>, <a href="crm_iap_lead_role_crm_reveal_rule_rel.html"><code>crm_iap_lead_role_crm_reveal_rule_rel</code></a>, <a href="crm_reveal_rule_crm_tag_rel.html"><code>crm_reveal_rule_crm_tag_rel</code></a>, <a href="crm_reveal_rule_res_country_rel.html"><code>crm_reveal_rule_res_country_rel</code></a>, <a href="crm_reveal_rule_res_country_state_rel.html"><code>crm_reveal_rule_res_country_state_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/06-crm.md#crm_reveal_rule">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

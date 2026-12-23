@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>res_partner_bank tablosu: Banka hesapları | Odoo</title>
-<meta name="description" content="Odoo res_partner_bank tablosu: Banka hesapları. 22 alanın Türkçe açıklaması ve tipi: partner_id, account_number, sanitized_account_number, holder_name, allow_out_payment, bank_name.">
+<meta name="description" content="Odoo res_partner_bank tablosu: Banka hesapları. 23 alanın Türkçe açıklaması ve tipi: partner_id, account_number, sanitized_account_number, holder_name, allow_out_payment, bank_name.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_partner_bank.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -32,6 +32,7 @@
 <tr><td><code>include_reference</code></td><td>QR koda ödeme açıklaması eklensin mi? [<code>account_qr_code_emv</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>proxy_type</code></td><td>Hesap yerine kullanılan kimlik türü [<code>account_qr_code_emv</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>proxy_value</code></td><td>Hesap yerine kullanılan kimlik değeri [<code>account_qr_code_emv</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>clearing_label_id</code></td><td>Takas numarasının o ülkedeki adı</td><td>integer</td></tr>
 <tr><td><code>street</code></td><td>Adres</td><td>varchar</td></tr>
 <tr><td><code>street2</code></td><td>Adres 2</td><td>varchar</td></tr>
 <tr><td><code>zip</code></td><td>Posta kodu</td><td>varchar</td></tr>
@@ -46,6 +47,7 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>clearing_label_id</code></td><td><a href="clearing_label.html"><code>clearing_label</code></a></td><td>clearing_label.id alanına eşit</td></tr>
 <tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
 <tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>

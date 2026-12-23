@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_job tablosu: İş pozisyonları | Odoo</title>
-<meta name="description" content="Odoo hr_job tablosu: İş pozisyonları. 31 alanın Türkçe açıklaması ve tipi: name, no_of_recruitment, no_of_hired_employee, expected_degree, description, salary_min.">
+<meta name="description" content="Odoo hr_job tablosu: İş pozisyonları. 35 alanın Türkçe açıklaması ve tipi: name, no_of_recruitment, no_of_hired_employee, expected_degree, description, salary_min.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_job.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -27,6 +27,9 @@
 <tr><td><code>salary_min</code></td><td>En düşük ücret [<code>hr_recruitment</code> modülü]</td><td>numeric</td></tr>
 <tr><td><code>salary_max</code></td><td>En yüksek ücret [<code>hr_recruitment</code> modülü]</td><td>numeric</td></tr>
 <tr><td><code>payment_interval</code></td><td>Ücretin dönemi. Değerler: <code>hourly</code>, <code>daily</code>, <code>weekly</code>, <code>biweekly</code>, <code>monthly</code>, <code>yearly</code> [<code>hr_recruitment</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>job_properties</code></td><td>Ek alanların değerleri [<code>hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_rating</code></td><td>İlan sayfasındaki puan bölümü [çevrilebilir, <code>website_hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>job_details</code></td><td>İlan sayfasındaki süreç bilgileri [çevrilebilir, <code>website_hr_recruitment</code> modülü]</td><td>jsonb</td></tr>
 <tr><td><code>requirements</code></td><td>Gereklilikler</td><td>text</td></tr>
 <tr><td><code>recruiter_id</code></td><td>İşe alım sorumlusu</td><td>integer</td></tr>
 <tr><td><code>department_id</code></td><td>Departman</td><td>integer</td></tr>
@@ -35,6 +38,7 @@
 <tr><td><code>address_id</code></td><td>Adres (kişi kaydı) [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>manager_id</code></td><td>Yönetici [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>industry_id</code></td><td>Sektör [<code>hr_recruitment</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>survey_id</code></td><td>Anket [<code>hr_recruitment_survey</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website_hr_recruitment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı? [<code>website_hr_recruitment</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman [<code>website_hr_recruitment</code> modülü]</td><td>timestamp</td></tr>
@@ -61,11 +65,12 @@
 <tr><td><code>address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>manager_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>hr_employee.id alanına eşit</td></tr>
 <tr><td><code>industry_id</code></td><td><a href="res_partner_industry.html"><code>res_partner_industry</code></a></td><td>res_partner_industry.id alanına eşit</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>survey_survey.id alanına eşit</td></tr>
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_recruitment_source.html"><code>hr_recruitment_source</code></a>, <a href="hr_job_skill.html"><code>hr_job_skill</code></a></p>
+<p><a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_recruitment_source.html"><code>hr_recruitment_source</code></a>, <a href="hr_job_skill.html"><code>hr_job_skill</code></a>, <a href="hr_expense_product_job_position_limit_hr_job_rel.html"><code>hr_expense_product_job_position_limit_hr_job_rel</code></a>, <a href="hr_job_extended_interviewer_res_users.html"><code>hr_job_extended_interviewer_res_users</code></a>, <a href="hr_job_hr_job_tag_rel.html"><code>hr_job_hr_job_tag_rel</code></a>, <a href="hr_job_hr_leave_mandatory_day_rel.html"><code>hr_job_hr_leave_mandatory_day_rel</code></a>, <a href="hr_job_hr_recruitment_stage_rel.html"><code>hr_job_hr_recruitment_stage_rel</code></a>, <a href="hr_job_hr_skill_rel.html"><code>hr_job_hr_skill_rel</code></a>, <a href="hr_job_res_users_rel.html"><code>hr_job_res_users_rel</code></a>, <a href="job_favorite_recruiter_rel.html"><code>job_favorite_recruiter_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/14-calisan.md#hr_job">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

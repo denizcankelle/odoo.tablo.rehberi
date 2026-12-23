@@ -1,17 +1,17 @@
 # Etkinlik Modülü
 
-[← Ana sayfa](../README.md) · 25 tablo
+[← Ana sayfa](../README.md) · 34 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`event_event`](#event_event) | Etkinlikler | 42 |
-| [`event_registration`](#event_registration) | Etkinlik katılımcıları | 24 |
+| [`event_event`](#event_event) | Etkinlikler | 49 |
+| [`event_registration`](#event_registration) | Etkinlik katılımcıları | 25 |
 | [`event_event_ticket`](#event_event_ticket) | Etkinlik biletleri | 14 |
 | [`event_slot`](#event_slot) | Etkinliğin saat dilimleri | 7 |
 | [`event_stage`](#event_stage) | Etkinlik aşamaları | 5 |
-| [`event_tag`](#event_tag) | Etkinlik etiketleri | 8 |
+| [`event_tag`](#event_tag) | Etkinlik etiketleri | 9 |
 | [`event_tag_category`](#event_tag_category) | Etkinlik etiketi kategorileri | 6 |
-| [`event_type`](#event_type) | Etkinlik şablonları | 11 |
+| [`event_type`](#event_type) | Etkinlik şablonları | 13 |
 | [`event_type_ticket`](#event_type_ticket) | Etkinlik şablonunun biletleri | 8 |
 | [`event_type_mail`](#event_type_mail) | Etkinlik şablonunun otomatik iletileri | 5 |
 | [`event_mail`](#event_mail) | Etkinliğin otomatik iletileri | 11 |
@@ -22,13 +22,22 @@
 | [`event_registration_answer`](#event_registration_answer) | Katılımcıların yanıtları | 5 |
 | [`event_booth`](#event_booth) | Etkinlik stantları | 14 |
 | [`event_booth_category`](#event_booth_category) | Stant kategorileri | 9 |
-| [`event_booth_registration`](#event_booth_registration) | Satış siparişindeki stant kayıtları | 9 |
+| [`event_booth_registration`](#event_booth_registration) | Satış siparişindeki stant kayıtları | 11 |
 | [`event_type_booth`](#event_type_booth) | Etkinlik şablonunun stantları | 4 |
 | [`event_lead_rule`](#event_lead_rule) | Katılımcılardan müşteri adayı oluşturma kuralları | 10 |
 | [`event_lead_request`](#event_lead_request) | Toplu müşteri adayı oluşturma istekleri | 2 |
 | [`event_sponsor`](#event_sponsor) | Etkinlik sponsorları | 18 |
 | [`event_sponsor_type`](#event_sponsor_type) | Sponsor düzeyleri | 3 |
 | [`website_event_menu`](#website_event_menu) | Etkinlik sayfası menüleri | 10 |
+| [`event_track`](#event_track) | Etkinlik programındaki konuşma ve oturumlar | 40 |
+| [`event_track_stage`](#event_track_stage) | Oturum aşamaları | 12 |
+| [`event_track_location`](#event_track_location) | Etkinlik salonları | 2 |
+| [`event_track_tag`](#event_track_tag) | Oturum etiketleri | 4 |
+| [`event_track_tag_category`](#event_track_tag_category) | Oturum etiketi kategorileri | 2 |
+| [`event_track_visitor`](#event_track_visitor) | Ziyaretçilerin oturum tercihleri | 7 |
+| [`event_quiz`](#event_quiz) | Oturum sınavları | 4 |
+| [`event_quiz_question`](#event_quiz_question) | Oturum sınavı soruları | 3 |
+| [`event_quiz_answer`](#event_quiz_answer) | Oturum sınavı yanıt seçenekleri | 6 |
 
 ## event_event
 
@@ -58,6 +67,13 @@ Etkinlikler
 | `website_visibility` | varchar |  | Kimler görür? (public: Herkes, link: Bağlantısı olan, logged_users: Giriş yapanlar) [`website_event` modülü] |
 | `kanban_state` | varchar |  | Durum (normal: Sürüyor, done: Sonraki aşamaya hazır, blocked: Engelli, cancel: İptal) |
 | `badge_format` | varchar |  | Yaka kartı ölçüsü. Değerler: `A4_french_fold`, `A6`, `four_per_sheet` |
+| `cover_properties` | text |  | Kapak görseli ayarları [`website_event` modülü] |
+| `registration_properties_definition` | jsonb |  | Katılımcılardaki ek alanların tanımı |
+| `introduction_menu` | boolean |  | Tanıtım menüsü gösterilsin mi? [`website_event` modülü] |
+| `register_menu` | boolean |  | Kayıt menüsü gösterilsin mi? [`website_event` modülü] |
+| `website_track` | boolean |  | Program sayfası olsun mu? [`website_event_track` modülü] |
+| `website_track_proposal` | boolean |  | Konuşma önerisi alınsın mı? [`website_event_track` modülü] |
+| `location_display_upcoming_track_count` | varchar |  | Salon ekranında gösterilen sonraki oturum sayısı. Değerler: `2`, `3`, `4`, `5` [`website_event_track` modülü] |
 | `header_visible` | boolean |  | Sayfa başlığı gösterilsin mi? [`website_event` modülü] |
 | `footer_visible` | boolean |  | Sayfa altlığı gösterilsin mi? [`website_event` modülü] |
 | `breadcrumb_visible` | boolean |  | Gezinme yolu gösterilsin mi? [`website_event` modülü] |
@@ -85,9 +101,7 @@ Etkinlikler
 | `company_id` | integer |  | Şirket |
 | `website_menu` | boolean |  | Etkinliğe özel menü olsun mu? [`website_event` modülü] |
 
-**Boş olamaz:** `name`, `date_begin`, `date_end`, `date_tz`, `website_visibility`, `badge_format`, `seats_limited`
-
-**Açıklanmayan diğer sütunlar:** `cover_properties`, `registration_properties_definition`, `introduction_menu`, `register_menu`
+**Boş olamaz:** `name`, `date_begin`, `date_end`, `date_tz`, `website_visibility`, `badge_format`, `location_display_upcoming_track_count`, `seats_limited`
 
 **İlişkiler**
 
@@ -103,7 +117,7 @@ Etkinlikler
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`event_event_event_tag_rel`](25-iliski-tablolari.md#event_event_event_tag_rel) (`event_event_id`, `event_tag_id` → [`event_tag`](#event_tag)); `event_event_event_question_rel` (`event_event_id`, `event_question_id` → [`event_question`](#event_question))
+**Çoktan çoğa ilişki tabloları:** [`event_event_event_tag_rel`](25-iliski-tablolari.md#event_event_event_tag_rel) (`event_event_id`, `event_tag_id` → [`event_tag`](#event_tag)); [`event_event_event_question_rel`](25-iliski-tablolari.md#event_event_event_question_rel) (`event_event_id`, `event_question_id` → [`event_question`](#event_question)); [`event_allowed_track_tags_rel`](25-iliski-tablolari.md#event_allowed_track_tags_rel) (`event_event_id`, `event_track_tag_id` → [`event_track_tag`](#event_track_tag)); [`event_track_tags_rel`](25-iliski-tablolari.md#event_track_tags_rel) (`event_event_id`, `event_track_tag_id` → [`event_track_tag`](#event_track_tag))
 
 ## event_registration
 
@@ -128,6 +142,7 @@ Etkinlik katılımcıları
 | `utm_campaign_id` | integer |  | Kampanya |
 | `utm_source_id` | integer |  | Kaynak |
 | `utm_medium_id` | integer |  | Kanal |
+| `registration_properties` | jsonb |  | Ek alanların değerleri |
 | `event_id` | integer |  | Etkinlik |
 | `event_slot_id` | integer |  | Etkinliğin saat dilimi |
 | `event_ticket_id` | integer |  | Etkinlik bileti |
@@ -143,8 +158,6 @@ Etkinlik katılımcıları
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `event_id`
-
-**Açıklanmayan diğer sütunlar:** `registration_properties`
 
 **İlişkiler**
 
@@ -164,7 +177,7 @@ Etkinlik katılımcıları
 | `sale_order_line_id` | [`sale_order_line`](05-satis.md#sale_order_line) | `sale_order_line.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `crm_lead_event_registration_rel` (`event_registration_id`, `crm_lead_id` → [`crm_lead`](06-crm.md#crm_lead))
+**Çoktan çoğa ilişki tabloları:** [`crm_lead_event_registration_rel`](25-iliski-tablolari.md#crm_lead_event_registration_rel) (`event_registration_id`, `crm_lead_id` → [`crm_lead`](06-crm.md#crm_lead))
 
 ## event_event_ticket
 
@@ -203,7 +216,7 @@ Etkinlik biletleri
 | `event_type_id` | [`event_type`](#event_type) | `event_type.id` alanına eşit |
 | `event_id` | [`event_event`](#event_event) | `event_event.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `event_event_ticket_product_product_rel` (`event_event_ticket_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
+**Çoktan çoğa ilişki tabloları:** [`event_event_ticket_product_product_rel`](25-iliski-tablolari.md#event_event_ticket_product_product_rel) (`event_event_ticket_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
 
 ## event_slot
 
@@ -269,6 +282,7 @@ Etkinlik etiketleri
 |---|---|---|---|
 | `name` | jsonb |  | Ad [çevrilebilir] |
 | `category_id` | integer |  | Etiket kategorisi |
+| `category_sequence` | integer |  | Kategorinin sırası |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website_event` modülü] |
 | `is_published` | boolean |  | Web sitesinde yayımlandı mı? [`website_event` modülü] |
 | `publish_on` | timestamp |  | Yayımlanması planlanan zaman [`website_event` modülü] |
@@ -277,8 +291,6 @@ Etkinlik etiketleri
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
 **Boş olamaz:** `name`, `category_id`
-
-**Açıklanmayan diğer sütunlar:** `category_sequence`
 
 **İlişkiler**
 
@@ -329,6 +341,8 @@ Etkinlik şablonları
 | `name` | jsonb |  | Ad [çevrilebilir] |
 | `has_seats_limitation` | boolean |  | Kontenjan sınırlı mı? |
 | `default_timezone` | varchar |  | Saat dilimi |
+| `website_track` | boolean |  | Program sayfası olsun mu? [`website_event_track` modülü] |
+| `website_track_proposal` | boolean |  | Konuşma önerisi alınsın mı? [`website_event_track` modülü] |
 | `note` | text |  | Not |
 | `seats_max` | integer |  | En çok katılımcı sayısı |
 | `ticket_instructions` | jsonb |  | Bilette yazan bilgiler [çevrilebilir] |
@@ -340,7 +354,7 @@ Etkinlik şablonları
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** `event_tag_event_type_rel` (`event_type_id`, `event_tag_id` → [`event_tag`](#event_tag)); `event_question_event_type_rel` (`event_type_id`, `event_question_id` → [`event_question`](#event_question))
+**Çoktan çoğa ilişki tabloları:** [`event_tag_event_type_rel`](25-iliski-tablolari.md#event_tag_event_type_rel) (`event_type_id`, `event_tag_id` → [`event_tag`](#event_tag)); [`event_question_event_type_rel`](25-iliski-tablolari.md#event_question_event_type_rel) (`event_type_id`, `event_question_id` → [`event_question`](#event_question))
 
 ## event_type_ticket
 
@@ -372,7 +386,7 @@ Etkinlik şablonunun biletleri
 | `product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
 | `event_type_id` | [`event_type`](#event_type) | `event_type.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `event_type_ticket_product_product_rel` (`event_type_ticket_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
+**Çoktan çoğa ilişki tabloları:** [`event_type_ticket_product_product_rel`](25-iliski-tablolari.md#event_type_ticket_product_product_rel) (`event_type_ticket_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
 
 ## event_type_mail
 
@@ -513,7 +527,7 @@ Kayıt formundaki sorular
 
 **Boş olamaz:** `question_type`, `title`
 
-**Çoktan çoğa ilişki tabloları:** `event_question_event_type_rel` (`event_question_id`, `event_type_id` → [`event_type`](#event_type)); `event_event_event_question_rel` (`event_question_id`, `event_event_id` → [`event_event`](#event_event))
+**Çoktan çoğa ilişki tabloları:** [`event_question_event_type_rel`](25-iliski-tablolari.md#event_question_event_type_rel) (`event_question_id`, `event_type_id` → [`event_type`](#event_type)); [`event_event_event_question_rel`](25-iliski-tablolari.md#event_event_event_question_rel) (`event_question_id`, `event_event_id` → [`event_event`](#event_event))
 
 ## event_question_answer
 
@@ -656,14 +670,14 @@ Satış siparişindeki stant kayıtları
 | `sponsor_name` | varchar |  | Sponsor adı [`website_event_booth_sale_exhibitor` modülü] |
 | `sponsor_email` | varchar |  | Sponsor e-postası [`website_event_booth_sale_exhibitor` modülü] |
 | `sponsor_phone` | varchar |  | Sponsor telefonu [`website_event_booth_sale_exhibitor` modülü] |
+| `sponsor_subtitle` | varchar |  | Sponsor sloganı [`website_event_booth_sale_exhibitor` modülü] |
+| `sponsor_website_description` | text |  | Sponsor açıklaması [`website_event_booth_sale_exhibitor` modülü] |
 | `sale_order_line_id` | integer |  | Satış sipariş satırı |
 | `contact_name` | varchar |  | İlgili kişinin adı |
 | `contact_email` | varchar |  | İlgili kişinin e-postası |
 | `contact_phone` | varchar |  | İlgili kişinin telefonu |
 
 **Boş olamaz:** `event_booth_id`, `sale_order_line_id`
-
-**Açıklanmayan diğer sütunlar:** `sponsor_subtitle`, `sponsor_website_description`
 
 **İlişkiler**
 
@@ -733,7 +747,7 @@ Katılımcılardan müşteri adayı oluşturma kuralları
 | `event_id` | [`event_event`](#event_event) | `event_event.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `event_lead_rule_event_type_rel` (`event_lead_rule_id`, `event_type_id` → [`event_type`](#event_type)); `crm_tag_event_lead_rule_rel` (`event_lead_rule_id`, `crm_tag_id` → [`crm_tag`](05-satis.md#crm_tag))
+**Çoktan çoğa ilişki tabloları:** [`event_lead_rule_event_type_rel`](25-iliski-tablolari.md#event_lead_rule_event_type_rel) (`event_lead_rule_id`, `event_type_id` → [`event_type`](#event_type)); [`crm_tag_event_lead_rule_rel`](25-iliski-tablolari.md#crm_tag_event_lead_rule_rel) (`event_lead_rule_id`, `crm_tag_id` → [`crm_tag`](05-satis.md#crm_tag))
 
 ## event_lead_request
 
@@ -758,7 +772,7 @@ Toplu müşteri adayı oluşturma istekleri
 |---|---|---|
 | `event_id` | [`event_event`](#event_event) | `event_event.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `event_lead_request_event_lead_rule_rel` (`event_lead_request_id`, `event_lead_rule_id` → [`event_lead_rule`](#event_lead_rule))
+**Çoktan çoğa ilişki tabloları:** [`event_lead_request_event_lead_rule_rel`](25-iliski-tablolari.md#event_lead_request_event_lead_rule_rel) (`event_lead_request_id`, `event_lead_rule_id` → [`event_lead_rule`](#event_lead_rule))
 
 ## event_sponsor
 
@@ -851,3 +865,272 @@ Etkinlik sayfası menüleri
 | `menu_id` | [`website_menu`](18-web-magaza.md#website_menu) | `website_menu.id` alanına eşit |
 | `event_id` | [`event_event`](#event_event) | `event_event.id` alanına eşit |
 | `view_id` | [`ir_ui_view`](24-sistem.md#ir_ui_view) | `ir_ui_view.id` alanına eşit |
+
+## event_track
+
+Etkinlik programındaki konuşma ve oturumlar
+
+> Odoo modeli `event.track`, `website_event_track` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Oturum başlığı [çevrilebilir] |
+| `partner_id` | integer |  | Konuşmacının cari kartı |
+| `date` | timestamp |  | Başlangıç zamanı (UTC) |
+| `user_id` | integer |  | Sorumlu |
+| `event_id` | integer |  | Etkinlik |
+| `stage_id` | integer |  | Aşama |
+| `partner_name` | varchar |  | Konuşmacının adı |
+| `partner_email` | varchar |  | Konuşmacının e-postası |
+| `partner_phone` | varchar |  | Konuşmacının telefonu |
+| `partner_biography` | text |  | Konuşmacının özgeçmişi |
+| `partner_function` | varchar |  | Konuşmacının görevi |
+| `partner_company_name` | varchar |  | Konuşmacının şirketi |
+| `date_end` | timestamp |  | Bitiş zamanı (UTC) |
+| `duration` | double precision |  | Süre (saat) |
+| `location_id` | integer |  | Salon |
+| `kanban_state` | varchar |  | Durum (normal: Sürüyor, done: Sonraki aşamaya hazır, blocked: Engelli) |
+| `kanban_state_label` | varchar |  | Durumun ekrandaki adı |
+| `wishlisted_by_default` | boolean |  | Herkesin sık kullanılanlarında mı? |
+| `website_cta` | boolean |  | Oturum sırasında düğme gösterilsin mi? |
+| `website_cta_title` | varchar |  | Düğmenin yazısı |
+| `website_cta_url` | varchar |  | Düğmenin açtığı adres |
+| `website_cta_delay` | integer |  | Düğmenin çıkacağı dakika |
+| `youtube_video_url` | varchar |  | YouTube adresi [`website_event_track_live` modülü] |
+| `is_youtube_replay` | boolean |  | Canlı değil, kayıt mı? [`website_event_track_live` modülü] |
+| `quiz_id` | integer |  | Oturumun sınavı [`website_event_track_quiz` modülü] |
+| `description` | jsonb |  | Açıklama [çevrilebilir] |
+| `priority` | varchar |  | Öncelik. Değerler: `0`, `1`, `2`, `3` |
+| `contact_email` | varchar |  | İlgili kişinin e-postası |
+| `contact_phone` | varchar |  | İlgili kişinin telefonu |
+| `is_published` | boolean |  | Web sitesinde yayımlandı mı? |
+| `publish_on` | timestamp |  | Yayımlanması planlanan zaman |
+| `published_date` | timestamp |  | Yayımlandığı zaman |
+| `is_seo_optimized` | boolean |  | Arama motoru bilgileri dolu mu? |
+| `website_meta_title` | jsonb |  | Arama motoru başlığı [çevrilebilir] |
+| `website_meta_description` | jsonb |  | Arama motoru açıklaması [çevrilebilir] |
+| `website_meta_keywords` | jsonb |  | Arama motoru anahtar kelimeleri [çevrilebilir] |
+| `website_meta_og_img` | varchar |  | Sosyal medya paylaşım görseli |
+| `seo_name` | jsonb |  | Adresteki (URL) ad [çevrilebilir] |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+| `color` | integer |  | Ekranda kullanılan renk numarası |
+
+**Boş olamaz:** `name`, `event_id`, `stage_id`, `kanban_state`, `priority`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
+| `user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `event_id` | [`event_event`](#event_event) | `event_event.id` alanına eşit |
+| `stage_id` | [`event_track_stage`](#event_track_stage) | `event_track_stage.id` alanına eşit |
+| `location_id` | [`event_track_location`](#event_track_location) | `event_track_location.id` alanına eşit |
+| `quiz_id` | [`event_quiz`](#event_quiz) | `event_quiz.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`event_track_event_track_tag_rel`](25-iliski-tablolari.md#event_track_event_track_tag_rel) (`event_track_id`, `event_track_tag_id` → [`event_track_tag`](#event_track_tag))
+
+## event_track_stage
+
+Oturum aşamaları
+
+> Odoo modeli `event.track.stage`, `website_event_track` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Ad [çevrilebilir] |
+| `is_visible_in_agenda` | boolean |  | Programda görünsün mü? |
+| `is_fully_accessible` | boolean |  | Sayfası açık mı? |
+| `is_cancel` | boolean |  | İptal aşaması mı? |
+| `legend_normal` | jsonb |  | Olağan durumun adı [çevrilebilir] |
+| `legend_done` | jsonb |  | Hazır durumunun adı [çevrilebilir] |
+| `legend_blocked` | jsonb |  | Engelli durumunun adı [çevrilebilir] |
+| `mail_template_id` | integer |  | E-posta şablonu |
+| `description` | jsonb |  | Açıklama [çevrilebilir] |
+| `fold` | boolean |  | Kanban ekranında kapalı mı gösterilir? |
+| `sequence` | integer |  | Sıra |
+| `color` | integer |  | Ekranda kullanılan renk numarası |
+
+**Boş olamaz:** `name`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `mail_template_id` | [`mail_template`](21-mesajlasma.md#mail_template) | `mail_template.id` alanına eşit |
+
+## event_track_location
+
+Etkinlik salonları
+
+> Odoo modeli `event.track.location`, `website_event_track` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `name`
+
+## event_track_tag
+
+Oturum etiketleri
+
+> Odoo modeli `event.track.tag`, `website_event_track` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `category_id` | integer |  | Etiket kategorisi |
+| `color` | integer |  | Ekranda kullanılan renk numarası |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `name`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `category_id` | [`event_track_tag_category`](#event_track_tag_category) | `event_track_tag_category.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`event_track_event_track_tag_rel`](25-iliski-tablolari.md#event_track_event_track_tag_rel) (`event_track_tag_id`, `event_track_id` → [`event_track`](#event_track))
+
+## event_track_tag_category
+
+Oturum etiketi kategorileri
+
+> Odoo modeli `event.track.tag.category`, `website_event_track` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Ad [çevrilebilir] |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `name`
+
+## event_track_visitor
+
+Ziyaretçilerin oturum tercihleri
+
+> Odoo modeli `event.track.visitor`, `website_event_track` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `partner_id` | integer |  | Ziyaretçinin cari kartı |
+| `track_id` | integer |  | Oturum |
+| `is_wishlisted` | boolean |  | Hatırlatma istedi mi? |
+| `is_blacklisted` | boolean |  | Hatırlatmayı kapattı mı? |
+| `quiz_completed` | boolean |  | Sınavı bitirdi mi? [`website_event_track_quiz` modülü] |
+| `quiz_points` | integer |  | Sınav puanı [`website_event_track_quiz` modülü] |
+| `visitor_id` | integer |  | Site ziyaretçisi |
+
+**Boş olamaz:** `track_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
+| `track_id` | [`event_track`](#event_track) | `event_track.id` alanına eşit |
+| `visitor_id` | [`website_visitor`](18-web-magaza.md#website_visitor) | `website_visitor.id` alanına eşit |
+
+## event_quiz
+
+Oturum sınavları
+
+> Odoo modeli `event.quiz`, `website_event_track_quiz` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Ad [çevrilebilir] |
+| `event_track_id` | integer |  | Oturum |
+| `repeatable` | boolean |  | Sınırsız denenebilir mi? |
+| `event_id` | integer |  | Etkinlik |
+
+**Boş olamaz:** `name`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `event_track_id` | [`event_track`](#event_track) | `event_track.id` alanına eşit |
+| `event_id` | [`event_event`](#event_event) | `event_event.id` alanına eşit |
+
+## event_quiz_question
+
+Oturum sınavı soruları
+
+> Odoo modeli `event.quiz.question`, `website_event_track_quiz` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Soru [çevrilebilir] |
+| `quiz_id` | integer |  | Sınav |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `name`, `quiz_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `quiz_id` | [`event_quiz`](#event_quiz) | `event_quiz.id` alanına eşit |
+
+## event_quiz_answer
+
+Oturum sınavı yanıt seçenekleri
+
+> Odoo modeli `event.quiz.answer`, `website_event_track_quiz` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `question_id` | integer |  | Soru |
+| `text_value` | jsonb |  | Yanıt [çevrilebilir] |
+| `is_correct` | boolean |  | Doğru mu? |
+| `awarded_points` | integer |  | Kazandırdığı puan |
+| `comment` | jsonb |  | Seçilince gösterilen açıklama [çevrilebilir] |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `question_id`, `text_value`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `question_id` | [`event_quiz_question`](#event_quiz_question) | `event_quiz_question.id` alanına eşit |

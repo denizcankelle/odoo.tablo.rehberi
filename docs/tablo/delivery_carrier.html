@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>delivery_carrier tablosu: Teslimat yöntemleri ve kargo firmaları | Odoo</title>
-<meta name="description" content="Odoo delivery_carrier tablosu: Teslimat yöntemleri ve kargo firmaları. 24 alanın Türkçe açıklaması ve tipi: name, product_id, delivery_type, allow_cash_on_delivery, integration_level, prod_environment.">
+<meta name="description" content="Odoo delivery_carrier tablosu: Teslimat yöntemleri ve kargo firmaları. 31 alanın Türkçe açıklaması ve tipi: name, product_id, delivery_type, allow_cash_on_delivery, integration_level, prod_environment.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/delivery_carrier.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -34,6 +34,13 @@
 <tr><td><code>max_volume</code></td><td>En yüksek hacim</td><td>double precision</td></tr>
 <tr><td><code>carrier_description</code></td><td>Müşteriye gösterilen açıklama [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>shipping_insurance</code></td><td>Sigorta yüzdesi</td><td>integer</td></tr>
+<tr><td><code>debug_logging</code></td><td>Kargo bağlantısı günlüğe yazılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>return_label_on_delivery</code></td><td>Sevkiyatta iade etiketi de üretilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>get_return_label_from_portal</code></td><td>Müşteri iade etiketini portaldan alabilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>enable_delivery_estimate</code></td><td>Tahminî teslim tarihi gösterilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>delivery_estimate_lead_days</code></td><td>Tahminde hazırlık süresi (gün) [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>delivery_estimate_range_days</code></td><td>Tahminde tarih aralığı (gün) [<code>website_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>delivery_calendar_id</code></td><td>Tahminde kullanılan çalışma takvimi [<code>website_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>max_weight</code></td><td>En yüksek ağırlık</td><td>double precision</td></tr>
 <tr><td><code>fixed_price</code></td><td>Sabit fiyat</td><td>double precision</td></tr>
 <tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi [<code>website_sale</code> modülü]</td><td>integer</td></tr>
@@ -47,11 +54,12 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>delivery_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>resource_calendar.id alanına eşit</td></tr>
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="delivery_price_rule.html"><code>delivery_price_rule</code></a></p>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="delivery_price_rule.html"><code>delivery_price_rule</code></a>, <a href="delivery_carrier_country_rel.html"><code>delivery_carrier_country_rel</code></a>, <a href="delivery_carrier_state_rel.html"><code>delivery_carrier_state_rel</code></a>, <a href="delivery_carrier_stock_warehouse_rel.html"><code>delivery_carrier_stock_warehouse_rel</code></a>, <a href="delivery_zip_prefix_rel.html"><code>delivery_zip_prefix_rel</code></a>, <a href="product_tag_delivery_carrier_excluded_rel.html"><code>product_tag_delivery_carrier_excluded_rel</code></a>, <a href="product_tag_delivery_carrier_must_have_rel.html"><code>product_tag_delivery_carrier_must_have_rel</code></a>, <a href="stock_route_shipping.html"><code>stock_route_shipping</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#delivery_carrier">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

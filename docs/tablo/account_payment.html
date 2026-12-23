@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>account_payment tablosu: Ödeme ve tahsilatlar | Odoo</title>
-<meta name="description" content="Odoo account_payment tablosu: Ödeme ve tahsilatlar. 33 alanın Türkçe açıklaması ve tipi: name, move_id, partner_id, date, state, is_matched.">
+<meta name="description" content="Odoo account_payment tablosu: Ödeme ve tahsilatlar. 37 alanın Türkçe açıklaması ve tipi: name, move_id, partner_id, date, state, is_matched.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_payment.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -41,6 +41,9 @@
 <tr><td><code>payment_token_id</code></td><td>Kayıtlı kart [<code>account_payment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>source_payment_id</code></td><td>İade edilen ödeme [<code>account_payment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>pos_payment_method_id</code></td><td>Satış noktası ödeme yöntemi [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>return_partner_bank_id</code></td><td>İade ödemesinin yapılacağı banka hesabı</td><td>integer</td></tr>
+<tr><td><code>withhold</code></td><td>Stopaj işlemi (withhold_pay: Kes ve öde, withhold: Yalnızca kes, payment: Yalnızca öde) [<code>l10n_account_withholding_tax</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>force_outstanding_account_id</code></td><td>Yöntemin hesabı yerine kullanılan bekleme hesabı [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>journal_id</code></td><td>Yevmiye (muhasebe günlüğü)</td><td>integer</td></tr>
 <tr><td><code>partner_bank_id</code></td><td>Banka hesabı</td><td>integer</td></tr>
 <tr><td><code>payment_method_line_id</code></td><td>Yevmiyedeki ödeme yöntemi</td><td>integer</td></tr>
@@ -51,6 +54,7 @@
 <tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
 <tr><td><code>commercial_partner_id</code></td><td>Ticari ana kişi; alt adreslerde bağlı şirketi gösterir</td><td>integer</td></tr>
 <tr><td><code>pos_session_id</code></td><td>Kasa oturumu [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pos_order_id</code></td><td>Satış noktası siparişi [<code>pos_online_payment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>message_main_attachment_id</code></td><td>Ana ek dosya</td><td>integer</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
 </tbody></table>
@@ -65,6 +69,8 @@
 <tr><td><code>payment_token_id</code></td><td><a href="payment_token.html"><code>payment_token</code></a></td><td>payment_token.id alanına eşit</td></tr>
 <tr><td><code>source_payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>account_payment.id alanına eşit</td></tr>
 <tr><td><code>pos_payment_method_id</code></td><td><a href="pos_payment_method.html"><code>pos_payment_method</code></a></td><td>pos_payment_method.id alanına eşit</td></tr>
+<tr><td><code>return_partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>res_partner_bank.id alanına eşit</td></tr>
+<tr><td><code>force_outstanding_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
 <tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
 <tr><td><code>partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>res_partner_bank.id alanına eşit</td></tr>
 <tr><td><code>payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>account_payment_method_line.id alanına eşit</td></tr>
@@ -72,11 +78,12 @@
 <tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
 <tr><td><code>commercial_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>pos_session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>pos_session.id alanına eşit</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>pos_order.id alanına eşit</td></tr>
 <tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>ir_attachment.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="account_move__account_payment.html"><code>account_move__account_payment</code></a>, <a href="account_payment_account_bank_statement_line_rel.html"><code>account_payment_account_bank_statement_line_rel</code></a></p>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_payment_withholding_line.html"><code>account_payment_withholding_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="account_move__account_payment.html"><code>account_move__account_payment</code></a>, <a href="account_payment_account_bank_statement_line_rel.html"><code>account_payment_account_bank_statement_line_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_payment">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

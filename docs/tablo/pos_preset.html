@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pos_preset tablosu: Hazır sipariş türleri (masada, paket, teslimat) | Odoo</title>
-<meta name="description" content="Odoo pos_preset tablosu: Hazır sipariş türleri (masada, paket, teslimat). 14 alanın Türkçe açıklaması ve tipi: name, identification, is_return, service_fee, service_fee_product_id, service_fee_type.">
+<meta name="description" content="Odoo pos_preset tablosu: Hazır sipariş türleri (masada, paket, teslimat). 33 alanın Türkçe açıklaması ve tipi: name, identification, is_return, service_fee, service_fee_product_id, service_fee_type.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_preset.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -30,20 +30,44 @@
 <tr><td><code>use_timing</code></td><td>Saat seçilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>slots_per_interval</code></td><td>Aralık başına sipariş sayısı</td><td>integer</td></tr>
 <tr><td><code>interval_time</code></td><td>Aralık (dakika)</td><td>integer</td></tr>
+<tr><td><code>service_fee_based_on</code></td><td>Servis ücretinin dayanağı (pre_discount: İskontodan önceki toplam, post_discount: İskontodan sonraki toplam)</td><td>varchar</td></tr>
+<tr><td><code>use_guest</code></td><td>Kişi sayısı sorulsun mu? [<code>pos_restaurant</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>available_in_self</code></td><td>Müşterinin kendi siparişinde görünsün mü? [<code>pos_self_order</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>service_at</code></td><td>Teslim yeri (counter: Teslim noktası, table: Masa, delivery: Adrese) [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_address</code></td><td>Çıkış adresi [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_street</code></td><td>Çıkış sokağı [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_city</code></td><td>Çıkış şehri [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_zip</code></td><td>Çıkış posta kodu [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_country_id</code></td><td>Çıkış ülkesi [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>delivery_from_state_id</code></td><td>Çıkış ili [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>delivery_from_latitude</code></td><td>Çıkış noktasının enlemi [<code>pos_self_order</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>delivery_from_longitude</code></td><td>Çıkış noktasının boylamı [<code>pos_self_order</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>delivery_max_distance_km</code></td><td>En uzak teslimat mesafesi [<code>pos_self_order</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>delivery_distance_unit</code></td><td>Mesafenin gösterildiği birim (km: Kilometre, mi: Mil) [<code>pos_self_order</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>delivery_product_id</code></td><td>Teslimat ücreti ürünü [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>delivery_product_price</code></td><td>Teslimat ücreti [<code>pos_self_order</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>free_delivery_min_amount</code></td><td>Ücretsiz teslimat sınırı [<code>pos_self_order</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>sms_receipt_template_id</code></td><td>Sipariş SMS şablonu [<code>pos_self_order_sms</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>pricelist_id</code></td><td>Fiyat listesi</td><td>integer</td></tr>
 <tr><td><code>fiscal_position_id</code></td><td>Vergi ve hesap eşleme kuralı (mali konum)</td><td>integer</td></tr>
 <tr><td><code>resource_calendar_id</code></td><td>Çalışma takvimi</td><td>integer</td></tr>
+<tr><td><code>mail_template_id</code></td><td>E-posta şablonu [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>service_fee_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>delivery_from_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>delivery_from_state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
+<tr><td><code>delivery_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
+<tr><td><code>sms_receipt_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>sms_template.id alanına eşit</td></tr>
 <tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>product_pricelist.id alanına eşit</td></tr>
 <tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>account_fiscal_position.id alanına eşit</td></tr>
 <tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>resource_calendar.id alanına eşit</td></tr>
+<tr><td><code>mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a></p>
+<p><a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="pos_config_pos_preset_rel.html"><code>pos_config_pos_preset_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_preset">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

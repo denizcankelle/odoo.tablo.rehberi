@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>loyalty_mail tablosu: Program e-postalarının gönderim zamanları | Odoo</title>
-<meta name="description" content="Odoo loyalty_mail tablosu: Program e-postalarının gönderim zamanları. 5 alanın Türkçe açıklaması ve tipi: trigger, points, program_id, mail_template_id, active.">
+<meta name="description" content="Odoo loyalty_mail tablosu: Program e-postalarının gönderim zamanları. 6 alanın Türkçe açıklaması ve tipi: trigger, points, pos_report_print_id, program_id, mail_template_id, active.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/loyalty_mail.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -21,12 +21,14 @@
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
 <tr><td><code>trigger</code></td><td>Gönderim zamanı (create: Oluşunca, points_reach: Puana ulaşınca)</td><td>varchar</td></tr>
 <tr><td><code>points</code></td><td>Ulaşılması gereken puan</td><td>double precision</td></tr>
+<tr><td><code>pos_report_print_id</code></td><td>Kasada yazdırılacak rapor [<code>pos_loyalty</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>program_id</code></td><td>Sadakat programı</td><td>integer</td></tr>
 <tr><td><code>mail_template_id</code></td><td>E-posta şablonu</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>pos_report_print_id</code></td><td><a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a></td><td>ir_act_report_xml.id alanına eşit</td></tr>
 <tr><td><code>program_id</code></td><td><a href="loyalty_program.html"><code>loyalty_program</code></a></td><td>loyalty_program.id alanına eşit</td></tr>
 <tr><td><code>mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
 </tbody></table>

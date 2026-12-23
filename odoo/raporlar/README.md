@@ -18,6 +18,13 @@
 | [Fatura ve tahsilat eşleşmesi](12-fatura-tahsilat.sql) | Hangi ödeme veya iade hangi faturayı kapattı |
 | [Kasa günlük tahsilat](13-kasa-gunluk.sql) | Satış noktası ve ödeme yöntemine göre günlük toplam |
 | [İzin bakiyesi](14-izin-bakiyesi.sql) | Çalışanların verilen, kullanılan ve kalan izni |
+| [Son kullanma tarihi](15-son-kullanma.sql) | Tarihi geçmiş veya yaklaşan lotlar ve bulundukları konum |
+| [Fasoncudaki malzeme](16-fasoncu-stoku.sql) | Fason üretici konumlarında duran stok |
+| [Zaman çizelgesi](17-zaman-cizelgesi.sql) | Proje ve çalışan bazında harcanan süre ve maliyet |
+| [Toplu e-posta sonuçları](18-eposta-sonuclari.sql) | Ulaşan, açılan, tıklanan ve geri dönen e-postalar |
+| [Kurs katılımı](19-kurs-katilimi.sql) | E-öğrenmede kurs bazında katılım ve bitirme durumu |
+| [Canlı destek](20-canli-destek.sql) | Temsilci bazında görüşme, yanıt süresi ve memnuniyet |
+| [Yemek bakiyesi](21-yemek-bakiyesi.sql) | Çalışanların yemek hesabında kalan tutar |
 
 ## Çalıştırmadan önce
 

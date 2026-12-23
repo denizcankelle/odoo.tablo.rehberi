@@ -4,12 +4,12 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`fleet_vehicle`](#fleet_vehicle) | Araçlar | 42 |
+| [`fleet_vehicle`](#fleet_vehicle) | Araçlar | 45 |
 | [`fleet_vehicle_assignation_log`](#fleet_vehicle_assignation_log) | Araç sürücü geçmişi | 5 |
 | [`fleet_vehicle_log_contract`](#fleet_vehicle_log_contract) | Araç sözleşmeleri (kira, sigorta) | 16 |
-| [`fleet_vehicle_log_services`](#fleet_vehicle_log_services) | Araç bakım ve hizmet kayıtları | 18 |
+| [`fleet_vehicle_log_services`](#fleet_vehicle_log_services) | Araç bakım ve hizmet kayıtları | 19 |
 | [`fleet_service_type`](#fleet_service_type) | Araç hizmet ve sözleşme türleri | 3 |
-| [`fleet_vehicle_model`](#fleet_vehicle_model) | Araç modelleri | 20 |
+| [`fleet_vehicle_model`](#fleet_vehicle_model) | Araç modelleri | 21 |
 | [`fleet_vehicle_model_brand`](#fleet_vehicle_model_brand) | Araç markaları | 3 |
 | [`fleet_vehicle_model_category`](#fleet_vehicle_model_category) | Araç kategorileri | 4 |
 | [`fleet_vehicle_odometer`](#fleet_vehicle_odometer) | Kilometre kayıtları | 5 |
@@ -52,6 +52,9 @@ Araçlar
 | `location` | varchar |  | Bulunduğu yer (metin) |
 | `vehicle_properties` | jsonb |  | Ek alanların değerleri |
 | `future_driver_employee_id` | integer |  | Sonraki sürücü (çalışan) [`hr_fleet` modülü] |
+| `co2_emission_unit` | varchar |  | CO2 salımının birimi. Değerler: `g/km`, `g/mi` |
+| `frame_type` | varchar |  | Bisiklet kadro türü (diamant: Elmas, trapez: Trapez, wave: Dalga) |
+| `frame_size` | double precision |  | Bisiklet kadro ölçüsü |
 | `description` | text |  | Açıklama |
 | `brand_id` | integer |  | Marka |
 | `contract_date_start` | date |  | Sözleşme başlangıç tarihi |
@@ -71,9 +74,7 @@ Araçlar
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 
-**Boş olamaz:** `odometer_unit`, `power_unit`, `range_unit`
-
-**Açıklanmayan diğer sütunlar:** `co2_emission_unit`, `frame_type`, `frame_size`
+**Boş olamaz:** `odometer_unit`, `co2_emission_unit`, `power_unit`, `range_unit`
 
 **İlişkiler**
 
@@ -90,7 +91,7 @@ Araçlar
 | `driver_employee_id` | [`hr_employee`](14-calisan.md#hr_employee) | `hr_employee.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `fleet_vehicle_vehicle_tag_rel` (`vehicle_tag_id`, `tag_id` → [`fleet_vehicle_tag`](#fleet_vehicle_tag))
+**Çoktan çoğa ilişki tabloları:** [`fleet_vehicle_vehicle_tag_rel`](25-iliski-tablolari.md#fleet_vehicle_vehicle_tag_rel) (`vehicle_tag_id`, `tag_id` → [`fleet_vehicle_tag`](#fleet_vehicle_tag))
 
 ## fleet_vehicle_assignation_log
 
@@ -161,7 +162,7 @@ Araç sözleşmeleri (kira, sigorta)
 | `vehicle_id` | [`fleet_vehicle`](#fleet_vehicle) | `fleet_vehicle.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `fleet_service_type_fleet_vehicle_log_contract_rel` (`fleet_vehicle_log_contract_id`, `fleet_service_type_id` → [`fleet_service_type`](#fleet_service_type))
+**Çoktan çoğa ilişki tabloları:** [`fleet_service_type_fleet_vehicle_log_contract_rel`](25-iliski-tablolari.md#fleet_service_type_fleet_vehicle_log_contract_rel) (`fleet_vehicle_log_contract_id`, `fleet_service_type_id` → [`fleet_service_type`](#fleet_service_type))
 
 ## fleet_vehicle_log_services
 
@@ -180,6 +181,7 @@ Araç bakım ve hizmet kayıtları
 | `purchaser_id` | integer |  | Sürücü |
 | `inv_ref` | varchar |  | Firmanın belge numarası |
 | `service_type_id` | integer |  | Hizmet türü |
+| `purchaser_employee_id` | integer |  | Sürücü olan çalışan [`hr_fleet` modülü] |
 | `vehicle_id` | integer |  | Araç |
 | `model_id` | integer |  | Model kaydı |
 | `brand_id` | integer |  | Marka |
@@ -196,8 +198,6 @@ Araç bakım ve hizmet kayıtları
 
 **Boş olamaz:** `service_type_id`, `vehicle_id`
 
-**Açıklanmayan diğer sütunlar:** `purchaser_employee_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -205,6 +205,7 @@ Araç bakım ve hizmet kayıtları
 | `odometer_id` | [`fleet_vehicle_odometer`](#fleet_vehicle_odometer) | `fleet_vehicle_odometer.id` alanına eşit |
 | `purchaser_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `service_type_id` | [`fleet_service_type`](#fleet_service_type) | `fleet_service_type.id` alanına eşit |
+| `purchaser_employee_id` | [`hr_employee`](14-calisan.md#hr_employee) | `hr_employee.id` alanına eşit |
 | `vehicle_id` | [`fleet_vehicle`](#fleet_vehicle) | `fleet_vehicle.id` alanına eşit |
 | `model_id` | [`fleet_vehicle_model`](#fleet_vehicle_model) | `fleet_vehicle_model.id` alanına eşit |
 | `brand_id` | [`fleet_vehicle_model_brand`](#fleet_vehicle_model_brand) | `fleet_vehicle_model_brand.id` alanına eşit |
@@ -254,6 +255,7 @@ Araç modelleri
 | `default_co2` | double precision |  | CO2 salımı |
 | `default_fuel_type` | varchar |  | Yakıt türü. Değerler: `diesel`, `gasoline`, `full_hybrid`, `plug_in_hybrid_diesel`, `plug_in_hybrid_gasoline`, `cng`, `lpg`, `hydrogen`, `electric` |
 | `drive_type` | varchar |  | Çekiş (fwd: Önden, rwd: Arkadan, awd: Dört çeker, 4wd: 4x4) |
+| `vehicle_properties_definition` | jsonb |  | Araçlardaki ek alanların tanımı |
 | `brand_id` | integer |  | Marka |
 | `category_id` | integer |  | Kategori |
 | `transmission` | varchar |  | Vites türü (manual: Düz, automatic: Otomatik, semi_automatic: Yarı otomatik) |
@@ -272,8 +274,6 @@ Araç modelleri
 
 **Boş olamaz:** `name`, `vehicle_type`, `brand_id`, `power_unit`, `range_unit`
 
-**Açıklanmayan diğer sütunlar:** `vehicle_properties_definition`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -282,7 +282,7 @@ Araç modelleri
 | `category_id` | [`fleet_vehicle_model_category`](#fleet_vehicle_model_category) | `fleet_vehicle_model_category.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `fleet_vehicle_model_vendors` (`model_id`, `partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
+**Çoktan çoğa ilişki tabloları:** [`fleet_vehicle_model_vendors`](25-iliski-tablolari.md#fleet_vehicle_model_vendors) (`model_id`, `partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## fleet_vehicle_model_brand
 

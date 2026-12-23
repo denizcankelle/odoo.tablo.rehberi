@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mail_notification tablosu: Mesajların alıcılara iletim durumu | Odoo</title>
-<meta name="description" content="Odoo mail_notification tablosu: Mesajların alıcılara iletim durumu. 13 alanın Türkçe açıklaması ve tipi: res_partner_id, mail_email_address, notification_type, notification_status, is_read, read_date.">
+<meta name="description" content="Odoo mail_notification tablosu: Mesajların alıcılara iletim durumu. 14 alanın Türkçe açıklaması ve tipi: res_partner_id, mail_email_address, notification_type, notification_status, is_read, read_date.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_notification.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -25,6 +25,7 @@
 <tr><td><code>notification_status</code></td><td>Durum (ready: Gönderilecek, process: İşleniyor, pending: Gönderildi, sent: Teslim edildi, bounce: Geri döndü, exception: Hata, canceled: İptal)</td><td>varchar</td></tr>
 <tr><td><code>is_read</code></td><td>Okundu mu?</td><td>boolean</td></tr>
 <tr><td><code>read_date</code></td><td>Okunma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>letter_id</code></td><td>Posta (mektup) kaydı [<code>snailmail</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>author_id</code></td><td>Yazan kişi</td><td>integer</td></tr>
 <tr><td><code>mail_message_id</code></td><td>Mesaj kaydı</td><td>integer</td></tr>
 <tr><td><code>mail_mail_id</code></td><td>Giden e-posta kaydı</td><td>integer</td></tr>
@@ -36,6 +37,7 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>res_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>letter_id</code></td><td><a href="snailmail_letter.html"><code>snailmail_letter</code></a></td><td>snailmail_letter.id alanına eşit</td></tr>
 <tr><td><code>author_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>mail_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
 <tr><td><code>mail_mail_id</code></td><td><a href="mail_mail.html"><code>mail_mail</code></a></td><td>mail_mail.id alanına eşit</td></tr>

@@ -1,11 +1,11 @@
 # Satış Modülü
 
-[← Ana sayfa](../README.md) · 10 tablo
+[← Ana sayfa](../README.md) · 12 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`sale_order`](#sale_order) | Satış teklifleri ve siparişleri | 61 |
-| [`sale_order_line`](#sale_order_line) | Satış sipariş satırları | 60 |
+| [`sale_order`](#sale_order) | Satış teklifleri ve siparişleri | 64 |
+| [`sale_order_line`](#sale_order_line) | Satış sipariş satırları | 63 |
 | [`sale_order_template`](#sale_order_template) | Teklif şablonları | 13 |
 | [`sale_order_template_line`](#sale_order_template_line) | Teklif şablonu satırları | 16 |
 | [`sale_order_coupon_points`](#sale_order_coupon_points) | Siparişin sadakat kartlarına kazandırdığı puanlar | 3 |
@@ -14,6 +14,8 @@
 | [`crm_team`](#crm_team) | Satış ekipleri | 12 |
 | [`crm_team_member`](#crm_team_member) | Satış ekibi üyeleri | 6 |
 | [`crm_tag`](#crm_tag) | Fırsat ve sipariş etiketleri | 2 |
+| [`quotation_document`](#quotation_document) | Teklif PDF'ine eklenen kapak ve kapanış sayfaları | 5 |
+| [`sale_pdf_form_field`](#sale_pdf_form_field) | Teklif PDF'lerindeki doldurulabilir alanlar | 3 |
 
 ## sale_order
 
@@ -64,6 +66,9 @@ Satış teklifleri ve siparişleri
 | `pending_email_template_id` | integer |  | Gönderilmeyi bekleyen e-posta şablonu |
 | `margin` | numeric |  | Kâr tutarı (sipariş para birimi) [`sale_margin` modülü] |
 | `invoice_overages` | boolean |  | Fazla teslim de faturalansın mı? |
+| `report_grids` | boolean |  | Varyant tablosu çıktıda gösterilsin mi? [`sale_product_matrix` modülü] |
+| `customizable_pdf_form_fields` | jsonb |  | Teklif PDF'inde doldurulan alanlar [`sale_pdf_quote_builder` modülü] |
+| `is_rating_email_sent` | boolean |  | Puan isteme e-postası gönderildi mi? [`website_sale` modülü] |
 | `alerts` | jsonb |  | Belgedeki uyarılar [`website_sale` modülü] |
 | `require_signature` | boolean |  | Müşteri imzası istensin mi? |
 | `prepayment_percent` | double precision |  | Ön ödeme oranı (0,5 = yüzde 50) |
@@ -92,8 +97,6 @@ Satış teklifleri ve siparişleri
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `partner_id`, `date_order`, `partner_invoice_id`, `partner_shipping_id`, `document_tax_mode`, `picking_policy`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `report_grids`, `customizable_pdf_form_fields`, `is_rating_email_sent`
 
 **İlişkiler**
 
@@ -125,7 +128,7 @@ Satış teklifleri ve siparişleri
 | `medium_id` | [`utm_medium`](06-crm.md#utm_medium) | `utm_medium.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`sale_order_transaction_rel`](25-iliski-tablolari.md#sale_order_transaction_rel) (`sale_order_id`, `transaction_id` → [`payment_transaction`](04-cevrimici-odeme.md#payment_transaction)); [`stock_reference_sale_rel`](25-iliski-tablolari.md#stock_reference_sale_rel) (`sale_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference)); [`sale_order_tag_rel`](25-iliski-tablolari.md#sale_order_tag_rel) (`order_id`, `tag_id` → [`crm_tag`](#crm_tag)); `loyalty_card_sale_order_rel` (`sale_order_id`, `loyalty_card_id` → [`loyalty_card`](19-sadakat.md#loyalty_card)); `loyalty_rule_sale_order_rel` (`sale_order_id`, `loyalty_rule_id` → [`loyalty_rule`](19-sadakat.md#loyalty_rule)); `sale_order_disabled_auto_rewards_rel` (`sale_order_id`, `loyalty_reward_id` → [`loyalty_reward`](19-sadakat.md#loyalty_reward))
+**Çoktan çoğa ilişki tabloları:** [`sale_order_transaction_rel`](25-iliski-tablolari.md#sale_order_transaction_rel) (`sale_order_id`, `transaction_id` → [`payment_transaction`](04-cevrimici-odeme.md#payment_transaction)); [`stock_reference_sale_rel`](25-iliski-tablolari.md#stock_reference_sale_rel) (`sale_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference)); [`sale_order_tag_rel`](25-iliski-tablolari.md#sale_order_tag_rel) (`order_id`, `tag_id` → [`crm_tag`](#crm_tag)); [`loyalty_card_sale_order_rel`](25-iliski-tablolari.md#loyalty_card_sale_order_rel) (`sale_order_id`, `loyalty_card_id` → [`loyalty_card`](19-sadakat.md#loyalty_card)); [`loyalty_rule_sale_order_rel`](25-iliski-tablolari.md#loyalty_rule_sale_order_rel) (`sale_order_id`, `loyalty_rule_id` → [`loyalty_rule`](19-sadakat.md#loyalty_rule)); [`quotation_document_sale_order_rel`](25-iliski-tablolari.md#quotation_document_sale_order_rel) (`sale_order_id`, `quotation_document_id` → [`quotation_document`](#quotation_document)); [`sale_order_disabled_auto_rewards_rel`](25-iliski-tablolari.md#sale_order_disabled_auto_rewards_rel) (`sale_order_id`, `loyalty_reward_id` → [`loyalty_reward`](19-sadakat.md#loyalty_reward))
 
 ## sale_order_line
 
@@ -169,6 +172,9 @@ Satış sipariş satırları
 | `project_id` | integer |  | Satırdan açılan proje [`sale_project` modülü] |
 | `task_id` | integer |  | Satırdan açılan görev [`sale_project` modülü] |
 | `edi_customer_product_ref` | varchar |  | Müşterinin ürün kodu [`sale_edi_ubl` modülü] |
+| `virtual_id` | varchar |  | Kaydedilmemiş satırın geçici kimliği |
+| `linked_virtual_id` | varchar |  | Bağlı satırın geçici kimliği |
+| `has_displayed_warning_upsell` | boolean |  | Ek satış uyarısı gösterildi mi? [`sale_timesheet` modülü] |
 | `alerts` | jsonb |  | Belgedeki uyarılar [`website_sale` modülü] |
 | `analytic_distribution` | jsonb |  | Analitik dağılım: analitik hesap numarası ve yüzde çiftleri |
 | `currency_id` | integer |  | Para birimi |
@@ -204,8 +210,6 @@ Satış sipariş satırları
 
 **Boş olamaz:** `order_id`, `product_uom_qty`, `price_unit`, `customer_lead`
 
-**Açıklanmayan diğer sütunlar:** `virtual_id`, `linked_virtual_id`, `has_displayed_warning_upsell`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -232,7 +236,7 @@ Satış sipariş satırları
 | `expense_id` | [`hr_expense`](14-calisan.md#hr_expense) | `hr_expense.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`sale_order_line_invoice_rel`](25-iliski-tablolari.md#sale_order_line_invoice_rel) (`order_line_id`, `invoice_line_id` → [`account_move_line`](02-muhasebe.md#account_move_line)); `product_template_attribute_value_sale_order_line_rel` (`sale_order_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`account_tax_sale_order_line_rel`](25-iliski-tablolari.md#account_tax_sale_order_line_rel) (`sale_order_line_id`, `account_tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); `sale_order_line_accrual_move_rel` (`order_line_id`, `move_id` → [`account_move`](02-muhasebe.md#account_move)); `sale_order_line_stock_route_rel` (`sale_order_line_id`, `stock_route_id` → [`stock_route`](09-stok.md#stock_route)); `sale_order_line_product_document_rel` (`sale_order_line_id`, `product_document_id` → [`product_document`](08-urun.md#product_document))
+**Çoktan çoğa ilişki tabloları:** [`sale_order_line_invoice_rel`](25-iliski-tablolari.md#sale_order_line_invoice_rel) (`order_line_id`, `invoice_line_id` → [`account_move_line`](02-muhasebe.md#account_move_line)); [`product_template_attribute_value_sale_order_line_rel`](25-iliski-tablolari.md#product_template_attribute_value_sale_order_line_rel) (`sale_order_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`account_tax_sale_order_line_rel`](25-iliski-tablolari.md#account_tax_sale_order_line_rel) (`sale_order_line_id`, `account_tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); [`sale_order_line_accrual_move_rel`](25-iliski-tablolari.md#sale_order_line_accrual_move_rel) (`order_line_id`, `move_id` → [`account_move`](02-muhasebe.md#account_move)); [`sale_order_line_stock_route_rel`](25-iliski-tablolari.md#sale_order_line_stock_route_rel) (`sale_order_line_id`, `stock_route_id` → [`stock_route`](09-stok.md#stock_route)); [`sale_order_line_product_document_rel`](25-iliski-tablolari.md#sale_order_line_product_document_rel) (`sale_order_line_id`, `product_document_id` → [`product_document`](08-urun.md#product_document))
 
 ## sale_order_template
 
@@ -271,7 +275,7 @@ Teklif şablonları
 | `journal_id` | [`account_journal`](02-muhasebe.md#account_journal) | Şirkete göre jsonb içindeki değer `account_journal.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `crm_team_sale_order_template_rel` (`sale_order_template_id`, `crm_team_id` → [`crm_team`](#crm_team))
+**Çoktan çoğa ilişki tabloları:** [`crm_team_sale_order_template_rel`](25-iliski-tablolari.md#crm_team_sale_order_template_rel) (`sale_order_template_id`, `crm_team_id` → [`crm_team`](#crm_team)); [`header_footer_quotation_template_rel`](25-iliski-tablolari.md#header_footer_quotation_template_rel) (`sale_order_template_id`, `quotation_document_id` → [`quotation_document`](#quotation_document))
 
 ## sale_order_template_line
 
@@ -314,7 +318,7 @@ Teklif şablonu satırları
 | `section_uom_id` | [`uom_uom`](08-urun.md#uom_uom) | `uom_uom.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `product_template_attribute_value_sale_order_template_line_rel` (`sale_order_template_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); `account_tax_sale_order_template_line_rel` (`sale_order_template_line_id`, `account_tax_id` → [`account_tax`](02-muhasebe.md#account_tax))
+**Çoktan çoğa ilişki tabloları:** [`product_template_attribute_value_sale_order_template_line_rel`](25-iliski-tablolari.md#product_template_attribute_value_sale_order_template_line_rel) (`sale_order_template_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`account_tax_sale_order_template_line_rel`](25-iliski-tablolari.md#account_tax_sale_order_template_line_rel) (`sale_order_template_line_id`, `account_tax_id` → [`account_tax`](02-muhasebe.md#account_tax))
 
 ## sale_order_coupon_points
 
@@ -422,7 +426,7 @@ Satış ekipleri
 | `alias_id` | [`mail_alias`](21-mesajlasma.md#mail_alias) | `mail_alias.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `team_favorite_user_rel` (`team_id`, `user_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+**Çoktan çoğa ilişki tabloları:** [`team_favorite_user_rel`](25-iliski-tablolari.md#team_favorite_user_rel) (`team_id`, `user_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
 
 ## crm_team_member
 
@@ -468,3 +472,53 @@ Fırsat ve sipariş etiketleri
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
 **Boş olamaz:** `name`
+
+## quotation_document
+
+Teklif PDF'ine eklenen kapak ve kapanış sayfaları
+
+> Odoo modeli `quotation.document`, `sale_pdf_quote_builder` modülüyle gelir.
+
+> Odoo bu modelde `ir.attachment` alanlarını da gösterir, ama onlar bu tabloda değil, `ir_attachment_id` ile bağlı `ir_attachment` tablosundadır.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `ir_attachment_id` | integer |  | Dosya |
+| `document_type` | varchar |  | Yeri (header: Başta, footer: Sonda) |
+| `add_by_default` | boolean |  | Kendiliğinden eklensin mi? |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `ir_attachment_id`, `document_type`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `ir_attachment_id` | [`ir_attachment`](24-sistem.md#ir_attachment) | `ir_attachment.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`header_footer_quotation_template_rel`](25-iliski-tablolari.md#header_footer_quotation_template_rel) (`quotation_document_id`, `sale_order_template_id` → [`sale_order_template`](#sale_order_template)); [`quotation_document_sale_pdf_form_field_rel`](25-iliski-tablolari.md#quotation_document_sale_pdf_form_field_rel) (`quotation_document_id`, `sale_pdf_form_field_id` → [`sale_pdf_form_field`](#sale_pdf_form_field))
+
+## sale_pdf_form_field
+
+Teklif PDF'lerindeki doldurulabilir alanlar
+
+> Odoo modeli `sale.pdf.form.field`, `sale_pdf_quote_builder` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | PDF'teki alan adı |
+| `document_type` | varchar |  | Belge türü (quotation_document: Kapak veya kapanış, product_document: Ürün belgesi) |
+| `path` | varchar |  | Değerin alındığı Odoo alanı |
+
+**Boş olamaz:** `name`, `document_type`
+
+**Çoktan çoğa ilişki tabloları:** [`product_document_sale_pdf_form_field_rel`](25-iliski-tablolari.md#product_document_sale_pdf_form_field_rel) (`sale_pdf_form_field_id`, `product_document_id` → [`product_document`](08-urun.md#product_document)); [`quotation_document_sale_pdf_form_field_rel`](25-iliski-tablolari.md#quotation_document_sale_pdf_form_field_rel) (`sale_pdf_form_field_id`, `quotation_document_id` → [`quotation_document`](#quotation_document))

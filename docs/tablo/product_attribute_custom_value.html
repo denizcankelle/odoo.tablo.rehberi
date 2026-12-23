@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>product_attribute_custom_value tablosu: Siparişte müşterinin yazdığı özel değerler | Odoo</title>
-<meta name="description" content="Odoo product_attribute_custom_value tablosu: Siparişte müşterinin yazdığı özel değerler. 5 alanın Türkçe açıklaması ve tipi: custom_product_template_attribute_value_id, custom_value, uuid, pos_order_line_id, sale_order_line_id.">
+<meta name="description" content="Odoo product_attribute_custom_value tablosu: Siparişte müşterinin yazdığı özel değerler. 6 alanın Türkçe açıklaması ve tipi: custom_product_template_attribute_value_id, custom_value, sale_order_template_line_id, uuid, pos_order_line_id, sale_order_line_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_attribute_custom_value.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -21,6 +21,7 @@
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
 <tr><td><code>custom_product_template_attribute_value_id</code></td><td>Özellik değeri</td><td>integer</td></tr>
 <tr><td><code>custom_value</code></td><td>Müşterinin yazdığı metin</td><td>varchar</td></tr>
+<tr><td><code>sale_order_template_line_id</code></td><td>Teklif şablonu satırı [<code>sale_management</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>uuid</code></td><td>Benzersiz kimlik [<code>point_of_sale</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>pos_order_line_id</code></td><td>Satış noktası sipariş satırı [<code>point_of_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>sale_order_line_id</code></td><td>Satış sipariş satırı [<code>sale</code> modülü]</td><td>integer</td></tr>
@@ -28,6 +29,7 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>custom_product_template_attribute_value_id</code></td><td><a href="product_template_attribute_value.html"><code>product_template_attribute_value</code></a></td><td>product_template_attribute_value.id alanına eşit</td></tr>
+<tr><td><code>sale_order_template_line_id</code></td><td><a href="sale_order_template_line.html"><code>sale_order_template_line</code></a></td><td>sale_order_template_line.id alanına eşit</td></tr>
 <tr><td><code>pos_order_line_id</code></td><td><a href="pos_order_line.html"><code>pos_order_line</code></a></td><td>pos_order_line.id alanına eşit</td></tr>
 <tr><td><code>sale_order_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
 </tbody></table>

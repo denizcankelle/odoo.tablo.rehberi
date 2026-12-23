@@ -4,27 +4,27 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`product_template`](#product_template) | Ürün şablonları (ürün kartı) | 80 |
-| [`product_product`](#product_product) | Ürün varyantları (hareket gören ürün) | 15 |
+| [`product_template`](#product_template) | Ürün şablonları (ürün kartı) | 94 |
+| [`product_product`](#product_product) | Ürün varyantları (hareket gören ürün) | 17 |
 | [`product_category`](#product_category) | Ürün kategorileri | 19 |
-| [`product_attribute`](#product_attribute) | Ürün özellikleri (renk, beden gibi) | 8 |
+| [`product_attribute`](#product_attribute) | Ürün özellikleri (renk, beden gibi) | 10 |
 | [`product_attribute_value`](#product_attribute_value) | Özellik değerleri (kırmızı, XL gibi) | 8 |
-| [`product_attribute_custom_value`](#product_attribute_custom_value) | Siparişte müşterinin yazdığı özel değerler | 5 |
+| [`product_attribute_custom_value`](#product_attribute_custom_value) | Siparişte müşterinin yazdığı özel değerler | 6 |
 | [`product_template_attribute_line`](#product_template_attribute_line) | Üründe kullanılan özellikler | 5 |
-| [`product_template_attribute_value`](#product_template_attribute_value) | Üründe kullanılan özellik değerleri ve ek fiyatları | 8 |
+| [`product_template_attribute_value`](#product_template_attribute_value) | Üründe kullanılan özellik değerleri ve ek fiyatları | 9 |
 | [`product_pricelist`](#product_pricelist) | Fiyat listeleri | 9 |
 | [`product_pricelist_item`](#product_pricelist_item) | Fiyat listesi kuralları | 20 |
 | [`product_supplierinfo`](#product_supplierinfo) | Tedarikçi fiyatları | 16 |
 | [`product_uom`](#product_uom) | Ürünün diğer birimleri ve barkodları | 4 |
-| [`product_combo`](#product_combo) | Kombo seçenek grupları | 5 |
+| [`product_combo`](#product_combo) | Kombo seçenek grupları | 6 |
 | [`product_combo_item`](#product_combo_item) | Kombo grubundaki ürünler | 4 |
 | [`product_document`](#product_document) | Ürün belgeleri | 4 |
-| [`product_tag`](#product_tag) | Ürün etiketleri | 5 |
+| [`product_tag`](#product_tag) | Ürün etiketleri | 6 |
 | [`product_base_unit`](#product_base_unit) | Birim fiyat gösterimindeki birimler | 1 |
 | [`product_value`](#product_value) | Ürün maliyet değişiklikleri | 14 |
 | [`uom_uom`](#uom_uom) | Ölçü birimleri | 10 |
 | [`barcode_nomenclature`](#barcode_nomenclature) | Barkod kural kümeleri | 4 |
-| [`barcode_rule`](#barcode_rule) | Barkod kuralları | 9 |
+| [`barcode_rule`](#barcode_rule) | Barkod kuralları | 10 |
 
 ## product_template
 
@@ -98,6 +98,20 @@
 | `task_template_id` | jsonb |  | Görev şablonu [şirkete göre, `sale_project` modülü] |
 | `split_method_landed_cost` | varchar |  | Ek maliyetin dağıtım yöntemi [`stock_landed_costs` modülü] |
 | `invoice_policy` | varchar |  | Faturalama esası (order: Sipariş miktarı, delivery: Teslim miktarı) [`sale` modülü] |
+| `pos_sequence` | integer |  | Kasadaki sırası [`point_of_sale` modülü] |
+| `email_template_id` | integer |  | Faturayla birlikte gönderilen ürün e-postası [`product_email_template` modülü] |
+| `grade_id` | integer |  | Satın alana verilen iş ortaklığı düzeyi [`partnership` modülü] |
+| `self_order_available` | boolean |  | Müşterinin kendi siparişinde görünsün mü? [`pos_self_order` modülü] |
+| `product_add_mode` | varchar |  | Siparişte varyant seçimi (configurator: Tek tek, matrix: Tablo üzerinden) [`sale_product_matrix` modülü] |
+| `suggest_optional_products` | boolean |  | İsteğe bağlı ürünler kendiliğinden önerilsin mi? [`website_sale` modülü] |
+| `suggest_accessory_products` | boolean |  | Aksesuarlar kendiliğinden önerilsin mi? [`website_sale` modülü] |
+| `suggest_alternative_products` | boolean |  | Benzer ürünler kendiliğinden önerilsin mi? [`website_sale` modülü] |
+| `suggested_products_last_update` | timestamp |  | Önerilerin son hesaplandığı zaman [`website_sale` modülü] |
+| `website_size_x` | integer |  | Mağazada kapladığı genişlik [`website_sale` modülü] |
+| `website_size_y` | integer |  | Mağazada kapladığı yükseklik [`website_sale` modülü] |
+| `minimum_quantity` | integer |  | Mağazada en az sipariş miktarı [`website_sale` modülü] |
+| `variants_default_code` | varchar |  | Varyantların stok kodları (arama için) [`website_sale` modülü] |
+| `service_upsell_threshold` | double precision |  | Ek satış uyarısının verildiği tüketim oranı [`sale_timesheet` modülü] |
 | `barcode` | varchar |  | Barkod |
 | `can_image_1024_be_zoomed` | boolean |  | Görsel yakınlaştırılabilir mi? |
 | `is_favorite` | boolean |  | Sık kullanılan mı? |
@@ -123,7 +137,7 @@
 
 **Boş olamaz:** `name`, `type`, `service_tracking`, `uom_id`, `publish_date`, `invoice_policy`, `base_unit_count`
 
-**Açıklanmayan diğer sütunlar:** `pos_sequence`, `email_template_id`, `product_add_mode`, `dropzone_above_price`, `dropzone_above_specification`, `suggest_optional_products`, `suggest_accessory_products`, `suggest_alternative_products`, `suggested_products_last_update`, `minimum_quantity`, `variants_default_code`, `service_upsell_threshold`, `website_size_x`, `website_size_y`
+**Açıklanmayan diğer sütunlar:** `dropzone_above_price`, `dropzone_above_specification`
 
 **İlişkiler**
 
@@ -141,12 +155,14 @@
 | `website_ribbon_id` | [`product_ribbon`](18-web-magaza.md#product_ribbon) | `product_ribbon.id` alanına eşit |
 | `project_template_id` | [`project_project`](13-proje.md#project_project) | Şirkete göre jsonb içindeki değer `project_project.id` alanına eşit |
 | `task_template_id` | [`project_task`](13-proje.md#project_task) | Şirkete göre jsonb içindeki değer `project_task.id` alanına eşit |
+| `email_template_id` | [`mail_template`](21-mesajlasma.md#mail_template) | `mail_template.id` alanına eşit |
+| `grade_id` | [`res_partner_grade`](01-kisi-sirket-kullanici.md#res_partner_grade) | `res_partner_grade.id` alanına eşit |
 | `base_unit_id` | [`product_base_unit`](#product_base_unit) | `product_base_unit.id` alanına eşit |
 | `l10n_tr_default_sales_return_account_id` | [`account_account`](02-muhasebe.md#account_account) | Şirkete göre jsonb içindeki değer `account_account.id` alanına eşit |
 | `project_id` | [`project_project`](13-proje.md#project_project) | Şirkete göre jsonb içindeki değer `project_project.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `product_combo_product_template_rel` (`product_template_id`, `product_combo_id` → [`product_combo`](#product_combo)); `product_template_uom_uom_rel` (`product_template_id`, `uom_uom_id` → [`uom_uom`](#uom_uom)); [`product_tag_product_template_rel`](25-iliski-tablolari.md#product_tag_product_template_rel) (`product_template_id`, `product_tag_id` → [`product_tag`](#product_tag)); [`product_taxes_rel`](25-iliski-tablolari.md#product_taxes_rel) (`prod_id`, `tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); [`product_supplier_taxes_rel`](25-iliski-tablolari.md#product_supplier_taxes_rel) (`prod_id`, `tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); `account_account_tag_product_template_rel` (`product_template_id`, `account_account_tag_id` → [`account_account_tag`](02-muhasebe.md#account_account_tag)); [`stock_route_product`](25-iliski-tablolari.md#stock_route_product) (`product_id`, `route_id` → [`stock_route`](09-stok.md#stock_route)); [`pos_category_product_template_rel`](25-iliski-tablolari.md#pos_category_product_template_rel) (`product_template_id`, `pos_category_id` → [`pos_category`](17-satis-noktasi.md#pos_category)); `pos_product_optional_rel` (`src_id`, `dest_id` → [`product_template`](#product_template)); [`product_optional_rel`](25-iliski-tablolari.md#product_optional_rel) (`src_id`, `dest_id` → [`product_template`](#product_template)); `product_product_product_template_rel` (`product_template_id`, `product_product_id` → [`product_product`](#product_product)); [`product_alternative_rel`](25-iliski-tablolari.md#product_alternative_rel) (`src_id`, `dest_id` → [`product_template`](#product_template)); [`product_accessory_rel`](25-iliski-tablolari.md#product_accessory_rel) (`src_id`, `dest_id` → [`product_product`](#product_product)); [`product_public_category_product_template_rel`](25-iliski-tablolari.md#product_public_category_product_template_rel) (`product_template_id`, `product_public_category_id` → [`product_public_category`](18-web-magaza.md#product_public_category))
+**Çoktan çoğa ilişki tabloları:** [`product_combo_product_template_rel`](25-iliski-tablolari.md#product_combo_product_template_rel) (`product_template_id`, `product_combo_id` → [`product_combo`](#product_combo)); [`product_template_uom_uom_rel`](25-iliski-tablolari.md#product_template_uom_uom_rel) (`product_template_id`, `uom_uom_id` → [`uom_uom`](#uom_uom)); [`product_tag_product_template_rel`](25-iliski-tablolari.md#product_tag_product_template_rel) (`product_template_id`, `product_tag_id` → [`product_tag`](#product_tag)); [`product_taxes_rel`](25-iliski-tablolari.md#product_taxes_rel) (`prod_id`, `tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); [`product_supplier_taxes_rel`](25-iliski-tablolari.md#product_supplier_taxes_rel) (`prod_id`, `tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); [`account_account_tag_product_template_rel`](25-iliski-tablolari.md#account_account_tag_product_template_rel) (`product_template_id`, `account_account_tag_id` → [`account_account_tag`](02-muhasebe.md#account_account_tag)); [`stock_route_product`](25-iliski-tablolari.md#stock_route_product) (`product_id`, `route_id` → [`stock_route`](09-stok.md#stock_route)); [`pos_category_product_template_rel`](25-iliski-tablolari.md#pos_category_product_template_rel) (`product_template_id`, `pos_category_id` → [`pos_category`](17-satis-noktasi.md#pos_category)); [`pos_product_optional_rel`](25-iliski-tablolari.md#pos_product_optional_rel) (`src_id`, `dest_id` → [`product_template`](#product_template)); [`product_optional_rel`](25-iliski-tablolari.md#product_optional_rel) (`src_id`, `dest_id` → [`product_template`](#product_template)); [`product_product_product_template_rel`](25-iliski-tablolari.md#product_product_product_template_rel) (`product_template_id`, `product_product_id` → [`product_product`](#product_product)); [`product_alternative_rel`](25-iliski-tablolari.md#product_alternative_rel) (`src_id`, `dest_id` → [`product_template`](#product_template)); [`product_accessory_rel`](25-iliski-tablolari.md#product_accessory_rel) (`src_id`, `dest_id` → [`product_product`](#product_product)); [`product_public_category_product_template_rel`](25-iliski-tablolari.md#product_public_category_product_template_rel) (`product_template_id`, `product_public_category_id` → [`product_public_category`](18-web-magaza.md#product_public_category))
 
 ## product_product
 
@@ -175,6 +191,8 @@
 | `lot_properties_definition` | jsonb |  | Lotlardaki ek alanların tanımı [`stock` modülü] |
 | `hs_code` | varchar |  | GTİP kodu [`stock_delivery` modülü] |
 | `country_of_origin` | integer |  | Menşe ülkesi [`stock_delivery` modülü] |
+| `can_image_variant_1024_be_zoomed` | boolean |  | Varyant görseli yakınlaştırılabilir mi? |
+| `variant_ribbon_id` | integer |  | Varyanta özel şerit [`website_sale` modülü] |
 | `is_favorite` | boolean |  | Sık kullanılan mı? |
 | `base_unit_count` | numeric |  | Birim fiyat gösterimi için ürünün içerdiği miktar |
 | `base_unit_id` | integer |  | Birim fiyat gösteriminde kullanılan birim |
@@ -182,17 +200,16 @@
 
 **Boş olamaz:** `product_tmpl_id`, `base_unit_count`
 
-**Açıklanmayan diğer sütunlar:** `can_image_variant_1024_be_zoomed`, `variant_ribbon_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `product_tmpl_id` | [`product_template`](#product_template) | `product_template.id` alanına eşit |
 | `country_of_origin` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
+| `variant_ribbon_id` | [`product_ribbon`](18-web-magaza.md#product_ribbon) | `product_ribbon.id` alanına eşit |
 | `base_unit_id` | [`product_base_unit`](#product_base_unit) | `product_base_unit.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`product_variant_combination`](25-iliski-tablolari.md#product_variant_combination) (`product_product_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](#product_template_attribute_value)); `product_product_uom_uom_rel` (`product_product_id`, `uom_uom_id` → [`uom_uom`](#uom_uom)); [`product_tag_product_product_rel`](25-iliski-tablolari.md#product_tag_product_product_rel) (`product_product_id`, `product_tag_id` → [`product_tag`](#product_tag)); `product_product_image_rel` (`product_product_id`, `product_image_id` → [`product_image`](18-web-magaza.md#product_image))
+**Çoktan çoğa ilişki tabloları:** [`product_variant_combination`](25-iliski-tablolari.md#product_variant_combination) (`product_product_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](#product_template_attribute_value)); [`product_product_uom_uom_rel`](25-iliski-tablolari.md#product_product_uom_uom_rel) (`product_product_id`, `uom_uom_id` → [`uom_uom`](#uom_uom)); [`product_tag_product_product_rel`](25-iliski-tablolari.md#product_tag_product_product_rel) (`product_product_id`, `product_tag_id` → [`product_tag`](#product_tag)); [`product_product_image_rel`](25-iliski-tablolari.md#product_product_image_rel) (`product_product_id`, `product_image_id` → [`product_image`](18-web-magaza.md#product_image))
 
 ## product_category
 
@@ -267,13 +284,13 @@
 | `display_type` | varchar |  | Seçim kutusunun biçimi (radio: Seçenek düğmesi, pills: Etiket, select: Liste, color: Renk, multi: Çoklu seçim, image: Görsel, range: Aralık) |
 | `visibility` | varchar |  | Mağaza süzgecinde görünür mü?. Değerler: `visible`, `hidden` [`website_sale` modülü] |
 | `preview_variants` | varchar |  | Ürün kartında önizleme (visible: Görünür, hidden: Gizli, hover: Üzerine gelince) [`website_sale` modülü] |
+| `is_thumbnail_visible` | boolean |  | Küçük görseller gösterilsin mi? [`website_sale` modülü] |
+| `external_identifier` | varchar |  | Dış ürün listelerinde kullanılan kimlik [`website_sale` modülü] |
 | `category_id` | integer |  | Kategori [`website_sale` modülü] |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`, `create_variant`, `display_type`
-
-**Açıklanmayan diğer sütunlar:** `is_thumbnail_visible`, `external_identifier`
 
 **İlişkiler**
 
@@ -281,7 +298,7 @@
 |---|---|---|
 | `category_id` | [`product_attribute_category`](18-web-magaza.md#product_attribute_category) | `product_attribute_category.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `product_attribute_product_template_rel` (`product_attribute_id`, `product_template_id` → [`product_template`](#product_template))
+**Çoktan çoğa ilişki tabloları:** [`product_attribute_product_template_rel`](25-iliski-tablolari.md#product_attribute_product_template_rel) (`product_attribute_id`, `product_template_id` → [`product_template`](#product_template))
 
 ## product_attribute_value
 
@@ -328,19 +345,19 @@ Siparişte müşterinin yazdığı özel değerler
 |---|---|---|---|
 | `custom_product_template_attribute_value_id` | integer |  | Özellik değeri |
 | `custom_value` | varchar |  | Müşterinin yazdığı metin |
+| `sale_order_template_line_id` | integer |  | Teklif şablonu satırı [`sale_management` modülü] |
 | `uuid` | varchar |  | Benzersiz kimlik [`point_of_sale` modülü] |
 | `pos_order_line_id` | integer |  | Satış noktası sipariş satırı [`point_of_sale` modülü] |
 | `sale_order_line_id` | integer |  | Satış sipariş satırı [`sale` modülü] |
 
 **Boş olamaz:** `custom_product_template_attribute_value_id`
 
-**Açıklanmayan diğer sütunlar:** `sale_order_template_line_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `custom_product_template_attribute_value_id` | [`product_template_attribute_value`](#product_template_attribute_value) | `product_template_attribute_value.id` alanına eşit |
+| `sale_order_template_line_id` | [`sale_order_template_line`](05-satis.md#sale_order_template_line) | `sale_order_template_line.id` alanına eşit |
 | `pos_order_line_id` | [`pos_order_line`](17-satis-noktasi.md#pos_order_line) | `pos_order_line.id` alanına eşit |
 | `sale_order_line_id` | [`sale_order_line`](05-satis.md#sale_order_line) | `sale_order_line.id` alanına eşit |
 
@@ -390,13 +407,12 @@ Siparişte müşterinin yazdığı özel değerler
 | `product_attribute_value_id` | integer |  | Özellik değeri |
 | `attribute_line_id` | integer |  | Üründeki özellik satırı |
 | `price_extra` | double precision |  | Satış fiyatına eklenen tutar |
+| `show_price_extra` | boolean |  | Ek fiyat gösterilsin mi? |
 | `attribute_id` | integer |  | Ürün özelliği |
 | `sequence` | integer |  | Sıra |
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
 **Boş olamaz:** `product_attribute_value_id`, `attribute_line_id`
-
-**Açıklanmayan diğer sütunlar:** `show_price_extra`
 
 **İlişkiler**
 
@@ -407,7 +423,7 @@ Siparişte müşterinin yazdığı özel değerler
 | `attribute_line_id` | [`product_template_attribute_line`](#product_template_attribute_line) | `product_template_attribute_line.id` alanına eşit |
 | `attribute_id` | [`product_attribute`](#product_attribute) | `product_attribute.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`product_variant_combination`](25-iliski-tablolari.md#product_variant_combination) (`product_template_attribute_value_id`, `product_product_id` → [`product_product`](#product_product)); `product_template_attribute_excluded_value_ids_rel` (`product_template_attribute_value_id`, `excluded_product_template_attribute_value_id` → [`product_template_attribute_value`](#product_template_attribute_value))
+**Çoktan çoğa ilişki tabloları:** [`product_variant_combination`](25-iliski-tablolari.md#product_variant_combination) (`product_template_attribute_value_id`, `product_product_id` → [`product_product`](#product_product)); [`product_template_attribute_excluded_value_ids_rel`](25-iliski-tablolari.md#product_template_attribute_excluded_value_ids_rel) (`product_template_attribute_value_id`, `excluded_product_template_attribute_value_id` → [`product_template_attribute_value`](#product_template_attribute_value))
 
 ## product_pricelist
 
@@ -441,7 +457,7 @@ Fiyat listeleri
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `res_country_group_pricelist_rel` (`pricelist_id`, `res_country_group_id` → [`res_country_group`](01-kisi-sirket-kullanici.md#res_country_group))
+**Çoktan çoğa ilişki tabloları:** [`res_country_group_pricelist_rel`](25-iliski-tablolari.md#res_country_group_pricelist_rel) (`pricelist_id`, `res_country_group_id` → [`res_country_group`](01-kisi-sirket-kullanici.md#res_country_group))
 
 ## product_pricelist_item
 
@@ -580,12 +596,11 @@ Kombo seçenek grupları
 | `name` | jsonb |  | Ad [çevrilebilir] |
 | `qty_max` | integer |  | En çok seçim [`point_of_sale` modülü] |
 | `qty_free` | integer |  | Ücretsiz seçim sayısı [`point_of_sale` modülü] |
+| `is_upsell` | boolean |  | Ek satış grubu mu? [`point_of_sale` modülü] |
 | `sequence` | integer |  | Sıra |
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`
-
-**Açıklanmayan diğer sütunlar:** `is_upsell`
 
 **İlişkiler**
 
@@ -647,6 +662,8 @@ Kombo grubundaki ürünler
 |---|---|---|
 | `ir_attachment_id` | [`ir_attachment`](24-sistem.md#ir_attachment) | `ir_attachment.id` alanına eşit |
 
+**Çoktan çoğa ilişki tabloları:** [`product_document_sale_pdf_form_field_rel`](25-iliski-tablolari.md#product_document_sale_pdf_form_field_rel) (`product_document_id`, `sale_pdf_form_field_id` → [`sale_pdf_form_field`](05-satis.md#sale_pdf_form_field))
+
 ## product_tag
 
 Ürün etiketleri
@@ -661,13 +678,12 @@ Kombo grubundaki ürünler
 |---|---|---|---|
 | `name` | jsonb |  | Ad [çevrilebilir] |
 | `visible_to_customers` | boolean |  | Müşteriye görünür mü? |
+| `pos_description` | jsonb |  | Kasada gösterilen açıklama [çevrilebilir, `point_of_sale` modülü] |
 | `sequence` | integer |  | Sıra |
 | `color` | varchar |  | Ekranda kullanılan renk numarası |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website_sale` modülü] |
 
 **Boş olamaz:** `name`
-
-**Açıklanmayan diğer sütunlar:** `pos_description`
 
 **İlişkiler**
 
@@ -812,11 +828,10 @@ Barkod kuralları
 | `alias` | varchar |  | Yerine geçen barkod |
 | `gs1_content_type` | varchar |  | GS1 içerik türü. Değerler: `date`, `measure`, `identifier`, `alpha` [`barcodes_gs1_nomenclature` modülü] |
 | `associated_uom_id` | integer |  | Ölçü birimi [`barcodes_gs1_nomenclature` modülü] |
+| `gs1_decimal_usage` | boolean |  | Barkoddaki sayının ondalığı var mı? [`barcodes_gs1_nomenclature` modülü] |
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`, `type`, `encoding`, `pattern`, `alias`
-
-**Açıklanmayan diğer sütunlar:** `gs1_decimal_usage`
 
 **İlişkiler**
 

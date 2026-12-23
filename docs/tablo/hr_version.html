@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_version tablosu: Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret) | Odoo</title>
-<meta name="description" content="Odoo hr_version tablosu: Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret). 43 alanın Türkçe açıklaması ve tipi: name, employee_id, date_version, last_modified_uid, last_modified_date, identification_id.">
+<meta name="description" content="Odoo hr_version tablosu: Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret). 46 alanın Türkçe açıklaması ve tipi: name, employee_id, date_version, last_modified_uid, last_modified_date, identification_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_version.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -49,6 +49,9 @@
 <tr><td><code>structure_type_id</code></td><td>Ücret yapısı türü</td><td>integer</td></tr>
 <tr><td><code>wage</code></td><td>Brüt aylık ücret</td><td>numeric</td></tr>
 <tr><td><code>hr_responsible_id</code></td><td>İK sorumlusu</td><td>integer</td></tr>
+<tr><td><code>is_custom_job_title</code></td><td>Unvan elle mi yazıldı?</td><td>boolean</td></tr>
+<tr><td><code>private_city_id</code></td><td>Ev adresinin şehir kaydı [<code>hr_address_extended</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>allocation_from_working_schedule_id</code></td><td>Çalışma takviminden doğan izin hakkı [<code>hr_holidays</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>private_street</code></td><td>Ev adresi</td><td>varchar</td></tr>
 <tr><td><code>private_street2</code></td><td>Ev adresi 2</td><td>varchar</td></tr>
 <tr><td><code>private_city</code></td><td>Ev adresinin şehri</td><td>varchar</td></tr>
@@ -76,6 +79,8 @@
 <tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>resource_calendar.id alanına eşit</td></tr>
 <tr><td><code>structure_type_id</code></td><td><a href="hr_payroll_structure_type.html"><code>hr_payroll_structure_type</code></a></td><td>hr_payroll_structure_type.id alanına eşit</td></tr>
 <tr><td><code>hr_responsible_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>private_city_id</code></td><td><a href="res_city.html"><code>res_city</code></a></td><td>res_city.id alanına eşit</td></tr>
+<tr><td><code>allocation_from_working_schedule_id</code></td><td><a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a></td><td>hr_leave_allocation.id alanına eşit</td></tr>
 <tr><td><code>private_state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
 <tr><td><code>private_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
 <tr><td><code>work_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>hr_work_location.id alanına eşit</td></tr>

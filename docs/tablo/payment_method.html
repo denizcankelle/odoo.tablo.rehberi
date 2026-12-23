@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>payment_method tablosu: Ödeme yöntemleri (kart, havale gibi) | Odoo</title>
-<meta name="description" content="Odoo payment_method tablosu: Ödeme yöntemleri (kart, havale gibi). 10 alanın Türkçe açıklaması ve tipi: name, code, primary_payment_method_id, support_tokenization, support_express_checkout, support_manual_capture.">
+<meta name="description" content="Odoo payment_method tablosu: Ödeme yöntemleri (kart, havale gibi). 11 alanın Türkçe açıklaması ve tipi: name, code, primary_payment_method_id, support_tokenization, support_express_checkout, support_manual_capture.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_method.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -26,6 +26,7 @@
 <tr><td><code>support_express_checkout</code></td><td>Hızlı ödemeyi destekliyor mu?</td><td>boolean</td></tr>
 <tr><td><code>support_manual_capture</code></td><td>Elle tahsilat onayı (none: Yok, full_only: Yalnızca tamamı, partial: Kısmi de olur)</td><td>varchar</td></tr>
 <tr><td><code>support_refund</code></td><td>İade desteği (none: Yok, full_only: Yalnızca tamamı, partial: Kısmi de olur)</td><td>varchar</td></tr>
+<tr><td><code>allow_amount_selection</code></td><td>Müşteri tutarı seçebilir mi?</td><td>boolean</td></tr>
 <tr><td><code>provider_id</code></td><td>Ödeme sağlayıcısı</td><td>integer</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
@@ -36,7 +37,7 @@
 <tr><td><code>provider_id</code></td><td><a href="payment_provider.html"><code>payment_provider</code></a></td><td>payment_provider.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_token.html"><code>payment_token</code></a></p>
+<p><a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_token.html"><code>payment_token</code></a>, <a href="payment_method_res_country_rel.html"><code>payment_method_res_country_rel</code></a>, <a href="payment_method_res_currency_rel.html"><code>payment_method_res_currency_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/04-cevrimici-odeme.md#payment_method">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
