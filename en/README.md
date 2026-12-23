@@ -52,6 +52,7 @@ A reference for the tables of the Odoo Community database (PostgreSQL), organize
 - [List of all tables](https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html): a separate page for each table
 - [Quick start: most used tables, basic concepts, code lists and Enterprise topics](guide/tables.md)
 - [Reports](reports/README.md): aging, customer and vendor balances, trial balance, stock, open orders, monthly sales, manufacturing, POS, time off, expiration dates, subcontractor stock, timesheets, email results, profitability, inventory turnover, purchasing performance, VAT check
+- How to: [Odoo: which table holds the stock quantity?](https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-stok-miktari.html)
 - [Version differences: 18.0, 19.0 and 20.0](guide/version-differences.md)
 - [Turkey-specific information](guide/turkey.md): e-invoice and e-delivery note columns, tax office, VAT withholding
 - [Table relations](guide/relations.md)

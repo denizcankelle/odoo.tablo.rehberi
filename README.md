@@ -52,6 +52,7 @@ Odoo Community veritabanının (PostgreSQL) tabloları için modüllere ayrılm�
 - [Bütün tabloların listesi](https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html): her tablo için ayrı sayfa
 - [Hızlı başlangıç: en çok kullanılan tablolar, temel kavramlar, kod listeleri ve Enterprise konuları](odoo/tablolar.md)
 - [Hazır raporlar](odoo/raporlar/README.md): yaşlandırma, cari bakiye, mizan, stok, açık siparişler, aylık satış, üretim, kasa, izin, son kullanma, fason stok, zaman çizelgesi, e-posta sonuçları, kârlılık, stok devir hızı, satınalma performansı, KDV kontrolü
+- Nasıl yapılır? [Odoo stok miktarı hangi tabloda?](https://denizcankelle.github.io/erp.tablo.rehberi/nasil/odoo-stok-miktari.html)
 - [Sürüm farkları: 18.0, 19.0 ve 20.0](odoo/surum-farklari.md)
 - [Türkiye'ye özel bilgiler](odoo/turkiye.md): e-Fatura ve e-İrsaliye sütunları, vergi dairesi, tevkifat
 - [Tablo ilişki şeması](odoo/iliski-semasi.md)
