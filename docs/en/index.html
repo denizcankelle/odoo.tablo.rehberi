@@ -129,7 +129,7 @@ function ara(){
   // account_move.state or "account_move status": table name and a field in that table.
   const tam=k.length>1&&k.includes(t.ad),w1=tam?k.filter(w=>w!==t.ad):k,w2=w1.map(kars);
   const a=t.a.filter(x=>var_(w2,x.s));
-  const p=tekil===t.t||t.ad===k.join('')?0:tam?(a.length?.5:1.2):w1.every(w=>t.ad.includes(w))?1:w1.every(w=>t.s.includes(w))?1.5:var_(w2,t.s)?2:a.length?3:var_(w2,t.s+' '+t.h)?4:-1;
+  const p=tekil===t.t||t.ad===k.join('')?0:tam?(a.length?.5:1.2):w1.every(w=>t.ad.includes(w))?1:w1.every(w=>(' '+t.s).includes(' '+w))?1.5:var_(w2,t.s)?2:w1.every(w=>t.s.includes(w))?2.5:a.length?3:var_(w2,t.s+' '+t.h)?4:-1;
   if(p>=0)r.push([tekil===t.t?-1:p,t,a]);
  }
  // Table names are English words, so relation tables would otherwise come before the main table.
