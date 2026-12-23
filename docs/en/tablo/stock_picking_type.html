@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_picking_type table: Stock operation types (receipt, delivery, transfer) | Odoo</title>
+<meta name="description" content="Odoo table stock_picking_type: Stock operation types (receipt, delivery, transfer). Descriptions and types of its 74 fields: name, code, move_type, default_location_src_id, default_location_dest_id, return_picking_type_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking_type.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking_type.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking_type.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_picking_type", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking_type.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_picking_type</code> table</h1>
+<p>Stock operation types (receipt, delivery, transfer). Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.picking.type</code>, added by the <code>stock</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Direction of the operation (incoming: Receipt, outgoing: Delivery, internal: Internal transfer, mrp_operation: Manufacturing, repair_operation: Repair, dropship: Dropship)</td><td>varchar</td></tr>
+<tr><td><code>move_type</code></td><td>Shipping policy (direct: As soon as possible, one: All at once)</td><td>varchar</td></tr>
+<tr><td><code>default_location_src_id</code></td><td>Default source location</td><td>integer</td></tr>
+<tr><td><code>default_location_dest_id</code></td><td>Default destination location</td><td>integer</td></tr>
+<tr><td><code>return_picking_type_id</code></td><td>Operation type used for returns</td><td>integer</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Warehouse</td><td>integer</td></tr>
+<tr><td><code>use_create_lots</code></td><td>Can new lot or serial numbers be created?</td><td>boolean</td></tr>
+<tr><td><code>use_existing_lots</code></td><td>Can existing lot or serial numbers be used?</td><td>boolean</td></tr>
+<tr><td><code>show_entire_packs</code></td><td>Can packages be moved as a whole?</td><td>boolean</td></tr>
+<tr><td><code>print_label</code></td><td>Generate a shipping label?</td><td>boolean</td></tr>
+<tr><td><code>reservation_method</code></td><td>Reservation time (at_confirm: At confirmation, manual: Manual, by_date: Before the scheduled date)</td><td>varchar</td></tr>
+<tr><td><code>reservation_days_before</code></td><td>How many days in advance to reserve</td><td>integer</td></tr>
+<tr><td><code>create_backorder</code></td><td>New document for the remaining quantity (ask: Ask, always: Always, never: Never)</td><td>varchar</td></tr>
+<tr><td><code>auto_batch</code></td><td>Create batch transfers automatically?</td><td>boolean</td></tr>
+<tr><td><code>batch_max_lines</code></td><td>Maximum lines in a batch transfer</td><td>integer</td></tr>
+<tr><td><code>batch_max_pickings</code></td><td>Maximum transfers in a batch</td><td>integer</td></tr>
+<tr><td><code>picking_properties_definition</code></td><td>Definition of the properties on transfers</td><td>jsonb</td></tr>
+<tr><td><code>analytic_costs</code></td><td>Charge the cost to the project? [<code>project_stock_account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>dispatch_management</code></td><td>Use dispatch planning? [<code>stock_fleet</code> module]</td><td>boolean</td></tr>
+<tr><td><code>barcode</code></td><td>Barcode</td><td>varchar</td></tr>
+<tr><td><code>allocated_location_id</code></td><td>Location of goods allocated to an order</td><td>integer</td></tr>
+<tr><td><code>set_package_type</code></td><td>Ask for the package type?</td><td>boolean</td></tr>
+<tr><td><code>reservation_days_before_priority</code></td><td>How many days in advance to reserve for urgent documents</td><td>integer</td></tr>
+<tr><td><code>auto_show_allocation_report</code></td><td>Open the allocation report automatically?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_delivery_slip</code></td><td>Print the delivery slip automatically?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_return_slip</code></td><td>Print the return slip automatically?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_product_labels</code></td><td>Print product labels automatically?</td><td>boolean</td></tr>
+<tr><td><code>product_label_format</code></td><td>Product label format</td><td>varchar</td></tr>
+<tr><td><code>auto_print_lot_labels</code></td><td>Print lot labels automatically?</td><td>boolean</td></tr>
+<tr><td><code>lot_label_format</code></td><td>Lot label format</td><td>varchar</td></tr>
+<tr><td><code>auto_print_reception_report</code></td><td>Print the allocation report automatically?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_reception_report_labels</code></td><td>Print allocation labels automatically?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_packages</code></td><td>Print the packing list automatically?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_package_label</code></td><td>Print the package label automatically?</td><td>boolean</td></tr>
+<tr><td><code>package_label_to_print</code></td><td>Package label format (pdf: PDF, zpl: Label printer)</td><td>varchar</td></tr>
+<tr><td><code>batch_group_by_partner</code></td><td>Split batch transfers by contact?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_destination</code></td><td>Split batch transfers by destination country?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_src_loc</code></td><td>Split batch transfers by source location?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_dest_loc</code></td><td>Split batch transfers by destination location?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_carrier</code></td><td>Split batch transfers by delivery method? [<code>stock_delivery</code> module]</td><td>boolean</td></tr>
+<tr><td><code>batch_max_weight</code></td><td>Maximum weight in a batch transfer [<code>stock_delivery</code> module]</td><td>integer</td></tr>
+<tr><td><code>batch_auto_confirm</code></td><td>Confirm batch transfers automatically?</td><td>boolean</td></tr>
+<tr><td><code>batch_properties_definition</code></td><td>Definition of the properties on batch transfers</td><td>jsonb</td></tr>
+<tr><td><code>wave_group_by_product</code></td><td>Split waves by product?</td><td>boolean</td></tr>
+<tr><td><code>wave_group_by_category</code></td><td>Split waves by product category?</td><td>boolean</td></tr>
+<tr><td><code>wave_group_by_location</code></td><td>Split waves by location?</td><td>boolean</td></tr>
+<tr><td><code>wave_group_by_date</code></td><td>Split waves by date?</td><td>boolean</td></tr>
+<tr><td><code>wave_date_granularity</code></td><td>Date range in waves (day: Day, week: Week)</td><td>varchar</td></tr>
+<tr><td><code>use_create_components_lots</code></td><td>Can new lots be created for components? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_confirm_production</code></td><td>Confirm manufacturing orders automatically? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_done_production_order</code></td><td>Print the manufacturing order when done? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_done_mrp_product_labels</code></td><td>Print labels of the finished product? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>mrp_product_label_to_print</code></td><td>Format of the product label in manufacturing [<code>mrp</code> module]</td><td>varchar</td></tr>
+<tr><td><code>auto_print_done_mrp_lot</code></td><td>Print the label of the produced lot? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>done_mrp_lot_label_to_print</code></td><td>Format of the produced lot label [<code>mrp</code> module]</td><td>varchar</td></tr>
+<tr><td><code>auto_print_mrp_reception_report</code></td><td>Print the allocation report in manufacturing? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_mrp_reception_report_labels</code></td><td>Print allocation labels in manufacturing? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_generated_mrp_lot</code></td><td>Print the label when a lot number is generated? [<code>mrp</code> module]</td><td>boolean</td></tr>
+<tr><td><code>generated_mrp_lot_label_to_print</code></td><td>Format of the generated lot label [<code>mrp</code> module]</td><td>varchar</td></tr>
+<tr><td><code>wo_properties_definition</code></td><td>Definition of the properties on work orders [<code>mrp</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>auto_print_cmr_report</code></td><td>Print the CMR transport document? [<code>stock_fleet</code> module]</td><td>boolean</td></tr>
+<tr><td><code>default_product_location_src_id</code></td><td>Location the repaired product is taken from [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>default_product_location_dest_id</code></td><td>Location the repaired product is put in [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>default_remove_location_dest_id</code></td><td>Location of removed parts [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>default_recycle_location_dest_id</code></td><td>Location of recycled parts [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>repair_properties_definition</code></td><td>Definition of the properties on repair orders [<code>repair</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>auto_print_carrier_labels</code></td><td>Print shipping labels? [<code>stock_delivery</code> module]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_export_documents</code></td><td>Print export documents? [<code>stock_delivery</code> module]</td><td>boolean</td></tr>
+<tr><td><code>sequence_id</code></td><td>Number sequence</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>default_location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>default_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>return_picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>allocated_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>default_product_location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>default_product_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>default_remove_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>default_recycle_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>Equals ir_sequence.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="dock_location_stock_picking_type_rel.html"><code>dock_location_stock_picking_type_rel</code></a>, <a href="picking_type_favorite_user_rel.html"><code>picking_type_favorite_user_rel</code></a>, <a href="product_category_stock_picking_type_rel.html"><code>product_category_stock_picking_type_rel</code></a>, <a href="stock_location_stock_picking_type_rel.html"><code>stock_location_stock_picking_type_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_picking_type">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_picking_type.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

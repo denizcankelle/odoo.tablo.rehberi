@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_report table: Financial report definitions | Odoo</title>
+<meta name="description" content="Odoo table account_report: Financial report definitions. Descriptions and types of its 35 fields: name, root_report_id, use_sections, only_tax_exigible, availability_condition, load_more_limit.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_report", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_report.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_report</code> table</h1>
+<p>Financial report definitions. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.report</code>, added by the <code>account</code> module.</p>
+<p class="not">The definitions are included in the Community edition. The report engine that displays them is in Enterprise.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Report name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>root_report_id</code></td><td>Root report it is derived from</td><td>integer</td></tr>
+<tr><td><code>use_sections</code></td><td>Is it made up of several reports?</td><td>boolean</td></tr>
+<tr><td><code>only_tax_exigible</code></td><td>Only taxes that are due?</td><td>boolean</td></tr>
+<tr><td><code>availability_condition</code></td><td>Availability condition (country: Country, coa: Chart of accounts, always: Always, consolidation: Consolidation)</td><td>varchar</td></tr>
+<tr><td><code>load_more_limit</code></td><td>Number of lines loaded at a time</td><td>integer</td></tr>
+<tr><td><code>integer_rounding</code></td><td>Rounding to whole numbers. Values: <code>HALF-UP</code>, <code>UP</code>, <code>DOWN</code></td><td>varchar</td></tr>
+<tr><td><code>default_opening_date_filter</code></td><td>Default date range on opening. Values: <code>this_year</code>, <code>this_quarter</code>, <code>this_month</code>, <code>today</code>, <code>previous_month</code>, <code>previous_quarter</code>, <code>previous_year</code>, <code>this_return_period</code>, <code>previous_return_period</code></td><td>varchar</td></tr>
+<tr><td><code>filter_date_range</code></td><td>Can a date range be chosen?</td><td>boolean</td></tr>
+<tr><td><code>filter_show_draft</code></td><td>Can drafts be included?</td><td>boolean</td></tr>
+<tr><td><code>filter_journals</code></td><td>Can journals be chosen?</td><td>boolean</td></tr>
+<tr><td><code>filter_partner</code></td><td>Can contacts be chosen?</td><td>boolean</td></tr>
+<tr><td><code>active_fallback</code></td><td>Value used when the active selection is empty</td><td>boolean</td></tr>
+<tr><td><code>active_selection</code></td><td>Is it active, by company?. Values: <code>False</code>, <code>True</code> [per company]</td><td>jsonb</td></tr>
+<tr><td><code>search_bar</code></td><td>Show a search box?</td><td>boolean</td></tr>
+<tr><td><code>allow_foreign_vat</code></td><td>Can it be used for a foreign tax ID?</td><td>boolean</td></tr>
+<tr><td><code>use_fiscal_periods</code></td><td>Use fiscal periods?</td><td>boolean</td></tr>
+<tr><td><code>currency_translation</code></td><td>Currency translation (current: Current rate, cta: With a translation difference account)</td><td>varchar</td></tr>
+<tr><td><code>enable_snapshots</code></td><td>Can a snapshot of the report be kept?</td><td>boolean</td></tr>
+<tr><td><code>filter_multi_company</code></td><td>Multi-company selection (selector: Company selector, tax_units: Tax units)</td><td>varchar</td></tr>
+<tr><td><code>filter_unreconciled</code></td><td>Can only open items be chosen?</td><td>boolean</td></tr>
+<tr><td><code>filter_unfold_all</code></td><td>Can all lines be unfolded?</td><td>boolean</td></tr>
+<tr><td><code>filter_hide_0_lines</code></td><td>Hiding zero lines (by_default: On by default, optional: Optional, never: Never)</td><td>varchar</td></tr>
+<tr><td><code>filter_period_comparison</code></td><td>Offer period comparison?</td><td>boolean</td></tr>
+<tr><td><code>filter_growth_comparison</code></td><td>Show the growth rate?</td><td>boolean</td></tr>
+<tr><td><code>filter_line_comparison</code></td><td>Can lines be compared?</td><td>boolean</td></tr>
+<tr><td><code>filter_hierarchy</code></td><td>Account hierarchy (by_default: On by default, optional: Optional, never: Never)</td><td>varchar</td></tr>
+<tr><td><code>filter_account_type</code></td><td>Account type selection (both: Receivable and payable, payable: Payable, receivable: Receivable, disabled: Disabled)</td><td>varchar</td></tr>
+<tr><td><code>filter_aml_ir_filters</code></td><td>Can saved searches be used?</td><td>boolean</td></tr>
+<tr><td><code>filter_budgets</code></td><td>Can a budget be chosen?</td><td>boolean</td></tr>
+<tr><td><code>groupby</code></td><td>Grouping field</td><td>varchar</td></tr>
+<tr><td><code>user_groupby</code></td><td>Grouping chosen by the user</td><td>varchar</td></tr>
+<tr><td><code>chart_template</code></td><td>Chart of accounts template in use</td><td>varchar</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>root_report_id</code></td><td><a href="account_report.html"><code>account_report</code></a></td><td>Equals account_report.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_report_line.html"><code>account_report_line</code></a>, <a href="account_report_column.html"><code>account_report_column</code></a>, <a href="account_report_section_rel.html"><code>account_report_section_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_report">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_report.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

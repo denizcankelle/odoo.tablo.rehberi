@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_workcenter_productivity table: Work center time records (work and downtime) | Odoo</title>
+<meta name="description" content="Odoo table mrp_workcenter_productivity: Work center time records (work and downtime). Descriptions and types of its 10 fields: user_id, date_start, date_end, duration, workcenter_id, workorder_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_workcenter_productivity.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_workcenter_productivity.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_workcenter_productivity.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_workcenter_productivity", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_workcenter_productivity.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m9">Manufacturing</a></nav>
+<h1><code>mrp_workcenter_productivity</code> table</h1>
+<p>Work center time records (work and downtime). Part of the Manufacturing module in the Odoo database.</p>
+<p class="not">Odoo model <code>mrp.workcenter.productivity</code>, added by the <code>mrp</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td>User who worked</td><td>integer</td></tr>
+<tr><td><code>date_start</code></td><td>Start time</td><td>timestamp</td></tr>
+<tr><td><code>date_end</code></td><td>End time</td><td>timestamp</td></tr>
+<tr><td><code>duration</code></td><td>Duration (minutes)</td><td>double precision</td></tr>
+<tr><td><code>workcenter_id</code></td><td>Work center</td><td>integer</td></tr>
+<tr><td><code>workorder_id</code></td><td>Work order</td><td>integer</td></tr>
+<tr><td><code>loss_id</code></td><td>Reason for the productivity loss</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>account_move_line_id</code></td><td>Related journal item [<code>mrp_account</code> module]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>workcenter_id</code></td><td><a href="mrp_workcenter.html"><code>mrp_workcenter</code></a></td><td>Equals mrp_workcenter.id</td></tr>
+<tr><td><code>workorder_id</code></td><td><a href="mrp_workorder.html"><code>mrp_workorder</code></a></td><td>Equals mrp_workorder.id</td></tr>
+<tr><td><code>loss_id</code></td><td><a href="mrp_workcenter_productivity_loss.html"><code>mrp_workcenter_productivity_loss</code></a></td><td>Equals mrp_workcenter_productivity_loss.id</td></tr>
+<tr><td><code>account_move_line_id</code></td><td><a href="account_move_line.html"><code>account_move_line</code></a></td><td>Equals account_move_line.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/10-uretim.md#mrp_workcenter_productivity">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mrp_workcenter_productivity.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

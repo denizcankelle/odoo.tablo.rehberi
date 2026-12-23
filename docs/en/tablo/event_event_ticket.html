@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_event_ticket table: Event tickets | Odoo</title>
+<meta name="description" content="Odoo table event_event_ticket: Event tickets. Descriptions and types of its 14 fields: name, product_id, price, start_sale_datetime, end_sale_datetime, entry_limit.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_event_ticket.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_event_ticket.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_event_ticket.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_event_ticket", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_event_ticket.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m21">Event</a></nav>
+<h1><code>event_event_ticket</code> table</h1>
+<p>Event tickets. Part of the Event module in the Odoo database.</p>
+<p class="not">Odoo model <code>event.event.ticket</code>, added by the <code>event</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Ticket name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>product_id</code></td><td>Ticket product [<code>event_product</code> module]</td><td>integer</td></tr>
+<tr><td><code>price</code></td><td>Price [<code>event_product</code> module]</td><td>double precision</td></tr>
+<tr><td><code>start_sale_datetime</code></td><td>Start of sales</td><td>timestamp</td></tr>
+<tr><td><code>end_sale_datetime</code></td><td>End of sales</td><td>timestamp</td></tr>
+<tr><td><code>entry_limit</code></td><td>Entry limit per ticket</td><td>integer</td></tr>
+<tr><td><code>limit_max_per_order</code></td><td>Limit per order</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>event_type_id</code></td><td>Event template</td><td>integer</td></tr>
+<tr><td><code>seats_limited</code></td><td>Is the number of seats limited?</td><td>boolean</td></tr>
+<tr><td><code>seats_max</code></td><td>Maximum number of attendees</td><td>integer</td></tr>
+<tr><td><code>event_id</code></td><td>Event</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>event_type_id</code></td><td><a href="event_type.html"><code>event_type</code></a></td><td>Equals event_type.id</td></tr>
+<tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>Equals event_event.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_event_ticket_product_product_rel.html"><code>event_event_ticket_product_product_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/22-etkinlik.md#event_event_ticket">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/event_event_ticket.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

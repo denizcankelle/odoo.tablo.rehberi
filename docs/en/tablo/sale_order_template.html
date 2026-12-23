@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sale_order_template table: Quotation templates | Odoo</title>
+<meta name="description" content="Odoo table sale_order_template: Quotation templates. Descriptions and types of its 13 fields: name, template_type, number_of_days, share_template, currency_id, note.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order_template.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sale_order_template.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order_template.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "sale_order_template", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order_template.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m4">Sales</a></nav>
+<h1><code>sale_order_template</code> table</h1>
+<p>Quotation templates. Part of the Sales module in the Odoo database.</p>
+<p class="not">Odoo model <code>sale.order.template</code>, added by the <code>sale_management</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>template_type</code></td><td>Type (quotation: Quotation, section: Section)</td><td>varchar</td></tr>
+<tr><td><code>number_of_days</code></td><td>Quotation validity (days)</td><td>integer</td></tr>
+<tr><td><code>share_template</code></td><td>Is the template shared?</td><td>boolean</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Note [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>mail_template_id</code></td><td>Email template</td><td>integer</td></tr>
+<tr><td><code>require_signature</code></td><td>Require the customer&#x27;s signature?</td><td>boolean</td></tr>
+<tr><td><code>prepayment_percent</code></td><td>Prepayment rate (0.5 = 50 percent)</td><td>double precision</td></tr>
+<tr><td><code>journal_id</code></td><td>Journal [per company]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>The per-company value inside the jsonb equals account_journal.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_template_line.html"><code>sale_order_template_line</code></a>, <a href="crm_team_sale_order_template_rel.html"><code>crm_team_sale_order_template_rel</code></a>, <a href="header_footer_quotation_template_rel.html"><code>header_footer_quotation_template_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/05-satis.md#sale_order_template">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/sale_order_template.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>certificate_certificate table: Digital certificates | Odoo</title>
+<meta name="description" content="Odoo table certificate_certificate: Digital certificates. Descriptions and types of its 13 fields: name, subject_common_name, serial_number, date_start, date_end, content_format.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/certificate_certificate.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/certificate_certificate.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/certificate_certificate.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "certificate_certificate", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/certificate_certificate.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>certificate_certificate</code> table</h1>
+<p>Digital certificates. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>certificate.certificate</code>, added by the <code>certificate</code> module.</p>
+<p class="not">Contains a password and a link to the private key; do not export it.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>subject_common_name</code></td><td>Name of the certificate holder</td><td>varchar</td></tr>
+<tr><td><code>serial_number</code></td><td>Serial number</td><td>varchar</td></tr>
+<tr><td><code>date_start</code></td><td>Start of validity</td><td>timestamp</td></tr>
+<tr><td><code>date_end</code></td><td>End of validity</td><td>timestamp</td></tr>
+<tr><td><code>content_format</code></td><td>File format. Values: <code>der</code>, <code>pem</code>, <code>pkcs12</code></td><td>varchar</td></tr>
+<tr><td><code>public_key_id</code></td><td>Public key</td><td>integer</td></tr>
+<tr><td><code>scope</code></td><td>Usage (general: General, ca: Certificate authority)</td><td>varchar</td></tr>
+<tr><td><code>pkcs12_password</code></td><td>Certificate password (do not query)</td><td>varchar</td></tr>
+<tr><td><code>private_key_id</code></td><td>Private key</td><td>integer</td></tr>
+<tr><td><code>loading_error</code></td><td>Error that occurred while reading the file</td><td>text</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>public_key_id</code></td><td><a href="certificate_key.html"><code>certificate_key</code></a></td><td>Equals certificate_key.id</td></tr>
+<tr><td><code>private_key_id</code></td><td><a href="certificate_key.html"><code>certificate_key</code></a></td><td>Equals certificate_key.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#certificate_certificate">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/certificate_certificate.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

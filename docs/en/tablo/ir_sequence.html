@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_sequence table: Document number sequences | Odoo</title>
+<meta name="description" content="Odoo table ir_sequence: Document number sequences. Descriptions and types of its 11 fields: name, code, implementation, prefix, suffix, number_next.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_sequence.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_sequence.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_sequence.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_sequence", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_sequence.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_sequence</code> table</h1>
+<p>Document number sequences. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.sequence</code>, added by the <code>base</code> module.</p>
+<p class="not">Invoice numbers do not come from here; they are derived from the number of the last document.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>code</code></td><td>Code of the sequence (e.g. sale.order)</td><td>varchar</td></tr>
+<tr><td><code>implementation</code></td><td>Method (standard: Fast, gaps possible, no_gap: No gaps)</td><td>varchar</td></tr>
+<tr><td><code>prefix</code></td><td>Prefix</td><td>varchar</td></tr>
+<tr><td><code>suffix</code></td><td>Suffix</td><td>varchar</td></tr>
+<tr><td><code>number_next</code></td><td>Next number; with the standard method the real counter is in the PostgreSQL sequence (<code>ir_sequence_</code> + number)</td><td>integer</td></tr>
+<tr><td><code>number_increment</code></td><td>Increment</td><td>integer</td></tr>
+<tr><td><code>padding</code></td><td>Length padded with zeros</td><td>integer</td></tr>
+<tr><td><code>use_date_range</code></td><td>Is there a separate counter for each date range?</td><td>boolean</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_journal.html"><code>account_journal</code></a>, <a href="account_tax.html"><code>account_tax</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_package_type.html"><code>stock_package_type</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="ir_sequence_date_range.html"><code>ir_sequence_date_range</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_sequence">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_sequence.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

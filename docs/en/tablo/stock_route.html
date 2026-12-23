@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_route table: Stock routes | Odoo</title>
+<meta name="description" content="Odoo table stock_route: Stock routes. Descriptions and types of its 12 fields: name, product_selectable, product_categ_selectable, warehouse_selectable, package_type_selectable, sale_selectable.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_route.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_route.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_route.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_route", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_route.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_route</code> table</h1>
+<p>Stock routes. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.route</code>, added by the <code>stock</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>product_selectable</code></td><td>Can it be selected on products?</td><td>boolean</td></tr>
+<tr><td><code>product_categ_selectable</code></td><td>Can it be selected on categories?</td><td>boolean</td></tr>
+<tr><td><code>warehouse_selectable</code></td><td>Can it be selected on warehouses?</td><td>boolean</td></tr>
+<tr><td><code>package_type_selectable</code></td><td>Can it be selected on package types?</td><td>boolean</td></tr>
+<tr><td><code>sale_selectable</code></td><td>Can it be selected on sales order lines? [<code>sale_stock</code> module]</td><td>boolean</td></tr>
+<tr><td><code>shipping_selectable</code></td><td>Can it be selected on delivery methods? [<code>stock_delivery</code> module]</td><td>boolean</td></tr>
+<tr><td><code>supplied_wh_id</code></td><td>Supplied warehouse</td><td>integer</td></tr>
+<tr><td><code>supplier_wh_id</code></td><td>Supplying warehouse</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>supplied_wh_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>supplier_wh_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="stock_route_product.html"><code>stock_route_product</code></a>, <a href="stock_route_categ.html"><code>stock_route_categ</code></a>, <a href="stock_route_warehouse.html"><code>stock_route_warehouse</code></a>, <a href="sale_order_line_stock_route_rel.html"><code>sale_order_line_stock_route_rel</code></a>, <a href="stock_package_type_stock_route_rel.html"><code>stock_package_type_stock_route_rel</code></a>, <a href="stock_route_move.html"><code>stock_route_move</code></a>, <a href="stock_route_shipping.html"><code>stock_route_shipping</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_route">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_route.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

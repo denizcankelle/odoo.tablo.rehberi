@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>card_campaign table: Campaigns for cards shared on social media | Odoo</title>
+<meta name="description" content="Odoo table card_campaign: Campaigns for cards shared on social media. Descriptions and types of its 27 fields: name, user_id, card_template_id, res_model, link_tracker_id, post_suggestion.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/card_campaign.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/card_campaign.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/card_campaign.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "card_campaign", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/card_campaign.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m22">Surveys and Mass Mailing</a></nav>
+<h1><code>card_campaign</code> table</h1>
+<p>Campaigns for cards shared on social media. Part of the Surveys and Mass Mailing module in the Odoo database.</p>
+<p class="not">Odoo model <code>card.campaign</code>, added by the <code>marketing_card</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Campaign name</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>card_template_id</code></td><td>Card design</td><td>integer</td></tr>
+<tr><td><code>res_model</code></td><td>Model the cards are generated from</td><td>varchar</td></tr>
+<tr><td><code>link_tracker_id</code></td><td>Tracked link</td><td>integer</td></tr>
+<tr><td><code>post_suggestion</code></td><td>Suggested post text</td><td>text</td></tr>
+<tr><td><code>preview_record_ref</code></td><td>Record used in the preview</td><td>varchar</td></tr>
+<tr><td><code>target_url</code></td><td>Address opened by the card</td><td>varchar</td></tr>
+<tr><td><code>reward_message</code></td><td>Thank-you message shown to people who share [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>reward_target_url</code></td><td>Link given to people who share</td><td>varchar</td></tr>
+<tr><td><code>request_title</code></td><td>Request title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>request_description</code></td><td>Request text [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>content_button</code></td><td>Button text</td><td>varchar</td></tr>
+<tr><td><code>content_header</code></td><td>Title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>content_header_dyn</code></td><td>Take the header from the record?</td><td>boolean</td></tr>
+<tr><td><code>content_header_path</code></td><td>Field the header is taken from</td><td>varchar</td></tr>
+<tr><td><code>content_header_color</code></td><td>Header color</td><td>varchar</td></tr>
+<tr><td><code>content_sub_header</code></td><td>Subtitle [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>content_sub_header_dyn</code></td><td>Take the subheader from the record?</td><td>boolean</td></tr>
+<tr><td><code>content_sub_header_path</code></td><td>Field the subheader is taken from</td><td>varchar</td></tr>
+<tr><td><code>content_section</code></td><td>Section text [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>content_section_dyn</code></td><td>Take the section text from the record?</td><td>boolean</td></tr>
+<tr><td><code>content_section_path</code></td><td>Field the section text is taken from</td><td>varchar</td></tr>
+<tr><td><code>content_image1_path</code></td><td>Field the first image is taken from</td><td>varchar</td></tr>
+<tr><td><code>content_image2_path</code></td><td>Field the second image is taken from</td><td>varchar</td></tr>
+<tr><td><code>lang</code></td><td>Language</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>card_template_id</code></td><td><a href="card_template.html"><code>card_template</code></a></td><td>Equals card_template.id</td></tr>
+<tr><td><code>link_tracker_id</code></td><td><a href="link_tracker.html"><code>link_tracker</code></a></td><td>Equals link_tracker.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="mailing_mailing.html"><code>mailing_mailing</code></a>, <a href="card_card.html"><code>card_card</code></a>, <a href="card_campaign_card_campaign_tag_rel.html"><code>card_campaign_card_campaign_tag_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/23-anket-bulten.md#card_campaign">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/card_campaign.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

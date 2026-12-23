@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iap_account table: Accounts for Odoo&#x27;s paid services | Odoo</title>
+<meta name="description" content="Odoo table iap_account: Accounts for Odoo&#x27;s paid services. Descriptions and types of its 8 fields: name, state, service_id, service_locked, account_token, balance_amount.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/iap_account.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/iap_account.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/iap_account.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "iap_account", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/iap_account.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>iap_account</code> table</h1>
+<p>Accounts for Odoo&#x27;s paid services. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>iap.account</code>, added by the <code>iap</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Status (banned: Banned, registered: Registered, unregistered: Not registered)</td><td>varchar</td></tr>
+<tr><td><code>service_id</code></td><td>Service</td><td>integer</td></tr>
+<tr><td><code>service_locked</code></td><td>Is the service locked?</td><td>boolean</td></tr>
+<tr><td><code>account_token</code></td><td>Account token (secret)</td><td>varchar (43)</td></tr>
+<tr><td><code>balance_amount</code></td><td>Remaining credits</td><td>double precision</td></tr>
+<tr><td><code>warning_threshold</code></td><td>Credit threshold for the warning</td><td>double precision</td></tr>
+<tr><td><code>sender_name</code></td><td>SMS sender name [<code>sms</code> module]</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>service_id</code></td><td><a href="iap_service.html"><code>iap_service</code></a></td><td>Equals iap_service.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="iap_account_res_company_rel.html"><code>iap_account_res_company_rel</code></a>, <a href="iap_account_res_users_rel.html"><code>iap_account_res_users_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#iap_account">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/iap_account.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

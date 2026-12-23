@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_activity table: Activities to do (call, meeting, reminder) | Odoo</title>
+<meta name="description" content="Odoo table mail_activity: Activities to do (call, meeting, reminder). Descriptions and types of its 21 fields: user_id, summary, date_deadline, date_done, role_id, automated.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_activity.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_activity", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>mail_activity</code> table</h1>
+<p>Activities to do (call, meeting, reminder). Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>mail.activity</code>, added by the <code>mail</code> module.</p>
+<p class="not">Completed activities are archived (<code>active = false</code>).</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td>User assigned to it</td><td>integer</td></tr>
+<tr><td><code>summary</code></td><td>Summary</td><td>varchar</td></tr>
+<tr><td><code>date_deadline</code></td><td>Deadline</td><td>date</td></tr>
+<tr><td><code>date_done</code></td><td>Completion date</td><td>date</td></tr>
+<tr><td><code>role_id</code></td><td>Role assigned to it</td><td>integer</td></tr>
+<tr><td><code>automated</code></td><td>Was it created automatically?</td><td>boolean</td></tr>
+<tr><td><code>calendar_event_id</code></td><td>Calendar record [<code>calendar</code> module]</td><td>integer</td></tr>
+<tr><td><code>activity_template_id</code></td><td>Its source in the plan</td><td>integer</td></tr>
+<tr><td><code>user_tz</code></td><td>Time zone of the responsible user</td><td>varchar</td></tr>
+<tr><td><code>request_partner_id</code></td><td>Person who made the request (e.g. someone who wants to join a course) [<code>website_slides</code> module]</td><td>integer</td></tr>
+<tr><td><code>res_model_id</code></td><td>Model of the related record</td><td>integer</td></tr>
+<tr><td><code>res_model</code></td><td>Model name of the related record</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Number of the related record; the model field tells its table</td><td>integer</td></tr>
+<tr><td><code>res_name</code></td><td>Name of the related record</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Phone</td><td>varchar</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>feedback</code></td><td>Feedback</td><td>text</td></tr>
+<tr><td><code>technical_usage</code></td><td>Technical usage type. Values: <code>none</code>, <code>hr_expiring_contract</code>, <code>hr_expiring_work_permit</code></td><td>varchar</td></tr>
+<tr><td><code>activity_type_id</code></td><td>Activity type</td><td>integer</td></tr>
+<tr><td><code>activity_plan_id</code></td><td>Activity plan</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>role_id</code></td><td><a href="res_role.html"><code>res_role</code></a></td><td>Equals res_role.id</td></tr>
+<tr><td><code>calendar_event_id</code></td><td><a href="calendar_event.html"><code>calendar_event</code></a></td><td>Equals calendar_event.id</td></tr>
+<tr><td><code>activity_template_id</code></td><td><a href="mail_activity_plan_template.html"><code>mail_activity_plan_template</code></a></td><td>Equals mail_activity_plan_template.id</td></tr>
+<tr><td><code>request_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>activity_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>Equals mail_activity_type.id</td></tr>
+<tr><td><code>activity_plan_id</code></td><td><a href="mail_activity_plan.html"><code>mail_activity_plan</code></a></td><td>Equals mail_activity_plan.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="activity_attachment_rel.html"><code>activity_attachment_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#mail_activity">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mail_activity.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

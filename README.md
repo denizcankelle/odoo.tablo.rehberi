@@ -1,3 +1,5 @@
+[English](en/README.md)
+
 # Odoo Tablo Rehberi
 
 Odoo Community veritabanının (PostgreSQL) tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 856 tablo ve 7.111 alan; tipleri, açıklamaları, kodları ve ilişkileriyle burada. Odoo 20.0'a göre hazırlandı, 18.0 ve 19.0 farkları ayrı sayfadadır.
@@ -86,7 +88,7 @@ Yalnızca bu olgular alındı. Türkçe açıklamalar ve sorgular bu rehber içi
 
 ## Katkı
 
-Eksik veya hatalı bir açıklama görürseniz [düzeltme formunu](https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) doldurun ya da Pull Request açın. Gerçek şirket verisi, şifre veya bağlantı bilgisi paylaşmayın; Odoo dokümanından veya kaynak kodundan metin kopyalamayın. Modül sayfalarını veya raporları değiştirdikten sonra `python arac/veri_uret.py`, `python arac/sayfa_uret.py` ve `python arac/denetle.py` komutlarını sırayla çalıştırın; aynı denetim GitHub'da da kendiliğinden yapılır. Değişikliği [DEGISIKLIKLER.md](DEGISIKLIKLER.md) dosyasına yazın.
+Eksik veya hatalı bir açıklama görürseniz [düzeltme formunu](https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml) doldurun ya da Pull Request açın. Gerçek şirket verisi, şifre veya bağlantı bilgisi paylaşmayın; Odoo dokümanından veya kaynak kodundan metin kopyalamayın. Modül sayfalarını veya raporları değiştirdikten sonra `python arac/veri_uret.py`, `python arac/en_uret.py`, `python arac/sayfa_uret.py` ve `python arac/denetle.py` komutlarını sırayla çalıştırın; aynı denetim GitHub'da da kendiliğinden yapılır. Değişikliği [DEGISIKLIKLER.md](DEGISIKLIKLER.md) dosyasına yazın.
 
 ## Lisans
 

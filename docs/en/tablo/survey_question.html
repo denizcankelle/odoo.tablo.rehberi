@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>survey_question table: Survey questions and sections | Odoo</title>
+<meta name="description" content="Odoo table survey_question: Survey questions and sections. Descriptions and types of its 40 fields: title, is_page, page_id, question_type, is_scored_question, answer_numerical_box.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_question.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_question.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_question.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "survey_question", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/survey_question.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m22">Surveys and Mass Mailing</a></nav>
+<h1><code>survey_question</code> table</h1>
+<p>Survey questions and sections. Part of the Surveys and Mass Mailing module in the Odoo database.</p>
+<p class="not">Odoo model <code>survey.question</code>, added by the <code>survey</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>title</code></td><td>Title of the question or section [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>is_page</code></td><td>Is it a section?</td><td>boolean</td></tr>
+<tr><td><code>page_id</code></td><td>Section it belongs to</td><td>integer</td></tr>
+<tr><td><code>question_type</code></td><td>Question type (simple_choice: Single choice, multiple_choice: Multiple choice, text_box: Long text, char_box: Short text, numerical_box: Number, scale: Scale, date: Date, datetime: Date and time, matrix: Matrix)</td><td>varchar</td></tr>
+<tr><td><code>is_scored_question</code></td><td>Is it scored?</td><td>boolean</td></tr>
+<tr><td><code>answer_numerical_box</code></td><td>Correct answer (number)</td><td>double precision</td></tr>
+<tr><td><code>answer_date</code></td><td>Correct answer (date)</td><td>date</td></tr>
+<tr><td><code>answer_datetime</code></td><td>Correct answer (date and time)</td><td>timestamp</td></tr>
+<tr><td><code>constr_mandatory</code></td><td>Is an answer mandatory?</td><td>boolean</td></tr>
+<tr><td><code>matrix_subtype</code></td><td>Matrix type (simple: One choice per row, multiple: Multiple choices per row)</td><td>varchar</td></tr>
+<tr><td><code>scale_min</code></td><td>Lowest value of the scale</td><td>integer</td></tr>
+<tr><td><code>scale_max</code></td><td>Highest value of the scale</td><td>integer</td></tr>
+<tr><td><code>comments_allowed</code></td><td>Are comments allowed?</td><td>boolean</td></tr>
+<tr><td><code>validation_required</code></td><td>Validate the answer?</td><td>boolean</td></tr>
+<tr><td><code>save_as_email</code></td><td>Save the answer as the email address?</td><td>boolean</td></tr>
+<tr><td><code>question_placeholder</code></td><td>Sample text in the answer box [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>random_questions_count</code></td><td>Number of questions picked at random from the section</td><td>integer</td></tr>
+<tr><td><code>save_as_nickname</code></td><td>Save the answer as the nickname?</td><td>boolean</td></tr>
+<tr><td><code>scale_min_label</code></td><td>Name of the lowest value of the scale [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>scale_max_label</code></td><td>Name of the highest value of the scale [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>is_time_customized</code></td><td>Is the time bonus specific to the question?</td><td>boolean</td></tr>
+<tr><td><code>comments_message</code></td><td>Heading of the comment box [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>comment_count_as_answer</code></td><td>Count the comment as an answer?</td><td>boolean</td></tr>
+<tr><td><code>validation_email</code></td><td>Must the answer be an email address?</td><td>boolean</td></tr>
+<tr><td><code>validation_length_min</code></td><td>Minimum characters</td><td>integer</td></tr>
+<tr><td><code>validation_length_max</code></td><td>Maximum characters</td><td>integer</td></tr>
+<tr><td><code>validation_min_float_value</code></td><td>Smallest number</td><td>double precision</td></tr>
+<tr><td><code>validation_max_float_value</code></td><td>Largest number</td><td>double precision</td></tr>
+<tr><td><code>validation_min_date</code></td><td>Earliest date</td><td>date</td></tr>
+<tr><td><code>validation_max_date</code></td><td>Latest date</td><td>date</td></tr>
+<tr><td><code>validation_min_datetime</code></td><td>Earliest time</td><td>timestamp</td></tr>
+<tr><td><code>validation_max_datetime</code></td><td>Latest time</td><td>timestamp</td></tr>
+<tr><td><code>validation_error_msg</code></td><td>Message shown for invalid answers [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>constr_error_msg</code></td><td>Message shown for unanswered mandatory questions [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>survey_id</code></td><td>Survey</td><td>integer</td></tr>
+<tr><td><code>answer_score</code></td><td>Points</td><td>double precision</td></tr>
+<tr><td><code>is_time_limited</code></td><td>Is the time limited?</td><td>boolean</td></tr>
+<tr><td><code>time_limit</code></td><td>Time limit</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>page_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>Equals survey_question.id</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>Equals survey_survey.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="survey_survey.html"><code>survey_survey</code></a>, <a href="survey_question_answer.html"><code>survey_question_answer</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="survey_user_input_line.html"><code>survey_user_input_line</code></a>, <a href="survey_question_survey_question_answer_rel.html"><code>survey_question_survey_question_answer_rel</code></a>, <a href="survey_question_survey_user_input_rel.html"><code>survey_question_survey_user_input_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/23-anket-bulten.md#survey_question">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/survey_question.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

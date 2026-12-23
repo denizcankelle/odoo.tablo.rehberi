@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_order table: Point of sale orders (receipts) | Odoo</title>
+<meta name="description" content="Odoo table pos_order: Point of sale orders (receipts). Descriptions and types of its 54 fields: name, partner_id, employee_id, date_order, state, user_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_order.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_order.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_order.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_order", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_order.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m16">Point of Sale (POS)</a></nav>
+<h1><code>pos_order</code> table</h1>
+<p>Point of sale orders (receipts). Part of the Point of Sale (POS) module in the Odoo database.</p>
+<p class="not">Odoo model <code>pos.order</code>, added by the <code>point_of_sale</code> module.</p>
+<p class="not">Refunds are separate orders with negative amounts. They are kept apart from sales orders (<code>sale_order</code>). In 20.0, POS sales are written to <code>account_move</code> as customer invoices when the session is closed; do not add the POS total to the invoiced revenue again.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Order name</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee who made the sale [<code>pos_hr</code> module]</td><td>integer</td></tr>
+<tr><td><code>date_order</code></td><td>Order time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: New, cancel: Cancelled, paid: Paid, done: Posted)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>User who made the sale</td><td>integer</td></tr>
+<tr><td><code>amount_total</code></td><td>Amount including tax</td><td>numeric</td></tr>
+<tr><td><code>amount_tax</code></td><td>Tax amount</td><td>numeric</td></tr>
+<tr><td><code>amount_paid</code></td><td>Amount paid</td><td>numeric</td></tr>
+<tr><td><code>amount_return</code></td><td>Change given</td><td>numeric</td></tr>
+<tr><td><code>amount_difference</code></td><td>Difference</td><td>numeric</td></tr>
+<tr><td><code>is_refund</code></td><td>Is it a refund?</td><td>boolean</td></tr>
+<tr><td><code>account_move</code></td><td>Issued invoice</td><td>integer</td></tr>
+<tr><td><code>pos_reference</code></td><td>Receipt number</td><td>varchar</td></tr>
+<tr><td><code>tracking_number</code></td><td>Short order number</td><td>varchar</td></tr>
+<tr><td><code>session_id</code></td><td>POS session</td><td>integer</td></tr>
+<tr><td><code>config_id</code></td><td>Point of sale</td><td>integer</td></tr>
+<tr><td><code>sale_journal</code></td><td>Sales journal</td><td>integer</td></tr>
+<tr><td><code>to_invoice</code></td><td>Was an invoice requested?</td><td>boolean</td></tr>
+<tr><td><code>general_customer_note</code></td><td>Customer note</td><td>text</td></tr>
+<tr><td><code>internal_note</code></td><td>Internal note</td><td>text</td></tr>
+<tr><td><code>nb_print</code></td><td>Number of prints</td><td>integer</td></tr>
+<tr><td><code>is_tipped</code></td><td>Is there a tip?</td><td>boolean</td></tr>
+<tr><td><code>tip_amount</code></td><td>Tip amount</td><td>numeric</td></tr>
+<tr><td><code>preset_id</code></td><td>Order type (such as takeout or dine-in)</td><td>integer</td></tr>
+<tr><td><code>preset_time</code></td><td>Pickup or delivery time</td><td>timestamp</td></tr>
+<tr><td><code>floating_order_name</code></td><td>Name given to the order</td><td>varchar</td></tr>
+<tr><td><code>table_id</code></td><td>Table [<code>pos_restaurant</code> module]</td><td>integer</td></tr>
+<tr><td><code>customer_count</code></td><td>Number of people [<code>pos_restaurant</code> module]</td><td>integer</td></tr>
+<tr><td><code>cashier</code></td><td>Cashier&#x27;s name [<code>pos_hr</code> module]</td><td>varchar</td></tr>
+<tr><td><code>shipping_date</code></td><td>Shipping date [<code>pos_stock</code> module]</td><td>date</td></tr>
+<tr><td><code>source</code></td><td>Where the order came from (pos: Register, mobile: Customer&#x27;s phone, kiosk: Kiosk)</td><td>varchar</td></tr>
+<tr><td><code>currency_rate</code></td><td>Exchange rate</td><td>numeric</td></tr>
+<tr><td><code>ticket_code</code></td><td>Code for requesting an invoice from the receipt</td><td>varchar</td></tr>
+<tr><td><code>crm_team_id</code></td><td>Sales team [<code>pos_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>print_history</code></td><td>History of what was printed to the kitchen</td><td>jsonb</td></tr>
+<tr><td><code>has_deleted_line</code></td><td>Does it have deleted lines?</td><td>boolean</td></tr>
+<tr><td><code>defer_invoice_pdf</code></td><td>Generate the invoice PDF later?</td><td>boolean</td></tr>
+<tr><td><code>applied_codes</code></td><td>Applied discount codes [<code>pos_loyalty</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>active_rewards</code></td><td>Applied rewards [<code>pos_loyalty</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>active_payment_programs</code></td><td>Gift card or eWallet programs used for payment [<code>pos_loyalty</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>disabled_program_ids</code></td><td>Programs turned off by the cashier [<code>pos_loyalty</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>next_online_payment_amount</code></td><td>Next amount to be paid online [<code>pos_online_payment</code> module]</td><td>numeric</td></tr>
+<tr><td><code>table_stand_number</code></td><td>Table stand number given to the customer [<code>pos_self_order</code> module]</td><td>varchar</td></tr>
+<tr><td><code>self_ordering_table_id</code></td><td>Table where the self-order was placed [<code>pos_self_order</code> module]</td><td>integer</td></tr>
+<tr><td><code>use_self_order_online_payment</code></td><td>Will the self-order be paid online? [<code>pos_online_payment_self_order</code> module]</td><td>boolean</td></tr>
+<tr><td><code>pricelist_id</code></td><td>Pricelist</td><td>integer</td></tr>
+<tr><td><code>sequence_number</code></td><td>Numeric part of the number</td><td>integer</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td>Tax and account mapping rule (fiscal position)</td><td>integer</td></tr>
+<tr><td><code>uuid</code></td><td>Unique identifier</td><td>varchar</td></tr>
+<tr><td><code>email</code></td><td>Email address</td><td>varchar</td></tr>
+<tr><td><code>mobile</code></td><td>Mobile number</td><td>varchar</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>account_move</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>Equals pos_session.id</td></tr>
+<tr><td><code>config_id</code></td><td><a href="pos_config.html"><code>pos_config</code></a></td><td>Equals pos_config.id</td></tr>
+<tr><td><code>sale_journal</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>preset_id</code></td><td><a href="pos_preset.html"><code>pos_preset</code></a></td><td>Equals pos_preset.id</td></tr>
+<tr><td><code>table_id</code></td><td><a href="restaurant_table.html"><code>restaurant_table</code></a></td><td>Equals restaurant_table.id</td></tr>
+<tr><td><code>crm_team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+<tr><td><code>self_ordering_table_id</code></td><td><a href="restaurant_table.html"><code>restaurant_table</code></a></td><td>Equals restaurant_table.id</td></tr>
+<tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>Equals product_pricelist.id</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Equals account_fiscal_position.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_prep_order.html"><code>pos_prep_order</code></a>, <a href="restaurant_order_course.html"><code>restaurant_order_course</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="stock_reference_pos_order_rel.html"><code>stock_reference_pos_order_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/17-satis-noktasi.md#pos_order">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/pos_order.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

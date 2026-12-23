@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_mail_registration table: Sending records by attendee | Odoo</title>
+<meta name="description" content="Odoo table event_mail_registration: Sending records by attendee. Descriptions and types of its 4 fields: mail_sent, scheduler_id, registration_id, scheduled_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_mail_registration.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_mail_registration.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_mail_registration.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_mail_registration", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/event_mail_registration.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m21">Event</a></nav>
+<h1><code>event_mail_registration</code> table</h1>
+<p>Sending records by attendee. Part of the Event module in the Odoo database.</p>
+<p class="not">Odoo model <code>event.mail.registration</code>, added by the <code>event</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>mail_sent</code></td><td>Was it sent?</td><td>boolean</td></tr>
+<tr><td><code>scheduler_id</code></td><td>Sending schedule</td><td>integer</td></tr>
+<tr><td><code>registration_id</code></td><td>Registration</td><td>integer</td></tr>
+<tr><td><code>scheduled_date</code></td><td>Scheduled time</td><td>timestamp</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>scheduler_id</code></td><td><a href="event_mail.html"><code>event_mail</code></a></td><td>Equals event_mail.id</td></tr>
+<tr><td><code>registration_id</code></td><td><a href="event_registration.html"><code>event_registration</code></a></td><td>Equals event_registration.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/22-etkinlik.md#event_mail_registration">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/event_mail_registration.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

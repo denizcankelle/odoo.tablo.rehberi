@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_payment_method table: Point of sale payment methods | Odoo</title>
+<meta name="description" content="Odoo table pos_payment_method: Point of sale payment methods. Descriptions and types of its 12 fields: name, type, journal_id, receivable_account_id, outstanding_account_id, account_bank_statement_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_payment_method.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_payment_method.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_payment_method.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_payment_method", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_payment_method.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m16">Point of Sale (POS)</a></nav>
+<h1><code>pos_payment_method</code> table</h1>
+<p>Point of sale payment methods. Part of the Point of Sale (POS) module in the Odoo database.</p>
+<p class="not">Odoo model <code>pos.payment.method</code>, added by the <code>point_of_sale</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>type</code></td><td>Type (cash: Cash, bank: Bank, pay_later: Customer account, online: Online)</td><td>varchar</td></tr>
+<tr><td><code>journal_id</code></td><td>Journal</td><td>integer</td></tr>
+<tr><td><code>receivable_account_id</code></td><td>Intermediary account</td><td>integer</td></tr>
+<tr><td><code>outstanding_account_id</code></td><td>Outstanding account used until the bank confirms</td><td>integer</td></tr>
+<tr><td><code>account_bank_statement_id</code></td><td>Cash statement</td><td>integer</td></tr>
+<tr><td><code>payment_method_type</code></td><td>Integration (none: None, terminal: Payment terminal, external_qr: Instant QR, cash_machine: Cash machine, bank_qr_code: Bank QR code)</td><td>varchar</td></tr>
+<tr><td><code>payment_provider</code></td><td>Payment terminal provider</td><td>varchar</td></tr>
+<tr><td><code>qr_code_method</code></td><td>QR code method</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>receivable_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>outstanding_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>account_bank_statement_id</code></td><td><a href="account_bank_statement.html"><code>account_bank_statement</code></a></td><td>Equals account_bank_statement.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_payment.html"><code>account_payment</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="pos_config_pos_payment_method_rel.html"><code>pos_config_pos_payment_method_rel</code></a>, <a href="payment_provider_pos_payment_method_rel.html"><code>payment_provider_pos_payment_method_rel</code></a>, <a href="pos_payment_method_config_fast_validation_relation.html"><code>pos_payment_method_config_fast_validation_relation</code></a>, <a href="pos_payment_method_res_currency_rel.html"><code>pos_payment_method_res_currency_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/17-satis-noktasi.md#pos_payment_method">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/pos_payment_method.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_activity_type table: Activity types | Odoo</title>
+<meta name="description" content="Odoo table mail_activity_type: Activity types. Descriptions and types of its 16 fields: name, category, delay_unit, suggested_next_type_id, default_user_id, default_note.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity_type.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_activity_type.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity_type.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_activity_type", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_activity_type.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>mail_activity_type</code> table</h1>
+<p>Activity types. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>mail.activity.type</code>, added by the <code>mail</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>category</code></td><td>Special behavior (default: None, upload_file: Upload a document, phonecall: Phone call, meeting: Meeting)</td><td>varchar</td></tr>
+<tr><td><code>delay_unit</code></td><td>Unit of the delay (days: Days, weeks: Weeks, months: Months)</td><td>varchar</td></tr>
+<tr><td><code>suggested_next_type_id</code></td><td>Type suggested next</td><td>integer</td></tr>
+<tr><td><code>default_user_id</code></td><td>Default responsible user</td><td>integer</td></tr>
+<tr><td><code>default_note</code></td><td>Default note [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>decoration_type</code></td><td>Decoration type (warning: Warning, danger: Error)</td><td>varchar</td></tr>
+<tr><td><code>default_role_id</code></td><td>Default role</td><td>integer</td></tr>
+<tr><td><code>kpi_provider_visibility</code></td><td>On the KPI dashboard (none: Do not show, own: Own activities, all: All activities)</td><td>varchar</td></tr>
+<tr><td><code>summary</code></td><td>Summary [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>delay_count</code></td><td>Duration</td><td>integer</td></tr>
+<tr><td><code>delay_from</code></td><td>Moment the delay starts from. Values: <code>current_date</code>, <code>previous_activity</code></td><td>varchar</td></tr>
+<tr><td><code>icon</code></td><td>Symbol</td><td>varchar</td></tr>
+<tr><td><code>res_model</code></td><td>Model name of the related record</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>suggested_next_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>Equals mail_activity_type.id</td></tr>
+<tr><td><code>default_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>default_role_id</code></td><td><a href="res_role.html"><code>res_role</code></a></td><td>Equals res_role.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_reconcile_model.html"><code>account_reconcile_model</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="mail_activity_plan_template.html"><code>mail_activity_plan_template</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="mail_activity_rel.html"><code>mail_activity_rel</code></a>, <a href="mail_activity_type_mail_template_rel.html"><code>mail_activity_type_mail_template_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#mail_activity_type">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mail_activity_type.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

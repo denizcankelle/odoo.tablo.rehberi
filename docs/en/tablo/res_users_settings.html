@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_users_settings table: User interface preferences | Odoo</title>
+<meta name="description" content="Odoo table res_users_settings: User interface preferences. Descriptions and types of its 14 fields: user_id, channel_notifications, calendar_show_activities, google_account_email, google_calendar_rtoken, google_calendar_token.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_users_settings.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_users_settings.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_users_settings.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_users_settings", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_users_settings.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m0">Contacts, Companies and Users</a></nav>
+<h1><code>res_users_settings</code> table</h1>
+<p>User interface preferences. Part of the Contacts, Companies and Users module in the Odoo database.</p>
+<p class="not">Odoo model <code>res.users.settings</code>, added by the <code>base</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td>User (responsible)</td><td>integer</td></tr>
+<tr><td><code>channel_notifications</code></td><td>Channel notifications. Values: <code>all</code>, <code>no_notif</code> [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>calendar_show_activities</code></td><td>Show activities in the calendar? [<code>calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>google_account_email</code></td><td>Google account [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_calendar_rtoken</code></td><td>Google refresh token (secret) [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_calendar_token</code></td><td>Google access token (secret) [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_calendar_token_validity</code></td><td>Expiry time of the Google token [<code>google_calendar</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>google_calendar_sync_token</code></td><td>Point where the Google sync left off [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_synchronization_stopped</code></td><td>Was the Google sync stopped? [<code>google_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_account_email</code></td><td>Microsoft account [<code>microsoft_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_calendar_sync_token</code></td><td>Point where the Microsoft sync left off [<code>microsoft_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_synchronization_stopped</code></td><td>Was the Outlook sync stopped? [<code>microsoft_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>microsoft_last_sync_date</code></td><td>Last Outlook sync [<code>microsoft_calendar</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>livechat_username</code></td><td>Name shown in live chat [<code>im_livechat</code> module]</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_users_settings_volumes.html"><code>res_users_settings_volumes</code></a>, <a href="res_users_settings_embedded_action.html"><code>res_users_settings_embedded_action</code></a>, <a href="im_livechat_expertise_res_users_settings_rel.html"><code>im_livechat_expertise_res_users_settings_rel</code></a>, <a href="res_lang_res_users_settings_rel.html"><code>res_lang_res_users_settings_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/01-kisi-sirket-kullanici.md#res_users_settings">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/res_users_settings.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

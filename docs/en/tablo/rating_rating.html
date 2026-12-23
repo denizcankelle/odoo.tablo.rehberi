@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rating_rating table: Customer ratings | Odoo</title>
+<meta name="description" content="Odoo table rating_rating: Customer ratings. Descriptions and types of its 21 fields: partner_id, rating, rating_text, res_id, rated_partner_id, parent_res_model.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/rating_rating.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/rating_rating.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/rating_rating.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "rating_rating", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/rating_rating.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>rating_rating</code> table</h1>
+<p>Customer ratings. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>rating.rating</code>, added by the <code>rating</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Person who gave the rating</td><td>integer</td></tr>
+<tr><td><code>rating</code></td><td>Points</td><td>double precision</td></tr>
+<tr><td><code>rating_text</code></td><td>Meaning of the rating</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Number of the rated record</td><td>integer</td></tr>
+<tr><td><code>rated_partner_id</code></td><td>Rated person</td><td>integer</td></tr>
+<tr><td><code>parent_res_model</code></td><td>Model of the parent record</td><td>varchar</td></tr>
+<tr><td><code>parent_res_id</code></td><td>Number of the parent record</td><td>integer</td></tr>
+<tr><td><code>consumed</code></td><td>Was a rating given?</td><td>boolean</td></tr>
+<tr><td><code>rated_on</code></td><td>Rating time</td><td>timestamp</td></tr>
+<tr><td><code>publisher_comment</code></td><td>Company&#x27;s reply [<code>portal_rating</code> module]</td><td>text</td></tr>
+<tr><td><code>parent_res_name</code></td><td>Name of the parent record</td><td>varchar</td></tr>
+<tr><td><code>parent_res_model_id</code></td><td>Model record of the parent record</td><td>integer</td></tr>
+<tr><td><code>publisher_id</code></td><td>Author of the reply [<code>portal_rating</code> module]</td><td>integer</td></tr>
+<tr><td><code>publisher_datetime</code></td><td>Time the reply was written [<code>portal_rating</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>res_name</code></td><td>Name of the related record</td><td>varchar</td></tr>
+<tr><td><code>res_model_id</code></td><td>Model of the related record</td><td>integer</td></tr>
+<tr><td><code>res_model</code></td><td>Model name of the related record</td><td>varchar</td></tr>
+<tr><td><code>feedback</code></td><td>Feedback</td><td>text</td></tr>
+<tr><td><code>is_internal</code></td><td>Visible to internal users only?</td><td>boolean</td></tr>
+<tr><td><code>message_id</code></td><td>Message</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>rated_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>parent_res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>publisher_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>res_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>Equals mail_message.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#rating_rating">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/rating_rating.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

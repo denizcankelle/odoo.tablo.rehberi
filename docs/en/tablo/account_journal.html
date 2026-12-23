@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_journal table: Journals (sales, purchase, bank, cash) | Odoo</title>
+<meta name="description" content="Odoo table account_journal: Journals (sales, purchase, bank, cash). Descriptions and types of its 34 fields: name, code, type, default_account_id, suspense_account_id, non_deductible_account_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_journal.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_journal.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_journal.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_journal", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_journal.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_journal</code> table</h1>
+<p>Journals (sales, purchase, bank, cash). Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.journal</code>, added by the <code>account</code> module.</p>
+<p class="not">Each bank account and cash register is a separate journal.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Short code</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>Type (sale: Sales, purchase: Purchase, cash: Cash, bank: Bank, credit: Credit card, general: Miscellaneous)</td><td>varchar</td></tr>
+<tr><td><code>default_account_id</code></td><td>Default account; for bank and cash, the account that holds the balance</td><td>integer</td></tr>
+<tr><td><code>suspense_account_id</code></td><td>Suspense account for unmatched bank transactions</td><td>integer</td></tr>
+<tr><td><code>non_deductible_account_id</code></td><td>Account for non-deductible expenses</td><td>integer</td></tr>
+<tr><td><code>restrict_mode_hash_table</code></td><td>Make posted documents unchangeable?</td><td>boolean</td></tr>
+<tr><td><code>invoice_reference_type</code></td><td>Type of payment reference (partner: Based on customer, invoice: Based on invoice)</td><td>varchar</td></tr>
+<tr><td><code>invoice_reference_model</code></td><td>Format of the payment reference. Values: <code>odoo</code>, <code>euro</code>, <code>number</code></td><td>varchar</td></tr>
+<tr><td><code>currency_id</code></td><td>Journal currency; the company&#x27;s if empty</td><td>integer</td></tr>
+<tr><td><code>refund_sequence</code></td><td>Use a separate sequence for credit notes?</td><td>boolean</td></tr>
+<tr><td><code>payment_sequence</code></td><td>Use a separate sequence for payments?</td><td>boolean</td></tr>
+<tr><td><code>debit_sequence</code></td><td>Use a separate sequence for debit notes? [<code>account_debit_note</code> module]</td><td>boolean</td></tr>
+<tr><td><code>sequence_override_regex</code></td><td>Regular expression that overrides the number pattern</td><td>text</td></tr>
+<tr><td><code>bank_account_id</code></td><td>Bank account of the journal</td><td>integer</td></tr>
+<tr><td><code>bank_statements_source</code></td><td>Source of the bank transactions</td><td>varchar</td></tr>
+<tr><td><code>journal_group_id</code></td><td>Journal group</td><td>integer</td></tr>
+<tr><td><code>is_self_billing</code></td><td>For self-billed invoices issued by the buyer?</td><td>boolean</td></tr>
+<tr><td><code>show_on_dashboard</code></td><td>Show on the accounting dashboard?</td><td>boolean</td></tr>
+<tr><td><code>incoming_einvoice_notification_email</code></td><td>Address for incoming e-invoice notifications</td><td>varchar</td></tr>
+<tr><td><code>check_sequence_id</code></td><td>Check number sequence [<code>account_check_printing</code> module]</td><td>integer</td></tr>
+<tr><td><code>check_manual_sequencing</code></td><td>Are check numbers entered manually? [<code>account_check_printing</code> module]</td><td>boolean</td></tr>
+<tr><td><code>disable_dashboard_graph</code></td><td>Is the dashboard graph turned off?</td><td>boolean</td></tr>
+<tr><td><code>bank_check_printing_layout</code></td><td>Check layout [<code>account_check_printing</code> module]</td><td>varchar</td></tr>
+<tr><td><code>alias_id</code></td><td>Linked email alias</td><td>integer</td></tr>
+<tr><td><code>invoice_template_pdf_report_id</code></td><td>Invoice report to use</td><td>integer</td></tr>
+<tr><td><code>profit_account_id</code></td><td>Profit account</td><td>integer</td></tr>
+<tr><td><code>loss_account_id</code></td><td>Loss account</td><td>integer</td></tr>
+<tr><td><code>l10n_tr_default_sales_return_account_id</code></td><td>Sales return account for Turkey [<code>l10n_tr</code> module]</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>default_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>suspense_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>non_deductible_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>bank_account_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>Equals res_partner_bank.id</td></tr>
+<tr><td><code>journal_group_id</code></td><td><a href="account_journal_group.html"><code>account_journal_group</code></a></td><td>Equals account_journal_group.id</td></tr>
+<tr><td><code>check_sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>Equals ir_sequence.id</td></tr>
+<tr><td><code>alias_id</code></td><td><a href="mail_alias.html"><code>mail_alias</code></a></td><td>Equals mail_alias.id</td></tr>
+<tr><td><code>invoice_template_pdf_report_id</code></td><td><a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a></td><td>Equals ir_act_report_xml.id</td></tr>
+<tr><td><code>profit_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>loss_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>l10n_tr_default_sales_return_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_payment_method_line.html"><code>account_payment_method_line</code></a>, <a href="account_bank_statement.html"><code>account_bank_statement</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_template.html"><code>sale_order_template</code></a>, <a href="product_category.html"><code>product_category</code></a>, <a href="stock_landed_cost.html"><code>stock_landed_cost</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_payment_method.html"><code>pos_payment_method</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="account_edi_format_account_journal_rel.html"><code>account_edi_format_account_journal_rel</code></a>, <a href="account_journal_account_reconcile_model_rel.html"><code>account_journal_account_reconcile_model_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_journal">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_journal.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

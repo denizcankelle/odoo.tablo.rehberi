@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>utm_campaign table: Marketing campaigns (UTM) | Odoo</title>
+<meta name="description" content="Odoo table utm_campaign: Marketing campaigns (UTM). Descriptions and types of its 12 fields: name, user_id, title, is_auto_campaign, ab_testing_completed, ab_testing_winner_mailing_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/utm_campaign.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/utm_campaign.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/utm_campaign.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "utm_campaign", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/utm_campaign.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m5">CRM and Campaigns</a></nav>
+<h1><code>utm_campaign</code> table</h1>
+<p>Marketing campaigns (UTM). Part of the CRM and Campaigns module in the Odoo database.</p>
+<p class="not">Odoo model <code>utm.campaign</code>, added by the <code>utm</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Technical name</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>User (responsible)</td><td>integer</td></tr>
+<tr><td><code>title</code></td><td>Campaign name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>is_auto_campaign</code></td><td>Was it created automatically?</td><td>boolean</td></tr>
+<tr><td><code>ab_testing_completed</code></td><td>Is the A/B test finished? [<code>mass_mailing</code> module]</td><td>boolean</td></tr>
+<tr><td><code>ab_testing_winner_mailing_id</code></td><td>Winning mailing of the A/B test [<code>mass_mailing</code> module]</td><td>integer</td></tr>
+<tr><td><code>ab_testing_schedule_datetime</code></td><td>Time the winner will be sent [<code>mass_mailing</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>ab_testing_winner_selection</code></td><td>Criterion for the email winner (manual: Manual, opened_ratio: Open rate, clicks_ratio: Click rate, replied_ratio: Reply rate, crm_lead_count: Leads, sale_quotation_count: Quotations, sale_invoiced_amount: Invoiced amount) [<code>mass_mailing</code> module]</td><td>varchar</td></tr>
+<tr><td><code>ab_testing_sms_winner_selection</code></td><td>Criterion for the SMS winner (manual: Manual, clicks_ratio: Click rate, crm_lead_count: Leads, sale_quotation_count: Quotations, sale_invoiced_amount: Invoiced amount) [<code>mass_mailing_sms</code> module]</td><td>varchar</td></tr>
+<tr><td><code>stage_id</code></td><td>Stage</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>ab_testing_winner_mailing_id</code></td><td><a href="mailing_mailing.html"><code>mailing_mailing</code></a></td><td>Equals mailing_mailing.id</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="utm_stage.html"><code>utm_stage</code></a></td><td>Equals utm_stage.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="link_tracker.html"><code>link_tracker</code></a>, <a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_recruitment_source.html"><code>hr_recruitment_source</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="mailing_mailing.html"><code>mailing_mailing</code></a>, <a href="mailing_trace.html"><code>mailing_trace</code></a>, <a href="utm_tag_rel.html"><code>utm_tag_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/06-crm.md#utm_campaign">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/utm_campaign.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

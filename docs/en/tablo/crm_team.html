@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crm_team table: Sales teams | Odoo</title>
+<meta name="description" content="Odoo table crm_team: Sales teams. Descriptions and types of its 12 fields: name, user_id, use_leads, use_opportunities, assignment_optout, lead_properties_definition.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_team.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_team.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_team.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "crm_team", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_team.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m4">Sales</a></nav>
+<h1><code>crm_team</code> table</h1>
+<p>Sales teams. Part of the Sales module in the Odoo database.</p>
+<p class="not">Odoo model <code>crm.team</code>, added by the <code>sales_team</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Team leader</td><td>integer</td></tr>
+<tr><td><code>use_leads</code></td><td>Use leads? [<code>crm</code> module]</td><td>boolean</td></tr>
+<tr><td><code>use_opportunities</code></td><td>Use opportunities? [<code>crm</code> module]</td><td>boolean</td></tr>
+<tr><td><code>assignment_optout</code></td><td>Stop automatic assignment? [<code>crm</code> module]</td><td>boolean</td></tr>
+<tr><td><code>lead_properties_definition</code></td><td>Definition of the properties on opportunities [<code>crm</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>alias_id</code></td><td>Linked email alias [<code>crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>assignment_domain</code></td><td>Record filter used in automatic assignment [<code>crm</code> module]</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>alias_id</code></td><td><a href="mail_alias.html"><code>mail_alias</code></a></td><td>Equals mail_alias.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_users.html"><code>res_users</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="crm_team_member.html"><code>crm_team_member</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="crm_lead_scoring_frequency.html"><code>crm_lead_scoring_frequency</code></a>, <a href="crm_iap_lead_mining_request.html"><code>crm_iap_lead_mining_request</code></a>, <a href="crm_reveal_rule.html"><code>crm_reveal_rule</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="event_lead_rule.html"><code>event_lead_rule</code></a>, <a href="survey_survey.html"><code>survey_survey</code></a>, <a href="crm_stage_crm_team_rel.html"><code>crm_stage_crm_team_rel</code></a>, <a href="crm_team_sale_order_template_rel.html"><code>crm_team_sale_order_template_rel</code></a>, <a href="team_favorite_user_rel.html"><code>team_favorite_user_rel</code></a>, <a href="chatbot_script_step.html"><code>chatbot_script_step</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/05-satis.md#crm_team">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/crm_team.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

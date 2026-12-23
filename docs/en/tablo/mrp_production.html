@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_production table: Manufacturing orders | Odoo</title>
+<meta name="description" content="Odoo table mrp_production: Manufacturing orders. Descriptions and types of its 39 fields: name, bom_id, product_id, state, user_id, backorder_sequence.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_production.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_production.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_production.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_production", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_production.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m9">Manufacturing</a></nav>
+<h1><code>mrp_production</code> table</h1>
+<p>Manufacturing orders. Part of the Manufacturing module in the Odoo database.</p>
+<p class="not">Odoo model <code>mrp.production</code>, added by the <code>mrp</code> module.</p>
+<p class="not">Consumed components and finished products are in <code>stock_move</code>: components are linked through <code>raw_material_production_id</code>, products through <code>production_id</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Manufacturing order number</td><td>varchar</td></tr>
+<tr><td><code>bom_id</code></td><td>Bill of materials</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Product to manufacture</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, confirmed: Confirmed, progress: In progress, to_close: To close, done: Done, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>backorder_sequence</code></td><td>Sequence number of the split order</td><td>integer</td></tr>
+<tr><td><code>product_qty</code></td><td>Quantity to produce; in the order&#x27;s unit of measure</td><td>numeric</td></tr>
+<tr><td><code>product_uom_qty</code></td><td>Quantity to produce; in the product&#x27;s base unit</td><td>double precision</td></tr>
+<tr><td><code>qty_producing</code></td><td>Quantity being produced now</td><td>numeric</td></tr>
+<tr><td><code>uom_id</code></td><td>Unit of measure of the order</td><td>integer</td></tr>
+<tr><td><code>origin</code></td><td>Source document</td><td>varchar</td></tr>
+<tr><td><code>reservation_state</code></td><td>Component status (confirmed: Waiting, assigned: Ready, waiting: Waiting for another operation)</td><td>varchar</td></tr>
+<tr><td><code>date_start</code></td><td>Planned start; the actual start once production begins</td><td>timestamp</td></tr>
+<tr><td><code>date_finished</code></td><td>Planned end; the actual end once production finishes</td><td>timestamp</td></tr>
+<tr><td><code>date_deadline</code></td><td>Deadline</td><td>timestamp</td></tr>
+<tr><td><code>priority</code></td><td>Priority (0: Normal, 1: Urgent)</td><td>varchar</td></tr>
+<tr><td><code>is_planned</code></td><td>Were the operations planned?</td><td>boolean</td></tr>
+<tr><td><code>is_locked</code></td><td>Are the consumed quantities locked?</td><td>boolean</td></tr>
+<tr><td><code>location_src_id</code></td><td>Location the components are taken from</td><td>integer</td></tr>
+<tr><td><code>location_dest_id</code></td><td>Location the finished product is put in</td><td>integer</td></tr>
+<tr><td><code>production_location_id</code></td><td>Production location</td><td>integer</td></tr>
+<tr><td><code>extra_cost</code></td><td>Extra cost per unit [<code>mrp_account</code> module]</td><td>double precision</td></tr>
+<tr><td><code>allow_workorder_dependencies</code></td><td>Do work orders depend on each other?</td><td>boolean</td></tr>
+<tr><td><code>is_outdated_bom</code></td><td>Was the bill of materials changed later?</td><td>boolean</td></tr>
+<tr><td><code>duration_expected</code></td><td>Expected total duration (minutes)</td><td>double precision</td></tr>
+<tr><td><code>duration</code></td><td>Actual total duration (minutes)</td><td>double precision</td></tr>
+<tr><td><code>subcontractor_id</code></td><td>Subcontractor [<code>mrp_subcontracting</code> module]</td><td>integer</td></tr>
+<tr><td><code>previous_date_start</code></td><td>Previous planned start</td><td>timestamp</td></tr>
+<tr><td><code>project_id</code></td><td>Project [<code>project_mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontract_extra_move_id</code></td><td>Entry for the extra subcontracting cost [<code>mrp_subcontracting_purchase</code> module]</td><td>integer</td></tr>
+<tr><td><code>production_group_id</code></td><td>Manufacturing order group</td><td>integer</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stock operation type</td><td>integer</td></tr>
+<tr><td><code>forecasted_location_id</code></td><td>Final location the need was computed for</td><td>integer</td></tr>
+<tr><td><code>product_description_variants</code></td><td>Text of the custom product values chosen by the customer</td><td>varchar</td></tr>
+<tr><td><code>orderpoint_id</code></td><td>Reordering rule</td><td>integer</td></tr>
+<tr><td><code>propagate_cancel</code></td><td>Propagate cancellation to the next move?</td><td>boolean</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Sales order line [<code>sale_mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>bom_id</code></td><td><a href="mrp_bom.html"><code>mrp_bom</code></a></td><td>Equals mrp_bom.id</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>production_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>subcontractor_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>subcontract_extra_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>production_group_id</code></td><td><a href="mrp_production_group.html"><code>mrp_production_group</code></a></td><td>Equals mrp_production_group.id</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>forecasted_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>orderpoint_id</code></td><td><a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a></td><td>Equals stock_warehouse_orderpoint.id</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>Equals sale_order_line.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="mrp_workorder.html"><code>mrp_workorder</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="stock_reference_production_rel.html"><code>stock_reference_production_rel</code></a>, <a href="mrp_production_stock_lot_rel.html"><code>mrp_production_stock_lot_rel</code></a>, <a href="account_analytic_account_mrp_production_rel.html"><code>account_analytic_account_mrp_production_rel</code></a>, <a href="mrp_production_stock_landed_cost_rel.html"><code>mrp_production_stock_landed_cost_rel</code></a>, <a href="template_attribute_value_mrp_production_rel.html"><code>template_attribute_value_mrp_production_rel</code></a>, <a href="wip_move_production_rel.html"><code>wip_move_production_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/10-uretim.md#mrp_production">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mrp_production.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

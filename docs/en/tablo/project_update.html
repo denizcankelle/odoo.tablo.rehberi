@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_update table: Project status updates | Odoo</title>
+<meta name="description" content="Odoo table project_update: Project status updates. Descriptions and types of its 12 fields: name, date, user_id, status, task_count, closed_task_count.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_update.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_update.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_update.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_update", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_update.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m12">Projects and Tasks</a></nav>
+<h1><code>project_update</code> table</h1>
+<p>Project status updates. Part of the Projects and Tasks module in the Odoo database.</p>
+<p class="not">Odoo model <code>project.update</code>, added by the <code>project</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>date</code></td><td>Date</td><td>date</td></tr>
+<tr><td><code>user_id</code></td><td>Author of the update</td><td>integer</td></tr>
+<tr><td><code>status</code></td><td>Status (on_track: On track, at_risk: At risk, off_track: Off track, on_hold: On hold, done: Done)</td><td>varchar</td></tr>
+<tr><td><code>task_count</code></td><td>Number of tasks</td><td>integer</td></tr>
+<tr><td><code>closed_task_count</code></td><td>Number of closed tasks</td><td>integer</td></tr>
+<tr><td><code>allocated_time</code></td><td>Allocated time [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>timesheet_time</code></td><td>Time spent [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>progress</code></td><td>Progress (percent)</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>project_id</code></td><td>Project</td><td>integer</td></tr>
+<tr><td><code>uom_id</code></td><td>Unit of measure [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="project_project.html"><code>project_project</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/13-proje.md#project_update">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/project_update.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

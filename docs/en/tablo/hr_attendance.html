@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_attendance table: Attendance: check-in and check-out records | Odoo</title>
+<meta name="description" content="Odoo table hr_attendance: Attendance: check-in and check-out records. Descriptions and types of its 24 fields: employee_id, date, state, check_in, check_out, worked_hours.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_attendance.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_attendance.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_attendance.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_attendance", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_attendance.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m14">Time Off and Attendance</a></nav>
+<h1><code>hr_attendance</code> table</h1>
+<p>Attendance: check-in and check-out records. Part of the Time Off and Attendance module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.attendance</code>, added by the <code>hr_attendance</code> module.</p>
+<p class="not">Times are in UTC. If <code>check_out</code> is empty, the employee is still checked in.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td>Employee</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Attendance day</td><td>date</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, validated: Approved, refused: Refused)</td><td>varchar</td></tr>
+<tr><td><code>check_in</code></td><td>Check-in time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>check_out</code></td><td>Check-out time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>worked_hours</code></td><td>Time worked (hours)</td><td>double precision</td></tr>
+<tr><td><code>break_duration</code></td><td>Break duration</td><td>double precision</td></tr>
+<tr><td><code>in_mode</code></td><td>Check-in method (kiosk: Kiosk, systray: Odoo menu, manual: Manual, technical: System)</td><td>varchar</td></tr>
+<tr><td><code>out_mode</code></td><td>Check-out method (kiosk: Kiosk, systray: Odoo menu, manual: Manual, technical: System, auto_check_out: Automatic)</td><td>varchar</td></tr>
+<tr><td><code>in_ip_address</code></td><td>IP address at check-in</td><td>varchar</td></tr>
+<tr><td><code>out_ip_address</code></td><td>IP address at check-out</td><td>varchar</td></tr>
+<tr><td><code>in_location</code></td><td>Location at check-in</td><td>varchar</td></tr>
+<tr><td><code>out_location</code></td><td>Location at check-out</td><td>varchar</td></tr>
+<tr><td><code>source_attendance_id</code></td><td>Source attendance record</td><td>integer</td></tr>
+<tr><td><code>in_latitude</code></td><td>Latitude at check-in</td><td>numeric</td></tr>
+<tr><td><code>in_longitude</code></td><td>Longitude at check-in</td><td>numeric</td></tr>
+<tr><td><code>in_browser</code></td><td>Browser at check-in</td><td>varchar</td></tr>
+<tr><td><code>out_latitude</code></td><td>Latitude at check-out</td><td>numeric</td></tr>
+<tr><td><code>out_longitude</code></td><td>Longitude at check-out</td><td>numeric</td></tr>
+<tr><td><code>out_browser</code></td><td>Browser at check-out</td><td>varchar</td></tr>
+<tr><td><code>day_of_date</code></td><td>Day of the week (0: Monday, 1: Tuesday, 2: Wednesday, 3: Thursday, 4: Friday, 5: Saturday, 6: Sunday)</td><td>varchar</td></tr>
+<tr><td><code>source_stale</code></td><td>Did the source record change later?</td><td>boolean</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td>Work entry type</td><td>integer</td></tr>
+<tr><td><code>time_rule_id</code></td><td>Time rule applied</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>source_attendance_id</code></td><td><a href="hr_attendance.html"><code>hr_attendance</code></a></td><td>Equals hr_attendance.id</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>Equals hr_work_entry_type.id</td></tr>
+<tr><td><code>time_rule_id</code></td><td><a href="hr_time_rule.html"><code>hr_time_rule</code></a></td><td>Equals hr_time_rule.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_employee.html"><code>hr_employee</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/15-izin-yoklama.md#hr_attendance">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_attendance.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

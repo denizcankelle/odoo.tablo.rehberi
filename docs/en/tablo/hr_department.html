@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_department table: Departments | Odoo</title>
+<meta name="description" content="Odoo table hr_department: Departments. Descriptions and types of its 10 fields: name, manager_id, master_department_id, parent_id, note, parent_path.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_department.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_department.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_department.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_department", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_department.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m13">Employees and Working Schedules</a></nav>
+<h1><code>hr_department</code> table</h1>
+<p>Departments. Part of the Employees and Working Schedules module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.department</code>, added by the <code>hr</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>manager_id</code></td><td>Department manager</td><td>integer</td></tr>
+<tr><td><code>master_department_id</code></td><td>Topmost department</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Parent record</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>parent_path</code></td><td>Numbers of the parent records separated by slashes (e.g. 1/5/12/)</td><td>varchar</td></tr>
+<tr><td><code>display_name</code></td><td>Display name [<code>website_hr_recruitment</code> module]</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>manager_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>master_department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="mail_activity_plan.html"><code>mail_activity_plan</code></a>, <a href="discuss_channel_hr_department_rel.html"><code>discuss_channel_hr_department_rel</code></a>, <a href="hr_department_hr_leave_mandatory_day_rel.html"><code>hr_department_hr_leave_mandatory_day_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/14-calisan.md#hr_department">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_department.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

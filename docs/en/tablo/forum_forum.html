@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>forum_forum table: Forums | Odoo</title>
+<meta name="description" content="Odoo table forum_forum: Forums. Descriptions and types of its 55 fields: name, mode, privacy, authorized_group_id, faq, welcome_message.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/forum_forum.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/forum_forum.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/forum_forum.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "forum_forum", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/forum_forum.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m26">Blog and Forum</a></nav>
+<h1><code>forum_forum</code> table</h1>
+<p>Forums. Part of the Blog and Forum module in the Odoo database.</p>
+<p class="not">Odoo model <code>forum.forum</code>, added by the <code>website_forum</code> module.</p>
+<p class="not">Fields starting with <code>karma_</code> give the points needed for an action; fields starting with <code>karma_gen_</code> give the points gained or lost by it.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Forum name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>mode</code></td><td>Type (questions: Questions and answers, discussions: Discussions)</td><td>varchar</td></tr>
+<tr><td><code>privacy</code></td><td>Who can see it? (public: Everyone, connected: Logged-in users, private: Selected group)</td><td>varchar</td></tr>
+<tr><td><code>authorized_group_id</code></td><td>Group that can see the private forum</td><td>integer</td></tr>
+<tr><td><code>faq</code></td><td>Guidelines page [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>welcome_message</code></td><td>Welcome text [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>default_order</code></td><td>Default sorting (create_date desc: Newest, last_activity_date desc: Last updated, vote_count desc: Most votes, relevancy desc: Relevance, child_count desc: Most answered)</td><td>varchar</td></tr>
+<tr><td><code>relevancy_post_vote</code></td><td>Effect of votes on relevance</td><td>double precision</td></tr>
+<tr><td><code>relevancy_time_decay</code></td><td>Effect of time on relevance</td><td>double precision</td></tr>
+<tr><td><code>allow_share</code></td><td>Suggest sharing?</td><td>boolean</td></tr>
+<tr><td><code>karma_gen_question_new</code></td><td>Points for asking a question</td><td>integer</td></tr>
+<tr><td><code>karma_gen_question_upvote</code></td><td>Points for a question that gets an upvote</td><td>integer</td></tr>
+<tr><td><code>karma_gen_question_downvote</code></td><td>Points for a question that gets a downvote</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_upvote</code></td><td>Points for an answer that gets an upvote</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_downvote</code></td><td>Points for an answer that gets a downvote</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_accept</code></td><td>Points for accepting an answer</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_accepted</code></td><td>Points for having an answer accepted</td><td>integer</td></tr>
+<tr><td><code>karma_gen_answer_flagged</code></td><td>Points for an answer flagged as offensive</td><td>integer</td></tr>
+<tr><td><code>karma_ask</code></td><td>Points needed to ask a question</td><td>integer</td></tr>
+<tr><td><code>karma_answer</code></td><td>Points needed to answer</td><td>integer</td></tr>
+<tr><td><code>karma_edit_own</code></td><td>Points needed to edit your own posts</td><td>integer</td></tr>
+<tr><td><code>karma_edit_all</code></td><td>Points needed to edit all posts</td><td>integer</td></tr>
+<tr><td><code>karma_edit_retag</code></td><td>Points needed to change tags</td><td>integer</td></tr>
+<tr><td><code>karma_close_own</code></td><td>Points needed to close your own posts</td><td>integer</td></tr>
+<tr><td><code>karma_close_all</code></td><td>Points needed to close all posts</td><td>integer</td></tr>
+<tr><td><code>karma_unlink_own</code></td><td>Points needed to delete your own posts</td><td>integer</td></tr>
+<tr><td><code>karma_unlink_all</code></td><td>Points needed to delete all posts</td><td>integer</td></tr>
+<tr><td><code>karma_tag_create</code></td><td>Points needed to create tags</td><td>integer</td></tr>
+<tr><td><code>karma_upvote</code></td><td>Points needed to upvote</td><td>integer</td></tr>
+<tr><td><code>karma_downvote</code></td><td>Points needed to downvote</td><td>integer</td></tr>
+<tr><td><code>karma_answer_accept_own</code></td><td>Points needed to accept an answer to your own question</td><td>integer</td></tr>
+<tr><td><code>karma_answer_accept_all</code></td><td>Points needed to accept an answer to any question</td><td>integer</td></tr>
+<tr><td><code>karma_comment_own</code></td><td>Points needed to comment on your own posts</td><td>integer</td></tr>
+<tr><td><code>karma_comment_all</code></td><td>Points needed to comment on all posts</td><td>integer</td></tr>
+<tr><td><code>karma_comment_convert_own</code></td><td>Points needed to convert your own comments to answers</td><td>integer</td></tr>
+<tr><td><code>karma_comment_convert_all</code></td><td>Points needed to convert all comments to answers</td><td>integer</td></tr>
+<tr><td><code>karma_comment_unlink_own</code></td><td>Points needed to delete your own comments</td><td>integer</td></tr>
+<tr><td><code>karma_comment_unlink_all</code></td><td>Points needed to delete all comments</td><td>integer</td></tr>
+<tr><td><code>karma_flag</code></td><td>Points needed to flag a post as offensive</td><td>integer</td></tr>
+<tr><td><code>karma_dofollow</code></td><td>Points needed for your links to be followed by search engines</td><td>integer</td></tr>
+<tr><td><code>karma_editor</code></td><td>Points needed to add images and links</td><td>integer</td></tr>
+<tr><td><code>karma_user_bio</code></td><td>Points needed for your biography to be shown</td><td>integer</td></tr>
+<tr><td><code>karma_post</code></td><td>Points needed to post without approval</td><td>integer</td></tr>
+<tr><td><code>karma_moderate</code></td><td>Points needed to moderate posts</td><td>integer</td></tr>
+<tr><td><code>slide_channel_id</code></td><td>Linked course [<code>website_slides_forum</code> module]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all</td><td>integer</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>authorized_group_id</code></td><td><a href="res_groups.html"><code>res_groups</code></a></td><td>Equals res_groups.id</td></tr>
+<tr><td><code>slide_channel_id</code></td><td><a href="slide_channel.html"><code>slide_channel</code></a></td><td>Equals slide_channel.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="forum_post.html"><code>forum_post</code></a>, <a href="forum_post_vote.html"><code>forum_post_vote</code></a>, <a href="forum_tag.html"><code>forum_tag</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/27-blog-forum.md#forum_forum">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/forum_forum.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

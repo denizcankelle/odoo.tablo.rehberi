@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_act_window table: Actions that open a screen | Odoo</title>
+<meta name="description" content="Odoo table ir_act_window: Actions that open a screen. Descriptions and types of its 21 fields: name, type, res_model, domain, view_mode, target.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_window.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_window.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_window.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_act_window", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_window.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_act_window</code> table</h1>
+<p>Actions that open a screen. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.actions.act_window</code>, added by the <code>base</code> module. The table name differs from the model name.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>type</code></td><td>Model name of the action</td><td>varchar</td></tr>
+<tr><td><code>res_model</code></td><td>Model opened</td><td>varchar</td></tr>
+<tr><td><code>domain</code></td><td>Record filter</td><td>varchar</td></tr>
+<tr><td><code>view_mode</code></td><td>Screen types (e.g. list,form)</td><td>varchar</td></tr>
+<tr><td><code>target</code></td><td>Where it opens (current: Same window, new: Pop-up window, fullscreen: Full screen, main: Main screen)</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Record opened directly</td><td>integer</td></tr>
+<tr><td><code>search_view_id</code></td><td>Search view</td><td>integer</td></tr>
+<tr><td><code>usage</code></td><td>Place of use</td><td>varchar</td></tr>
+<tr><td><code>mobile_view_mode</code></td><td>Screen type opened first on mobile</td><td>varchar</td></tr>
+<tr><td><code>filter</code></td><td>Is it used as a filter?</td><td>boolean</td></tr>
+<tr><td><code>cache</code></td><td>Cache the data in the browser?</td><td>boolean</td></tr>
+<tr><td><code>path</code></td><td>Path</td><td>varchar</td></tr>
+<tr><td><code>help</code></td><td>Help text [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>explanation</code></td><td>Text explaining what the record is for</td><td>text</td></tr>
+<tr><td><code>binding_model_id</code></td><td>Model in whose menu the action appears</td><td>integer</td></tr>
+<tr><td><code>binding_type</code></td><td>Which menu it appears in (action: Action, report: Print)</td><td>varchar</td></tr>
+<tr><td><code>binding_view_types</code></td><td>Screen types where the link appears</td><td>varchar</td></tr>
+<tr><td><code>view_id</code></td><td>Screen view</td><td>integer</td></tr>
+<tr><td><code>context</code></td><td>Context values passed when the screen opens</td><td>varchar</td></tr>
+<tr><td><code>limit</code></td><td>Maximum number of records</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>search_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>binding_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_report_column.html"><code>account_report_column</code></a>, <a href="mail_template.html"><code>mail_template</code></a>, <a href="sms_template.html"><code>sms_template</code></a>, <a href="ir_act_window_view.html"><code>ir_act_window_view</code></a>, <a href="ir_embedded_actions.html"><code>ir_embedded_actions</code></a>, <a href="res_users_settings_embedded_action.html"><code>res_users_settings_embedded_action</code></a>, <a href="ir_act_window_group_rel.html"><code>ir_act_window_group_rel</code></a>, <a href="gamification_goal_definition.html"><code>gamification_goal_definition</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_act_window">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_act_window.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_payment_withholding_line table: Withholding tax lines deducted in payments | Odoo</title>
+<meta name="description" content="Odoo table account_payment_withholding_line: Withholding tax lines deducted in payments. Descriptions and types of its 17 fields: name, payment_id, tax_id, base_amount, amount, account_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_payment_withholding_line.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_payment_withholding_line.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_payment_withholding_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_payment_withholding_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_payment_withholding_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_payment_withholding_line</code> table</h1>
+<p>Withholding tax lines deducted in payments. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.payment.withholding.line</code>, added by the <code>l10n_account_withholding_tax</code> module.</p>
+<p class="not">In Community, withholding tax is deducted at payment by the <code>l10n_account_withholding_tax</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Withholding document number</td><td>varchar</td></tr>
+<tr><td><code>payment_id</code></td><td>Payment</td><td>integer</td></tr>
+<tr><td><code>tax_id</code></td><td>Withholding tax</td><td>integer</td></tr>
+<tr><td><code>base_amount</code></td><td>Withholding tax base</td><td>numeric</td></tr>
+<tr><td><code>amount</code></td><td>Withheld tax</td><td>numeric</td></tr>
+<tr><td><code>account_id</code></td><td>Account</td><td>integer</td></tr>
+<tr><td><code>source_base_amount_currency</code></td><td>Base amount from the document (document currency)</td><td>numeric</td></tr>
+<tr><td><code>source_base_amount</code></td><td>Base amount from the document (company currency)</td><td>numeric</td></tr>
+<tr><td><code>source_tax_amount_currency</code></td><td>Withholding tax from the document (document currency)</td><td>numeric</td></tr>
+<tr><td><code>source_tax_amount</code></td><td>Withholding tax from the document (company currency)</td><td>numeric</td></tr>
+<tr><td><code>source_currency_id</code></td><td>Document currency</td><td>integer</td></tr>
+<tr><td><code>source_tax_id</code></td><td>Withholding tax on the document</td><td>integer</td></tr>
+<tr><td><code>placeholder_type</code></td><td>Source of the number (given_by_sequence: Sequence, given_by_name: Typed name, not_defined: Not defined)</td><td>varchar</td></tr>
+<tr><td><code>previous_placeholder_type</code></td><td>Previous source of the number (given_by_sequence: Sequence, given_by_name: Typed name, not_defined: Not defined)</td><td>varchar</td></tr>
+<tr><td><code>placeholder_value</code></td><td>Preview of the number to be assigned</td><td>varchar</td></tr>
+<tr><td><code>analytic_distribution</code></td><td>Analytic distribution: pairs of analytic account number and percentage</td><td>jsonb</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>Equals account_payment.id</td></tr>
+<tr><td><code>tax_id</code></td><td><a href="account_tax.html"><code>account_tax</code></a></td><td>Equals account_tax.id</td></tr>
+<tr><td><code>account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>source_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>source_tax_id</code></td><td><a href="account_tax.html"><code>account_tax</code></a></td><td>Equals account_tax.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_payment_withholding_line">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_payment_withholding_line.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

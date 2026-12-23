@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>blog_post table: Blog posts | Odoo</title>
+<meta name="description" content="Odoo table blog_post: Blog posts. Descriptions and types of its 24 fields: name, subtitle, author_id, author_name, blog_id, content.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/blog_post.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/blog_post.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/blog_post.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "blog_post", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/blog_post.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m26">Blog and Forum</a></nav>
+<h1><code>blog_post</code> table</h1>
+<p>Blog posts. Part of the Blog and Forum module in the Odoo database.</p>
+<p class="not">Odoo model <code>blog.post</code>, added by the <code>website_blog</code> module.</p>
+<p class="not">Views of the post are counted in <code>visits</code>; comments are in <code>mail_message</code> with <code>model = &#x27;blog.post&#x27;</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Post title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>subtitle</code></td><td>Subtitle [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>author_id</code></td><td>Author</td><td>integer</td></tr>
+<tr><td><code>author_name</code></td><td>Author&#x27;s name</td><td>varchar</td></tr>
+<tr><td><code>blog_id</code></td><td>Blog</td><td>integer</td></tr>
+<tr><td><code>content</code></td><td>HTML content of the post [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>teaser_manual</code></td><td>Summary written manually [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>visits</code></td><td>Number of views</td><td>integer</td></tr>
+<tr><td><code>recommended_next_post_id</code></td><td>Post recommended at the end</td><td>integer</td></tr>
+<tr><td><code>cover_properties</code></td><td>Cover image settings</td><td>text</td></tr>
+<tr><td><code>header_visible</code></td><td>Show the page header?</td><td>boolean</td></tr>
+<tr><td><code>footer_visible</code></td><td>Show the page footer?</td><td>boolean</td></tr>
+<tr><td><code>breadcrumb_visible</code></td><td>Show the breadcrumb?</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>author_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>blog_id</code></td><td><a href="blog_blog.html"><code>blog_blog</code></a></td><td>Equals blog_blog.id</td></tr>
+<tr><td><code>recommended_next_post_id</code></td><td><a href="blog_post.html"><code>blog_post</code></a></td><td>Equals blog_post.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="website_track.html"><code>website_track</code></a>, <a href="blog_post_blog_tag_rel.html"><code>blog_post_blog_tag_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/27-blog-forum.md#blog_post">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/blog_post.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

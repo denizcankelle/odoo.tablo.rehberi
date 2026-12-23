@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_recruitment_source table: Recruitment sources | Odoo</title>
+<meta name="description" content="Odoo table hr_recruitment_source: Recruitment sources. Descriptions and types of its 5 fields: job_id, alias_id, medium_id, campaign_id, source_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_recruitment_source.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_recruitment_source.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_recruitment_source.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_recruitment_source", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_recruitment_source.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m15">Recruitment and Skills</a></nav>
+<h1><code>hr_recruitment_source</code> table</h1>
+<p>Recruitment sources. Part of the Recruitment and Skills module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.recruitment.source</code>, added by the <code>hr_recruitment</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>job_id</code></td><td>Job position</td><td>integer</td></tr>
+<tr><td><code>alias_id</code></td><td>Linked email alias</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Marketing medium (UTM)</td><td>integer</td></tr>
+<tr><td><code>campaign_id</code></td><td>Marketing campaign (UTM)</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Marketing source (UTM)</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>job_id</code></td><td><a href="hr_job.html"><code>hr_job</code></a></td><td>Equals hr_job.id</td></tr>
+<tr><td><code>alias_id</code></td><td><a href="mail_alias.html"><code>mail_alias</code></a></td><td>Equals mail_alias.id</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>Equals utm_medium.id</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>Equals utm_campaign.id</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>Equals utm_source.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/16-ise-alim-yetkinlik.md#hr_recruitment_source">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_recruitment_source.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

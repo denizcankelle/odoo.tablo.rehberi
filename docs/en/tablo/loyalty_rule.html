@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>loyalty_rule table: Rules for earning points | Odoo</title>
+<meta name="description" content="Odoo table loyalty_rule: Rules for earning points. Descriptions and types of its 16 fields: code, product_domain, product_category_id, product_tag_id, reward_point_amount, reward_point_split.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/loyalty_rule.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/loyalty_rule.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/loyalty_rule.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "loyalty_rule", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/loyalty_rule.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m18">Coupons and Loyalty</a></nav>
+<h1><code>loyalty_rule</code> table</h1>
+<p>Rules for earning points. Part of the Coupons and Loyalty module in the Odoo database.</p>
+<p class="not">Odoo model <code>loyalty.rule</code>, added by the <code>loyalty</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>Discount code</td><td>varchar</td></tr>
+<tr><td><code>product_domain</code></td><td>Filter that selects the eligible products</td><td>varchar</td></tr>
+<tr><td><code>product_category_id</code></td><td>Eligible product category</td><td>integer</td></tr>
+<tr><td><code>product_tag_id</code></td><td>Eligible product tag</td><td>integer</td></tr>
+<tr><td><code>reward_point_amount</code></td><td>Points granted</td><td>double precision</td></tr>
+<tr><td><code>reward_point_split</code></td><td>Separate coupon per unit?</td><td>boolean</td></tr>
+<tr><td><code>reward_point_mode</code></td><td>Unit the points are computed on</td><td>varchar</td></tr>
+<tr><td><code>minimum_qty</code></td><td>Minimum quantity</td><td>integer</td></tr>
+<tr><td><code>minimum_amount</code></td><td>Minimum amount</td><td>numeric</td></tr>
+<tr><td><code>minimum_amount_tax_mode</code></td><td>Tax on the minimum amount (incl: Included, excl: Excluded)</td><td>varchar</td></tr>
+<tr><td><code>mode</code></td><td>How it is applied (auto: Automatically, with_code: With a code)</td><td>varchar</td></tr>
+<tr><td><code>promo_barcode</code></td><td>Barcode of the discount code [<code>pos_loyalty</code> module]</td><td>varchar</td></tr>
+<tr><td><code>program_id</code></td><td>Loyalty program</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_sale_loyalty</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>product_category_id</code></td><td><a href="product_category.html"><code>product_category</code></a></td><td>Equals product_category.id</td></tr>
+<tr><td><code>product_tag_id</code></td><td><a href="product_tag.html"><code>product_tag</code></a></td><td>Equals product_tag.id</td></tr>
+<tr><td><code>program_id</code></td><td><a href="loyalty_program.html"><code>loyalty_program</code></a></td><td>Equals loyalty_program.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="loyalty_rule_product_product_rel.html"><code>loyalty_rule_product_product_rel</code></a>, <a href="loyalty_rule_sale_order_rel.html"><code>loyalty_rule_sale_order_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/19-sadakat.md#loyalty_rule">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/loyalty_rule.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

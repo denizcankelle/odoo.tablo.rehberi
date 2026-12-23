@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_mail_server table: Outgoing mail servers | Odoo</title>
+<meta name="description" content="Odoo table ir_mail_server: Outgoing mail servers. Descriptions and types of its 22 fields: name, smtp_host, smtp_port, smtp_user, smtp_authentication, smtp_encryption.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_mail_server.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_mail_server.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_mail_server.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_mail_server", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_mail_server.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_mail_server</code> table</h1>
+<p>Outgoing mail servers. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.mail_server</code>, added by the <code>base</code> module.</p>
+<p class="not">Contains a password and private key; do not export it.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>smtp_host</code></td><td>Server address</td><td>varchar</td></tr>
+<tr><td><code>smtp_port</code></td><td>Port</td><td>integer</td></tr>
+<tr><td><code>smtp_user</code></td><td>Username</td><td>varchar</td></tr>
+<tr><td><code>smtp_authentication</code></td><td>Authentication (login: Username, certificate: Certificate, cli: Command line, gmail: Gmail, outlook: Outlook)</td><td>varchar</td></tr>
+<tr><td><code>smtp_encryption</code></td><td>Encryption. Values: <code>none</code>, <code>starttls_strict</code>, <code>starttls</code>, <code>ssl_strict</code>, <code>ssl</code></td><td>varchar</td></tr>
+<tr><td><code>from_filter</code></td><td>Senders that use this server</td><td>varchar</td></tr>
+<tr><td><code>smtp_pass</code></td><td>Password (do not query)</td><td>varchar</td></tr>
+<tr><td><code>smtp_ssl_certificate</code></td><td>Client certificate</td><td>bytea</td></tr>
+<tr><td><code>smtp_ssl_private_key</code></td><td>Private key (do not query)</td><td>bytea</td></tr>
+<tr><td><code>smtp_debug</code></td><td>Log the connection details?</td><td>boolean</td></tr>
+<tr><td><code>owner_limit_time</code></td><td>On a personal server, the moment the sending counter started [<code>mail</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>owner_limit_count</code></td><td>On a personal server, the number of emails sent in the last minute [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>google_gmail_refresh_token</code></td><td>Gmail refresh token (secret) [<code>google_gmail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token</code></td><td>Gmail access token (secret) [<code>google_gmail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token_expiration</code></td><td>Expiry of the Gmail token (Unix time) [<code>google_gmail</code> module]</td><td>integer</td></tr>
+<tr><td><code>microsoft_outlook_refresh_token</code></td><td>Outlook refresh token (secret) [<code>microsoft_outlook</code> module]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token</code></td><td>Outlook access token (secret) [<code>microsoft_outlook</code> module]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token_expiration</code></td><td>Expiry of the Outlook token (Unix time) [<code>microsoft_outlook</code> module]</td><td>integer</td></tr>
+<tr><td><code>owner_user_id</code></td><td>Owner user [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>owner_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_template.html"><code>mail_template</code></a>, <a href="mailing_mailing.html"><code>mailing_mailing</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_mail_server">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_mail_server.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_act_report_xml table: Printed reports | Odoo</title>
+<meta name="description" content="Odoo table ir_act_report_xml: Printed reports. Descriptions and types of its 19 fields: name, type, report_name, report_type, model, print_report_name.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_report_xml.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_report_xml.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_report_xml.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_act_report_xml", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_act_report_xml.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_act_report_xml</code> table</h1>
+<p>Printed reports. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.actions.report</code>, added by the <code>base</code> module. The table name differs from the model name.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>type</code></td><td>Model name of the action</td><td>varchar</td></tr>
+<tr><td><code>report_name</code></td><td>Technical name of the template</td><td>varchar</td></tr>
+<tr><td><code>report_type</code></td><td>Format. Values: <code>qweb-html</code>, <code>qweb-pdf</code>, <code>qweb-text</code>, <code>qweb-pdf-wkhtmltopdf</code>, <code>qweb-pdf-paper-muncher</code></td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Name of the model</td><td>varchar</td></tr>
+<tr><td><code>print_report_name</code></td><td>Expression for the file name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>attachment</code></td><td>Name used when saved as an attachment</td><td>varchar</td></tr>
+<tr><td><code>attachment_use</code></td><td>Use the saved copy?</td><td>boolean</td></tr>
+<tr><td><code>is_invoice_report</code></td><td>Is it an invoice report? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>save_as_attachment</code></td><td>Save the output as an attachment?</td><td>boolean</td></tr>
+<tr><td><code>path</code></td><td>Path</td><td>varchar</td></tr>
+<tr><td><code>help</code></td><td>Help text [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>explanation</code></td><td>Text explaining what the record is for</td><td>text</td></tr>
+<tr><td><code>binding_model_id</code></td><td>Model in whose menu the action appears</td><td>integer</td></tr>
+<tr><td><code>binding_type</code></td><td>Which menu it appears in (action: Action, report: Print)</td><td>varchar</td></tr>
+<tr><td><code>binding_view_types</code></td><td>Screen types where the link appears</td><td>varchar</td></tr>
+<tr><td><code>multi</code></td><td>Does it appear only on the list screen?</td><td>boolean</td></tr>
+<tr><td><code>paperformat_id</code></td><td>Paper format</td><td>integer</td></tr>
+<tr><td><code>domain</code></td><td>Record filter (Odoo domain expression)</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>binding_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+<tr><td><code>paperformat_id</code></td><td><a href="report_paperformat.html"><code>report_paperformat</code></a></td><td>Equals report_paperformat.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="account_journal.html"><code>account_journal</code></a>, <a href="loyalty_mail.html"><code>loyalty_mail</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="ir_act_report_xml_printer_printer_rel.html"><code>ir_act_report_xml_printer_printer_rel</code></a>, <a href="mail_template_ir_actions_report_rel.html"><code>mail_template_ir_actions_report_rel</code></a>, <a href="res_groups_report_rel.html"><code>res_groups_report_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_act_report_xml">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_act_report_xml.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

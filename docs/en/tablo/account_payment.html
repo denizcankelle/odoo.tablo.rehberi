@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_payment table: Payments and collections | Odoo</title>
+<meta name="description" content="Odoo table account_payment: Payments and collections. Descriptions and types of its 37 fields: name, move_id, partner_id, date, state, is_matched.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_payment.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_payment.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_payment.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_payment", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_payment.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_payment</code> table</h1>
+<p>Payments and collections. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.payment</code>, added by the <code>account</code> module.</p>
+<p class="not">The journal entry is linked through <code>move_id</code>; depending on the account settings there may be no entry. <code>account_partial_reconcile</code> shows which invoice it settled.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Payment number</td><td>varchar</td></tr>
+<tr><td><code>move_id</code></td><td>Journal entry</td><td>integer</td></tr>
+<tr><td><code>partner_id</code></td><td>Contact or company</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Date</td><td>date</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, paid: Paid, reconciled: Matched with bank, canceled: Cancelled, rejected: Rejected)</td><td>varchar</td></tr>
+<tr><td><code>is_matched</code></td><td>Matched with a bank transaction?</td><td>boolean</td></tr>
+<tr><td><code>is_reconciled</code></td><td>Reconciled with an invoice?</td><td>boolean</td></tr>
+<tr><td><code>is_sent</code></td><td>Was it sent?</td><td>boolean</td></tr>
+<tr><td><code>partner_type</code></td><td>Partner type (customer: Customer, supplier: Vendor)</td><td>varchar</td></tr>
+<tr><td><code>memo</code></td><td>Description</td><td>varchar</td></tr>
+<tr><td><code>destination_account_id</code></td><td>Counterpart account (receivable or payable)</td><td>integer</td></tr>
+<tr><td><code>outstanding_account_id</code></td><td>Outstanding account used until the bank confirms</td><td>integer</td></tr>
+<tr><td><code>paired_internal_transfer_payment_id</code></td><td>Paired payment in an internal transfer</td><td>integer</td></tr>
+<tr><td><code>transaction_uuid</code></td><td>Transaction identifier</td><td>varchar</td></tr>
+<tr><td><code>amount_company_currency_signed</code></td><td>Signed amount in the company currency; money received is positive</td><td>numeric</td></tr>
+<tr><td><code>check_number</code></td><td>Check number [<code>account_check_printing</code> module]</td><td>varchar</td></tr>
+<tr><td><code>check_amount_in_words</code></td><td>Amount in words [<code>account_check_printing</code> module]</td><td>varchar</td></tr>
+<tr><td><code>payment_transaction_id</code></td><td>Online payment transaction [<code>account_payment</code> module]</td><td>integer</td></tr>
+<tr><td><code>payment_token_id</code></td><td>Saved card [<code>account_payment</code> module]</td><td>integer</td></tr>
+<tr><td><code>source_payment_id</code></td><td>Refunded payment [<code>account_payment</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_payment_method_id</code></td><td>Point of sale payment method [<code>point_of_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>return_partner_bank_id</code></td><td>Bank account that receives the refund</td><td>integer</td></tr>
+<tr><td><code>withhold</code></td><td>Withholding operation (withhold_pay: Withhold and pay, withhold: Withhold only, payment: Pay only) [<code>l10n_account_withholding_tax</code> module]</td><td>varchar</td></tr>
+<tr><td><code>force_outstanding_account_id</code></td><td>Outstanding account used instead of the method&#x27;s account [<code>point_of_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>journal_id</code></td><td>Journal</td><td>integer</td></tr>
+<tr><td><code>partner_bank_id</code></td><td>Bank account</td><td>integer</td></tr>
+<tr><td><code>payment_method_line_id</code></td><td>Payment method on the journal</td><td>integer</td></tr>
+<tr><td><code>payment_method_id</code></td><td>Payment method</td><td>integer</td></tr>
+<tr><td><code>amount</code></td><td>Amount</td><td>numeric</td></tr>
+<tr><td><code>payment_type</code></td><td>Payment direction (inbound: Receive, outbound: Send)</td><td>varchar</td></tr>
+<tr><td><code>payment_reference</code></td><td>Payment reference</td><td>varchar</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td>Commercial entity; for sub-addresses, the company they belong to</td><td>integer</td></tr>
+<tr><td><code>pos_session_id</code></td><td>POS session [<code>point_of_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_order_id</code></td><td>Point of sale order [<code>pos_online_payment</code> module]</td><td>integer</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td>Main attachment</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>destination_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>outstanding_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>paired_internal_transfer_payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>Equals account_payment.id</td></tr>
+<tr><td><code>payment_transaction_id</code></td><td><a href="payment_transaction.html"><code>payment_transaction</code></a></td><td>Equals payment_transaction.id</td></tr>
+<tr><td><code>payment_token_id</code></td><td><a href="payment_token.html"><code>payment_token</code></a></td><td>Equals payment_token.id</td></tr>
+<tr><td><code>source_payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>Equals account_payment.id</td></tr>
+<tr><td><code>pos_payment_method_id</code></td><td><a href="pos_payment_method.html"><code>pos_payment_method</code></a></td><td>Equals pos_payment_method.id</td></tr>
+<tr><td><code>return_partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>Equals res_partner_bank.id</td></tr>
+<tr><td><code>force_outstanding_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>Equals res_partner_bank.id</td></tr>
+<tr><td><code>payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>Equals account_payment_method_line.id</td></tr>
+<tr><td><code>payment_method_id</code></td><td><a href="account_payment_method.html"><code>account_payment_method</code></a></td><td>Equals account_payment_method.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>pos_session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>Equals pos_session.id</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>Equals pos_order.id</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_payment_withholding_line.html"><code>account_payment_withholding_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="account_move__account_payment.html"><code>account_move__account_payment</code></a>, <a href="account_payment_account_bank_statement_line_rel.html"><code>account_payment_account_bank_statement_line_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_payment">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_payment.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

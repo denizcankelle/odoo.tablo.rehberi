@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_routing_workcenter table: Bill of materials operations (routing) | Odoo</title>
+<meta name="description" content="Odoo table mrp_routing_workcenter: Bill of materials operations (routing). Descriptions and types of its 9 fields: name, bom_id, time_mode, time_mode_batch, time_cycle_manual, cost_mode.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_routing_workcenter.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_routing_workcenter.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_routing_workcenter.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_routing_workcenter", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_routing_workcenter.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m9">Manufacturing</a></nav>
+<h1><code>mrp_routing_workcenter</code> table</h1>
+<p>Bill of materials operations (routing). Part of the Manufacturing module in the Odoo database.</p>
+<p class="not">Odoo model <code>mrp.routing.workcenter</code>, added by the <code>mrp</code> module.</p>
+<p class="not">There is no separate routing table; operations are linked directly to the bill of materials.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Operation name</td><td>varchar</td></tr>
+<tr><td><code>bom_id</code></td><td>Bill of materials</td><td>integer</td></tr>
+<tr><td><code>time_mode</code></td><td>How the duration is computed (manual: Fixed, auto: From past work orders)</td><td>varchar</td></tr>
+<tr><td><code>time_mode_batch</code></td><td>Number of work orders used for the average</td><td>integer</td></tr>
+<tr><td><code>time_cycle_manual</code></td><td>Duration entered manually (minutes)</td><td>double precision</td></tr>
+<tr><td><code>cost_mode</code></td><td>Cost (actual: Based on actual time, estimated: Based on expected time)</td><td>varchar</td></tr>
+<tr><td><code>workcenter_id</code></td><td>Work center</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>bom_id</code></td><td><a href="mrp_bom.html"><code>mrp_bom</code></a></td><td>Equals mrp_bom.id</td></tr>
+<tr><td><code>workcenter_id</code></td><td><a href="mrp_workcenter.html"><code>mrp_workcenter</code></a></td><td>Equals mrp_workcenter.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="mrp_workorder.html"><code>mrp_workorder</code></a>, <a href="mrp_bom_line.html"><code>mrp_bom_line</code></a>, <a href="mrp_bom_byproduct.html"><code>mrp_bom_byproduct</code></a>, <a href="mrp_routing_workcenter_dependencies_rel.html"><code>mrp_routing_workcenter_dependencies_rel</code></a>, <a href="mrp_routing_workcenter_product_template_attribute_value_rel.html"><code>mrp_routing_workcenter_product_template_attribute_value_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/10-uretim.md#mrp_routing_workcenter">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mrp_routing_workcenter.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

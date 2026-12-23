@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_warehouse table: Warehouses | Odoo</title>
+<meta name="description" content="Odoo table stock_warehouse: Warehouses. Descriptions and types of its 48 fields: name, code, partner_id, view_location_id, lot_stock_id, reception_steps.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_warehouse.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_warehouse.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_warehouse.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_warehouse", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_warehouse.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_warehouse</code> table</h1>
+<p>Warehouses. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.warehouse</code>, added by the <code>stock</code> module.</p>
+<p class="not">This is the warehouse definition; it holds no stock. Stock is in locations (<code>stock_location</code>); the warehouse&#x27;s main stock location is in <code>lot_stock_id</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>code</code></td><td>Short name (e.g. WH)</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Warehouse address</td><td>integer</td></tr>
+<tr><td><code>view_location_id</code></td><td>Root location of the warehouse</td><td>integer</td></tr>
+<tr><td><code>lot_stock_id</code></td><td>Main stock location</td><td>integer</td></tr>
+<tr><td><code>reception_steps</code></td><td>Receipts (one_step: One step, two_steps: Two steps, three_steps: Three steps with quality control)</td><td>varchar</td></tr>
+<tr><td><code>delivery_steps</code></td><td>Deliveries (ship_only: One step, pick_ship: Pick and ship, pick_pack_ship: Pick, pack and ship)</td><td>varchar</td></tr>
+<tr><td><code>wh_input_stock_loc_id</code></td><td>Destination location</td><td>integer</td></tr>
+<tr><td><code>wh_qc_stock_loc_id</code></td><td>Quality control location</td><td>integer</td></tr>
+<tr><td><code>wh_output_stock_loc_id</code></td><td>Source location</td><td>integer</td></tr>
+<tr><td><code>wh_pack_stock_loc_id</code></td><td>Packing location</td><td>integer</td></tr>
+<tr><td><code>in_type_id</code></td><td>Receipt operation type</td><td>integer</td></tr>
+<tr><td><code>out_type_id</code></td><td>Delivery operation type</td><td>integer</td></tr>
+<tr><td><code>int_type_id</code></td><td>Internal transfer operation type</td><td>integer</td></tr>
+<tr><td><code>pick_type_id</code></td><td>Picking operation type</td><td>integer</td></tr>
+<tr><td><code>pack_type_id</code></td><td>Packing operation type</td><td>integer</td></tr>
+<tr><td><code>qc_type_id</code></td><td>Quality control operation type</td><td>integer</td></tr>
+<tr><td><code>store_type_id</code></td><td>Storage operation type</td><td>integer</td></tr>
+<tr><td><code>xdock_type_id</code></td><td>Cross-dock operation type</td><td>integer</td></tr>
+<tr><td><code>reception_route_id</code></td><td>Receipt route</td><td>integer</td></tr>
+<tr><td><code>delivery_route_id</code></td><td>Delivery route</td><td>integer</td></tr>
+<tr><td><code>mto_pull_id</code></td><td>Make-to-order (MTO) rule</td><td>integer</td></tr>
+<tr><td><code>manufacture_steps</code></td><td>Manufacturing steps (mrp_one_step: One step, pbm: Pick components, then manufacture, pbm_sam: Pick components, manufacture, store) [<code>mrp</code> module]</td><td>varchar</td></tr>
+<tr><td><code>manu_type_id</code></td><td>Manufacturing operation type [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>manufacture_pull_id</code></td><td>Manufacturing rule [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>buy_pull_id</code></td><td>Purchase rule [<code>purchase_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_type_id</code></td><td>Point of sale operation type [<code>pos_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>repair_type_id</code></td><td>Repair operation type [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_to_resupply</code></td><td>Send materials to the subcontractor? [<code>mrp_subcontracting</code> module]</td><td>boolean</td></tr>
+<tr><td><code>pbm_loc_id</code></td><td>Pre-production location [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>sam_loc_id</code></td><td>Post-production location [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>manufacture_mto_pull_id</code></td><td>Make-to-order manufacturing rule [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>pbm_mto_pull_id</code></td><td>Pre-production picking rule [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>sam_rule_id</code></td><td>Post-production storage rule [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>pbm_type_id</code></td><td>Pre-production picking operation type [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>sam_type_id</code></td><td>Post-production storage operation type [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>pbm_route_id</code></td><td>Pre-production picking route [<code>mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_mto_pull_id</code></td><td>Make-to-order subcontracting rule [<code>mrp_subcontracting</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_pull_id</code></td><td>Subcontracting from stock rule [<code>mrp_subcontracting</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_route_id</code></td><td>Route for resupplying the subcontractor [<code>mrp_subcontracting</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_type_id</code></td><td>Subcontracting operation type [<code>mrp_subcontracting</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_resupply_type_id</code></td><td>Operation type for sending materials to the subcontractor [<code>mrp_subcontracting</code> module]</td><td>integer</td></tr>
+<tr><td><code>repair_mto_pull_id</code></td><td>Make-to-order repair rule [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_dropshipping_pull_id</code></td><td>Rule for dropshipping to the subcontractor [<code>mrp_subcontracting_dropshipping</code> module]</td><td>integer</td></tr>
+<tr><td><code>opening_hours</code></td><td>In-store pickup hours [<code>website_sale_collect</code> module]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>view_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>lot_stock_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>wh_input_stock_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>wh_qc_stock_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>wh_output_stock_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>wh_pack_stock_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>in_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>out_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>int_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>pick_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>pack_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>qc_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>store_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>xdock_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>reception_route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>Equals stock_route.id</td></tr>
+<tr><td><code>delivery_route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>Equals stock_route.id</td></tr>
+<tr><td><code>mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>manu_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>manufacture_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>buy_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>pos_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>repair_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>pbm_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>sam_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>manufacture_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>pbm_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>sam_rule_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>pbm_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>sam_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>pbm_route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>Equals stock_route.id</td></tr>
+<tr><td><code>subcontracting_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>subcontracting_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>subcontracting_route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>Equals stock_route.id</td></tr>
+<tr><td><code>subcontracting_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>subcontracting_resupply_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>repair_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>subcontracting_dropshipping_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>Equals stock_rule.id</td></tr>
+<tr><td><code>opening_hours</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_users.html"><code>res_users</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_location.html"><code>stock_location</code></a>, <a href="stock_route.html"><code>stock_route</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="stock_route_warehouse.html"><code>stock_route_warehouse</code></a>, <a href="stock_wh_resupply_table.html"><code>stock_wh_resupply_table</code></a>, <a href="delivery_carrier_stock_warehouse_rel.html"><code>delivery_carrier_stock_warehouse_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_warehouse">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_warehouse.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

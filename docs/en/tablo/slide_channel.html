@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>slide_channel table: Courses (eLearning) | Odoo</title>
+<meta name="description" content="Odoo table slide_channel: Courses (eLearning). Descriptions and types of its 50 fields: name, product_id, user_id, channel_type, description, description_short.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/slide_channel.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/slide_channel.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/slide_channel.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "slide_channel", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/slide_channel.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m27">eLearning</a></nav>
+<h1><code>slide_channel</code> table</h1>
+<p>Courses (eLearning). Part of the eLearning module in the Odoo database.</p>
+<p class="not">Odoo model <code>slide.channel</code>, added by the <code>website_slides</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Course name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>product_id</code></td><td>Product of the paid course [<code>website_sale_slides</code> module]</td><td>integer</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>channel_type</code></td><td>Type (training: Training, documentation: Documentation library)</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>description_short</code></td><td>Short description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>description_html</code></td><td>Detailed description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>enroll</code></td><td>Enrollment (public: Everyone, invite: By invitation, payment: Paid)</td><td>varchar</td></tr>
+<tr><td><code>enroll_msg</code></td><td>Enrollment information [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>visibility</code></td><td>Who can see it? (public: Everyone, connected: Logged-in users, members: Attendees, link: Anyone with the link)</td><td>varchar</td></tr>
+<tr><td><code>slide_last_update</code></td><td>Date of the last update</td><td>date</td></tr>
+<tr><td><code>promote_strategy</code></td><td>Featured content (latest: Newest, most_voted: Most voted, most_viewed: Most viewed, specific: Chosen manually, none: None)</td><td>varchar</td></tr>
+<tr><td><code>promoted_slide_id</code></td><td>Content being featured</td><td>integer</td></tr>
+<tr><td><code>nbr_document</code></td><td>Number of documents</td><td>integer</td></tr>
+<tr><td><code>nbr_video</code></td><td>Number of videos</td><td>integer</td></tr>
+<tr><td><code>nbr_infographic</code></td><td>Number of images</td><td>integer</td></tr>
+<tr><td><code>nbr_article</code></td><td>Number of articles</td><td>integer</td></tr>
+<tr><td><code>nbr_quiz</code></td><td>Number of quizzes</td><td>integer</td></tr>
+<tr><td><code>nbr_certification</code></td><td>Number of certifications [<code>website_slides_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>total_slides</code></td><td>Number of contents</td><td>integer</td></tr>
+<tr><td><code>total_views</code></td><td>Number of views</td><td>integer</td></tr>
+<tr><td><code>total_votes</code></td><td>Number of votes</td><td>integer</td></tr>
+<tr><td><code>total_time</code></td><td>Total duration (hours)</td><td>numeric</td></tr>
+<tr><td><code>allow_comment</code></td><td>Allow reviews?</td><td>boolean</td></tr>
+<tr><td><code>publish_template_id</code></td><td>New content email template</td><td>integer</td></tr>
+<tr><td><code>share_channel_template_id</code></td><td>Course sharing email template</td><td>integer</td></tr>
+<tr><td><code>share_slide_template_id</code></td><td>Content sharing email template</td><td>integer</td></tr>
+<tr><td><code>completed_template_id</code></td><td>Course completion email template</td><td>integer</td></tr>
+<tr><td><code>karma_gen_channel_rank</code></td><td>Points given for reviewing the course</td><td>integer</td></tr>
+<tr><td><code>karma_gen_channel_finish</code></td><td>Points given for finishing the course</td><td>integer</td></tr>
+<tr><td><code>karma_review</code></td><td>Points needed to write a review</td><td>integer</td></tr>
+<tr><td><code>karma_slide_comment</code></td><td>Points needed to write a comment</td><td>integer</td></tr>
+<tr><td><code>karma_slide_vote</code></td><td>Points needed to vote</td><td>integer</td></tr>
+<tr><td><code>forum_id</code></td><td>Forum of the course [<code>website_slides_forum</code> module]</td><td>integer</td></tr>
+<tr><td><code>cover_properties</code></td><td>Cover image settings</td><td>text</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>rating_last_value</code></td><td>Last rating received</td><td>double precision</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>promoted_slide_id</code></td><td><a href="slide_slide.html"><code>slide_slide</code></a></td><td>Equals slide_slide.id</td></tr>
+<tr><td><code>publish_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>share_channel_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>share_slide_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>completed_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>forum_id</code></td><td><a href="forum_forum.html"><code>forum_forum</code></a></td><td>Equals forum_forum.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="website_track.html"><code>website_track</code></a>, <a href="rel_upload_groups.html"><code>rel_upload_groups</code></a>, <a href="res_groups_slide_channel_rel.html"><code>res_groups_slide_channel_rel</code></a>, <a href="slide_channel_prerequisite_slide_channel_rel.html"><code>slide_channel_prerequisite_slide_channel_rel</code></a>, <a href="slide_channel_tag_rel.html"><code>slide_channel_tag_rel</code></a>, <a href="forum_forum.html"><code>forum_forum</code></a>, <a href="slide_channel_partner.html"><code>slide_channel_partner</code></a>, <a href="slide_slide.html"><code>slide_slide</code></a>, <a href="slide_slide_partner.html"><code>slide_slide_partner</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/28-e-ogrenme.md#slide_channel">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/slide_channel.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

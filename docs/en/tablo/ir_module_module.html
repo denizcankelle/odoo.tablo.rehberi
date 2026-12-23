@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_module_module table: Modules | Odoo</title>
+<meta name="description" content="Odoo table ir_module_module: Modules. Descriptions and types of its 25 fields: name, state, shortdesc, latest_version, author, auto_install.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_module_module.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_module_module.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_module_module.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_module_module", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_module_module.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_module_module</code> table</h1>
+<p>Modules. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.module.module</code>, added by the <code>base</code> module.</p>
+<p class="not">The installed modules determine which tables exist: <code>state = &#x27;installed&#x27;</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Technical name of the module</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Status (installed: Installed, uninstalled: Not installed, uninstallable: Cannot be installed, to upgrade: To be upgraded, to remove: To be removed, to install: To be installed)</td><td>varchar</td></tr>
+<tr><td><code>shortdesc</code></td><td>Readable name of the module [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>latest_version</code></td><td>Installed version</td><td>varchar</td></tr>
+<tr><td><code>author</code></td><td>Author</td><td>varchar</td></tr>
+<tr><td><code>auto_install</code></td><td>Is it installed automatically?</td><td>boolean</td></tr>
+<tr><td><code>application</code></td><td>Is it an application?</td><td>boolean</td></tr>
+<tr><td><code>license</code></td><td>License. Values: <code>GPL-2</code>, <code>GPL-2 or any later version</code>, <code>GPL-3</code>, <code>GPL-3 or any later version</code>, <code>AGPL-3</code>, <code>LGPL-3</code>, <code>Other OSI approved licence</code>, <code>OEEL-1</code>, <code>OPL-1</code>, <code>Other proprietary</code></td><td>varchar</td></tr>
+<tr><td><code>to_buy</code></td><td>Is it an Enterprise module?</td><td>boolean</td></tr>
+<tr><td><code>website</code></td><td>Website</td><td>varchar</td></tr>
+<tr><td><code>demo</code></td><td>Is demo data installed?</td><td>boolean</td></tr>
+<tr><td><code>maintainer</code></td><td>Maintainer</td><td>varchar</td></tr>
+<tr><td><code>contributors</code></td><td>Contributors</td><td>text</td></tr>
+<tr><td><code>published_version</code></td><td>Version published in the repository</td><td>varchar</td></tr>
+<tr><td><code>test_data</code></td><td>Is test data installed?</td><td>boolean</td></tr>
+<tr><td><code>menus_by_module</code></td><td>Menus of the module</td><td>text</td></tr>
+<tr><td><code>reports_by_module</code></td><td>Reports of the module</td><td>text</td></tr>
+<tr><td><code>views_by_module</code></td><td>Views of the module</td><td>text</td></tr>
+<tr><td><code>iap_paid_service</code></td><td>Does it use a paid online service?</td><td>boolean</td></tr>
+<tr><td><code>category_id</code></td><td>Category</td><td>integer</td></tr>
+<tr><td><code>summary</code></td><td>Summary [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>url</code></td><td>Web address</td><td>varchar</td></tr>
+<tr><td><code>icon</code></td><td>Symbol</td><td>varchar</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>category_id</code></td><td><a href="ir_module_category.html"><code>ir_module_category</code></a></td><td>Equals ir_module_category.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="payment_provider.html"><code>payment_provider</code></a>, <a href="website.html"><code>website</code></a>, <a href="ir_model_constraint.html"><code>ir_model_constraint</code></a>, <a href="ir_model_relation.html"><code>ir_model_relation</code></a>, <a href="ir_module_module_dependency.html"><code>ir_module_module_dependency</code></a>, <a href="ir_module_module_exclusion.html"><code>ir_module_module_exclusion</code></a>, <a href="module_country.html"><code>module_country</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_module_module">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_module_module.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

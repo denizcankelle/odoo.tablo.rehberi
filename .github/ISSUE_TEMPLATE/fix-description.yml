@@ -1,0 +1,39 @@
+name: Fix a description
+description: Report a wrong or missing table or field description.
+title: "Fix: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not share real company data, personal information in screenshots, passwords or connection details. Do not copy text from the Odoo documentation or source code; use your own words.
+  - type: input
+    id: table
+    attributes:
+      label: Table
+      placeholder: sale_order_line
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field
+      description: Leave empty if the correction is about the table itself.
+      placeholder: qty_delivered
+  - type: textarea
+    id: description
+    attributes:
+      label: Correct description
+      description: If the field holds codes, list the codes and their meanings too.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Odoo version
+      placeholder: 20.0 Community
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How do you know?
+      description: For example, I looked in the database, tried it in Odoo, or saw it in the source code.

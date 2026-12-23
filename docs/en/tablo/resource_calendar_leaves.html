@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>resource_calendar_leaves table: Public holidays and closed times in the schedule | Odoo</title>
+<meta name="description" content="Odoo table resource_calendar_leaves: Public holidays and closed times in the schedule. Descriptions and types of its 10 fields: name, date_from, date_to, calendar_id, resource_id, count_as.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/resource_calendar_leaves.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/resource_calendar_leaves.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/resource_calendar_leaves.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "resource_calendar_leaves", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/resource_calendar_leaves.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m13">Employees and Working Schedules</a></nav>
+<h1><code>resource_calendar_leaves</code> table</h1>
+<p>Public holidays and closed times in the schedule. Part of the Employees and Working Schedules module in the Odoo database.</p>
+<p class="not">Odoo model <code>resource.calendar.leaves</code>, added by the <code>resource</code> module.</p>
+<p class="not">If <code>resource_id</code> is empty the record applies to everyone (public holiday); if set, it is the time off of a single employee.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Reason</td><td>varchar</td></tr>
+<tr><td><code>date_from</code></td><td>Start time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>date_to</code></td><td>End time (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>calendar_id</code></td><td>Working schedule</td><td>integer</td></tr>
+<tr><td><code>resource_id</code></td><td>Resource record</td><td>integer</td></tr>
+<tr><td><code>count_as</code></td><td>How is the time counted?. Values: <code>absence</code>, <code>working_time</code></td><td>varchar</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td>Work entry type [<code>hr_work_entry</code> module]</td><td>integer</td></tr>
+<tr><td><code>holiday_id</code></td><td>Time off record [<code>hr_holidays</code> module]</td><td>integer</td></tr>
+<tr><td><code>elligible_for_accrual_rate</code></td><td>Counts as worked time in time off accrual? [<code>hr_holidays</code> module]</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+<tr><td><code>resource_id</code></td><td><a href="resource_resource.html"><code>resource_resource</code></a></td><td>Equals resource_resource.id</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>Equals hr_work_entry_type.id</td></tr>
+<tr><td><code>holiday_id</code></td><td><a href="hr_leave.html"><code>hr_leave</code></a></td><td>Equals hr_leave.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="mrp_workorder.html"><code>mrp_workorder</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/14-calisan.md#resource_calendar_leaves">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/resource_calendar_leaves.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

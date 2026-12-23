@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>digest_digest table: Digest emails | Odoo</title>
+<meta name="description" content="Odoo table digest_digest: Digest emails. Descriptions and types of its 27 fields: name, state, periodicity, next_run_date, kpi_res_users_connected, kpi_mail_message_total.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/digest_digest.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/digest_digest.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/digest_digest.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "digest_digest", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/digest_digest.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>digest_digest</code> table</h1>
+<p>Digest emails. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>digest.digest</code>, added by the <code>digest</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>state</code></td><td>Status (activated: On, deactivated: Off)</td><td>varchar</td></tr>
+<tr><td><code>periodicity</code></td><td>Frequency (daily: Daily, weekly: Weekly, monthly: Monthly, quarterly: Quarterly)</td><td>varchar</td></tr>
+<tr><td><code>next_run_date</code></td><td>Next sending date</td><td>date</td></tr>
+<tr><td><code>kpi_res_users_connected</code></td><td>Show the number of connected users?</td><td>boolean</td></tr>
+<tr><td><code>kpi_mail_message_total</code></td><td>Show the number of messages?</td><td>boolean</td></tr>
+<tr><td><code>kpi_account_total_revenue</code></td><td>Show revenue? [<code>account</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_all_sale_total</code></td><td>Show total sales? [<code>sale_management</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_crm_lead_created</code></td><td>Show the number of new leads? [<code>crm</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_crm_opportunities_won</code></td><td>Show opportunities won? [<code>crm</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_registrations</code></td><td>Show event registrations? [<code>event</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_livechat_rating</code></td><td>Show live chat satisfaction? [<code>im_livechat</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_livechat_conversations</code></td><td>Show the number of live chat sessions? [<code>im_livechat</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_livechat_response</code></td><td>Show the live chat response time? [<code>im_livechat</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_project_task_opened</code></td><td>Show open tasks? [<code>project</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_stock_delivery_count</code></td><td>Show the number of deliveries? [<code>stock</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_stock_receipt_count</code></td><td>Show the number of receipts? [<code>stock</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_answers</code></td><td>Show the number of survey participants? [<code>survey</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_certified_participants</code></td><td>Show the number of people certified? [<code>survey</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_website_visitor_count</code></td><td>Show the number of website visitors? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_website_track_count</code></td><td>Show the number of tracked pages? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_hr_recruitment_new_colleagues</code></td><td>Show the number of new employees? [<code>hr_recruitment</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_pos_total</code></td><td>Show POS sales? [<code>point_of_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_certified_attendees</code></td><td>Show the number of people certified in courses? [<code>website_slides</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_new_attendees</code></td><td>Show the number of new course attendees? [<code>website_slides</code> module]</td><td>boolean</td></tr>
+<tr><td><code>kpi_website_sale_total</code></td><td>Show shop sales? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="digest_digest_res_users_rel.html"><code>digest_digest_res_users_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#digest_digest">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/digest_digest.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

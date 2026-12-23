@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>slide_slide table: Course contents: videos, documents, articles, quizzes | Odoo</title>
+<meta name="description" content="Odoo table slide_slide: Course contents: videos, documents, articles, quizzes. Descriptions and types of its 42 fields: name, user_id, channel_id, category_id, is_category, slide_category.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/slide_slide.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/slide_slide.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/slide_slide.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "slide_slide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/slide_slide.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m27">eLearning</a></nav>
+<h1><code>slide_slide</code> table</h1>
+<p>Course contents: videos, documents, articles, quizzes. Part of the eLearning module in the Odoo database.</p>
+<p class="not">Odoo model <code>slide.slide</code>, added by the <code>website_slides</code> module.</p>
+<p class="not">Rows with <code>is_category = true</code> are section headings, not contents.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Content title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Added by</td><td>integer</td></tr>
+<tr><td><code>channel_id</code></td><td>Course</td><td>integer</td></tr>
+<tr><td><code>category_id</code></td><td>Section it belongs to</td><td>integer</td></tr>
+<tr><td><code>is_category</code></td><td>Is it a section heading?</td><td>boolean</td></tr>
+<tr><td><code>slide_category</code></td><td>Content type (infographic: Image, article: Article, document: Document, video: Video, quiz: Quiz, certification: Certification)</td><td>varchar</td></tr>
+<tr><td><code>slide_type</code></td><td>Detailed type (file format or video source). Values: <code>image</code>, <code>article</code>, <code>quiz</code>, <code>pdf</code>, <code>sheet</code>, <code>doc</code>, <code>slides</code>, <code>youtube_video</code>, <code>google_drive_video</code>, <code>vimeo_video</code>, <code>certification</code></td><td>varchar</td></tr>
+<tr><td><code>source_type</code></td><td>Source (local_file: Uploaded file, external: Google Drive)</td><td>varchar</td></tr>
+<tr><td><code>url</code></td><td>External address</td><td>varchar</td></tr>
+<tr><td><code>is_preview</code></td><td>Can non-attendees see it too?</td><td>boolean</td></tr>
+<tr><td><code>completion_time</code></td><td>Duration (hours)</td><td>numeric</td></tr>
+<tr><td><code>survey_id</code></td><td>Certification survey [<code>website_slides_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>slide_resource_downloadable</code></td><td>Can it be downloaded?</td><td>boolean</td></tr>
+<tr><td><code>html_content</code></td><td>Content of the article [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>quiz_first_attempt_reward</code></td><td>Points for passing the quiz on the first attempt</td><td>integer</td></tr>
+<tr><td><code>quiz_second_attempt_reward</code></td><td>Points for passing on the second attempt</td><td>integer</td></tr>
+<tr><td><code>quiz_third_attempt_reward</code></td><td>Points for passing on the third attempt</td><td>integer</td></tr>
+<tr><td><code>quiz_fourth_attempt_reward</code></td><td>Points for passing on later attempts</td><td>integer</td></tr>
+<tr><td><code>likes</code></td><td>Number of likes</td><td>integer</td></tr>
+<tr><td><code>dislikes</code></td><td>Number of dislikes</td><td>integer</td></tr>
+<tr><td><code>slide_views</code></td><td>Number of views by attendees</td><td>integer</td></tr>
+<tr><td><code>public_views</code></td><td>Number of views by non-attendees</td><td>integer</td></tr>
+<tr><td><code>total_views</code></td><td>Total views</td><td>integer</td></tr>
+<tr><td><code>nbr_document</code></td><td>Number of documents in the section</td><td>integer</td></tr>
+<tr><td><code>nbr_video</code></td><td>Number of videos in the section</td><td>integer</td></tr>
+<tr><td><code>nbr_infographic</code></td><td>Number of images in the section</td><td>integer</td></tr>
+<tr><td><code>nbr_article</code></td><td>Number of articles in the section</td><td>integer</td></tr>
+<tr><td><code>nbr_quiz</code></td><td>Number of quizzes in the section</td><td>integer</td></tr>
+<tr><td><code>nbr_certification</code></td><td>Number of certifications in the section [<code>website_slides_survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>total_slides</code></td><td>Number of contents in the section</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="slide_channel.html"><code>slide_channel</code></a></td><td>Equals slide_channel.id</td></tr>
+<tr><td><code>category_id</code></td><td><a href="slide_slide.html"><code>slide_slide</code></a></td><td>Equals slide_slide.id</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>Equals survey_survey.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="rel_slide_tag.html"><code>rel_slide_tag</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a>, <a href="slide_slide_partner.html"><code>slide_slide_partner</code></a>, <a href="slide_question.html"><code>slide_question</code></a>, <a href="slide_slide_resource.html"><code>slide_slide_resource</code></a>, <a href="slide_embed.html"><code>slide_embed</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/28-e-ogrenme.md#slide_slide">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/slide_slide.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

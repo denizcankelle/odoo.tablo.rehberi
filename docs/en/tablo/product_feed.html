@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_feed table: Product feeds provided to shopping sites | Odoo</title>
+<meta name="description" content="Odoo table product_feed: Product feeds provided to shopping sites. Descriptions and types of its 8 fields: name, target, cache_expiry, pricelist_id, lang_id, last_notification_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_feed.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_feed.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_feed.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_feed", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_feed.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m17">Website and eCommerce</a></nav>
+<h1><code>product_feed</code> table</h1>
+<p>Product feeds provided to shopping sites. Part of the Website and eCommerce module in the Odoo database.</p>
+<p class="not">Odoo model <code>product.feed</code>, added by the <code>website_sale</code> module.</p>
+<p class="not">New in 19.0, not present in 18.0.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>target</code></td><td>Target (gmc: Google Merchant Center)</td><td>varchar</td></tr>
+<tr><td><code>cache_expiry</code></td><td>Time the feed will be refreshed</td><td>timestamp</td></tr>
+<tr><td><code>pricelist_id</code></td><td>Pricelist</td><td>integer</td></tr>
+<tr><td><code>lang_id</code></td><td>Language</td><td>integer</td></tr>
+<tr><td><code>last_notification_date</code></td><td>Time of the last notification</td><td>date</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>Equals product_pricelist.id</td></tr>
+<tr><td><code>lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>Equals res_lang.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="product_feed_product_public_category_rel.html"><code>product_feed_product_public_category_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/18-web-magaza.md#product_feed">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/product_feed.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

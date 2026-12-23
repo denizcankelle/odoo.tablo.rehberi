@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_pricelist table: Pricelists | Odoo</title>
+<meta name="description" content="Odoo table product_pricelist: Pricelists. Descriptions and types of its 9 fields: name, code, tax_display, selectable, currency_id, active.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_pricelist.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_pricelist.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_pricelist.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_pricelist", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_pricelist.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m7">Products, Prices and Units</a></nav>
+<h1><code>product_pricelist</code> table</h1>
+<p>Pricelists. Part of the Products, Prices and Units module in the Odoo database.</p>
+<p class="not">Odoo model <code>product.pricelist</code>, added by the <code>product</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Promotion code [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>tax_display</code></td><td>Display in the shop (tax_included: Tax included, tax_excluded: Tax excluded) [<code>website_sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>selectable</code></td><td>Can the customer choose it? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_sale</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_partner_grade.html"><code>res_partner_grade</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="product_pricelist_item.html"><code>product_pricelist_item</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="pos_preset.html"><code>pos_preset</code></a>, <a href="product_feed.html"><code>product_feed</code></a>, <a href="product_wishlist.html"><code>product_wishlist</code></a>, <a href="loyalty_program_product_pricelist_rel.html"><code>loyalty_program_product_pricelist_rel</code></a>, <a href="payment_provider_product_pricelist_rel.html"><code>payment_provider_product_pricelist_rel</code></a>, <a href="pos_config_product_pricelist_rel.html"><code>pos_config_product_pricelist_rel</code></a>, <a href="res_country_group_pricelist_rel.html"><code>res_country_group_pricelist_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/08-urun.md#product_pricelist">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/product_pricelist.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_picking table: Transfers (delivery notes): receipts, deliveries, internal transfers | Odoo</title>
+<meta name="description" content="Odoo table stock_picking: Transfers (delivery notes): receipts, deliveries, internal transfers. Descriptions and types of its 36 fields: name, partner_id, state, move_type, user_id, origin.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_picking", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_picking</code> table</h1>
+<p>Transfers (delivery notes): receipts, deliveries, internal transfers. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.picking</code>, added by the <code>stock</code> module.</p>
+<p class="not">The direction is given by the <code>code</code> field of the operation type linked through <code>picking_type_id</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Document number (e.g. WH/OUT/00012)</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer or vendor address</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, waiting: Waiting for another operation, confirmed: Waiting for stock, assigned: Ready, done: Done, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>move_type</code></td><td>Shipping policy (direct: As soon as possible, one: All at once)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>origin</code></td><td>Source document</td><td>varchar</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>backorder_id</code></td><td>Previous transfer the remaining quantity comes from</td><td>integer</td></tr>
+<tr><td><code>return_id</code></td><td>Transfer that this one returns</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Priority (0: Normal, 1: Urgent)</td><td>varchar</td></tr>
+<tr><td><code>scheduled_date</code></td><td>Scheduled time</td><td>timestamp</td></tr>
+<tr><td><code>date_deadline</code></td><td>Deadline</td><td>timestamp</td></tr>
+<tr><td><code>date_done</code></td><td>Completion time</td><td>timestamp</td></tr>
+<tr><td><code>has_deadline_issue</code></td><td>Is it late?</td><td>boolean</td></tr>
+<tr><td><code>location_id</code></td><td>Source location</td><td>integer</td></tr>
+<tr><td><code>location_dest_id</code></td><td>Destination location</td><td>integer</td></tr>
+<tr><td><code>printed</code></td><td>Was it printed?</td><td>boolean</td></tr>
+<tr><td><code>is_locked</code></td><td>Is it locked?</td><td>boolean</td></tr>
+<tr><td><code>batch_id</code></td><td>Batch transfer</td><td>integer</td></tr>
+<tr><td><code>batch_sequence</code></td><td>Position in the batch transfer</td><td>integer</td></tr>
+<tr><td><code>sale_id</code></td><td>Sales order [<code>sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>carrier_price</code></td><td>Shipping cost [<code>stock_delivery</code> module]</td><td>double precision</td></tr>
+<tr><td><code>carrier_tracking_ref</code></td><td>Shipment tracking number [<code>stock_delivery</code> module]</td><td>varchar</td></tr>
+<tr><td><code>weight</code></td><td>Weight [<code>stock_delivery</code> module]</td><td>numeric</td></tr>
+<tr><td><code>return_reason_id</code></td><td>Return reason [<code>sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>picking_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>show_return</code></td><td>Show the return button?</td><td>boolean</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stock operation type</td><td>integer</td></tr>
+<tr><td><code>owner_id</code></td><td>Owner of the goods (set for consignment stock)</td><td>integer</td></tr>
+<tr><td><code>shipping_weight</code></td><td>Shipping weight</td><td>numeric</td></tr>
+<tr><td><code>project_id</code></td><td>Project [<code>project_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_session_id</code></td><td>POS session [<code>pos_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_order_id</code></td><td>Point of sale order [<code>pos_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>carrier_id</code></td><td>Delivery method [<code>stock_delivery</code> module]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_sale_stock</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>backorder_id</code></td><td><a href="stock_picking.html"><code>stock_picking</code></a></td><td>Equals stock_picking.id</td></tr>
+<tr><td><code>return_id</code></td><td><a href="stock_picking.html"><code>stock_picking</code></a></td><td>Equals stock_picking.id</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>batch_id</code></td><td><a href="stock_picking_batch.html"><code>stock_picking_batch</code></a></td><td>Equals stock_picking_batch.id</td></tr>
+<tr><td><code>sale_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>Equals sale_order.id</td></tr>
+<tr><td><code>return_reason_id</code></td><td><a href="return_reason.html"><code>return_reason</code></a></td><td>Equals return_reason.id</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>owner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>pos_session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>Equals pos_session.id</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>Equals pos_order.id</td></tr>
+<tr><td><code>carrier_id</code></td><td><a href="delivery_carrier.html"><code>delivery_carrier</code></a></td><td>Equals delivery_carrier.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="purchase_order_stock_picking_rel.html"><code>purchase_order_stock_picking_rel</code></a>, <a href="stock_landed_cost_stock_picking_rel.html"><code>stock_landed_cost_stock_picking_rel</code></a>, <a href="stock_package_history_stock_picking_rel.html"><code>stock_package_history_stock_picking_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_picking">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_picking.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

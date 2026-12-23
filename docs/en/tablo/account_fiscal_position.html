@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_fiscal_position table: Fiscal positions: tax and account mapping rules | Odoo</title>
+<meta name="description" content="Odoo table account_fiscal_position: Fiscal positions: tax and account mapping rules. Descriptions and types of its 13 fields: name, auto_apply, vat_required, country_group_id, zip_from, zip_to.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_fiscal_position.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_fiscal_position.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_fiscal_position.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_fiscal_position", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_fiscal_position.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_fiscal_position</code> table</h1>
+<p>Fiscal positions: tax and account mapping rules. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.fiscal.position</code>, added by the <code>account</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>auto_apply</code></td><td>Apply automatically?</td><td>boolean</td></tr>
+<tr><td><code>vat_required</code></td><td>Is a tax ID required?</td><td>boolean</td></tr>
+<tr><td><code>country_group_id</code></td><td>Country group</td><td>integer</td></tr>
+<tr><td><code>zip_from</code></td><td>Start of the ZIP code range</td><td>varchar</td></tr>
+<tr><td><code>zip_to</code></td><td>End of the ZIP code range</td><td>varchar</td></tr>
+<tr><td><code>foreign_vat</code></td><td>Tax ID in the foreign country</td><td>varchar</td></tr>
+<tr><td><code>note</code></td><td>Note [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>is_domestic</code></td><td>Is it domestic?</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>country_group_id</code></td><td><a href="res_country_group.html"><code>res_country_group</code></a></td><td>Equals res_country_group.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="account_fiscal_position_account.html"><code>account_fiscal_position_account</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="pos_preset.html"><code>pos_preset</code></a>, <a href="account_fiscal_position_account_tax_rel.html"><code>account_fiscal_position_account_tax_rel</code></a>, <a href="account_fiscal_position_pos_config_rel.html"><code>account_fiscal_position_pos_config_rel</code></a>, <a href="account_fiscal_position_res_country_state_rel.html"><code>account_fiscal_position_res_country_state_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_fiscal_position">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_fiscal_position.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

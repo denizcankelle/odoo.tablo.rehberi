@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_picking_batch table: Batch transfers and wave picking | Odoo</title>
+<meta name="description" content="Odoo table stock_picking_batch: Batch transfers and wave picking. Descriptions and types of its 15 fields: name, state, user_id, is_wave, vehicle_category_id, dock_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking_batch.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking_batch.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking_batch.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_picking_batch", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_picking_batch.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_picking_batch</code> table</h1>
+<p>Batch transfers and wave picking. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.picking.batch</code>, added by the <code>stock</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, in_progress: In progress, done: Done, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>User (responsible)</td><td>integer</td></tr>
+<tr><td><code>is_wave</code></td><td>Is it a wave?</td><td>boolean</td></tr>
+<tr><td><code>vehicle_category_id</code></td><td>Vehicle category [<code>stock_fleet</code> module]</td><td>integer</td></tr>
+<tr><td><code>dock_id</code></td><td>Loading dock [<code>stock_fleet</code> module]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>varchar</td></tr>
+<tr><td><code>priority</code></td><td>Priority</td><td>varchar</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stock operation type</td><td>integer</td></tr>
+<tr><td><code>scheduled_date</code></td><td>Scheduled time</td><td>timestamp</td></tr>
+<tr><td><code>vehicle_id</code></td><td>Vehicle [<code>stock_fleet</code> module]</td><td>integer</td></tr>
+<tr><td><code>driver_id</code></td><td>Driver (contact record) [<code>stock_fleet</code> module]</td><td>integer</td></tr>
+<tr><td><code>end_date</code></td><td>End date [<code>stock_fleet</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>properties</code></td><td>Values of user-defined properties</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>vehicle_category_id</code></td><td><a href="fleet_vehicle_model_category.html"><code>fleet_vehicle_model_category</code></a></td><td>Equals fleet_vehicle_model_category.id</td></tr>
+<tr><td><code>dock_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>vehicle_id</code></td><td><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a></td><td>Equals fleet_vehicle.id</td></tr>
+<tr><td><code>driver_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="stock_picking.html"><code>stock_picking</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_picking_batch">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_picking_batch.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

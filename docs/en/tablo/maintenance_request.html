@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>maintenance_request table: Maintenance requests | Odoo</title>
+<meta name="description" content="Odoo table maintenance_request: Maintenance requests. Descriptions and types of its 24 fields: name, employee_id, state, owner_user_id, equipment_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/maintenance_request.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/maintenance_request.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/maintenance_request.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "maintenance_request", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/maintenance_request.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m10">Repairs and Maintenance</a></nav>
+<h1><code>maintenance_request</code> table</h1>
+<p>Maintenance requests. Part of the Repairs and Maintenance module in the Odoo database.</p>
+<p class="not">Odoo model <code>maintenance.request</code>, added by the <code>maintenance</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Subject of the request</td><td>varchar</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee [<code>hr_maintenance</code> module]</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (normal: In progress, changes_requested: Changes requested, approved: Approved, done: Done, cancelled: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>owner_user_id</code></td><td>User who created the request</td><td>integer</td></tr>
+<tr><td><code>equipment_id</code></td><td>Equipment</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Stage</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Priority. Values: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code></td><td>varchar</td></tr>
+<tr><td><code>maintenance_type</code></td><td>Type (corrective: Corrective, preventive: Preventive)</td><td>varchar</td></tr>
+<tr><td><code>schedule_date</code></td><td>Scheduled start</td><td>timestamp</td></tr>
+<tr><td><code>schedule_end</code></td><td>Scheduled end</td><td>timestamp</td></tr>
+<tr><td><code>duration</code></td><td>Duration (hours)</td><td>double precision</td></tr>
+<tr><td><code>close_date</code></td><td>Close date</td><td>date</td></tr>
+<tr><td><code>recurring_maintenance</code></td><td>Is it recurrent?</td><td>boolean</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>instruction_text</code></td><td>Instruction text</td><td>text</td></tr>
+<tr><td><code>equipment_req_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>category_id</code></td><td>Category</td><td>integer</td></tr>
+<tr><td><code>maintenance_team_id</code></td><td>Maintenance team</td><td>integer</td></tr>
+<tr><td><code>repeat_interval</code></td><td>Repeat interval</td><td>integer</td></tr>
+<tr><td><code>repeat_unit</code></td><td>Unit of the repeat interval. Values: <code>day</code>, <code>week</code>, <code>month</code>, <code>year</code></td><td>varchar</td></tr>
+<tr><td><code>repeat_type</code></td><td>End of the recurrence (forever: Forever, until: Until a date)</td><td>varchar</td></tr>
+<tr><td><code>repeat_until</code></td><td>Date the recurrence ends</td><td>date</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>owner_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>equipment_id</code></td><td><a href="maintenance_equipment.html"><code>maintenance_equipment</code></a></td><td>Equals maintenance_equipment.id</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="maintenance_stage.html"><code>maintenance_stage</code></a></td><td>Equals maintenance_stage.id</td></tr>
+<tr><td><code>category_id</code></td><td><a href="maintenance_equipment_category.html"><code>maintenance_equipment_category</code></a></td><td>Equals maintenance_equipment_category.id</td></tr>
+<tr><td><code>maintenance_team_id</code></td><td><a href="maintenance_team.html"><code>maintenance_team</code></a></td><td>Equals maintenance_team.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="maintenance_request_res_users_rel.html"><code>maintenance_request_res_users_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/11-onarim-bakim.md#maintenance_request">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/maintenance_request.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>crm_lead table: Leads and opportunities | Odoo</title>
+<meta name="description" content="Odoo table crm_lead: Leads and opportunities. Descriptions and types of its 69 fields: name, partner_id, type, user_id, partner_name, contact_name.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_lead.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_lead.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_lead.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "crm_lead", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/crm_lead.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m5">CRM and Campaigns</a></nav>
+<h1><code>crm_lead</code> table</h1>
+<p>Leads and opportunities. Part of the CRM and Campaigns module in the Odoo database.</p>
+<p class="not">Odoo model <code>crm.lead</code>, added by the <code>crm</code> module.</p>
+<p class="not">Lost opportunities are archived (<code>active = false</code>) and their probability becomes 0; to see them in a report, do not filter on <code>active</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Opportunity name</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer; can be empty at the lead stage</td><td>integer</td></tr>
+<tr><td><code>type</code></td><td>Type (lead: Lead, opportunity: Opportunity)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Salesperson</td><td>integer</td></tr>
+<tr><td><code>partner_name</code></td><td>Company name (text)</td><td>varchar</td></tr>
+<tr><td><code>contact_name</code></td><td>Contact person&#x27;s name (text)</td><td>varchar</td></tr>
+<tr><td><code>priority</code></td><td>Priority (0-3 stars)</td><td>varchar</td></tr>
+<tr><td><code>referred</code></td><td>Referred by</td><td>varchar</td></tr>
+<tr><td><code>expected_revenue</code></td><td>Expected revenue</td><td>numeric</td></tr>
+<tr><td><code>prorated_revenue</code></td><td>Expected revenue multiplied by the probability</td><td>numeric</td></tr>
+<tr><td><code>recurring_revenue</code></td><td>Expected recurring revenue</td><td>numeric</td></tr>
+<tr><td><code>recurring_plan</code></td><td>Recurring plan</td><td>integer</td></tr>
+<tr><td><code>recurring_revenue_monthly</code></td><td>Expected monthly recurring revenue</td><td>numeric</td></tr>
+<tr><td><code>recurring_revenue_monthly_prorated</code></td><td>Monthly recurring revenue multiplied by the probability</td><td>numeric</td></tr>
+<tr><td><code>recurring_revenue_prorated</code></td><td>Recurring revenue multiplied by the probability</td><td>numeric</td></tr>
+<tr><td><code>date_deadline</code></td><td>Expected closing date</td><td>date</td></tr>
+<tr><td><code>date_automation_last</code></td><td>Time of the last automated action</td><td>timestamp</td></tr>
+<tr><td><code>day_open</code></td><td>Days until assignment</td><td>double precision</td></tr>
+<tr><td><code>day_close</code></td><td>Days until closing</td><td>double precision</td></tr>
+<tr><td><code>date_conversion</code></td><td>Time it was converted to an opportunity</td><td>timestamp</td></tr>
+<tr><td><code>date_closed</code></td><td>Time it was won or lost</td><td>timestamp</td></tr>
+<tr><td><code>email_domain_criterion</code></td><td>Email domain used to find similar records</td><td>varchar</td></tr>
+<tr><td><code>phone_state</code></td><td>Is the phone valid? (correct: Valid, incorrect: Invalid)</td><td>varchar</td></tr>
+<tr><td><code>email_state</code></td><td>Is the email valid? (correct: Valid, incorrect: Invalid)</td><td>varchar</td></tr>
+<tr><td><code>automated_probability</code></td><td>Probability computed by the system</td><td>double precision</td></tr>
+<tr><td><code>won_status</code></td><td>Outcome (won: Won, lost: Lost, pending: Pending)</td><td>varchar</td></tr>
+<tr><td><code>lost_reason_id</code></td><td>Lost reason</td><td>integer</td></tr>
+<tr><td><code>lead_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>event_lead_rule_id</code></td><td>Event rule that created the lead [<code>event_crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>origin_channel_id</code></td><td>Live chat conversation the opportunity was created from [<code>crm_livechat</code> module]</td><td>integer</td></tr>
+<tr><td><code>reveal_id</code></td><td>Identifier at the enrichment service [<code>iap_crm</code> module]</td><td>varchar</td></tr>
+<tr><td><code>iap_enrich_done</code></td><td>Was the company information completed? [<code>crm_iap_enrich</code> module]</td><td>boolean</td></tr>
+<tr><td><code>lead_mining_request_id</code></td><td>Search request that generated the lead [<code>crm_iap_mine</code> module]</td><td>integer</td></tr>
+<tr><td><code>reveal_ip</code></td><td>IP address where the lead was found [<code>website_crm_iap_reveal</code> module]</td><td>varchar</td></tr>
+<tr><td><code>reveal_iap_credits</code></td><td>Service credits spent [<code>website_crm_iap_reveal</code> module]</td><td>integer</td></tr>
+<tr><td><code>reveal_rule_id</code></td><td>Visitor rule that generated the lead [<code>website_crm_iap_reveal</code> module]</td><td>integer</td></tr>
+<tr><td><code>partner_latitude</code></td><td>Latitude [<code>website_crm_partner_assign</code> module]</td><td>numeric</td></tr>
+<tr><td><code>partner_longitude</code></td><td>Longitude [<code>website_crm_partner_assign</code> module]</td><td>numeric</td></tr>
+<tr><td><code>partner_assigned_id</code></td><td>Partner the opportunity was assigned to [<code>website_crm_partner_assign</code> module]</td><td>integer</td></tr>
+<tr><td><code>date_partner_assign</code></td><td>Date it was assigned to the partner [<code>website_crm_partner_assign</code> module]</td><td>date</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Phone converted to international format</td><td>varchar</td></tr>
+<tr><td><code>email_normalized</code></td><td>Email address normalized for comparison</td><td>varchar</td></tr>
+<tr><td><code>team_id</code></td><td>Sales team</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>stage_id</code></td><td>Stage</td><td>integer</td></tr>
+<tr><td><code>date_open</code></td><td>Time it was assigned to the salesperson</td><td>timestamp</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Time of the last stage change</td><td>timestamp</td></tr>
+<tr><td><code>function</code></td><td>Job position</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Sender&#x27;s email address</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Phone</td><td>varchar</td></tr>
+<tr><td><code>website</code></td><td>Website address</td><td>varchar</td></tr>
+<tr><td><code>lang_id</code></td><td>Language</td><td>integer</td></tr>
+<tr><td><code>street</code></td><td>Address</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Address 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>ZIP code</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>City or district</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>State / province</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>probability</code></td><td>Probability of winning (percent)</td><td>double precision</td></tr>
+<tr><td><code>event_id</code></td><td>Event [<code>event_crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Time spent in each stage</td><td>jsonb</td></tr>
+<tr><td><code>campaign_id</code></td><td>Marketing campaign (UTM)</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Marketing source (UTM)</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Marketing medium (UTM)</td><td>integer</td></tr>
+<tr><td><code>utm_reference</code></td><td>Record that is the marketing source (model,number)</td><td>varchar</td></tr>
+<tr><td><code>message_bounce</code></td><td>Number of bounced emails</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>recurring_plan</code></td><td><a href="crm_recurring_plan.html"><code>crm_recurring_plan</code></a></td><td>Equals crm_recurring_plan.id</td></tr>
+<tr><td><code>lost_reason_id</code></td><td><a href="crm_lost_reason.html"><code>crm_lost_reason</code></a></td><td>Equals crm_lost_reason.id</td></tr>
+<tr><td><code>event_lead_rule_id</code></td><td><a href="event_lead_rule.html"><code>event_lead_rule</code></a></td><td>Equals event_lead_rule.id</td></tr>
+<tr><td><code>origin_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>Equals discuss_channel.id</td></tr>
+<tr><td><code>lead_mining_request_id</code></td><td><a href="crm_iap_lead_mining_request.html"><code>crm_iap_lead_mining_request</code></a></td><td>Equals crm_iap_lead_mining_request.id</td></tr>
+<tr><td><code>reveal_rule_id</code></td><td><a href="crm_reveal_rule.html"><code>crm_reveal_rule</code></a></td><td>Equals crm_reveal_rule.id</td></tr>
+<tr><td><code>partner_assigned_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="crm_stage.html"><code>crm_stage</code></a></td><td>Equals crm_stage.id</td></tr>
+<tr><td><code>lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>Equals res_lang.id</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>Equals res_country_state.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>Equals event_event.id</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>Equals utm_campaign.id</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>Equals utm_source.id</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>Equals utm_medium.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="sale_order.html"><code>sale_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="crm_tag_rel.html"><code>crm_tag_rel</code></a>, <a href="crm_lead_declined_partner.html"><code>crm_lead_declined_partner</code></a>, <a href="crm_lead_event_registration_rel.html"><code>crm_lead_event_registration_rel</code></a>, <a href="crm_lead_website_visitor_rel.html"><code>crm_lead_website_visitor_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/06-crm.md#crm_lead">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/crm_lead.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

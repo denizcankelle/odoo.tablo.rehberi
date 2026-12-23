@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>maintenance_equipment table: Equipment under maintenance | Odoo</title>
+<meta name="description" content="Odoo table maintenance_equipment: Equipment under maintenance. Descriptions and types of its 28 fields: name, partner_id, employee_id, serial_no, model, category_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/maintenance_equipment.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/maintenance_equipment.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/maintenance_equipment.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "maintenance_equipment", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/maintenance_equipment.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m10">Repairs and Maintenance</a></nav>
+<h1><code>maintenance_equipment</code> table</h1>
+<p>Equipment under maintenance. Part of the Repairs and Maintenance module in the Odoo database.</p>
+<p class="not">Odoo model <code>maintenance.equipment</code>, added by the <code>maintenance</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Equipment name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>partner_id</code></td><td>Vendor</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee it is assigned to [<code>hr_maintenance</code> module]</td><td>integer</td></tr>
+<tr><td><code>serial_no</code></td><td>Serial number</td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Model</td><td>varchar</td></tr>
+<tr><td><code>category_id</code></td><td>Equipment category</td><td>integer</td></tr>
+<tr><td><code>partner_ref</code></td><td>Vendor reference</td><td>varchar</td></tr>
+<tr><td><code>owner_user_id</code></td><td>Owner user</td><td>integer</td></tr>
+<tr><td><code>assign_date</code></td><td>Assignment date</td><td>date</td></tr>
+<tr><td><code>effective_date</code></td><td>Date it was put into use</td><td>date</td></tr>
+<tr><td><code>warranty_date</code></td><td>Warranty end date</td><td>date</td></tr>
+<tr><td><code>scrap_date</code></td><td>Scrap date</td><td>date</td></tr>
+<tr><td><code>equipment_assign_to</code></td><td>Who uses it? (department: Department, employee: Employee, vehicle: Vehicle, other: Other)</td><td>varchar</td></tr>
+<tr><td><code>department_id</code></td><td>Department it is assigned to [<code>hr_maintenance</code> module]</td><td>integer</td></tr>
+<tr><td><code>maintenance_count</code></td><td>Number of maintenance requests</td><td>integer</td></tr>
+<tr><td><code>maintenance_open_count</code></td><td>Number of open maintenance requests</td><td>integer</td></tr>
+<tr><td><code>expected_mtbf</code></td><td>Expected time between failures (days)</td><td>integer</td></tr>
+<tr><td><code>location_id</code></td><td>Stock location [<code>stock_maintenance</code> module]</td><td>integer</td></tr>
+<tr><td><code>cost</code></td><td>Purchase cost</td><td>double precision</td></tr>
+<tr><td><code>equipment_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>equipment_req_properties_definition</code></td><td>Definition of the properties on maintenance requests</td><td>jsonb</td></tr>
+<tr><td><code>maintenance_team_id</code></td><td>Maintenance team</td><td>integer</td></tr>
+<tr><td><code>technician_user_id</code></td><td>Technician</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>vehicle_id</code></td><td>Vehicle [<code>fleet_maintenance</code> module]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>category_id</code></td><td><a href="maintenance_equipment_category.html"><code>maintenance_equipment_category</code></a></td><td>Equals maintenance_equipment_category.id</td></tr>
+<tr><td><code>owner_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>maintenance_team_id</code></td><td><a href="maintenance_team.html"><code>maintenance_team</code></a></td><td>Equals maintenance_team.id</td></tr>
+<tr><td><code>technician_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>vehicle_id</code></td><td><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a></td><td>Equals fleet_vehicle.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="maintenance_request.html"><code>maintenance_request</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/11-onarim-bakim.md#maintenance_equipment">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/maintenance_equipment.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

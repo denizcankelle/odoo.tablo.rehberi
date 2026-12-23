@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>project_task table: Tasks | Odoo</title>
+<meta name="description" content="Odoo table project_task: Tasks. Descriptions and types of its 46 fields: name, partner_id, state, description, project_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_task.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_task.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "project_task", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/project_task.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m12">Projects and Tasks</a></nav>
+<h1><code>project_task</code> table</h1>
+<p>Tasks. Part of the Projects and Tasks module in the Odoo database.</p>
+<p class="not">Odoo model <code>project.task</code>, added by the <code>project</code> module.</p>
+<p class="not">The assignees of a task are not in a single field but in <code>project_task_user_rel</code>. Closed tasks have a <code>state</code> of <code>1_done</code> or <code>1_canceled</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Task name</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (01_in_progress: In progress, 02_changes_requested: Changes requested, 03_approved: Approved, 04_waiting_normal: Waiting for another task, 1_done: Done, 1_canceled: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>project_id</code></td><td>Project; empty means a private task</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Kanban stage</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Parent task</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Priority (0: Low, 1: Medium, 2: High, 3: Urgent)</td><td>varchar</td></tr>
+<tr><td><code>date_assign</code></td><td>Time it was assigned</td><td>timestamp</td></tr>
+<tr><td><code>date_end</code></td><td>End time</td><td>timestamp</td></tr>
+<tr><td><code>date_deadline</code></td><td>Deadline</td><td>timestamp</td></tr>
+<tr><td><code>display_in_project</code></td><td>Show separately in the project?</td><td>boolean</td></tr>
+<tr><td><code>task_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>allocated_hours</code></td><td>Allocated time (hours)</td><td>double precision</td></tr>
+<tr><td><code>working_hours_open</code></td><td>Working hours until assignment</td><td>numeric</td></tr>
+<tr><td><code>working_hours_close</code></td><td>Working hours until closing</td><td>numeric</td></tr>
+<tr><td><code>working_days_open</code></td><td>Working days until assignment</td><td>double precision</td></tr>
+<tr><td><code>working_days_close</code></td><td>Working days until closing</td><td>double precision</td></tr>
+<tr><td><code>milestone_id</code></td><td>Milestone</td><td>integer</td></tr>
+<tr><td><code>recurring_task</code></td><td>Is it recurrent?</td><td>boolean</td></tr>
+<tr><td><code>effective_hours</code></td><td>Time spent (hours) [<code>hr_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>subtask_effective_hours</code></td><td>Time spent on subtasks [<code>hr_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>total_hours_spent</code></td><td>Time spent including subtasks [<code>hr_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>overtime</code></td><td>Time spent beyond the allocated time [<code>hr_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>sale_line_id</code></td><td>Sales order line [<code>sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>displayed_image_id</code></td><td>Cover image</td><td>integer</td></tr>
+<tr><td><code>html_field_history</code></td><td>Previous versions of the description</td><td>jsonb</td></tr>
+<tr><td><code>has_template_ancestor</code></td><td>Is it under a template task?</td><td>boolean</td></tr>
+<tr><td><code>partner_company_name</code></td><td>Company name entered in the web form [<code>website_project</code> module]</td><td>varchar</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Time of the last stage change</td><td>timestamp</td></tr>
+<tr><td><code>partner_phone</code></td><td>Contact&#x27;s phone</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Sender&#x27;s email address</td><td>varchar</td></tr>
+<tr><td><code>recurrence_id</code></td><td>Recurrence rule</td><td>integer</td></tr>
+<tr><td><code>display_name</code></td><td>Display name</td><td>varchar</td></tr>
+<tr><td><code>is_template</code></td><td>Is it a template?</td><td>boolean</td></tr>
+<tr><td><code>remaining_hours</code></td><td>Remaining time (hours) [<code>hr_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>progress</code></td><td>Progress (percent) [<code>hr_timesheet</code> module]</td><td>double precision</td></tr>
+<tr><td><code>partner_name</code></td><td>Contact&#x27;s name [<code>website_project</code> module]</td><td>varchar</td></tr>
+<tr><td><code>sale_order_id</code></td><td>Sales order [<code>sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Time spent in each stage</td><td>jsonb</td></tr>
+<tr><td><code>rating_last_value</code></td><td>Last rating received</td><td>double precision</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="project_task_type.html"><code>project_task_type</code></a></td><td>Equals project_task_type.id</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>Equals project_task.id</td></tr>
+<tr><td><code>milestone_id</code></td><td><a href="project_milestone.html"><code>project_milestone</code></a></td><td>Equals project_milestone.id</td></tr>
+<tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>Equals sale_order_line.id</td></tr>
+<tr><td><code>displayed_image_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+<tr><td><code>recurrence_id</code></td><td><a href="project_task_recurrence.html"><code>project_task_recurrence</code></a></td><td>Equals project_task_recurrence.id</td></tr>
+<tr><td><code>sale_order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>Equals sale_order.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="project_task_user_rel.html"><code>project_task_user_rel</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_tags_project_task_rel.html"><code>project_tags_project_task_rel</code></a>, <a href="task_dependencies_rel.html"><code>task_dependencies_rel</code></a>, <a href="project_role_project_task_rel.html"><code>project_role_project_task_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/13-proje.md#project_task">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/project_task.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

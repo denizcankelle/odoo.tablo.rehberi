@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_attachment table: File attachments, images and documents | Odoo</title>
+<meta name="description" content="Odoo table ir_attachment: File attachments, images and documents. Descriptions and types of its 19 fields: name, type, res_model, res_id, res_field, url.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_attachment.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_attachment.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_attachment.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_attachment", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_attachment.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_attachment</code> table</h1>
+<p>File attachments, images and documents. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.attachment</code>, added by the <code>base</code> module.</p>
+<p class="not">The file itself is usually on the server disk (filestore); its path is in <code>store_fname</code>. Image fields such as <code>image_1920</code> are not columns either; they are written here with <code>res_field</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>File name</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>Type (binary: File, url: Link, cloud_storage: Cloud storage)</td><td>varchar</td></tr>
+<tr><td><code>res_model</code></td><td>Model of the related record</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Number of the related record</td><td>integer</td></tr>
+<tr><td><code>res_field</code></td><td>Field the file belongs to; empty for regular attachments</td><td>varchar</td></tr>
+<tr><td><code>url</code></td><td>Link address</td><td>varchar (1024)</td></tr>
+<tr><td><code>public</code></td><td>Is it public?</td><td>boolean</td></tr>
+<tr><td><code>db_datas</code></td><td>File content; set only if stored in the database</td><td>bytea</td></tr>
+<tr><td><code>store_fname</code></td><td>File path on disk</td><td>varchar</td></tr>
+<tr><td><code>file_size</code></td><td>Size (bytes)</td><td>integer</td></tr>
+<tr><td><code>checksum</code></td><td>SHA-1 checksum</td><td>varchar (40)</td></tr>
+<tr><td><code>mimetype</code></td><td>File type</td><td>varchar</td></tr>
+<tr><td><code>index_content</code></td><td>Searchable text content</td><td>text</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Its source in the theme [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>text</td></tr>
+<tr><td><code>key</code></td><td>Key [<code>website</code> module]</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_edi_document.html"><code>account_edi_document</code></a>, <a href="quotation_document.html"><code>quotation_document</code></a>, <a href="product_document.html"><code>product_document</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="discuss_voice_metadata.html"><code>discuss_voice_metadata</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="message_attachment_rel.html"><code>message_attachment_rel</code></a>, <a href="account_bank_statement_ir_attachment_rel.html"><code>account_bank_statement_ir_attachment_rel</code></a>, <a href="activity_attachment_rel.html"><code>activity_attachment_rel</code></a>, <a href="email_template_attachment_rel.html"><code>email_template_attachment_rel</code></a>, <a href="ir_attachment_pos_config_rel.html"><code>ir_attachment_pos_config_rel</code></a>, <a href="mass_mailing_ir_attachments_rel.html"><code>mass_mailing_ir_attachments_rel</code></a>, <a href="pos_self_order_background_rels.html"><code>pos_self_order_background_rels</code></a>, <a href="scheduled_message_attachment_rel.html"><code>scheduled_message_attachment_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_attachment">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_attachment.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

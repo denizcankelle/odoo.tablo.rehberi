@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_leave_accrual_plan table: Accrual plans | Odoo</title>
+<meta name="description" content="Odoo table hr_leave_accrual_plan: Accrual plans. Descriptions and types of its 12 fields: name, transition_mode, is_based_on_worked_time, accrued_gain_time, can_be_carryover, carryover_date.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_accrual_plan.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_accrual_plan.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_accrual_plan.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_leave_accrual_plan", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_accrual_plan.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m14">Time Off and Attendance</a></nav>
+<h1><code>hr_leave_accrual_plan</code> table</h1>
+<p>Accrual plans. Part of the Time Off and Attendance module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.leave.accrual.plan</code>, added by the <code>hr_holidays</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>transition_mode</code></td><td>Level transition (immediately: Immediately, end_of_accrual: At the end of the accrual period)</td><td>varchar</td></tr>
+<tr><td><code>is_based_on_worked_time</code></td><td>Is it based on worked time?</td><td>boolean</td></tr>
+<tr><td><code>accrued_gain_time</code></td><td>When time is accrued (start: Start of the period, end: End of the period)</td><td>varchar</td></tr>
+<tr><td><code>can_be_carryover</code></td><td>Is it carried over to the next year?</td><td>boolean</td></tr>
+<tr><td><code>carryover_date</code></td><td>Carryover time (year_start: Start of the year, allocation: Allocation date, other: Specific day)</td><td>varchar</td></tr>
+<tr><td><code>carryover_day</code></td><td>Day of the carryover</td><td>varchar</td></tr>
+<tr><td><code>carryover_month</code></td><td>Month of the carryover (1: January, 2: February, 3: March, 4: April, 5: May, 6: June, 7: July, 8: August, 9: September, 10: October, 11: November, 12: December)</td><td>varchar</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td>Work entry type</td><td>integer</td></tr>
+<tr><td><code>added_value_type</code></td><td>Unit of the accrual. Values: <code>day</code>, <code>hour</code></td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>Equals hr_work_entry_type.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="resource_calendar.html"><code>resource_calendar</code></a>, <a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a>, <a href="hr_leave_accrual_level.html"><code>hr_leave_accrual_level</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/15-izin-yoklama.md#hr_leave_accrual_plan">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_leave_accrual_plan.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

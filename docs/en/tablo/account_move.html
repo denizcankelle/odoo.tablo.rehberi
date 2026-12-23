@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_move table: Accounting documents: journal entries, invoices, credit notes, receipts | Odoo</title>
+<meta name="description" content="Odoo table account_move: Accounting documents: journal entries, invoices, credit notes, receipts. Descriptions and types of its 83 fields: name, partner_id, date, state, move_type, ref.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_move.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_move.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_move.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_move", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_move.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
+<h1><code>account_move</code> table</h1>
+<p>Accounting documents: journal entries, invoices, credit notes, receipts. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.move</code>, added by the <code>account</code> module.</p>
+<p class="not">Customer invoices and vendor bills are not in separate tables; they are all here and told apart by <code>move_type</code>. Reports usually need the condition <code>state = &#x27;posted&#x27;</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Document number; can be empty on drafts</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer or vendor</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Accounting date</td><td>date</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, posted: Posted, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>move_type</code></td><td>Document type (entry: Journal entry, out_invoice: Customer invoice, out_refund: Customer credit note, in_invoice: Vendor bill, in_refund: Vendor credit note, out_receipt: Sales receipt, in_receipt: Purchase receipt)</td><td>varchar</td></tr>
+<tr><td><code>ref</code></td><td>Reference; on vendor bills, the vendor&#x27;s invoice number</td><td>varchar</td></tr>
+<tr><td><code>journal_id</code></td><td>Journal</td><td>integer</td></tr>
+<tr><td><code>origin_payment_id</code></td><td>Payment that created this entry</td><td>integer</td></tr>
+<tr><td><code>statement_line_id</code></td><td>Bank transaction that created this entry</td><td>integer</td></tr>
+<tr><td><code>sequence_prefix</code></td><td>Prefix of the number (e.g. INV/2026/)</td><td>varchar</td></tr>
+<tr><td><code>tax_cash_basis_rec_id</code></td><td>Reconciliation that triggered the cash basis tax entry</td><td>integer</td></tr>
+<tr><td><code>tax_cash_basis_origin_move_id</code></td><td>Source document of the cash basis tax</td><td>integer</td></tr>
+<tr><td><code>always_tax_exigible</code></td><td>Is the tax due immediately?</td><td>boolean</td></tr>
+<tr><td><code>auto_post</code></td><td>Automatic posting (no: No, at_date: At date, monthly: Monthly, quarterly: Quarterly, yearly: Yearly)</td><td>varchar</td></tr>
+<tr><td><code>auto_post_until</code></td><td>Date the automatic recurrence ends</td><td>date</td></tr>
+<tr><td><code>auto_post_origin_id</code></td><td>First document of the recurrence</td><td>integer</td></tr>
+<tr><td><code>review_state</code></td><td>Review status</td><td>varchar</td></tr>
+<tr><td><code>posted_before</code></td><td>Was it posted before?</td><td>boolean</td></tr>
+<tr><td><code>made_sequence_gap</code></td><td>Did it leave a gap in the numbering?</td><td>boolean</td></tr>
+<tr><td><code>secure_sequence_number</code></td><td>Position in the inalterable record chain</td><td>integer</td></tr>
+<tr><td><code>inalterable_hash</code></td><td>Inalterability hash</td><td>varchar</td></tr>
+<tr><td><code>invoice_date</code></td><td>Invoice date</td><td>date</td></tr>
+<tr><td><code>invoice_date_due</code></td><td>Due date; for installments, the latest one</td><td>date</td></tr>
+<tr><td><code>delivery_date</code></td><td>Delivery date</td><td>date</td></tr>
+<tr><td><code>invoice_payment_term_id</code></td><td>Payment terms</td><td>integer</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td>Parent company that owns the balance; use this in balance reports</td><td>integer</td></tr>
+<tr><td><code>partner_shipping_id</code></td><td>Delivery address</td><td>integer</td></tr>
+<tr><td><code>partner_bank_id</code></td><td>Bank account to be paid</td><td>integer</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td>Tax and account mapping rule (fiscal position)</td><td>integer</td></tr>
+<tr><td><code>payment_reference</code></td><td>Payment reference</td><td>varchar</td></tr>
+<tr><td><code>currency_id</code></td><td>Document currency</td><td>integer</td></tr>
+<tr><td><code>invoice_currency_rate</code></td><td>Document rate: value of 1 unit of the company currency in the foreign currency</td><td>numeric</td></tr>
+<tr><td><code>amount_untaxed</code></td><td>Untaxed amount (document currency, unsigned)</td><td>numeric</td></tr>
+<tr><td><code>amount_tax</code></td><td>Tax amount (document currency, unsigned)</td><td>numeric</td></tr>
+<tr><td><code>amount_total</code></td><td>Total including tax (document currency, unsigned)</td><td>numeric</td></tr>
+<tr><td><code>amount_residual</code></td><td>Amount due (document currency, unsigned)</td><td>numeric</td></tr>
+<tr><td><code>amount_untaxed_signed</code></td><td>Untaxed amount (company currency, signed)</td><td>numeric</td></tr>
+<tr><td><code>amount_untaxed_in_currency_signed</code></td><td>Untaxed amount (document currency, signed)</td><td>numeric</td></tr>
+<tr><td><code>amount_tax_signed</code></td><td>Tax amount (company currency, signed)</td><td>numeric</td></tr>
+<tr><td><code>amount_total_signed</code></td><td>Total including tax (company currency, signed); customer invoices positive, customer credit notes negative</td><td>numeric</td></tr>
+<tr><td><code>amount_total_in_currency_signed</code></td><td>Total including tax (document currency, signed)</td><td>numeric</td></tr>
+<tr><td><code>amount_residual_signed</code></td><td>Amount due (company currency, signed)</td><td>numeric</td></tr>
+<tr><td><code>payment_state</code></td><td>Payment status (not_paid: Not paid, in_payment: In payment, paid: Paid, partial: Partially paid, reversed: Reversed, blocked: Blocked, invoicing_legacy: Record from an old version)</td><td>varchar</td></tr>
+<tr><td><code>reversed_entry_id</code></td><td>Document that it reverses; on a credit note, the original invoice</td><td>integer</td></tr>
+<tr><td><code>invoice_source_email</code></td><td>Email address the bill came from</td><td>varchar</td></tr>
+<tr><td><code>invoice_partner_display_name</code></td><td>Contact name shown in the list</td><td>varchar</td></tr>
+<tr><td><code>is_manually_modified</code></td><td>Was it changed manually?</td><td>boolean</td></tr>
+<tr><td><code>quick_edit_total_amount</code></td><td>Total typed in quick encoding</td><td>numeric</td></tr>
+<tr><td><code>narration</code></td><td>Terms and notes</td><td>text</td></tr>
+<tr><td><code>is_move_sent</code></td><td>Was it sent to the customer?</td><td>boolean</td></tr>
+<tr><td><code>invoice_user_id</code></td><td>Salesperson</td><td>integer</td></tr>
+<tr><td><code>invoice_origin</code></td><td>Source document numbers (text)</td><td>varchar</td></tr>
+<tr><td><code>invoice_incoterm_id</code></td><td>Incoterm</td><td>integer</td></tr>
+<tr><td><code>invoice_cash_rounding_id</code></td><td>Cash rounding method</td><td>integer</td></tr>
+<tr><td><code>sending_data</code></td><td>Batch sending information</td><td>jsonb</td></tr>
+<tr><td><code>debit_origin_id</code></td><td>Invoice that the debit note belongs to [<code>account_debit_note</code> module]</td><td>integer</td></tr>
+<tr><td><code>edi_state</code></td><td>Electronic document status (to_send: To send, sent: Sent, to_cancel: To cancel, cancelled: Cancelled) [<code>account_edi</code> module]</td><td>varchar</td></tr>
+<tr><td><code>inventory_closing</code></td><td>Is it an inventory valuation closing entry?</td><td>boolean</td></tr>
+<tr><td><code>closing_datetime</code></td><td>Inventory closing time [<code>stock_account</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>reversed_pos_order_id</code></td><td>Reversed point of sale order [<code>point_of_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>repair_order_id</code></td><td>Repair order [<code>repair</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_session_sales_id</code></td><td>POS session whose sales are summed up in this document [<code>point_of_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_session_refunds_id</code></td><td>POS session whose refunds are summed up in this document [<code>point_of_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>pos_session_correction_id</code></td><td>POS session whose correction is in this document [<code>point_of_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>taxable_supply_date</code></td><td>Date of the taxable event</td><td>date</td></tr>
+<tr><td><code>import_source_attachment_id</code></td><td>Imported source file</td><td>integer</td></tr>
+<tr><td><code>document_tax_mode</code></td><td>Line prices (tax_excluded: Tax excluded, tax_included: Tax included)</td><td>varchar</td></tr>
+<tr><td><code>has_grouped_lines</code></td><td>Were lines grouped in the electronic invoice? [<code>account_edi_ubl_cii</code> module]</td><td>boolean</td></tr>
+<tr><td><code>withholding_total_amount_currency</code></td><td>Computed withholding tax (document currency) [<code>l10n_account_withholding_tax</code> module]</td><td>numeric</td></tr>
+<tr><td><code>withholding_deducted_amount_currency</code></td><td>Withholding tax deducted in payments (document currency) [<code>l10n_account_withholding_tax</code> module]</td><td>numeric</td></tr>
+<tr><td><code>sequence_number</code></td><td>Numeric part of the number</td><td>integer</td></tr>
+<tr><td><code>qr_code_method</code></td><td>QR code method</td><td>varchar</td></tr>
+<tr><td><code>preferred_payment_method_line_id</code></td><td>Preferred payment method</td><td>integer</td></tr>
+<tr><td><code>incoterm_location</code></td><td>Location stated in the incoterm</td><td>varchar</td></tr>
+<tr><td><code>team_id</code></td><td>Sales team [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>campaign_id</code></td><td>Marketing campaign (UTM) [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Marketing source (UTM) [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Marketing medium (UTM) [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>utm_reference</code></td><td>Record that is the marketing source (model,number) [<code>sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td>Main attachment</td><td>integer</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website_sale</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>origin_payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>Equals account_payment.id</td></tr>
+<tr><td><code>statement_line_id</code></td><td><a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a></td><td>Equals account_bank_statement_line.id</td></tr>
+<tr><td><code>tax_cash_basis_rec_id</code></td><td><a href="account_partial_reconcile.html"><code>account_partial_reconcile</code></a></td><td>Equals account_partial_reconcile.id</td></tr>
+<tr><td><code>tax_cash_basis_origin_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>auto_post_origin_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>invoice_payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>Equals account_payment_term.id</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>partner_shipping_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>Equals res_partner_bank.id</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Equals account_fiscal_position.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>reversed_entry_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>invoice_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>invoice_incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>Equals account_incoterms.id</td></tr>
+<tr><td><code>invoice_cash_rounding_id</code></td><td><a href="account_cash_rounding.html"><code>account_cash_rounding</code></a></td><td>Equals account_cash_rounding.id</td></tr>
+<tr><td><code>debit_origin_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>reversed_pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>Equals pos_order.id</td></tr>
+<tr><td><code>repair_order_id</code></td><td><a href="repair_order.html"><code>repair_order</code></a></td><td>Equals repair_order.id</td></tr>
+<tr><td><code>pos_session_sales_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>Equals pos_session.id</td></tr>
+<tr><td><code>pos_session_refunds_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>Equals pos_session.id</td></tr>
+<tr><td><code>pos_session_correction_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>Equals pos_session.id</td></tr>
+<tr><td><code>import_source_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+<tr><td><code>preferred_payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>Equals account_payment_method_line.id</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>Equals utm_campaign.id</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>Equals utm_source.id</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>Equals utm_medium.id</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_partial_reconcile.html"><code>account_partial_reconcile</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_edi_document.html"><code>account_edi_document</code></a>, <a href="account_peppol_response.html"><code>account_peppol_response</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_landed_cost.html"><code>stock_landed_cost</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="account_move__account_payment.html"><code>account_move__account_payment</code></a>, <a href="account_invoice_transaction_rel.html"><code>account_invoice_transaction_rel</code></a>, <a href="account_move_purchase_order_rel.html"><code>account_move_purchase_order_rel</code></a>, <a href="adjusting_entries__account_move.html"><code>adjusting_entries__account_move</code></a>, <a href="purchase_order_line_accrual_move_rel.html"><code>purchase_order_line_accrual_move_rel</code></a>, <a href="refunded_invoices.html"><code>refunded_invoices</code></a>, <a href="sale_order_line_accrual_move_rel.html"><code>sale_order_line_accrual_move_rel</code></a>, <a href="wip_move_production_rel.html"><code>wip_move_production_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_move">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_move.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

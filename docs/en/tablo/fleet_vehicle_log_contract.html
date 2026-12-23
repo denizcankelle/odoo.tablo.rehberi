@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fleet_vehicle_log_contract table: Vehicle contracts (lease, insurance) | Odoo</title>
+<meta name="description" content="Odoo table fleet_vehicle_log_contract: Vehicle contracts (lease, insurance). Descriptions and types of its 16 fields: name, date, state, user_id, cost_subtype_id, insurer_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/fleet_vehicle_log_contract.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fleet_vehicle_log_contract.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/fleet_vehicle_log_contract.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "fleet_vehicle_log_contract", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/fleet_vehicle_log_contract.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m11">Fleet</a></nav>
+<h1><code>fleet_vehicle_log_contract</code> table</h1>
+<p>Vehicle contracts (lease, insurance). Part of the Fleet module in the Odoo database.</p>
+<p class="not">Odoo model <code>fleet.vehicle.log.contract</code>, added by the <code>fleet</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Contract name</td><td>varchar</td></tr>
+<tr><td><code>date</code></td><td>Date</td><td>date</td></tr>
+<tr><td><code>state</code></td><td>Status (futur: New, open: Running, expired: Expired, done: Done, closed: Closed)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>cost_subtype_id</code></td><td>Contract type</td><td>integer</td></tr>
+<tr><td><code>insurer_id</code></td><td>Company the contract is with</td><td>integer</td></tr>
+<tr><td><code>ins_ref</code></td><td>Contract number</td><td>varchar (64)</td></tr>
+<tr><td><code>start_date</code></td><td>Start date</td><td>date</td></tr>
+<tr><td><code>expiration_date</code></td><td>End date</td><td>date</td></tr>
+<tr><td><code>amount</code></td><td>One-time amount</td><td>numeric</td></tr>
+<tr><td><code>cost_generated</code></td><td>Recurring amount</td><td>numeric</td></tr>
+<tr><td><code>cost_frequency</code></td><td>Recurring frequency (no: None, daily: Daily, weekly: Weekly, monthly: Monthly, yearly: Yearly)</td><td>varchar</td></tr>
+<tr><td><code>vehicle_id</code></td><td>Vehicle</td><td>integer</td></tr>
+<tr><td><code>notes</code></td><td>Notes</td><td>text</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>cost_subtype_id</code></td><td><a href="fleet_service_type.html"><code>fleet_service_type</code></a></td><td>Equals fleet_service_type.id</td></tr>
+<tr><td><code>insurer_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>vehicle_id</code></td><td><a href="fleet_vehicle.html"><code>fleet_vehicle</code></a></td><td>Equals fleet_vehicle.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="fleet_service_type_fleet_vehicle_log_contract_rel.html"><code>fleet_service_type_fleet_vehicle_log_contract_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/12-filo.md#fleet_vehicle_log_contract">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/fleet_vehicle_log_contract.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

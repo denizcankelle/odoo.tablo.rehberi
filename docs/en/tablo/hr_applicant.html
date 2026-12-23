@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_applicant table: Job applications | Odoo</title>
+<meta name="description" content="Odoo table hr_applicant: Job applications. Descriptions and types of its 47 fields: partner_id, employee_id, partner_name, email_from, partner_phone, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_applicant.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_applicant.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_applicant.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_applicant", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_applicant.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m15">Recruitment and Skills</a></nav>
+<h1><code>hr_applicant</code> table</h1>
+<p>Job applications. Part of the Recruitment and Skills module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.applicant</code>, added by the <code>hr_recruitment</code> module.</p>
+<p class="not">There is no separate table for candidates; <code>hr_candidate</code> of 18.0 was removed in 19.0.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Applicant&#x27;s contact record</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee record created on hiring</td><td>integer</td></tr>
+<tr><td><code>partner_name</code></td><td>Applicant&#x27;s name</td><td>varchar</td></tr>
+<tr><td><code>email_from</code></td><td>Applicant&#x27;s email</td><td>varchar (128)</td></tr>
+<tr><td><code>partner_phone</code></td><td>Applicant&#x27;s phone</td><td>varchar (32)</td></tr>
+<tr><td><code>stage_id</code></td><td>Recruitment stage</td><td>integer</td></tr>
+<tr><td><code>last_stage_id</code></td><td>Previous stage</td><td>integer</td></tr>
+<tr><td><code>type_id</code></td><td>Education level</td><td>integer</td></tr>
+<tr><td><code>availability</code></td><td>Date available to start</td><td>date</td></tr>
+<tr><td><code>salary_expected</code></td><td>Expected salary</td><td>numeric</td></tr>
+<tr><td><code>salary_proposed</code></td><td>Proposed salary</td><td>numeric</td></tr>
+<tr><td><code>refuse_reason_id</code></td><td>Refusal reason</td><td>integer</td></tr>
+<tr><td><code>refuse_date</code></td><td>Refusal time</td><td>timestamp</td></tr>
+<tr><td><code>delay_close</code></td><td>Days until closing</td><td>double precision</td></tr>
+<tr><td><code>priority</code></td><td>Evaluation (stars). Values: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code></td><td>varchar</td></tr>
+<tr><td><code>linkedin_profile</code></td><td>LinkedIn address</td><td>varchar</td></tr>
+<tr><td><code>applicant_notes</code></td><td>Notes</td><td>text</td></tr>
+<tr><td><code>pool_applicant_id</code></td><td>Record in the talent pool</td><td>integer</td></tr>
+<tr><td><code>matching_score</code></td><td>Score of the match with the position [<code>hr_recruitment_skills</code> module]</td><td>integer</td></tr>
+<tr><td><code>probability</code></td><td>Probability of being hired (percent)</td><td>double precision</td></tr>
+<tr><td><code>kanban_state</code></td><td>Status (normal: In progress, done: Ready, waiting: Waiting, blocked: Blocked)</td><td>varchar</td></tr>
+<tr><td><code>partner_phone_sanitized</code></td><td>Phone converted to international format</td><td>varchar</td></tr>
+<tr><td><code>salary_proposed_extra</code></td><td>Proposed extra benefits</td><td>varchar</td></tr>
+<tr><td><code>salary_expected_extra</code></td><td>Expected extra benefits</td><td>varchar</td></tr>
+<tr><td><code>schedule_pay</code></td><td>Pay period (hourly: Hourly, daily: Daily, weekly: Weekly, biweekly: Every two weeks, monthly: Monthly, yearly: Yearly)</td><td>varchar</td></tr>
+<tr><td><code>applicant_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>degree_score</code></td><td>Education score [<code>hr_recruitment_skills</code> module]</td><td>integer</td></tr>
+<tr><td><code>skills_score</code></td><td>Skills score [<code>hr_recruitment_skills</code> module]</td><td>integer</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Phone converted to international format</td><td>varchar</td></tr>
+<tr><td><code>email_normalized</code></td><td>Email address normalized for comparison</td><td>varchar</td></tr>
+<tr><td><code>recruiter_id</code></td><td>Recruiter</td><td>integer</td></tr>
+<tr><td><code>date_closed</code></td><td>Closing time</td><td>timestamp</td></tr>
+<tr><td><code>date_open</code></td><td>Time it was assigned to the salesperson</td><td>timestamp</td></tr>
+<tr><td><code>date_last_stage_update</code></td><td>Time of the last stage change</td><td>timestamp</td></tr>
+<tr><td><code>job_id</code></td><td>Job position</td><td>integer</td></tr>
+<tr><td><code>department_id</code></td><td>Department</td><td>integer</td></tr>
+<tr><td><code>duration_tracking</code></td><td>Time spent in each stage</td><td>jsonb</td></tr>
+<tr><td><code>campaign_id</code></td><td>Marketing campaign (UTM)</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Marketing source (UTM)</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Marketing medium (UTM)</td><td>integer</td></tr>
+<tr><td><code>utm_reference</code></td><td>Record that is the marketing source (model,number)</td><td>varchar</td></tr>
+<tr><td><code>message_bounce</code></td><td>Number of bounced emails</td><td>integer</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td>Main attachment</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a></td><td>Equals hr_recruitment_stage.id</td></tr>
+<tr><td><code>last_stage_id</code></td><td><a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a></td><td>Equals hr_recruitment_stage.id</td></tr>
+<tr><td><code>type_id</code></td><td><a href="hr_recruitment_degree.html"><code>hr_recruitment_degree</code></a></td><td>Equals hr_recruitment_degree.id</td></tr>
+<tr><td><code>refuse_reason_id</code></td><td><a href="hr_applicant_refuse_reason.html"><code>hr_applicant_refuse_reason</code></a></td><td>Equals hr_applicant_refuse_reason.id</td></tr>
+<tr><td><code>pool_applicant_id</code></td><td><a href="hr_applicant.html"><code>hr_applicant</code></a></td><td>Equals hr_applicant.id</td></tr>
+<tr><td><code>recruiter_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>job_id</code></td><td><a href="hr_job.html"><code>hr_job</code></a></td><td>Equals hr_job.id</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>Equals utm_campaign.id</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>Equals utm_source.id</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>Equals utm_medium.id</td></tr>
+<tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_applicant_skill.html"><code>hr_applicant_skill</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="hr_applicant_hr_applicant_category_rel.html"><code>hr_applicant_hr_applicant_category_rel</code></a>, <a href="hr_applicant_hr_skill_rel.html"><code>hr_applicant_hr_skill_rel</code></a>, <a href="hr_applicant_hr_talent_pool_rel.html"><code>hr_applicant_hr_talent_pool_rel</code></a>, <a href="hr_applicant_res_users_interviewers_rel.html"><code>hr_applicant_res_users_interviewers_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/16-ise-alim-yetkinlik.md#hr_applicant">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_applicant.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

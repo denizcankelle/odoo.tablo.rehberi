@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>account_analytic_line table: Analytic items and timesheets | Odoo</title>
+<meta name="description" content="Odoo table account_analytic_line: Analytic items and timesheets. Descriptions and types of its 32 fields: name, code, order_id, product_id, partner_id, employee_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_analytic_line.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_analytic_line.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_analytic_line.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "account_analytic_line", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/account_analytic_line.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m2">Analytic Accounting</a></nav>
+<h1><code>account_analytic_line</code> table</h1>
+<p>Analytic items and timesheets. Part of the Analytic Accounting module in the Odoo database.</p>
+<p class="not">Odoo model <code>account.analytic.line</code>, added by the <code>analytic</code> module.</p>
+<p class="not">Rows with <code>project_id</code> set are timesheets; the time is in <code>unit_amount</code> and can be in hours or days depending on the company&#x27;s unit. Costs are negative, revenues positive.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Description</td><td>varchar</td></tr>
+<tr><td><code>code</code></td><td>Code [<code>account</code> module]</td><td>varchar (8)</td></tr>
+<tr><td><code>order_id</code></td><td>Sales order [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Product variant [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>partner_id</code></td><td>Contact</td><td>integer</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Date</td><td>date</td></tr>
+<tr><td><code>user_id</code></td><td>User</td><td>integer</td></tr>
+<tr><td><code>amount</code></td><td>Amount (company currency); costs negative, revenues positive</td><td>numeric</td></tr>
+<tr><td><code>unit_amount</code></td><td>Quantity; the time spent on timesheets</td><td>double precision</td></tr>
+<tr><td><code>account_id</code></td><td>Analytic account in the project plan</td><td>integer</td></tr>
+<tr><td><code>category</code></td><td>Source. Values: <code>other</code>, <code>invoice</code>, <code>vendor_bill</code>, <code>manufacturing_order</code>, <code>picking_entry</code>, <code>expense</code></td><td>varchar</td></tr>
+<tr><td><code>general_account_id</code></td><td>Account [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>move_line_id</code></td><td>Source journal item [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>parent_task_id</code></td><td>Parent task [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>reinvoice_move_id</code></td><td>Invoice where it was reinvoiced [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>so_line</code></td><td>Sales order line [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>global_leave_id</code></td><td>Public holiday record [<code>project_timesheet_holidays</code> module]</td><td>integer</td></tr>
+<tr><td><code>billable_type</code></td><td>Billable type [<code>sale_project</code> module]</td><td>varchar</td></tr>
+<tr><td><code>category_report</code></td><td>Report type (revenues: Revenue, costs: Cost) [<code>sale_project</code> module]</td><td>varchar</td></tr>
+<tr><td><code>is_so_line_edited</code></td><td>Was the order line changed manually? [<code>sale_timesheet</code> module]</td><td>boolean</td></tr>
+<tr><td><code>product_uom_id</code></td><td>Unit of measure</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>journal_id</code></td><td>Journal [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>ref</code></td><td>Reference [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>task_id</code></td><td>Task [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>project_id</code></td><td>Project [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>department_id</code></td><td>Department [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>manager_id</code></td><td>Manager [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+<tr><td><code>holiday_id</code></td><td>Time off record [<code>project_timesheet_holidays</code> module]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence [<code>hr_timesheet</code> module]</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>Equals sale_order.id</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>account_id</code></td><td><a href="account_analytic_account.html"><code>account_analytic_account</code></a></td><td>Equals account_analytic_account.id</td></tr>
+<tr><td><code>general_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>Equals account_account.id</td></tr>
+<tr><td><code>move_line_id</code></td><td><a href="account_move_line.html"><code>account_move_line</code></a></td><td>Equals account_move_line.id</td></tr>
+<tr><td><code>parent_task_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>Equals project_task.id</td></tr>
+<tr><td><code>reinvoice_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>so_line</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>Equals sale_order_line.id</td></tr>
+<tr><td><code>global_leave_id</code></td><td><a href="resource_calendar_leaves.html"><code>resource_calendar_leaves</code></a></td><td>Equals resource_calendar_leaves.id</td></tr>
+<tr><td><code>product_uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>task_id</code></td><td><a href="project_task.html"><code>project_task</code></a></td><td>Equals project_task.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>manager_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>holiday_id</code></td><td><a href="hr_leave.html"><code>hr_leave</code></a></td><td>Equals hr_leave.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_analytic_line_stock_move_rel.html"><code>account_analytic_line_stock_move_rel</code></a>, <a href="mrp_workorder_mo_analytic_rel.html"><code>mrp_workorder_mo_analytic_rel</code></a>, <a href="mrp_workorder_wc_analytic_rel.html"><code>mrp_workorder_wc_analytic_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/03-analitik.md#account_analytic_line">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/account_analytic_line.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

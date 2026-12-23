@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_partner table: Contact and company records: customers and vendors | Odoo</title>
+<meta name="description" content="Odoo table res_partner: Contact and company records: customers and vendors. Descriptions and types of its 110 fields: name, type, user_id, parent_id, vat, additional_identifiers.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_partner.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_partner.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_partner.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_partner", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_partner.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m0">Contacts, Companies and Users</a></nav>
+<h1><code>res_partner</code> table</h1>
+<p>Contact and company records: customers and vendors. Part of the Contacts, Companies and Users module in the Odoo database.</p>
+<p class="not">Odoo model <code>res.partner</code>, added by the <code>base</code> module.</p>
+<p class="not">Customers, vendors, employees&#x27; contact records and your own company are all in this table. No single field says whether a record is a customer or a vendor; if <code>customer_rank</code> or <code>supplier_rank</code> is greater than zero, a document has been issued in that direction.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>type</code></td><td>Address type (contact: Contact, invoice: Invoice address, delivery: Delivery address, other: Other)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Salesperson</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Parent company or contact</td><td>integer</td></tr>
+<tr><td><code>vat</code></td><td>Tax ID or Turkish national ID number</td><td>varchar</td></tr>
+<tr><td><code>additional_identifiers</code></td><td>Other official identifiers</td><td>jsonb</td></tr>
+<tr><td><code>employee</code></td><td>Is an employee?</td><td>boolean</td></tr>
+<tr><td><code>partner_latitude</code></td><td>Latitude</td><td>numeric</td></tr>
+<tr><td><code>partner_longitude</code></td><td>Longitude</td><td>numeric</td></tr>
+<tr><td><code>is_company</code></td><td>Is a company? false means an individual</td><td>boolean</td></tr>
+<tr><td><code>partner_share</code></td><td>Is an external contact? true for contacts without an internal user</td><td>boolean</td></tr>
+<tr><td><code>commercial_company_name</code></td><td>Company name of the commercial entity</td><td>varchar</td></tr>
+<tr><td><code>website</code></td><td>Website address</td><td>varchar</td></tr>
+<tr><td><code>ref</code></td><td>Reference (free-text customer/vendor code)</td><td>varchar</td></tr>
+<tr><td><code>lang</code></td><td>Contact&#x27;s language (e.g. tr_TR)</td><td>varchar</td></tr>
+<tr><td><code>tz</code></td><td>Time zone (e.g. Europe/Istanbul)</td><td>varchar</td></tr>
+<tr><td><code>street_name</code></td><td>Street name [<code>base_address_extended</code> module]</td><td>varchar</td></tr>
+<tr><td><code>street_number</code></td><td>House number [<code>base_address_extended</code> module]</td><td>varchar</td></tr>
+<tr><td><code>street_number2</code></td><td>Door number [<code>base_address_extended</code> module]</td><td>varchar</td></tr>
+<tr><td><code>city_id</code></td><td>City record [<code>base_address_extended</code> module]</td><td>integer</td></tr>
+<tr><td><code>date_localization</code></td><td>Date the geolocation was updated [<code>base_geolocalize</code> module]</td><td>date</td></tr>
+<tr><td><code>specific_property_product_pricelist</code></td><td>Contact-specific pricelist [per company, <code>product</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>credit_limit</code></td><td>Credit limit [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_payable_id</code></td><td>Account payable [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_receivable_id</code></td><td>Account receivable [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_account_position_id</code></td><td>Tax and account mapping rule (fiscal position) [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_payment_term_id</code></td><td>Customer payment terms [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_supplier_payment_term_id</code></td><td>Vendor payment terms [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>trust</code></td><td>Degree of trust in payments (good: Good, normal: Normal, bad: Bad) [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>ignore_abnormal_invoice_date</code></td><td>Ignore the abnormal invoice date warning? [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>ignore_abnormal_invoice_amount</code></td><td>Ignore the abnormal invoice amount warning? [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>invoice_sending_method</code></td><td>Invoice sending method (manual: Manual, email: Email, snailmail: Post, peppol: Peppol) [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>invoice_edi_format_store</code></td><td>Electronic invoice format [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>supplier_rank</code></td><td>Number of times used as a vendor; zero means not a vendor [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>customer_rank</code></td><td>Number of times used as a customer; zero means not a customer [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>autopost_bills</code></td><td>Post incoming bills automatically? (always: Always, ask: Ask, never: Never) [<code>account</code> module]</td><td>varchar</td></tr>
+<tr><td><code>property_outbound_payment_method_line_id</code></td><td>Payment method used when paying this contact [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_inbound_payment_method_line_id</code></td><td>Payment method used when collecting from this contact [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_customer</code></td><td>Customer stock location [per company, <code>stock</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_supplier</code></td><td>Vendor stock location [per company, <code>stock</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>picking_warn_msg</code></td><td>Warning shown on transfers [<code>stock</code> module]</td><td>text</td></tr>
+<tr><td><code>routing_scheme</code></td><td>Scheme of the electronic document address [<code>account_edi_ubl_cii</code> module]</td><td>varchar</td></tr>
+<tr><td><code>routing_endpoint</code></td><td>Electronic document address [<code>account_edi_ubl_cii</code> module]</td><td>varchar</td></tr>
+<tr><td><code>l10n_tr_tax_office_id</code></td><td>Tax office [<code>l10n_tr</code> module]</td><td>integer</td></tr>
+<tr><td><code>property_purchase_currency_id</code></td><td>Vendor&#x27;s currency [per company, <code>purchase</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>purchase_warn_msg</code></td><td>Warning shown on purchase orders [<code>purchase</code> module]</td><td>text</td></tr>
+<tr><td><code>buyer_id</code></td><td>Buyer [<code>purchase</code> module]</td><td>integer</td></tr>
+<tr><td><code>purchase_incoterm_location</code></td><td>Vendor&#x27;s incoterm location [<code>purchase</code> module]</td><td>varchar</td></tr>
+<tr><td><code>purchase_incoterm_id</code></td><td>Vendor&#x27;s incoterm [<code>purchase</code> module]</td><td>integer</td></tr>
+<tr><td><code>website_short_description</code></td><td>Short description on the website [translatable, <code>website_partner</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>property_stock_subcontractor</code></td><td>Subcontractor&#x27;s stock location [per company, <code>mrp_subcontracting</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>sale_warn_msg</code></td><td>Warning shown on sales orders [<code>sale</code> module]</td><td>text</td></tr>
+<tr><td><code>property_delivery_carrier_id</code></td><td>Default delivery method [per company, <code>delivery</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>calendar_last_notif_ack</code></td><td>Last time calendar notifications were seen [<code>calendar</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>signup_type</code></td><td>Type of the signup link [<code>auth_signup</code> module]</td><td>varchar</td></tr>
+<tr><td><code>suggest_days</code></td><td>Number of days used for the purchase suggestion [<code>purchase_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>group_rfq</code></td><td>Interval for grouping RFQs (default: By order, day: Daily, week: Weekly, all: Always) [<code>purchase_stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>should_be_geolocalized</code></td><td>Does the map location need to be found again? [<code>base_geolocalize</code> module]</td><td>boolean</td></tr>
+<tr><td><code>suggest_based_on</code></td><td>Sales period the purchase suggestion is based on (e.g. 30_days) [<code>purchase_stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>suggest_percent</code></td><td>Percentage applied to the purchase suggestion [<code>purchase_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>group_on</code></td><td>Weekday on which the RFQ is sent (default: Expected date, 1: Monday, 2: Tuesday, 3: Wednesday, 4: Thursday, 5: Friday, 6: Saturday, 7: Sunday) [<code>purchase_stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>grade_id</code></td><td>Partner level [<code>partnership</code> module]</td><td>integer</td></tr>
+<tr><td><code>grade_sequence</code></td><td>Order of the partner level [<code>website_crm_partner_assign</code> module]</td><td>integer</td></tr>
+<tr><td><code>partner_weight</code></td><td>Weight in lead assignment; zero means no leads are assigned [<code>website_crm_partner_assign</code> module]</td><td>integer</td></tr>
+<tr><td><code>activation</code></td><td>Partner&#x27;s activation status [<code>website_crm_partner_assign</code> module]</td><td>integer</td></tr>
+<tr><td><code>date_partnership</code></td><td>Partnership start date [<code>website_crm_partner_assign</code> module]</td><td>date</td></tr>
+<tr><td><code>date_review</code></td><td>Date of the latest review [<code>website_crm_partner_assign</code> module]</td><td>date</td></tr>
+<tr><td><code>date_review_next</code></td><td>Date of the next review [<code>website_crm_partner_assign</code> module]</td><td>date</td></tr>
+<tr><td><code>assigned_partner_id</code></td><td>Partner that did the implementation for the customer [<code>website_crm_partner_assign</code> module]</td><td>integer</td></tr>
+<tr><td><code>implemented_partner_count</code></td><td>Number of published references of the partner [<code>website_crm_partner_assign</code> module]</td><td>integer</td></tr>
+<tr><td><code>pickup_location_data</code></td><td>Details of the selected pickup point [<code>stock_delivery</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>pickup_delivery_method_id</code></td><td>Delivery method the pickup point belongs to [<code>website_sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>complete_name</code></td><td>Full name including parent records</td><td>varchar</td></tr>
+<tr><td><code>comment</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>function</code></td><td>Job position</td><td>varchar</td></tr>
+<tr><td><code>street</code></td><td>Address</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Address 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>ZIP code</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>City or district</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>State / province</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>email</code></td><td>Email address</td><td>varchar</td></tr>
+<tr><td><code>phone</code></td><td>Phone</td><td>varchar</td></tr>
+<tr><td><code>industry_id</code></td><td>Industry</td><td>integer</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td>Commercial entity; for sub-addresses, the company they belong to</td><td>integer</td></tr>
+<tr><td><code>barcode</code></td><td>Barcode [per company]</td><td>jsonb</td></tr>
+<tr><td><code>email_normalized</code></td><td>Email address normalized for comparison [<code>mail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>phone_sanitized</code></td><td>Phone converted to international format [<code>phone_validation</code> module]</td><td>varchar</td></tr>
+<tr><td><code>qr_code_method</code></td><td>QR code method [per company, <code>account</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>invoice_template_pdf_report_id</code></td><td>Invoice report to use [<code>account</code> module]</td><td>integer</td></tr>
+<tr><td><code>receipt_reminder_email</code></td><td>Send a reminder email before the receipt? [per company, <code>purchase</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>reminder_date_before_receipt</code></td><td>Number of days before the receipt to send the reminder [per company, <code>purchase</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>incoterm_id</code></td><td>Incoterm [<code>sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>incoterm_location</code></td><td>Location stated in the incoterm [<code>sale</code> module]</td><td>varchar</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Is the search engine information filled in? [<code>website_partner</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Search engine title [translatable, <code>website_partner</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Search engine description [translatable, <code>website_partner</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Search engine keywords [translatable, <code>website_partner</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Image for social media sharing [<code>website_partner</code> module]</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Name in the page address (URL) [translatable, <code>website_partner</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>website_id</code></td><td>Website where it applies; empty means all [<code>website</code> module]</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time [<code>website</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication [<code>website</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>properties</code></td><td>Values of user-defined properties</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+<tr><td><code>message_bounce</code></td><td>Number of bounced emails [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>website_description</code></td><td>Description shown on the website [translatable, <code>website_partner</code> module]</td><td>jsonb</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>city_id</code></td><td><a href="res_city.html"><code>res_city</code></a></td><td>Equals res_city.id</td></tr>
+<tr><td><code>specific_property_product_pricelist</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>The per-company value inside the jsonb equals product_pricelist.id</td></tr>
+<tr><td><code>property_account_payable_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>The per-company value inside the jsonb equals account_account.id</td></tr>
+<tr><td><code>property_account_receivable_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>The per-company value inside the jsonb equals account_account.id</td></tr>
+<tr><td><code>property_account_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>The per-company value inside the jsonb equals account_fiscal_position.id</td></tr>
+<tr><td><code>property_payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>The per-company value inside the jsonb equals account_payment_term.id</td></tr>
+<tr><td><code>property_supplier_payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>The per-company value inside the jsonb equals account_payment_term.id</td></tr>
+<tr><td><code>property_outbound_payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>The per-company value inside the jsonb equals account_payment_method_line.id</td></tr>
+<tr><td><code>property_inbound_payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>The per-company value inside the jsonb equals account_payment_method_line.id</td></tr>
+<tr><td><code>property_stock_customer</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>The per-company value inside the jsonb equals stock_location.id</td></tr>
+<tr><td><code>property_stock_supplier</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>The per-company value inside the jsonb equals stock_location.id</td></tr>
+<tr><td><code>l10n_tr_tax_office_id</code></td><td><a href="l10n_tr_tax_office.html"><code>l10n_tr_tax_office</code></a></td><td>Equals l10n_tr_tax_office.id</td></tr>
+<tr><td><code>property_purchase_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>The per-company value inside the jsonb equals res_currency.id</td></tr>
+<tr><td><code>buyer_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>purchase_incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>Equals account_incoterms.id</td></tr>
+<tr><td><code>property_stock_subcontractor</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>The per-company value inside the jsonb equals stock_location.id</td></tr>
+<tr><td><code>property_delivery_carrier_id</code></td><td><a href="delivery_carrier.html"><code>delivery_carrier</code></a></td><td>The per-company value inside the jsonb equals delivery_carrier.id</td></tr>
+<tr><td><code>grade_id</code></td><td><a href="res_partner_grade.html"><code>res_partner_grade</code></a></td><td>Equals res_partner_grade.id</td></tr>
+<tr><td><code>activation</code></td><td><a href="res_partner_activation.html"><code>res_partner_activation</code></a></td><td>Equals res_partner_activation.id</td></tr>
+<tr><td><code>assigned_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>pickup_delivery_method_id</code></td><td><a href="delivery_carrier.html"><code>delivery_carrier</code></a></td><td>Equals delivery_carrier.id</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>Equals res_country_state.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>industry_id</code></td><td><a href="res_partner_industry.html"><code>res_partner_industry</code></a></td><td>Equals res_partner_industry.id</td></tr>
+<tr><td><code>commercial_partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>invoice_template_pdf_report_id</code></td><td><a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a></td><td>Equals ir_act_report_xml.id</td></tr>
+<tr><td><code>incoterm_id</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>Equals account_incoterms.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner_bank.html"><code>res_partner_bank</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_users.html"><code>res_users</code></a>, <a href="account_move.html"><code>account_move</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_bank_statement_line.html"><code>account_bank_statement_line</code></a>, <a href="account_reconcile_model.html"><code>account_reconcile_model</code></a>, <a href="account_reconcile_model_line.html"><code>account_reconcile_model_line</code></a>, <a href="account_analytic_account.html"><code>account_analytic_account</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="account_analytic_distribution_model.html"><code>account_analytic_distribution_model</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_token.html"><code>payment_token</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="customer_product_reference.html"><code>customer_product_reference</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="product_supplierinfo.html"><code>product_supplierinfo</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="maintenance_equipment.html"><code>maintenance_equipment</code></a>, <a href="fleet_vehicle.html"><code>fleet_vehicle</code></a>, <a href="fleet_vehicle_assignation_log.html"><code>fleet_vehicle_assignation_log</code></a>, <a href="fleet_vehicle_log_contract.html"><code>fleet_vehicle_log_contract</code></a>, <a href="fleet_vehicle_log_services.html"><code>fleet_vehicle_log_services</code></a>, <a href="fleet_vehicle_odometer.html"><code>fleet_vehicle_odometer</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_collaborator.html"><code>project_collaborator</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_work_location.html"><code>hr_work_location</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="product_wishlist.html"><code>product_wishlist</code></a>, <a href="product_stock_notification_rel.html"><code>product_stock_notification_rel</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="calendar_attendee.html"><code>calendar_attendee</code></a>, <a href="calendar_filters.html"><code>calendar_filters</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="mail_notification.html"><code>mail_notification</code></a>, <a href="mail_followers.html"><code>mail_followers</code></a>, <a href="mail_activity.html"><code>mail_activity</code></a>, <a href="mail_scheduled_message.html"><code>mail_scheduled_message</code></a>, <a href="mail_message_reaction.html"><code>mail_message_reaction</code></a>, <a href="mail_push_device.html"><code>mail_push_device</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="res_users_settings_volumes.html"><code>res_users_settings_volumes</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="rating_rating.html"><code>rating_rating</code></a>, <a href="mail_group_member.html"><code>mail_group_member</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_booth_registration.html"><code>event_booth_registration</code></a>, <a href="event_sponsor.html"><code>event_sponsor</code></a>, <a href="event_track.html"><code>event_track</code></a>, <a href="event_track_visitor.html"><code>event_track_visitor</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="mailing_contact.html"><code>mailing_contact</code></a>, <a href="res_partner_res_partner_category_rel.html"><code>res_partner_res_partner_category_rel</code></a>, <a href="calendar_event_res_partner_rel.html"><code>calendar_event_res_partner_rel</code></a>, <a href="mail_message_res_partner_rel.html"><code>mail_message_res_partner_rel</code></a>, <a href="mail_mail_res_partner_rel.html"><code>mail_mail_res_partner_rel</code></a>, <a href="account_reconcile_model_res_partner_rel.html"><code>account_reconcile_model_res_partner_rel</code></a>, <a href="crm_lead_declined_partner.html"><code>crm_lead_declined_partner</code></a>, <a href="fleet_vehicle_model_vendors.html"><code>fleet_vehicle_model_vendors</code></a>, <a href="forum_post_follower_rel.html"><code>forum_post_follower_rel</code></a>, <a href="forum_tag_follower_rel.html"><code>forum_tag_follower_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_agent_rel.html"><code>im_livechat_channel_member_history_discuss_channel_agent_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_bot_rel.html"><code>im_livechat_channel_member_history_discuss_channel_bot_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_customer_rel.html"><code>im_livechat_channel_member_history_discuss_channel_customer_rel</code></a>, <a href="ir_act_server_res_partner_rel.html"><code>ir_act_server_res_partner_rel</code></a>, <a href="loyalty_program_res_partner_rel.html"><code>loyalty_program_res_partner_rel</code></a>, <a href="mail_mail_res_partner_cc_rel.html"><code>mail_mail_res_partner_cc_rel</code></a>, <a href="mail_message_res_partner_bookmarked_rel.html"><code>mail_message_res_partner_bookmarked_rel</code></a>, <a href="mail_message_res_partner_cc_rel.html"><code>mail_message_res_partner_cc_rel</code></a>, <a href="mail_scheduled_message_res_partner_cc_rel.html"><code>mail_scheduled_message_res_partner_cc_rel</code></a>, <a href="mail_scheduled_message_res_partner_rel.html"><code>mail_scheduled_message_res_partner_rel</code></a>, <a href="mrp_bom_subcontractor.html"><code>mrp_bom_subcontractor</code></a>, <a href="res_partner_res_partner_tag_rel.html"><code>res_partner_res_partner_tag_rel</code></a>, <a href="res_partner_stock_lot_rel.html"><code>res_partner_stock_lot_rel</code></a>, <a href="l10n_tr_nilvera_alias.html"><code>l10n_tr_nilvera_alias</code></a>, <a href="blog_post.html"><code>blog_post</code></a>, <a href="slide_channel_partner.html"><code>slide_channel_partner</code></a>, <a href="slide_slide_partner.html"><code>slide_slide_partner</code></a>, <a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a>, <a href="chatbot_script.html"><code>chatbot_script</code></a>, <a href="lunch_supplier.html"><code>lunch_supplier</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/01-kisi-sirket-kullanici.md#res_partner">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/res_partner.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

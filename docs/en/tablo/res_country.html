@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_country table: Countries | Odoo</title>
+<meta name="description" content="Odoo table res_country: Countries. Descriptions and types of its 11 fields: name, code, address_format, phone_code, name_position, vat_label.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_country.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_country.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_country.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_country", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_country.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m0">Contacts, Companies and Users</a></nav>
+<h1><code>res_country</code> table</h1>
+<p>Countries. Part of the Contacts, Companies and Users module in the Odoo database.</p>
+<p class="not">Odoo model <code>res.country</code>, added by the <code>base</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>code</code></td><td>Two-letter country code (Turkey: TR)</td><td>varchar (2)</td></tr>
+<tr><td><code>address_format</code></td><td>Address layout</td><td>text</td></tr>
+<tr><td><code>phone_code</code></td><td>Country calling code (Turkey: 90)</td><td>integer</td></tr>
+<tr><td><code>name_position</code></td><td>Position of the name in the address (before: Before the address, after: After)</td><td>varchar</td></tr>
+<tr><td><code>vat_label</code></td><td>Name of the tax ID in that country [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>state_required</code></td><td>Is the state required?</td><td>boolean</td></tr>
+<tr><td><code>zip_applicability</code></td><td>Is the ZIP code needed? (required: Required, optional: Optional, not_applicable: Not used)</td><td>varchar</td></tr>
+<tr><td><code>enforce_cities</code></td><td>Must the city be picked from the list? [<code>base_address_extended</code> module]</td><td>boolean</td></tr>
+<tr><td><code>address_view_id</code></td><td>View used to enter addresses</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>address_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_partner.html"><code>res_partner</code></a>, <a href="res_partner_bank.html"><code>res_partner_bank</code></a>, <a href="res_company.html"><code>res_company</code></a>, <a href="res_country_state.html"><code>res_country_state</code></a>, <a href="res_city.html"><code>res_city</code></a>, <a href="clearing_label.html"><code>clearing_label</code></a>, <a href="account_account_tag.html"><code>account_account_tag</code></a>, <a href="account_tax.html"><code>account_tax</code></a>, <a href="account_tax_group.html"><code>account_tax_group</code></a>, <a href="account_fiscal_position.html"><code>account_fiscal_position</code></a>, <a href="account_report.html"><code>account_report</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="crm_lead.html"><code>crm_lead</code></a>, <a href="link_tracker_click.html"><code>link_tracker_click</code></a>, <a href="product_product.html"><code>product_product</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_employee_type.html"><code>hr_employee_type</code></a>, <a href="hr_departure_reason.html"><code>hr_departure_reason</code></a>, <a href="hr_payroll_structure_type.html"><code>hr_payroll_structure_type</code></a>, <a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a>, <a href="hr_time_rule.html"><code>hr_time_rule</code></a>, <a href="pos_preset.html"><code>pos_preset</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="mail_guest.html"><code>mail_guest</code></a>, <a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="sms_twilio_number.html"><code>sms_twilio_number</code></a>, <a href="event_event.html"><code>event_event</code></a>, <a href="mailing_contact.html"><code>mailing_contact</code></a>, <a href="res_country_res_country_group_rel.html"><code>res_country_res_country_group_rel</code></a>, <a href="crm_iap_lead_mining_request_res_country_rel.html"><code>crm_iap_lead_mining_request_res_country_rel</code></a>, <a href="crm_reveal_rule_res_country_rel.html"><code>crm_reveal_rule_res_country_rel</code></a>, <a href="delivery_carrier_country_rel.html"><code>delivery_carrier_country_rel</code></a>, <a href="im_livechat_channel_country_rel.html"><code>im_livechat_channel_country_rel</code></a>, <a href="module_country.html"><code>module_country</code></a>, <a href="payment_country_rel.html"><code>payment_country_rel</code></a>, <a href="payment_method_res_country_rel.html"><code>payment_method_res_country_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/01-kisi-sirket-kullanici.md#res_country">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/res_country.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

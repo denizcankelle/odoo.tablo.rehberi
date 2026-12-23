@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fetchmail_server table: Incoming mail servers | Odoo</title>
+<meta name="description" content="Odoo table fetchmail_server: Incoming mail servers. Descriptions and types of its 24 fields: name, date, state, server, port, server_type.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/fetchmail_server.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/fetchmail_server.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/fetchmail_server.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "fetchmail_server", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/fetchmail_server.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>fetchmail_server</code> table</h1>
+<p>Incoming mail servers. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>fetchmail.server</code>, added by the <code>mail</code> module.</p>
+<p class="not">Contains a password; do not export it.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>date</code></td><td>Last fetch time</td><td>timestamp</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Not confirmed, done: Confirmed)</td><td>varchar</td></tr>
+<tr><td><code>server</code></td><td>Server address</td><td>varchar</td></tr>
+<tr><td><code>port</code></td><td>Port</td><td>integer</td></tr>
+<tr><td><code>server_type</code></td><td>Type. Values: <code>imap</code>, <code>pop</code>, <code>local</code>, <code>gmail</code>, <code>outlook</code></td><td>varchar</td></tr>
+<tr><td><code>user</code></td><td>Username</td><td>varchar</td></tr>
+<tr><td><code>object_id</code></td><td>Record to create from incoming emails</td><td>integer</td></tr>
+<tr><td><code>is_ssl</code></td><td>Use SSL/TLS?</td><td>boolean</td></tr>
+<tr><td><code>attach</code></td><td>Keep attachments?</td><td>boolean</td></tr>
+<tr><td><code>original</code></td><td>Keep the original email?</td><td>boolean</td></tr>
+<tr><td><code>error_date</code></td><td>Time of the last error</td><td>timestamp</td></tr>
+<tr><td><code>error_message</code></td><td>Last error</td><td>text</td></tr>
+<tr><td><code>google_gmail_refresh_token</code></td><td>Gmail refresh token (secret) [<code>google_gmail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token</code></td><td>Gmail access token (secret) [<code>google_gmail</code> module]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token_expiration</code></td><td>Expiry of the Gmail token (Unix time) [<code>google_gmail</code> module]</td><td>integer</td></tr>
+<tr><td><code>microsoft_outlook_refresh_token</code></td><td>Outlook refresh token (secret) [<code>microsoft_outlook</code> module]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token</code></td><td>Outlook access token (secret) [<code>microsoft_outlook</code> module]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token_expiration</code></td><td>Expiry of the Outlook token (Unix time) [<code>microsoft_outlook</code> module]</td><td>integer</td></tr>
+<tr><td><code>configuration</code></td><td>Sample configuration for a local server</td><td>text</td></tr>
+<tr><td><code>script</code></td><td>Script that forwards emails on a local server</td><td>varchar</td></tr>
+<tr><td><code>password</code></td><td>Password (do not include in reports)</td><td>varchar</td></tr>
+<tr><td><code>priority</code></td><td>Priority</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>object_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="mail_mail.html"><code>mail_mail</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#fetchmail_server">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/fetchmail_server.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mrp_bom table: Bills of materials | Odoo</title>
+<meta name="description" content="Odoo table mrp_bom: Bills of materials. Descriptions and types of its 20 fields: code, product_tmpl_id, product_id, type, product_qty, uom_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_bom.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mrp_bom.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_bom.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mrp_bom", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mrp_bom.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m9">Manufacturing</a></nav>
+<h1><code>mrp_bom</code> table</h1>
+<p>Bills of materials. Part of the Manufacturing module in the Odoo database.</p>
+<p class="not">Odoo model <code>mrp.bom</code>, added by the <code>mrp</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>code</code></td><td>Bill of materials reference</td><td>varchar</td></tr>
+<tr><td><code>product_tmpl_id</code></td><td>Template of the manufactured product</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Variant; empty means all variants</td><td>integer</td></tr>
+<tr><td><code>type</code></td><td>Type (normal: Manufacture, phantom: Kit, subcontract: Subcontracting)</td><td>varchar</td></tr>
+<tr><td><code>product_qty</code></td><td>Quantity the bill of materials produces</td><td>numeric</td></tr>
+<tr><td><code>uom_id</code></td><td>Unit of the produced quantity</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence; the first bill of materials of a product is used</td><td>integer</td></tr>
+<tr><td><code>ready_to_produce</code></td><td>Considered ready to produce (all_available: When all components are available, asap: When the components of the first operation are available)</td><td>varchar</td></tr>
+<tr><td><code>allow_operation_dependencies</code></td><td>Can operations depend on each other?</td><td>boolean</td></tr>
+<tr><td><code>produce_delay</code></td><td>Manufacturing lead time (days)</td><td>integer</td></tr>
+<tr><td><code>days_to_prepare_mo</code></td><td>Preparation time (days)</td><td>integer</td></tr>
+<tr><td><code>batch_size</code></td><td>Batch size</td><td>numeric</td></tr>
+<tr><td><code>enable_batch_size</code></td><td>Use a batch size?</td><td>boolean</td></tr>
+<tr><td><code>continuous</code></td><td>Is it continuous production?</td><td>boolean</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Manufacturing operation type</td><td>integer</td></tr>
+<tr><td><code>extra_cost</code></td><td>Extra cost per unit [<code>mrp_account</code> module]</td><td>numeric</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>project_id</code></td><td>Project [<code>project_mrp</code> module]</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>product_tmpl_id</code></td><td><a href="product_template.html"><code>product_template</code></a></td><td>Equals product_template.id</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom_line.html"><code>mrp_bom_line</code></a>, <a href="mrp_bom_byproduct.html"><code>mrp_bom_byproduct</code></a>, <a href="mrp_routing_workcenter.html"><code>mrp_routing_workcenter</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="account_analytic_account_mrp_bom_rel.html"><code>account_analytic_account_mrp_bom_rel</code></a>, <a href="mrp_bom_subcontractor.html"><code>mrp_bom_subcontractor</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/10-uretim.md#mrp_bom">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mrp_bom.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

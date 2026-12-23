@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_leave_allocation table: Time off allocations | Odoo</title>
+<meta name="description" content="Odoo table hr_leave_allocation: Time off allocations. Descriptions and types of its 21 fields: name, employee_id, state, date_from, date_to, number_of_days.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_allocation.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_allocation.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_allocation.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_leave_allocation", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_allocation.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m14">Time Off and Attendance</a></nav>
+<h1><code>hr_leave_allocation</code> table</h1>
+<p>Time off allocations. Part of the Time Off and Attendance module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.leave.allocation</code>, added by the <code>hr_holidays</code> module.</p>
+<p class="not">Remaining time off: approved allocations minus approved time off. Only meaningful for work entry types that require an allocation.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Description</td><td>varchar</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (confirm: To approve, validate1: Second approval, validate: Approved, refuse: Refused)</td><td>varchar</td></tr>
+<tr><td><code>date_from</code></td><td>Start of the allocation&#x27;s validity</td><td>date</td></tr>
+<tr><td><code>date_to</code></td><td>End of the allocation&#x27;s validity; empty means no limit</td><td>date</td></tr>
+<tr><td><code>number_of_days</code></td><td>Number of days granted</td><td>double precision</td></tr>
+<tr><td><code>approver_id</code></td><td>First approver</td><td>integer</td></tr>
+<tr><td><code>last_accrual</code></td><td>Date of the last accrual</td><td>date</td></tr>
+<tr><td><code>lastcall</code></td><td>Date of the last accrual computation</td><td>date</td></tr>
+<tr><td><code>nextcall</code></td><td>Date of the next accrual computation</td><td>date</td></tr>
+<tr><td><code>yearly_accrued_days</code></td><td>Days accrued during the year</td><td>double precision</td></tr>
+<tr><td><code>carried_over_days_expiration_date</code></td><td>Expiration date of carried-over days</td><td>date</td></tr>
+<tr><td><code>previous_carryover_number_of_days</code></td><td>Number of days in the previous carryover</td><td>double precision</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td>Work entry type</td><td>integer</td></tr>
+<tr><td><code>employee_company_id</code></td><td>Employee&#x27;s company</td><td>integer</td></tr>
+<tr><td><code>manager_id</code></td><td>Manager</td><td>integer</td></tr>
+<tr><td><code>notes</code></td><td>Notes</td><td>text</td></tr>
+<tr><td><code>number_of_hours</code></td><td>Number of hours</td><td>double precision</td></tr>
+<tr><td><code>second_approver_id</code></td><td>Employee who gave the second approval</td><td>integer</td></tr>
+<tr><td><code>department_id</code></td><td>Department</td><td>integer</td></tr>
+<tr><td><code>accrual_plan_id</code></td><td>Accrual plan</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>approver_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>work_entry_type_id</code></td><td><a href="hr_work_entry_type.html"><code>hr_work_entry_type</code></a></td><td>Equals hr_work_entry_type.id</td></tr>
+<tr><td><code>employee_company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>manager_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>second_approver_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>accrual_plan_id</code></td><td><a href="hr_leave_accrual_plan.html"><code>hr_leave_accrual_plan</code></a></td><td>Equals hr_leave_accrual_plan.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_version.html"><code>hr_version</code></a>, <a href="hr_time_rule_allocation_log.html"><code>hr_time_rule_allocation_log</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/15-izin-yoklama.md#hr_leave_allocation">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_leave_allocation.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

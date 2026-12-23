@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>calendar_calendar table: User calendars | Odoo</title>
+<meta name="description" content="Odoo table calendar_calendar: User calendars. Descriptions and types of its 5 fields: name, calendar_default_privacy, google_id, need_sync, is_import_pending.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_calendar.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_calendar.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_calendar.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "calendar_calendar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/calendar_calendar.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m19">Calendar</a></nav>
+<h1><code>calendar_calendar</code> table</h1>
+<p>User calendars. Part of the Calendar module in the Odoo database.</p>
+<p class="not">Odoo model <code>calendar.calendar</code>, added by the <code>calendar</code> module.</p>
+<p class="not">New in 20.0.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>calendar_default_privacy</code></td><td>Default privacy (public: Public, private: Private, confidential: Only internal users, members_only: Calendar members)</td><td>varchar</td></tr>
+<tr><td><code>google_id</code></td><td>Calendar number in Google [<code>google_calendar</code> module]</td><td>varchar</td></tr>
+<tr><td><code>need_sync</code></td><td>Does it need to be sent to Google? [<code>google_calendar</code> module]</td><td>boolean</td></tr>
+<tr><td><code>is_import_pending</code></td><td>Is it waiting to be imported from Google? [<code>google_calendar</code> module]</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="res_users.html"><code>res_users</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="calendar_user.html"><code>calendar_user</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/20-takvim.md#calendar_calendar">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/calendar_calendar.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

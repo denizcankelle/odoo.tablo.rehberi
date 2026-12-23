@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pos_preset table: Preset order types (dine-in, takeout, delivery) | Odoo</title>
+<meta name="description" content="Odoo table pos_preset: Preset order types (dine-in, takeout, delivery). Descriptions and types of its 33 fields: name, identification, is_return, service_fee, service_fee_product_id, service_fee_type.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_preset.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_preset.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_preset.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "pos_preset", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/pos_preset.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m16">Point of Sale (POS)</a></nav>
+<h1><code>pos_preset</code> table</h1>
+<p>Preset order types (dine-in, takeout, delivery). Part of the Point of Sale (POS) module in the Odoo database.</p>
+<p class="not">Odoo model <code>pos.preset</code>, added by the <code>point_of_sale</code> module.</p>
+<p class="not">New in 19.0, not present in 18.0.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>identification</code></td><td>Customer details (none: Not required, address: Address, name: Name)</td><td>varchar</td></tr>
+<tr><td><code>is_return</code></td><td>Is it a return type?</td><td>boolean</td></tr>
+<tr><td><code>service_fee</code></td><td>Charge a service fee?</td><td>boolean</td></tr>
+<tr><td><code>service_fee_product_id</code></td><td>Service fee product</td><td>integer</td></tr>
+<tr><td><code>service_fee_type</code></td><td>Service fee (fixed: Fixed, percent: Percentage)</td><td>varchar</td></tr>
+<tr><td><code>service_fee_amount</code></td><td>Service fee value</td><td>double precision</td></tr>
+<tr><td><code>use_timing</code></td><td>Choose a time?</td><td>boolean</td></tr>
+<tr><td><code>slots_per_interval</code></td><td>Number of orders per interval</td><td>integer</td></tr>
+<tr><td><code>interval_time</code></td><td>Interval (minutes)</td><td>integer</td></tr>
+<tr><td><code>service_fee_based_on</code></td><td>Basis of the service fee (pre_discount: Total before discount, post_discount: Total after discount)</td><td>varchar</td></tr>
+<tr><td><code>use_guest</code></td><td>Ask for the number of guests? [<code>pos_restaurant</code> module]</td><td>boolean</td></tr>
+<tr><td><code>available_in_self</code></td><td>Show it in self-ordering? [<code>pos_self_order</code> module]</td><td>boolean</td></tr>
+<tr><td><code>service_at</code></td><td>Service location (counter: Pickup counter, table: Table, delivery: To the address) [<code>pos_self_order</code> module]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_address</code></td><td>Departure address [<code>pos_self_order</code> module]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_street</code></td><td>Departure street [<code>pos_self_order</code> module]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_city</code></td><td>Departure city [<code>pos_self_order</code> module]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_zip</code></td><td>Departure ZIP code [<code>pos_self_order</code> module]</td><td>varchar</td></tr>
+<tr><td><code>delivery_from_country_id</code></td><td>Departure country [<code>pos_self_order</code> module]</td><td>integer</td></tr>
+<tr><td><code>delivery_from_state_id</code></td><td>Departure state [<code>pos_self_order</code> module]</td><td>integer</td></tr>
+<tr><td><code>delivery_from_latitude</code></td><td>Latitude of the departure point [<code>pos_self_order</code> module]</td><td>numeric</td></tr>
+<tr><td><code>delivery_from_longitude</code></td><td>Longitude of the departure point [<code>pos_self_order</code> module]</td><td>numeric</td></tr>
+<tr><td><code>delivery_max_distance_km</code></td><td>Maximum delivery distance [<code>pos_self_order</code> module]</td><td>double precision</td></tr>
+<tr><td><code>delivery_distance_unit</code></td><td>Unit used to display the distance (km: Kilometers, mi: Miles) [<code>pos_self_order</code> module]</td><td>varchar</td></tr>
+<tr><td><code>delivery_product_id</code></td><td>Delivery fee product [<code>pos_self_order</code> module]</td><td>integer</td></tr>
+<tr><td><code>delivery_product_price</code></td><td>Delivery fee [<code>pos_self_order</code> module]</td><td>double precision</td></tr>
+<tr><td><code>free_delivery_min_amount</code></td><td>Free delivery threshold [<code>pos_self_order</code> module]</td><td>double precision</td></tr>
+<tr><td><code>sms_receipt_template_id</code></td><td>Order SMS template [<code>pos_self_order_sms</code> module]</td><td>integer</td></tr>
+<tr><td><code>pricelist_id</code></td><td>Pricelist</td><td>integer</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td>Tax and account mapping rule (fiscal position)</td><td>integer</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td>Working schedule</td><td>integer</td></tr>
+<tr><td><code>mail_template_id</code></td><td>Email template [<code>pos_self_order</code> module]</td><td>integer</td></tr>
+<tr><td><code>color</code></td><td>Number of the color used on screen</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>service_fee_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>delivery_from_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>delivery_from_state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>Equals res_country_state.id</td></tr>
+<tr><td><code>delivery_product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>sms_receipt_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>Equals sms_template.id</td></tr>
+<tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>Equals product_pricelist.id</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Equals account_fiscal_position.id</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+<tr><td><code>mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="pos_order.html"><code>pos_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="pos_config_pos_preset_rel.html"><code>pos_config_pos_preset_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/17-satis-noktasi.md#pos_preset">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/pos_preset.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stock_rule table: Stock rules (pull, push, buy, manufacture) | Odoo</title>
+<meta name="description" content="Odoo table stock_rule: Stock rules (pull, push, buy, manufacture). Descriptions and types of its 19 fields: name, action, location_src_id, location_dest_id, location_dest_from_rule, partner_address_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_rule.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_rule.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_rule.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "stock_rule", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/stock_rule.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
+<h1><code>stock_rule</code> table</h1>
+<p>Stock rules (pull, push, buy, manufacture). Part of the Inventory and Delivery module in the Odoo database.</p>
+<p class="not">Odoo model <code>stock.rule</code>, added by the <code>stock</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>action</code></td><td>Action of the rule (pull: Pull, push: Push, pull_push: Pull and push, buy: Buy, manufacture: Manufacture)</td><td>varchar</td></tr>
+<tr><td><code>location_src_id</code></td><td>Source location</td><td>integer</td></tr>
+<tr><td><code>location_dest_id</code></td><td>Destination location</td><td>integer</td></tr>
+<tr><td><code>location_dest_from_rule</code></td><td>Take the destination location from the rule?</td><td>boolean</td></tr>
+<tr><td><code>partner_address_id</code></td><td>Address</td><td>integer</td></tr>
+<tr><td><code>propagate_carrier</code></td><td>Carry the delivery method over to the next document?</td><td>boolean</td></tr>
+<tr><td><code>delay</code></td><td>Lead time (days)</td><td>integer</td></tr>
+<tr><td><code>auto</code></td><td>Automatic move (manual: Separate operation, transparent: No step added)</td><td>varchar</td></tr>
+<tr><td><code>route_sequence</code></td><td>Position of the route</td><td>integer</td></tr>
+<tr><td><code>push_domain</code></td><td>Filter of the moves the push rule applies to</td><td>varchar</td></tr>
+<tr><td><code>route_id</code></td><td>Stock route</td><td>integer</td></tr>
+<tr><td><code>procure_method</code></td><td>Supply method (make_to_stock: From stock, make_to_order: Make to order, mts_else_mto: Make to order if not in stock)</td><td>varchar</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stock operation type</td><td>integer</td></tr>
+<tr><td><code>propagate_cancel</code></td><td>Propagate cancellation to the next move?</td><td>boolean</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Warehouse</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>partner_address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>Equals stock_route.id</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_rule">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/stock_rule.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

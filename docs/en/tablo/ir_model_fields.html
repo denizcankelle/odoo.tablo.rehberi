@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ir_model_fields table: Model fields | Odoo</title>
+<meta name="description" content="Odoo table ir_model_fields: Model fields. Descriptions and types of its 42 fields: name, state, model, relation, relation_field, relation_table.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_model_fields.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model_fields.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_model_fields.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "ir_model_fields", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/ir_model_fields.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m23">System and Access Rights</a></nav>
+<h1><code>ir_model_fields</code> table</h1>
+<p>Model fields. Part of the System and Access Rights module in the Odoo database.</p>
+<p class="not">Odoo model <code>ir.model.fields</code>, added by the <code>base</code> module.</p>
+<p class="not"><code>store</code> tells whether a field is really a column; One2many and Many2many fields have no column in the table even if <code>store</code> is set.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Technical name of the field</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Source (base: Odoo or a module, manual: User-defined)</td><td>varchar</td></tr>
+<tr><td><code>model</code></td><td>Technical name of the model</td><td>varchar</td></tr>
+<tr><td><code>relation</code></td><td>Model it is linked to</td><td>varchar</td></tr>
+<tr><td><code>relation_field</code></td><td>Name of the field on the other model</td><td>varchar</td></tr>
+<tr><td><code>relation_table</code></td><td>Many2many relation table</td><td>varchar</td></tr>
+<tr><td><code>column1</code></td><td>Column of this model in the relation table</td><td>varchar</td></tr>
+<tr><td><code>column2</code></td><td>Column of the other model in the relation table</td><td>varchar</td></tr>
+<tr><td><code>field_description</code></td><td>Name of the field on screen [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>ttype</code></td><td>Field type (such as char, many2one, monetary)</td><td>varchar</td></tr>
+<tr><td><code>related</code></td><td>Path the value is taken from</td><td>varchar</td></tr>
+<tr><td><code>required</code></td><td>Is it required?</td><td>boolean</td></tr>
+<tr><td><code>readonly</code></td><td>Is it read-only?</td><td>boolean</td></tr>
+<tr><td><code>translate</code></td><td>Is it translatable? (standard: As a whole, html_translate: HTML texts, xml_translate: XML texts)</td><td>varchar</td></tr>
+<tr><td><code>company_dependent</code></td><td>Does it vary by company?</td><td>boolean</td></tr>
+<tr><td><code>size</code></td><td>Maximum number of characters</td><td>integer</td></tr>
+<tr><td><code>on_delete</code></td><td>When the linked record is deleted (cascade: This one is deleted too, set null: It is emptied, restrict: Deletion is blocked)</td><td>varchar</td></tr>
+<tr><td><code>store</code></td><td>Is it stored in the database?</td><td>boolean</td></tr>
+<tr><td><code>copied</code></td><td>Is it copied on duplication?</td><td>boolean</td></tr>
+<tr><td><code>compute</code></td><td>Computation code (for user-defined fields)</td><td>text</td></tr>
+<tr><td><code>depends</code></td><td>Fields the computation depends on</td><td>varchar</td></tr>
+<tr><td><code>currency_field</code></td><td>Currency field</td><td>varchar</td></tr>
+<tr><td><code>tracking</code></td><td>Track its changes? [<code>mail</code> module]</td><td>integer</td></tr>
+<tr><td><code>relation_field_id</code></td><td>Record of the field on the other model</td><td>integer</td></tr>
+<tr><td><code>related_field_id</code></td><td>Record of the field the value is taken from</td><td>integer</td></tr>
+<tr><td><code>relation_model_field</code></td><td>Field that holds the model name in links to multiple models</td><td>varchar</td></tr>
+<tr><td><code>group_expand</code></td><td>Show empty groups in kanban grouping too?</td><td>boolean</td></tr>
+<tr><td><code>sanitize</code></td><td>Sanitize the HTML content of harmful code?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_overridable</code></td><td>Can authorized users bypass the sanitizing?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_tags</code></td><td>Sanitize HTML tags?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_attributes</code></td><td>Sanitize HTML attributes?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_style</code></td><td>Sanitize style code?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_form</code></td><td>Sanitize form tags?</td><td>boolean</td></tr>
+<tr><td><code>strip_style</code></td><td>Remove style code entirely?</td><td>boolean</td></tr>
+<tr><td><code>strip_classes</code></td><td>Remove CSS classes entirely?</td><td>boolean</td></tr>
+<tr><td><code>serialization_field_id</code></td><td>Shared field the value is stored in (for sparse fields) [<code>base_sparse_field</code> module]</td><td>integer</td></tr>
+<tr><td><code>website_form_blacklisted</code></td><td>Is its use in web forms prohibited? [<code>website</code> module]</td><td>boolean</td></tr>
+<tr><td><code>model_id</code></td><td>Model record</td><td>integer</td></tr>
+<tr><td><code>help</code></td><td>Help text [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>index</code></td><td>Index or position. Values: <code>btree</code>, <code>btree_not_null</code>, <code>trigram</code></td><td>varchar</td></tr>
+<tr><td><code>domain</code></td><td>Record filter (Odoo domain expression)</td><td>varchar</td></tr>
+<tr><td><code>selectable</code></td><td>Can it be selected?</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>relation_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>Equals ir_model_fields.id</td></tr>
+<tr><td><code>related_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>Equals ir_model_fields.id</td></tr>
+<tr><td><code>serialization_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>Equals ir_model_fields.id</td></tr>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>Equals ir_model.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="crm_lead_scoring_frequency_field.html"><code>crm_lead_scoring_frequency_field</code></a>, <a href="website_sale_extra_field.html"><code>website_sale_extra_field</code></a>, <a href="mail_tracking_value.html"><code>mail_tracking_value</code></a>, <a href="ir_model.html"><code>ir_model</code></a>, <a href="ir_model_fields_selection.html"><code>ir_model_fields_selection</code></a>, <a href="ir_model_inherit.html"><code>ir_model_inherit</code></a>, <a href="ir_default.html"><code>ir_default</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="base_automation.html"><code>base_automation</code></a>, <a href="properties_base_definition.html"><code>properties_base_definition</code></a>, <a href="data_recycle_model.html"><code>data_recycle_model</code></a>, <a href="base_automation_ir_model_fields_rel.html"><code>base_automation_ir_model_fields_rel</code></a>, <a href="base_automation_onchange_fields_rel.html"><code>base_automation_onchange_fields_rel</code></a>, <a href="ir_act_server_webhook_field_rel.html"><code>ir_act_server_webhook_field_rel</code></a>, <a href="ir_model_fields_group_rel.html"><code>ir_model_fields_group_rel</code></a>, <a href="gamification_goal_definition.html"><code>gamification_goal_definition</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/24-sistem.md#ir_model_fields">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/ir_model_fields.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

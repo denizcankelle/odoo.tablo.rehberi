@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>res_lang table: Languages and number/date formats | Odoo</title>
+<meta name="description" content="Odoo table res_lang: Languages and number/date formats. Descriptions and types of its 12 fields: name, code, week_start, iso_code, url_code, direction.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_lang.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_lang.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_lang.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "res_lang", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/res_lang.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m0">Contacts, Companies and Users</a></nav>
+<h1><code>res_lang</code> table</h1>
+<p>Languages and number/date formats. Part of the Contacts, Companies and Users module in the Odoo database.</p>
+<p class="not">Odoo model <code>res.lang</code>, added by the <code>base</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Name</td><td>varchar</td></tr>
+<tr><td><code>code</code></td><td>Language code (Turkish: tr_TR). Used as the key in translatable fields</td><td>varchar</td></tr>
+<tr><td><code>week_start</code></td><td>First day of the week (1: Monday, 7: Sunday)</td><td>varchar</td></tr>
+<tr><td><code>iso_code</code></td><td>Language code used in translation files</td><td>varchar</td></tr>
+<tr><td><code>url_code</code></td><td>Language code used in web addresses</td><td>varchar</td></tr>
+<tr><td><code>direction</code></td><td>Text direction (ltr: Left to right, rtl: Right to left)</td><td>varchar</td></tr>
+<tr><td><code>date_format</code></td><td>Date format</td><td>varchar</td></tr>
+<tr><td><code>time_format</code></td><td>Time format. Values: <code>%H:%M:%S</code>, <code>%I:%M:%S %p</code></td><td>varchar</td></tr>
+<tr><td><code>grouping</code></td><td>Digit grouping. Values: <code>[3,0]</code>, <code>[3,2,0]</code></td><td>varchar</td></tr>
+<tr><td><code>decimal_point</code></td><td>Decimal separator</td><td>varchar</td></tr>
+<tr><td><code>thousands_sep</code></td><td>Thousands separator</td><td>varchar</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="crm_lead.html"><code>crm_lead</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="website_visitor.html"><code>website_visitor</code></a>, <a href="product_feed.html"><code>product_feed</code></a>, <a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="ir_exports_res_lang_rel.html"><code>ir_exports_res_lang_rel</code></a>, <a href="pos_config_res_lang_rel.html"><code>pos_config_res_lang_rel</code></a>, <a href="res_lang_res_users_settings_rel.html"><code>res_lang_res_users_settings_rel</code></a>, <a href="res_lang_survey_survey_rel.html"><code>res_lang_survey_survey_rel</code></a>, <a href="website_lang_rel.html"><code>website_lang_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/01-kisi-sirket-kullanici.md#res_lang">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/res_lang.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

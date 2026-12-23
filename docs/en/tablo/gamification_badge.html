@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gamification_badge table: Badges | Odoo</title>
+<meta name="description" content="Odoo table gamification_badge: Badges. Descriptions and types of its 11 fields: name, level, rule_auth, rule_max, rule_max_number, survey_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/gamification_badge.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/gamification_badge.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/gamification_badge.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "gamification_badge", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/gamification_badge.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m29">Gamification</a></nav>
+<h1><code>gamification_badge</code> table</h1>
+<p>Badges. Part of the Gamification module in the Odoo database.</p>
+<p class="not">Odoo model <code>gamification.badge</code>, added by the <code>gamification</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Badge name [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>level</code></td><td>Level (bronze: Bronze, silver: Silver, gold: Gold)</td><td>varchar</td></tr>
+<tr><td><code>rule_auth</code></td><td>Who can grant it? (everyone: Everyone, users: Selected people, having: People who have specific badges, nobody: Challenges only)</td><td>varchar</td></tr>
+<tr><td><code>rule_max</code></td><td>Is there a monthly limit on granting it?</td><td>boolean</td></tr>
+<tr><td><code>rule_max_number</code></td><td>Monthly limit per person</td><td>integer</td></tr>
+<tr><td><code>survey_id</code></td><td>Survey that earns the badge [<code>survey</code> module]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Description [translatable]</td><td>jsonb</td></tr>
+<tr><td><code>is_published</code></td><td>Published on the website? [<code>website_profile</code> module]</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Planned publication time [<code>website_profile</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Time of publication [<code>website_profile</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>Equals survey_survey.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="survey_survey.html"><code>survey_survey</code></a>, <a href="badge_unlocked_definition_rel.html"><code>badge_unlocked_definition_rel</code></a>, <a href="gamification_badge_rule_badge_rel.html"><code>gamification_badge_rule_badge_rel</code></a>, <a href="rel_badge_auth_users.html"><code>rel_badge_auth_users</code></a>, <a href="gamification_challenge.html"><code>gamification_challenge</code></a>, <a href="gamification_badge_user.html"><code>gamification_badge_user</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/30-oyunlastirma.md#gamification_badge">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/gamification_badge.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

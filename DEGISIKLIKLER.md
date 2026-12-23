@@ -2,6 +2,10 @@
 
 Sürüm numarası: ilk sayı yapı değişince, ikinci sayı içerik eklenince, üçüncü sayı küçük düzeltmelerde artar.
 
+## 1.2.0 (2026-12-23)
+
+- İngilizce sürüm eklendi: tablo ve alan açıklamaları, hazır raporlar, belgeler ve arama sayfası
+
 ## 1.1.0 (2026-12-23)
 
 - Rehber 856 tablo ve 7.111 alana çıktı (1.0.0'da 482 tablo, 4.844 alan)

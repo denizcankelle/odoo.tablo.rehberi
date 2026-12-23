@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>product_value table: Product cost changes | Odoo</title>
+<meta name="description" content="Odoo table product_value: Product cost changes. Descriptions and types of its 14 fields: move_id, product_id, date, user_id, value, old_cost.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_value.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_value.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_value.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "product_value", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/product_value.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m7">Products, Prices and Units</a></nav>
+<h1><code>product_value</code> table</h1>
+<p>Product cost changes. Part of the Products, Prices and Units module in the Odoo database.</p>
+<p class="not">Odoo model <code>product.value</code>, added by the <code>stock_account</code> module.</p>
+<p class="not">New in 19.0. Holds new costs entered manually and corrections to move values.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td>Stock move whose value was corrected</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Product variant</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Effective time</td><td>timestamp</td></tr>
+<tr><td><code>user_id</code></td><td>User (responsible)</td><td>integer</td></tr>
+<tr><td><code>value</code></td><td>New value</td><td>numeric</td></tr>
+<tr><td><code>old_cost</code></td><td>Old unit cost</td><td>double precision</td></tr>
+<tr><td><code>new_cost</code></td><td>New unit cost</td><td>double precision</td></tr>
+<tr><td><code>old_value</code></td><td>Old stock value</td><td>numeric</td></tr>
+<tr><td><code>new_value</code></td><td>New stock value</td><td>numeric</td></tr>
+<tr><td><code>lot_id</code></td><td>Lot or serial number</td><td>integer</td></tr>
+<tr><td><code>quantity</code></td><td>Quantity</td><td>numeric</td></tr>
+<tr><td><code>description</code></td><td>Description</td><td>varchar</td></tr>
+<tr><td><code>account_move_id</code></td><td>Related accounting document</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="stock_move.html"><code>stock_move</code></a></td><td>Equals stock_move.id</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>lot_id</code></td><td><a href="stock_lot.html"><code>stock_lot</code></a></td><td>Equals stock_lot.id</td></tr>
+<tr><td><code>account_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>Equals account_move.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/08-urun.md#product_value">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/product_value.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

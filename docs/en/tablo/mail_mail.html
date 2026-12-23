@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_mail table: Outgoing emails | Odoo</title>
+<meta name="description" content="Odoo table mail_mail: Outgoing emails. Descriptions and types of its 14 fields: state, mail_message_id, headers, references, is_notification, fetchmail_server_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_mail.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_mail.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_mail.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_mail", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_mail.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>mail_mail</code> table</h1>
+<p>Outgoing emails. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>mail.mail</code>, added by the <code>mail</code> module.</p>
+<p class="not">Sent emails are usually deleted (<code>auto_delete</code>); see <code>mail_message</code> for the history.</p>
+<p class="not">Odoo also shows <code>mail.message</code> fields on this model, but they are stored in <code>mail_message</code>, linked through <code>mail_message_id</code>, not in this table.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>state</code></td><td>Status (outgoing: Outgoing, sent: Sent, received: Received, exception: Delivery failed, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>mail_message_id</code></td><td>Message record</td><td>integer</td></tr>
+<tr><td><code>headers</code></td><td>Email headers</td><td>text</td></tr>
+<tr><td><code>references</code></td><td>Identifiers of related emails</td><td>text</td></tr>
+<tr><td><code>is_notification</code></td><td>Is it a notification email?</td><td>boolean</td></tr>
+<tr><td><code>fetchmail_server_id</code></td><td>Incoming mail server</td><td>integer</td></tr>
+<tr><td><code>body_html</code></td><td>HTML content</td><td>text</td></tr>
+<tr><td><code>email_to</code></td><td>Recipient addresses</td><td>text</td></tr>
+<tr><td><code>failure_type</code></td><td>Type of the error. Values: <code>unknown</code>, <code>mail_spam</code>, <code>mail_email_invalid</code>, <code>mail_email_missing</code>, <code>mail_from_invalid</code>, <code>mail_from_missing</code>, <code>mail_smtp</code>, <code>mail_bl</code>, <code>mail_optout</code>, <code>mail_dup</code></td><td>varchar</td></tr>
+<tr><td><code>failure_reason</code></td><td>Description of the error</td><td>text</td></tr>
+<tr><td><code>auto_delete</code></td><td>Delete after sending?</td><td>boolean</td></tr>
+<tr><td><code>scheduled_date</code></td><td>Scheduled time</td><td>timestamp</td></tr>
+<tr><td><code>mailing_id</code></td><td>Mass mailing [<code>mass_mailing</code> module]</td><td>integer</td></tr>
+<tr><td><code>email_cc</code></td><td>CC recipients</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>mail_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>Equals mail_message.id</td></tr>
+<tr><td><code>fetchmail_server_id</code></td><td><a href="fetchmail_server.html"><code>fetchmail_server</code></a></td><td>Equals fetchmail_server.id</td></tr>
+<tr><td><code>mailing_id</code></td><td><a href="mailing_mailing.html"><code>mailing_mailing</code></a></td><td>Equals mailing_mailing.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="mail_notification.html"><code>mail_notification</code></a>, <a href="mailing_trace.html"><code>mailing_trace</code></a>, <a href="mail_mail_res_partner_rel.html"><code>mail_mail_res_partner_rel</code></a>, <a href="mail_mail_res_partner_cc_rel.html"><code>mail_mail_res_partner_cc_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#mail_mail">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mail_mail.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

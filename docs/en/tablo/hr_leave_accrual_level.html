@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_leave_accrual_level table: Accrual levels | Odoo</title>
+<meta name="description" content="Odoo table hr_leave_accrual_level: Accrual levels. Descriptions and types of its 27 fields: start_count, start_type, added_value, added_value_type, frequency, cap_accrued_time.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_accrual_level.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_leave_accrual_level.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_accrual_level.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_leave_accrual_level", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_leave_accrual_level.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m14">Time Off and Attendance</a></nav>
+<h1><code>hr_leave_accrual_level</code> table</h1>
+<p>Accrual levels. Part of the Time Off and Attendance module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.leave.accrual.level</code>, added by the <code>hr_holidays</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>start_count</code></td><td>Time after which the level starts</td><td>integer</td></tr>
+<tr><td><code>start_type</code></td><td>Unit of the time (day: Day, month: Month, year: Year)</td><td>varchar</td></tr>
+<tr><td><code>added_value</code></td><td>Amount accrued</td><td>numeric</td></tr>
+<tr><td><code>added_value_type</code></td><td>Unit of the accrued amount (day: Day, hour: Hour)</td><td>varchar</td></tr>
+<tr><td><code>frequency</code></td><td>Accrual frequency (hourly: Hourly, daily: Daily, weekly: Weekly, bimonthly: Twice a month, monthly: Monthly, biyearly: Twice a year, yearly: Yearly, worked_hours: Per hour worked)</td><td>varchar</td></tr>
+<tr><td><code>cap_accrued_time</code></td><td>Is there a cap on the accumulated time?</td><td>boolean</td></tr>
+<tr><td><code>maximum_leave</code></td><td>Maximum amount to accumulate</td><td>numeric</td></tr>
+<tr><td><code>cap_accrued_time_yearly</code></td><td>Is there a yearly accrual cap?</td><td>boolean</td></tr>
+<tr><td><code>maximum_leave_yearly</code></td><td>Maximum amount accrued per year</td><td>numeric</td></tr>
+<tr><td><code>action_with_unused_accruals</code></td><td>Unused time (lost: Lost, all: Carried over)</td><td>varchar</td></tr>
+<tr><td><code>max_carriedover_duration</code></td><td>Maximum duration carried over</td><td>integer</td></tr>
+<tr><td><code>milestone_date</code></td><td>Start of the level (creation: When allocated, after: After a given time)</td><td>varchar</td></tr>
+<tr><td><code>week_day</code></td><td>Day of the weekly accrual (0: Monday, 1: Tuesday, 2: Wednesday, 3: Thursday, 4: Friday, 5: Saturday, 6: Sunday)</td><td>varchar</td></tr>
+<tr><td><code>first_day</code></td><td>First day for accrual twice a month</td><td>varchar</td></tr>
+<tr><td><code>second_day</code></td><td>Second day for accrual twice a month</td><td>varchar</td></tr>
+<tr><td><code>first_month</code></td><td>First month for accrual twice a year (1: January, 2: February, 3: March, 4: April, 5: May, 6: June)</td><td>varchar</td></tr>
+<tr><td><code>first_month_day</code></td><td>Day of the first month for accrual twice a year</td><td>varchar</td></tr>
+<tr><td><code>second_month</code></td><td>Second month for accrual twice a year (7: July, 8: August, 9: September, 10: October, 11: November, 12: December)</td><td>varchar</td></tr>
+<tr><td><code>second_month_day</code></td><td>Day of the second month for accrual twice a year</td><td>varchar</td></tr>
+<tr><td><code>yearly_month</code></td><td>Month of the yearly accrual (1: January, 2: February, 3: March, 4: April, 5: May, 6: June, 7: July, 8: August, 9: September, 10: October, 11: November, 12: December)</td><td>varchar</td></tr>
+<tr><td><code>yearly_day</code></td><td>Day of the yearly accrual</td><td>varchar</td></tr>
+<tr><td><code>carryover_options</code></td><td>Carryover limit (unlimited: Unlimited, limited: Limited)</td><td>varchar</td></tr>
+<tr><td><code>accrual_validity</code></td><td>Do carried-over days expire?</td><td>boolean</td></tr>
+<tr><td><code>accrual_validity_count</code></td><td>Validity period of the carried-over days</td><td>integer</td></tr>
+<tr><td><code>accrual_validity_type</code></td><td>Unit of the validity period (day: Day, month: Month)</td><td>varchar</td></tr>
+<tr><td><code>accrual_plan_id</code></td><td>Accrual plan</td><td>integer</td></tr>
+<tr><td><code>sequence</code></td><td>Sequence</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>accrual_plan_id</code></td><td><a href="hr_leave_accrual_plan.html"><code>hr_leave_accrual_plan</code></a></td><td>Equals hr_leave_accrual_plan.id</td></tr>
+</tbody></table>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/15-izin-yoklama.md#hr_leave_accrual_level">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_leave_accrual_level.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

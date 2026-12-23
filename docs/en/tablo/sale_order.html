@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sale_order table: Quotations and sales orders | Odoo</title>
+<meta name="description" content="Odoo table sale_order: Quotations and sales orders. Descriptions and types of its 64 fields: name, reference, partner_id, date_order, state, user_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sale_order.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "sale_order", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/sale_order.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m4">Sales</a></nav>
+<h1><code>sale_order</code> table</h1>
+<p>Quotations and sales orders. Part of the Sales module in the Odoo database.</p>
+<p class="not">Odoo model <code>sale.order</code>, added by the <code>sale</code> module.</p>
+<p class="not">Quotations and orders share this table and are told apart by <code>state</code>: <code>draft</code> and <code>sent</code> are quotations, <code>sale</code> is a confirmed order. The <code>done</code> status has not existed since 17.0; check <code>locked</code> for locked orders.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Order number</td><td>varchar</td></tr>
+<tr><td><code>reference</code></td><td>Online payment reference</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer</td><td>integer</td></tr>
+<tr><td><code>date_order</code></td><td>Time of the quotation or order; becomes the confirmation time on confirmation</td><td>timestamp</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Quotation, sent: Quotation sent, sale: Sales order, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Salesperson</td><td>integer</td></tr>
+<tr><td><code>locked</code></td><td>Is it locked? A locked order cannot be changed</td><td>boolean</td></tr>
+<tr><td><code>invoicing_closed</code></td><td>Was invoicing closed manually?</td><td>boolean</td></tr>
+<tr><td><code>client_order_ref</code></td><td>Customer&#x27;s order number</td><td>varchar</td></tr>
+<tr><td><code>commitment_date</code></td><td>Delivery time promised to the customer</td><td>timestamp</td></tr>
+<tr><td><code>origin</code></td><td>Source document</td><td>varchar</td></tr>
+<tr><td><code>signed_by</code></td><td>Signed by</td><td>varchar</td></tr>
+<tr><td><code>signed_on</code></td><td>Signed on</td><td>timestamp</td></tr>
+<tr><td><code>validity_date</code></td><td>Expiration date of the quotation</td><td>date</td></tr>
+<tr><td><code>currency_rate</code></td><td>Order rate: value of 1 unit of the company currency in the foreign currency</td><td>numeric</td></tr>
+<tr><td><code>partner_invoice_id</code></td><td>Invoice address</td><td>integer</td></tr>
+<tr><td><code>partner_shipping_id</code></td><td>Delivery address</td><td>integer</td></tr>
+<tr><td><code>pricelist_id</code></td><td>Pricelist</td><td>integer</td></tr>
+<tr><td><code>amount_untaxed</code></td><td>Total excluding tax (order currency)</td><td>numeric</td></tr>
+<tr><td><code>amount_total</code></td><td>Total including tax (order currency)</td><td>numeric</td></tr>
+<tr><td><code>amount_unpaid</code></td><td>Unpaid amount</td><td>numeric</td></tr>
+<tr><td><code>invoice_status</code></td><td>Invoice status (to invoice: To invoice, invoiced: Fully invoiced, upselling: Upselling opportunity, no: Nothing to invoice)</td><td>varchar</td></tr>
+<tr><td><code>delivery_status</code></td><td>Delivery status (pending: Not delivered, started: Started, partial: Partially delivered, full: Fully delivered, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>effective_date</code></td><td>Time of the first delivery [<code>sale_stock</code> module]</td><td>timestamp</td></tr>
+<tr><td><code>incoterm</code></td><td>Incoterm</td><td>integer</td></tr>
+<tr><td><code>analytic_account_id</code></td><td>Analytic account</td><td>integer</td></tr>
+<tr><td><code>document_tax_mode</code></td><td>Line prices (tax_excluded: Tax excluded, tax_included: Tax included)</td><td>varchar</td></tr>
+<tr><td><code>delivery_message</code></td><td>Shipping cost message [<code>delivery</code> module]</td><td>varchar</td></tr>
+<tr><td><code>recompute_delivery_price</code></td><td>Does the shipping cost need to be recomputed? [<code>delivery</code> module]</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Website the order came from; if set, it is an eCommerce order [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>assigned_website_id</code></td><td>Assigned website [<code>website_sale</code> module]</td><td>integer</td></tr>
+<tr><td><code>cart_recovery_email_sent</code></td><td>Was the abandoned cart email sent? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>pending_email_template_id</code></td><td>Email template waiting to be sent</td><td>integer</td></tr>
+<tr><td><code>margin</code></td><td>Margin (order currency) [<code>sale_margin</code> module]</td><td>numeric</td></tr>
+<tr><td><code>invoice_overages</code></td><td>Invoice over-deliveries too?</td><td>boolean</td></tr>
+<tr><td><code>report_grids</code></td><td>Print the variant grid? [<code>sale_product_matrix</code> module]</td><td>boolean</td></tr>
+<tr><td><code>customizable_pdf_form_fields</code></td><td>Fields filled in on the quotation PDF [<code>sale_pdf_quote_builder</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>is_rating_email_sent</code></td><td>Was the rating request email sent? [<code>website_sale</code> module]</td><td>boolean</td></tr>
+<tr><td><code>alerts</code></td><td>Alerts on the document [<code>website_sale</code> module]</td><td>jsonb</td></tr>
+<tr><td><code>require_signature</code></td><td>Require the customer&#x27;s signature?</td><td>boolean</td></tr>
+<tr><td><code>prepayment_percent</code></td><td>Prepayment rate (0.5 = 50 percent)</td><td>double precision</td></tr>
+<tr><td><code>journal_id</code></td><td>Journal</td><td>integer</td></tr>
+<tr><td><code>note</code></td><td>Note</td><td>text</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td>Tax and account mapping rule (fiscal position)</td><td>integer</td></tr>
+<tr><td><code>payment_term_id</code></td><td>Payment terms</td><td>integer</td></tr>
+<tr><td><code>preferred_payment_method_line_id</code></td><td>Preferred payment method</td><td>integer</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>team_id</code></td><td>Sales team</td><td>integer</td></tr>
+<tr><td><code>incoterm_location</code></td><td>Location stated in the incoterm</td><td>varchar</td></tr>
+<tr><td><code>amount_tax</code></td><td>Total tax</td><td>numeric</td></tr>
+<tr><td><code>carrier_id</code></td><td>Delivery method [<code>delivery</code> module]</td><td>integer</td></tr>
+<tr><td><code>shipping_weight</code></td><td>Shipping weight [<code>delivery</code> module]</td><td>double precision</td></tr>
+<tr><td><code>opportunity_id</code></td><td>Opportunity [<code>sale_crm</code> module]</td><td>integer</td></tr>
+<tr><td><code>sale_order_template_id</code></td><td>Quotation template [<code>sale_management</code> module]</td><td>integer</td></tr>
+<tr><td><code>picking_policy</code></td><td>Shipping policy (direct: As soon as possible, one: All at once) [<code>sale_stock</code> module]</td><td>varchar</td></tr>
+<tr><td><code>warehouse_id</code></td><td>Warehouse [<code>sale_stock</code> module]</td><td>integer</td></tr>
+<tr><td><code>margin_percent</code></td><td>Margin rate (0.25 = 25 percent) [<code>sale_margin</code> module]</td><td>double precision</td></tr>
+<tr><td><code>project_id</code></td><td>Project [<code>sale_project</code> module]</td><td>integer</td></tr>
+<tr><td><code>campaign_id</code></td><td>Marketing campaign (UTM)</td><td>integer</td></tr>
+<tr><td><code>source_id</code></td><td>Marketing source (UTM)</td><td>integer</td></tr>
+<tr><td><code>medium_id</code></td><td>Marketing medium (UTM)</td><td>integer</td></tr>
+<tr><td><code>utm_reference</code></td><td>Record that is the marketing source (model,number)</td><td>varchar</td></tr>
+<tr><td><code>access_token</code></td><td>Security token used for access through an external link</td><td>varchar</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>partner_invoice_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>partner_shipping_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>pricelist_id</code></td><td><a href="product_pricelist.html"><code>product_pricelist</code></a></td><td>Equals product_pricelist.id</td></tr>
+<tr><td><code>incoterm</code></td><td><a href="account_incoterms.html"><code>account_incoterms</code></a></td><td>Equals account_incoterms.id</td></tr>
+<tr><td><code>analytic_account_id</code></td><td><a href="account_analytic_account.html"><code>account_analytic_account</code></a></td><td>Equals account_analytic_account.id</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+<tr><td><code>assigned_website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>Equals website.id</td></tr>
+<tr><td><code>pending_email_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>Equals account_journal.id</td></tr>
+<tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>Equals account_fiscal_position.id</td></tr>
+<tr><td><code>payment_term_id</code></td><td><a href="account_payment_term.html"><code>account_payment_term</code></a></td><td>Equals account_payment_term.id</td></tr>
+<tr><td><code>preferred_payment_method_line_id</code></td><td><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a></td><td>Equals account_payment_method_line.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>Equals crm_team.id</td></tr>
+<tr><td><code>carrier_id</code></td><td><a href="delivery_carrier.html"><code>delivery_carrier</code></a></td><td>Equals delivery_carrier.id</td></tr>
+<tr><td><code>opportunity_id</code></td><td><a href="crm_lead.html"><code>crm_lead</code></a></td><td>Equals crm_lead.id</td></tr>
+<tr><td><code>sale_order_template_id</code></td><td><a href="sale_order_template.html"><code>sale_order_template</code></a></td><td>Equals sale_order_template.id</td></tr>
+<tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>Equals stock_warehouse.id</td></tr>
+<tr><td><code>project_id</code></td><td><a href="project_project.html"><code>project_project</code></a></td><td>Equals project_project.id</td></tr>
+<tr><td><code>campaign_id</code></td><td><a href="utm_campaign.html"><code>utm_campaign</code></a></td><td>Equals utm_campaign.id</td></tr>
+<tr><td><code>source_id</code></td><td><a href="utm_source.html"><code>utm_source</code></a></td><td>Equals utm_source.id</td></tr>
+<tr><td><code>medium_id</code></td><td><a href="utm_medium.html"><code>utm_medium</code></a></td><td>Equals utm_medium.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="sale_order_coupon_points.html"><code>sale_order_coupon_points</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="sale_order_transaction_rel.html"><code>sale_order_transaction_rel</code></a>, <a href="sale_order_tag_rel.html"><code>sale_order_tag_rel</code></a>, <a href="stock_reference_sale_rel.html"><code>stock_reference_sale_rel</code></a>, <a href="loyalty_card_sale_order_rel.html"><code>loyalty_card_sale_order_rel</code></a>, <a href="loyalty_rule_sale_order_rel.html"><code>loyalty_rule_sale_order_rel</code></a>, <a href="quotation_document_sale_order_rel.html"><code>quotation_document_sale_order_rel</code></a>, <a href="sale_order_disabled_auto_rewards_rel.html"><code>sale_order_disabled_auto_rewards_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/05-satis.md#sale_order">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/sale_order.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

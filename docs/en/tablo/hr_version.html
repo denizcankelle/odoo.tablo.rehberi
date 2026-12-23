@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hr_version table: Employee details that change over time (contract, job, wage) | Odoo</title>
+<meta name="description" content="Odoo table hr_version: Employee details that change over time (contract, job, wage). Descriptions and types of its 46 fields: name, employee_id, date_version, last_modified_uid, last_modified_date, identification_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_version.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_version.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_version.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "hr_version", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/hr_version.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m13">Employees and Working Schedules</a></nav>
+<h1><code>hr_version</code> table</h1>
+<p>Employee details that change over time (contract, job, wage). Part of the Employees and Working Schedules module in the Odoo database.</p>
+<p class="not">Odoo model <code>hr.version</code>, added by the <code>hr</code> module.</p>
+<p class="not">New in 19.0, it replaced the <code>hr_contract</code> table. An employee can have several rows; for a given date, take the latest row whose <code>date_version</code> is on or before that date.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Record name</td><td>varchar</td></tr>
+<tr><td><code>employee_id</code></td><td>Employee; empty on contract templates</td><td>integer</td></tr>
+<tr><td><code>date_version</code></td><td>Date from which the details are valid</td><td>date</td></tr>
+<tr><td><code>last_modified_uid</code></td><td>Last changed by</td><td>integer</td></tr>
+<tr><td><code>last_modified_date</code></td><td>Time of the last change</td><td>timestamp</td></tr>
+<tr><td><code>identification_id</code></td><td>Identification number</td><td>varchar</td></tr>
+<tr><td><code>passport_id</code></td><td>Passport number</td><td>varchar</td></tr>
+<tr><td><code>passport_expiration_date</code></td><td>Passport expiration date</td><td>date</td></tr>
+<tr><td><code>sex</code></td><td>Gender (male: Male, female: Female)</td><td>varchar</td></tr>
+<tr><td><code>marital</code></td><td>Marital status</td><td>varchar</td></tr>
+<tr><td><code>spouse_complete_name</code></td><td>Spouse&#x27;s name</td><td>varchar</td></tr>
+<tr><td><code>spouse_birthdate</code></td><td>Spouse&#x27;s date of birth</td><td>date</td></tr>
+<tr><td><code>children</code></td><td>Number of children</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Nationality</td><td>integer</td></tr>
+<tr><td><code>distance_home_work</code></td><td>Home-work distance</td><td>integer</td></tr>
+<tr><td><code>distance_home_work_unit</code></td><td>Unit of the distance (kilometers: km, miles: mi)</td><td>varchar</td></tr>
+<tr><td><code>department_id</code></td><td>Department</td><td>integer</td></tr>
+<tr><td><code>job_id</code></td><td>Job position</td><td>integer</td></tr>
+<tr><td><code>job_title</code></td><td>Job title</td><td>varchar</td></tr>
+<tr><td><code>address_id</code></td><td>Work address</td><td>integer</td></tr>
+<tr><td><code>departure_id</code></td><td>Departure record</td><td>integer</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td>Working schedule</td><td>integer</td></tr>
+<tr><td><code>contract_date_start</code></td><td>Contract start</td><td>date</td></tr>
+<tr><td><code>contract_date_end</code></td><td>Contract end; empty for open-ended contracts</td><td>date</td></tr>
+<tr><td><code>trial_date_end</code></td><td>End of the trial period</td><td>date</td></tr>
+<tr><td><code>fixed_term</code></td><td>Is it a fixed-term contract?</td><td>boolean</td></tr>
+<tr><td><code>structure_type_id</code></td><td>Salary structure type</td><td>integer</td></tr>
+<tr><td><code>wage</code></td><td>Gross monthly wage</td><td>numeric</td></tr>
+<tr><td><code>hr_responsible_id</code></td><td>HR responsible</td><td>integer</td></tr>
+<tr><td><code>is_custom_job_title</code></td><td>Was the job title typed manually?</td><td>boolean</td></tr>
+<tr><td><code>private_city_id</code></td><td>City record of the home address [<code>hr_address_extended</code> module]</td><td>integer</td></tr>
+<tr><td><code>allocation_from_working_schedule_id</code></td><td>Time off allocation derived from the working schedule [<code>hr_holidays</code> module]</td><td>integer</td></tr>
+<tr><td><code>private_street</code></td><td>Home address</td><td>varchar</td></tr>
+<tr><td><code>private_street2</code></td><td>Home address 2</td><td>varchar</td></tr>
+<tr><td><code>private_city</code></td><td>City of the home address</td><td>varchar</td></tr>
+<tr><td><code>private_state_id</code></td><td>State of the home address</td><td>integer</td></tr>
+<tr><td><code>private_zip</code></td><td>ZIP code of the home address</td><td>varchar</td></tr>
+<tr><td><code>private_country_id</code></td><td>Country of the home address</td><td>integer</td></tr>
+<tr><td><code>km_home_work</code></td><td>Home-work distance (km)</td><td>integer</td></tr>
+<tr><td><code>work_location_id</code></td><td>Work location</td><td>integer</td></tr>
+<tr><td><code>tz</code></td><td>Time zone</td><td>varchar</td></tr>
+<tr><td><code>contract_template_id</code></td><td>Contract template</td><td>integer</td></tr>
+<tr><td><code>employee_type_id</code></td><td>Employee type</td><td>integer</td></tr>
+<tr><td><code>attendance_based</code></td><td>Computed from attendance? [<code>hr_attendance</code> module]</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Is the record active? false means archived and hidden from screens</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>employee_id</code></td><td><a href="hr_employee.html"><code>hr_employee</code></a></td><td>Equals hr_employee.id</td></tr>
+<tr><td><code>last_modified_uid</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>Equals hr_department.id</td></tr>
+<tr><td><code>job_id</code></td><td><a href="hr_job.html"><code>hr_job</code></a></td><td>Equals hr_job.id</td></tr>
+<tr><td><code>address_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>departure_id</code></td><td><a href="hr_employee_departure.html"><code>hr_employee_departure</code></a></td><td>Equals hr_employee_departure.id</td></tr>
+<tr><td><code>resource_calendar_id</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
+<tr><td><code>structure_type_id</code></td><td><a href="hr_payroll_structure_type.html"><code>hr_payroll_structure_type</code></a></td><td>Equals hr_payroll_structure_type.id</td></tr>
+<tr><td><code>hr_responsible_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>private_city_id</code></td><td><a href="res_city.html"><code>res_city</code></a></td><td>Equals res_city.id</td></tr>
+<tr><td><code>allocation_from_working_schedule_id</code></td><td><a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a></td><td>Equals hr_leave_allocation.id</td></tr>
+<tr><td><code>private_state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>Equals res_country_state.id</td></tr>
+<tr><td><code>private_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>work_location_id</code></td><td><a href="hr_work_location.html"><code>hr_work_location</code></a></td><td>Equals hr_work_location.id</td></tr>
+<tr><td><code>contract_template_id</code></td><td><a href="hr_version.html"><code>hr_version</code></a></td><td>Equals hr_version.id</td></tr>
+<tr><td><code>employee_type_id</code></td><td><a href="hr_employee_type.html"><code>hr_employee_type</code></a></td><td>Equals hr_employee_type.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="hr_employee.html"><code>hr_employee</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/14-calisan.md#hr_version">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/hr_version.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

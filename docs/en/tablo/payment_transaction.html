@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>payment_transaction table: Online payment transactions | Odoo</title>
+<meta name="description" content="Odoo table payment_transaction: Online payment transactions. Descriptions and types of its 29 fields: reference, partner_id, state, provider_reference, state_message, last_state_change.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/payment_transaction.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_transaction.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/payment_transaction.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "payment_transaction", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/payment_transaction.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m3">Online Payments</a></nav>
+<h1><code>payment_transaction</code> table</h1>
+<p>Online payment transactions. Part of the Online Payments module in the Odoo database.</p>
+<p class="not">Odoo model <code>payment.transaction</code>, added by the <code>payment</code> module.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>reference</code></td><td>Transaction reference</td><td>varchar</td></tr>
+<tr><td><code>partner_id</code></td><td>Contact or company</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: Draft, pending: Pending, authorized: Authorized, done: Confirmed, cancel: Cancelled, error: Error)</td><td>varchar</td></tr>
+<tr><td><code>provider_reference</code></td><td>Transaction reference at the provider</td><td>varchar</td></tr>
+<tr><td><code>state_message</code></td><td>Status message</td><td>text</td></tr>
+<tr><td><code>last_state_change</code></td><td>Time of the last status change</td><td>timestamp</td></tr>
+<tr><td><code>operation</code></td><td>Operation type (online_redirect: Payment with redirection, online_direct: Direct payment, online_token: Payment by saved card, offline: By saved card without the customer, validation: Card validation, refund: Refund)</td><td>varchar</td></tr>
+<tr><td><code>token_id</code></td><td>Saved card</td><td>integer</td></tr>
+<tr><td><code>source_transaction_id</code></td><td>Source transaction of the refund or partial capture</td><td>integer</td></tr>
+<tr><td><code>is_post_processed</code></td><td>Was the post-processing done?</td><td>boolean</td></tr>
+<tr><td><code>tokenize</code></td><td>Save the card?</td><td>boolean</td></tr>
+<tr><td><code>landing_route</code></td><td>Page opened after the payment</td><td>varchar</td></tr>
+<tr><td><code>partner_email</code></td><td>Customer&#x27;s email</td><td>varchar</td></tr>
+<tr><td><code>partner_address</code></td><td>Customer&#x27;s address</td><td>varchar</td></tr>
+<tr><td><code>partner_zip</code></td><td>ZIP code</td><td>varchar</td></tr>
+<tr><td><code>partner_city</code></td><td>City</td><td>varchar</td></tr>
+<tr><td><code>partner_state_id</code></td><td>State / province</td><td>integer</td></tr>
+<tr><td><code>partner_country_id</code></td><td>Country</td><td>integer</td></tr>
+<tr><td><code>payment_id</code></td><td>Resulting payment record [<code>account_payment</code> module]</td><td>integer</td></tr>
+<tr><td><code>partner_lang</code></td><td>Customer&#x27;s language</td><td>varchar</td></tr>
+<tr><td><code>provider_id</code></td><td>Payment provider</td><td>integer</td></tr>
+<tr><td><code>payment_method_id</code></td><td>Payment method</td><td>integer</td></tr>
+<tr><td><code>amount</code></td><td>Amount</td><td>numeric</td></tr>
+<tr><td><code>currency_id</code></td><td>Currency</td><td>integer</td></tr>
+<tr><td><code>is_live</code></td><td>Is it the live environment? false means test</td><td>boolean</td></tr>
+<tr><td><code>partner_name</code></td><td>Contact&#x27;s name</td><td>varchar</td></tr>
+<tr><td><code>partner_phone</code></td><td>Contact&#x27;s phone</td><td>varchar</td></tr>
+<tr><td><code>pos_order_id</code></td><td>Point of sale order [<code>pos_online_payment</code> module]</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>token_id</code></td><td><a href="payment_token.html"><code>payment_token</code></a></td><td>Equals payment_token.id</td></tr>
+<tr><td><code>source_transaction_id</code></td><td><a href="payment_transaction.html"><code>payment_transaction</code></a></td><td>Equals payment_transaction.id</td></tr>
+<tr><td><code>partner_state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>Equals res_country_state.id</td></tr>
+<tr><td><code>partner_country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
+<tr><td><code>payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>Equals account_payment.id</td></tr>
+<tr><td><code>provider_id</code></td><td><a href="payment_provider.html"><code>payment_provider</code></a></td><td>Equals payment_provider.id</td></tr>
+<tr><td><code>payment_method_id</code></td><td><a href="payment_method.html"><code>payment_method</code></a></td><td>Equals payment_method.id</td></tr>
+<tr><td><code>currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
+<tr><td><code>pos_order_id</code></td><td><a href="pos_order.html"><code>pos_order</code></a></td><td>Equals pos_order.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_payment.html"><code>account_payment</code></a>, <a href="payment_data.html"><code>payment_data</code></a>, <a href="account_invoice_transaction_rel.html"><code>account_invoice_transaction_rel</code></a>, <a href="sale_order_transaction_rel.html"><code>sale_order_transaction_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/04-cevrimici-odeme.md#payment_transaction">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/payment_transaction.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

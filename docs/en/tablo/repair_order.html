@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>repair_order table: Repair orders | Odoo</title>
+<meta name="description" content="Odoo table repair_order: Repair orders. Descriptions and types of its 27 fields: name, move_id, picking_id, product_id, partner_id, state.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/repair_order.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/repair_order.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/repair_order.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "repair_order", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/repair_order.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m10">Repairs and Maintenance</a></nav>
+<h1><code>repair_order</code> table</h1>
+<p>Repair orders. Part of the Repairs and Maintenance module in the Odoo database.</p>
+<p class="not">Odoo model <code>repair.order</code>, added by the <code>repair</code> module.</p>
+<p class="not">Added and removed parts are in <code>stock_move</code>, linked through <code>repair_id</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Repair number</td><td>varchar</td></tr>
+<tr><td><code>move_id</code></td><td>Stock move of the repaired product</td><td>integer</td></tr>
+<tr><td><code>picking_id</code></td><td>Transfer the product came in with</td><td>integer</td></tr>
+<tr><td><code>product_id</code></td><td>Product being repaired</td><td>integer</td></tr>
+<tr><td><code>partner_id</code></td><td>Customer</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Status (draft: New, confirmed: Confirmed, done: Repaired, cancel: Cancelled)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Responsible</td><td>integer</td></tr>
+<tr><td><code>priority</code></td><td>Priority (0: Normal, 1: Urgent)</td><td>varchar</td></tr>
+<tr><td><code>internal_notes</code></td><td>Internal notes</td><td>text</td></tr>
+<tr><td><code>under_warranty</code></td><td>Is it under warranty?</td><td>boolean</td></tr>
+<tr><td><code>schedule_date</code></td><td>Scheduled time</td><td>timestamp</td></tr>
+<tr><td><code>product_qty</code></td><td>Quantity repaired</td><td>numeric</td></tr>
+<tr><td><code>sale_order_id</code></td><td>Sales order</td><td>integer</td></tr>
+<tr><td><code>product_location_src_id</code></td><td>Product location before the repair</td><td>integer</td></tr>
+<tr><td><code>product_location_dest_id</code></td><td>Product location after the repair</td><td>integer</td></tr>
+<tr><td><code>location_id</code></td><td>Location the parts are taken from</td><td>integer</td></tr>
+<tr><td><code>location_dest_id</code></td><td>Location of the added parts</td><td>integer</td></tr>
+<tr><td><code>parts_location_id</code></td><td>Location of removed parts</td><td>integer</td></tr>
+<tr><td><code>recycle_location_id</code></td><td>Location of recycled parts</td><td>integer</td></tr>
+<tr><td><code>is_parts_available</code></td><td>Are all parts available?</td><td>boolean</td></tr>
+<tr><td><code>is_parts_late</code></td><td>Are any parts late?</td><td>boolean</td></tr>
+<tr><td><code>repair_properties</code></td><td>Values of the properties</td><td>jsonb</td></tr>
+<tr><td><code>uom_id</code></td><td>Unit of measure</td><td>integer</td></tr>
+<tr><td><code>lot_id</code></td><td>Lot or serial number</td><td>integer</td></tr>
+<tr><td><code>picking_type_id</code></td><td>Stock operation type</td><td>integer</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td>Sales order line</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Company</td><td>integer</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>move_id</code></td><td><a href="stock_move.html"><code>stock_move</code></a></td><td>Equals stock_move.id</td></tr>
+<tr><td><code>picking_id</code></td><td><a href="stock_picking.html"><code>stock_picking</code></a></td><td>Equals stock_picking.id</td></tr>
+<tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>Equals product_product.id</td></tr>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>Equals res_users.id</td></tr>
+<tr><td><code>sale_order_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>Equals sale_order.id</td></tr>
+<tr><td><code>product_location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>product_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>parts_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>recycle_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
+<tr><td><code>uom_id</code></td><td><a href="uom_uom.html"><code>uom_uom</code></a></td><td>Equals uom_uom.id</td></tr>
+<tr><td><code>lot_id</code></td><td><a href="stock_lot.html"><code>stock_lot</code></a></td><td>Equals stock_lot.id</td></tr>
+<tr><td><code>picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>Equals stock_picking_type.id</td></tr>
+<tr><td><code>sale_order_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>Equals sale_order_line.id</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="repair_service_line.html"><code>repair_service_line</code></a>, <a href="repair_order_repair_tags_rel.html"><code>repair_order_repair_tags_rel</code></a>, <a href="stock_reference_repair_rel.html"><code>stock_reference_repair_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/11-onarim-bakim.md#repair_order">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/repair_order.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>

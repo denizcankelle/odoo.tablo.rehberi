@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mail_message table: Messages, notes and emails | Odoo</title>
+<meta name="description" content="Odoo table mail_message: Messages, notes and emails. Descriptions and types of its 29 fields: date, subject, body, parent_id, model, res_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_message.html">
+<link rel="alternate" hreflang="tr" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_message.html">
+<link rel="alternate" hreflang="en" href="https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_message.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Table Guide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/"}, {"@type": "ListItem", "position": 2, "name": "All tables", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "mail_message", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/en/tablo/mail_message.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m20">Messaging, Email and SMS</a></nav>
+<h1><code>mail_message</code> table</h1>
+<p>Messages, notes and emails. Part of the Messaging, Email and SMS module in the Odoo database.</p>
+<p class="not">Odoo model <code>mail.message</code>, added by the <code>mail</code> module.</p>
+<p class="not">All correspondence under documents is here. It is linked to the document through <code>model</code> and <code>res_id</code>: for a sales order, <code>model = &#x27;sale.order&#x27;</code>.</p>
+<p>Primary key: <code>id</code></p>
+<h2>Fields</h2>
+<table class="al"><thead><tr><th>Field</th><th>Description</th><th>Type</th></tr></thead><tbody>
+<tr><td><code>date</code></td><td>Date</td><td>timestamp</td></tr>
+<tr><td><code>subject</code></td><td>Subject</td><td>varchar</td></tr>
+<tr><td><code>body</code></td><td>Content</td><td>text</td></tr>
+<tr><td><code>parent_id</code></td><td>Message it replies to</td><td>integer</td></tr>
+<tr><td><code>model</code></td><td>Model of the related record</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Number of the related record</td><td>integer</td></tr>
+<tr><td><code>record_company_id</code></td><td>Company of the related record</td><td>integer</td></tr>
+<tr><td><code>message_type</code></td><td>Type (email: Incoming email, comment: Comment, email_outgoing: Outgoing email, notification: System notification, auto_comment: Automated message, out_of_office: Out-of-office reply, user_notification: User-specific notification, tracking: Change record, sms: SMS, snailmail: Post)</td><td>varchar</td></tr>
+<tr><td><code>subtype_id</code></td><td>Subtype</td><td>integer</td></tr>
+<tr><td><code>mail_activity_type_id</code></td><td>Activity type</td><td>integer</td></tr>
+<tr><td><code>is_internal</code></td><td>Visible to internal users only?</td><td>boolean</td></tr>
+<tr><td><code>author_id</code></td><td>Author (contact)</td><td>integer</td></tr>
+<tr><td><code>author_guest_id</code></td><td>Guest author</td><td>integer</td></tr>
+<tr><td><code>message_id</code></td><td>Technical identifier of the email</td><td>varchar</td></tr>
+<tr><td><code>pinned_at</code></td><td>Time it was pinned</td><td>timestamp</td></tr>
+<tr><td><code>incoming_email_to</code></td><td>Recipients of the incoming email</td><td>text</td></tr>
+<tr><td><code>incoming_email_cc</code></td><td>CC recipients of the incoming email</td><td>varchar</td></tr>
+<tr><td><code>outgoing_email_to</code></td><td>Additional recipients of the outgoing email</td><td>varchar</td></tr>
+<tr><td><code>record_alias_domain_id</code></td><td>Email domain of the related record</td><td>integer</td></tr>
+<tr><td><code>reply_to_force_new</code></td><td>Do replies open a separate record?</td><td>boolean</td></tr>
+<tr><td><code>email_add_signature</code></td><td>Add the signature?</td><td>boolean</td></tr>
+<tr><td><code>source_template_id</code></td><td>Email template that generated the message [<code>mail_tracking</code> module]</td><td>integer</td></tr>
+<tr><td><code>source_view_id</code></td><td>View that generated the message [<code>mail_tracking</code> module]</td><td>integer</td></tr>
+<tr><td><code>source_sms_template_id</code></td><td>SMS template that generated the message [<code>mail_tracking_sms</code> module]</td><td>integer</td></tr>
+<tr><td><code>source_mailing_id</code></td><td>Mass mailing that generated the message [<code>mail_tracking_mass_mailing</code> module]</td><td>integer</td></tr>
+<tr><td><code>email_from</code></td><td>Sender&#x27;s email address</td><td>varchar</td></tr>
+<tr><td><code>reply_to</code></td><td>Reply address</td><td>varchar</td></tr>
+<tr><td><code>mail_server_id</code></td><td>Outgoing mail server</td><td>integer</td></tr>
+<tr><td><code>email_layout_xmlid</code></td><td>Technical identifier of the email layout</td><td>varchar</td></tr>
+</tbody></table>
+<h2>Related tables</h2>
+<table><thead><tr><th>Field</th><th>Table</th><th>Condition</th></tr></thead><tbody>
+<tr><td><code>parent_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>Equals mail_message.id</td></tr>
+<tr><td><code>record_company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
+<tr><td><code>subtype_id</code></td><td><a href="mail_message_subtype.html"><code>mail_message_subtype</code></a></td><td>Equals mail_message_subtype.id</td></tr>
+<tr><td><code>mail_activity_type_id</code></td><td><a href="mail_activity_type.html"><code>mail_activity_type</code></a></td><td>Equals mail_activity_type.id</td></tr>
+<tr><td><code>author_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
+<tr><td><code>author_guest_id</code></td><td><a href="mail_guest.html"><code>mail_guest</code></a></td><td>Equals mail_guest.id</td></tr>
+<tr><td><code>record_alias_domain_id</code></td><td><a href="mail_alias_domain.html"><code>mail_alias_domain</code></a></td><td>Equals mail_alias_domain.id</td></tr>
+<tr><td><code>source_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>Equals mail_template.id</td></tr>
+<tr><td><code>source_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>Equals ir_ui_view.id</td></tr>
+<tr><td><code>source_sms_template_id</code></td><td><a href="sms_template.html"><code>sms_template</code></a></td><td>Equals sms_template.id</td></tr>
+<tr><td><code>source_mailing_id</code></td><td><a href="mailing_mailing.html"><code>mailing_mailing</code></a></td><td>Equals mailing_mailing.id</td></tr>
+<tr><td><code>mail_server_id</code></td><td><a href="ir_mail_server.html"><code>ir_mail_server</code></a></td><td>Equals ir_mail_server.id</td></tr>
+</tbody></table>
+<h2>Tables that refer to this table</h2>
+<p><a href="mail_tracking_value.html"><code>mail_tracking_value</code></a>, <a href="mail_notification.html"><code>mail_notification</code></a>, <a href="mail_mail.html"><code>mail_mail</code></a>, <a href="mail_message_schedule.html"><code>mail_message_schedule</code></a>, <a href="mail_message_reaction.html"><code>mail_message_reaction</code></a>, <a href="mail_message_translation.html"><code>mail_message_translation</code></a>, <a href="mail_message_link_preview.html"><code>mail_message_link_preview</code></a>, <a href="mail_poll.html"><code>mail_poll</code></a>, <a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_call_history.html"><code>discuss_call_history</code></a>, <a href="sms_sms.html"><code>sms_sms</code></a>, <a href="rating_rating.html"><code>rating_rating</code></a>, <a href="mail_group_message.html"><code>mail_group_message</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="message_attachment_rel.html"><code>message_attachment_rel</code></a>, <a href="mail_message_res_partner_rel.html"><code>mail_message_res_partner_rel</code></a>, <a href="mail_message_res_partner_bookmarked_rel.html"><code>mail_message_res_partner_bookmarked_rel</code></a>, <a href="mail_message_res_partner_cc_rel.html"><code>mail_message_res_partner_cc_rel</code></a>, <a href="chatbot_message.html"><code>chatbot_message</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/21-mesajlasma.md#mail_message">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
+<footer>
+<p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>
+<p><a href="../">Search tables and fields</a>, <a href="../tablolar.html">all tables</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">table equivalents across programs</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub repository</a>, <a href="../../tablo/mail_message.html" hreflang="tr" lang="tr">Türkçe</a></p>
+</footer>
+</main>
+</body>
+</html>
