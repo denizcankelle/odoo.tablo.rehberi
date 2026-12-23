@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_work_entry_type tablosu: Süre türleri: çalışma, fazla mesai ve izin türleri | Odoo</title>
-<meta name="description" content="Odoo hr_work_entry_type tablosu: Süre türleri: çalışma, fazla mesai ve izin türleri. 24 alanın Türkçe açıklaması ve tipi: name, code, count_as, request_unit, unit_of_measure, requires_allocation.">
+<meta name="description" content="Odoo hr_work_entry_type tablosu: Süre türleri: çalışma, fazla mesai ve izin türleri. 31 alanın Türkçe açıklaması ve tipi: name, code, count_as, request_unit, unit_of_measure, requires_allocation.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_work_entry_type.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -37,6 +37,13 @@
 <tr><td><code>max_allowed_negative</code></td><td>En çok eksi bakiye [<code>hr_holidays</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>time_off_selectable</code></td><td>İzin olarak seçilebilir mi? [<code>hr_holidays</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>amount_rate</code></td><td>Ücret çarpanı</td><td>double precision</td></tr>
+<tr><td><code>display_code</code></td><td>Takvimde gösterilen kısa kod [çevrilebilir]</td><td>jsonb (3)</td></tr>
+<tr><td><code>resource_calendar_selectable</code></td><td>Çalışma takviminde seçilebilir mi?</td><td>boolean</td></tr>
+<tr><td><code>create_calendar_meeting</code></td><td>İzin takvimde gösterilsin mi? [<code>hr_holidays</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>hide_on_dashboard</code></td><td>İzin panosunda gizlensin mi? [<code>hr_holidays</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>leave_notif_subtype_id</code></td><td>İzin bildiriminin alt türü [<code>hr_holidays</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>allocation_notif_subtype_id</code></td><td>İzin hakkı bildiriminin alt türü [<code>hr_holidays</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>allow_request_on_top</code></td><td>Başka iznin üstüne istenebilir mi? [<code>hr_holidays</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>external_code</code></td><td>Dış sistemdeki kodu</td><td>varchar</td></tr>
 <tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
 <tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
@@ -47,10 +54,12 @@
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>leave_notif_subtype_id</code></td><td><a href="mail_message_subtype.html"><code>mail_message_subtype</code></a></td><td>mail_message_subtype.id alanına eşit</td></tr>
+<tr><td><code>allocation_notif_subtype_id</code></td><td><a href="mail_message_subtype.html"><code>mail_message_subtype</code></a></td><td>mail_message_subtype.id alanına eşit</td></tr>
 <tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="resource_calendar_attendance.html"><code>resource_calendar_attendance</code></a>, <a href="resource_calendar_leaves.html"><code>resource_calendar_leaves</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a>, <a href="hr_leave_accrual_plan.html"><code>hr_leave_accrual_plan</code></a>, <a href="hr_attendance.html"><code>hr_attendance</code></a>, <a href="hr_time_rule.html"><code>hr_time_rule</code></a></p>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="resource_calendar_attendance.html"><code>resource_calendar_attendance</code></a>, <a href="resource_calendar_leaves.html"><code>resource_calendar_leaves</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_leave_allocation.html"><code>hr_leave_allocation</code></a>, <a href="hr_leave_accrual_plan.html"><code>hr_leave_accrual_plan</code></a>, <a href="hr_attendance.html"><code>hr_attendance</code></a>, <a href="hr_time_rule.html"><code>hr_time_rule</code></a>, <a href="hr_time_rule_condition_work_entry_type_rel.html"><code>hr_time_rule_condition_work_entry_type_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/15-izin-yoklama.md#hr_work_entry_type">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

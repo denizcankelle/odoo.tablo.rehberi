@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>crm_lead tablosu: Müşteri adayları ve satış fırsatları | Odoo</title>
-<meta name="description" content="Odoo crm_lead tablosu: Müşteri adayları ve satış fırsatları. 58 alanın Türkçe açıklaması ve tipi: name, partner_id, type, user_id, partner_name, contact_name.">
+<meta name="description" content="Odoo crm_lead tablosu: Müşteri adayları ve satış fırsatları. 69 alanın Türkçe açıklaması ve tipi: name, partner_id, type, user_id, partner_name, contact_name.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/crm_lead.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -49,6 +49,17 @@
 <tr><td><code>lost_reason_id</code></td><td>Kaybetme nedeni</td><td>integer</td></tr>
 <tr><td><code>lead_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
 <tr><td><code>event_lead_rule_id</code></td><td>Adayı oluşturan etkinlik kuralı [<code>event_crm</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>origin_channel_id</code></td><td>Fırsatın açıldığı canlı destek görüşmesi [<code>crm_livechat</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>reveal_id</code></td><td>Zenginleştirme hizmetindeki kimlik [<code>iap_crm</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>iap_enrich_done</code></td><td>Şirket bilgileri tamamlandı mı? [<code>crm_iap_enrich</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>lead_mining_request_id</code></td><td>Adayı üreten arama isteği [<code>crm_iap_mine</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>reveal_ip</code></td><td>Adayın bulunduğu IP adresi [<code>website_crm_iap_reveal</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>reveal_iap_credits</code></td><td>Harcanan hizmet kredisi [<code>website_crm_iap_reveal</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>reveal_rule_id</code></td><td>Adayı üreten ziyaretçi kuralı [<code>website_crm_iap_reveal</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>partner_latitude</code></td><td>Enlem [<code>website_crm_partner_assign</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>partner_longitude</code></td><td>Boylam [<code>website_crm_partner_assign</code> modülü]</td><td>numeric</td></tr>
+<tr><td><code>partner_assigned_id</code></td><td>Fırsatın verildiği iş ortağı [<code>website_crm_partner_assign</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>date_partner_assign</code></td><td>İş ortağına verildiği tarih [<code>website_crm_partner_assign</code> modülü]</td><td>date</td></tr>
 <tr><td><code>phone_sanitized</code></td><td>Uluslararası biçime çevrilmiş telefon</td><td>varchar</td></tr>
 <tr><td><code>email_normalized</code></td><td>Karşılaştırma için sadeleştirilmiş e-posta adresi</td><td>varchar</td></tr>
 <tr><td><code>team_id</code></td><td>Satış ekibi</td><td>integer</td></tr>
@@ -86,6 +97,10 @@
 <tr><td><code>recurring_plan</code></td><td><a href="crm_recurring_plan.html"><code>crm_recurring_plan</code></a></td><td>crm_recurring_plan.id alanına eşit</td></tr>
 <tr><td><code>lost_reason_id</code></td><td><a href="crm_lost_reason.html"><code>crm_lost_reason</code></a></td><td>crm_lost_reason.id alanına eşit</td></tr>
 <tr><td><code>event_lead_rule_id</code></td><td><a href="event_lead_rule.html"><code>event_lead_rule</code></a></td><td>event_lead_rule.id alanına eşit</td></tr>
+<tr><td><code>origin_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
+<tr><td><code>lead_mining_request_id</code></td><td><a href="crm_iap_lead_mining_request.html"><code>crm_iap_lead_mining_request</code></a></td><td>crm_iap_lead_mining_request.id alanına eşit</td></tr>
+<tr><td><code>reveal_rule_id</code></td><td><a href="crm_reveal_rule.html"><code>crm_reveal_rule</code></a></td><td>crm_reveal_rule.id alanına eşit</td></tr>
+<tr><td><code>partner_assigned_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
 <tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
 <tr><td><code>stage_id</code></td><td><a href="crm_stage.html"><code>crm_stage</code></a></td><td>crm_stage.id alanına eşit</td></tr>
 <tr><td><code>lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>res_lang.id alanına eşit</td></tr>
@@ -98,7 +113,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="sale_order.html"><code>sale_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="crm_tag_rel.html"><code>crm_tag_rel</code></a></p>
+<p><a href="sale_order.html"><code>sale_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="crm_tag_rel.html"><code>crm_tag_rel</code></a>, <a href="crm_lead_declined_partner.html"><code>crm_lead_declined_partner</code></a>, <a href="crm_lead_event_registration_rel.html"><code>crm_lead_event_registration_rel</code></a>, <a href="crm_lead_website_visitor_rel.html"><code>crm_lead_website_visitor_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/06-crm.md#crm_lead">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

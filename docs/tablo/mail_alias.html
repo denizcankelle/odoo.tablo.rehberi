@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mail_alias tablosu: E-posta takma adları (gelen e-postadan kayıt açma) | Odoo</title>
-<meta name="description" content="Odoo mail_alias tablosu: E-posta takma adları (gelen e-postadan kayıt açma). 10 alanın Türkçe açıklaması ve tipi: alias_name, alias_full_name, alias_model_id, alias_defaults, alias_force_thread_id, alias_parent_model_id.">
+<meta name="description" content="Odoo mail_alias tablosu: E-posta takma adları (gelen e-postadan kayıt açma). 12 alanın Türkçe açıklaması ve tipi: alias_name, alias_full_name, alias_model_id, alias_defaults, alias_force_thread_id, alias_parent_model_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_alias.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -28,6 +28,8 @@
 <tr><td><code>alias_parent_thread_id</code></td><td>Sahibi olan kayıt</td><td>integer</td></tr>
 <tr><td><code>alias_contact</code></td><td>Kimler yazabilir? (everyone: Herkes, partners: Kayıtlı kişiler, followers: İzleyenler, employees: Çalışanlar)</td><td>varchar</td></tr>
 <tr><td><code>alias_status</code></td><td>Durum (not_tested: Denenmedi, valid: Geçerli, invalid: Geçersiz)</td><td>varchar</td></tr>
+<tr><td><code>alias_incoming_local</code></td><td>Yalnızca @ işaretinin soluna mı bakılsın?</td><td>boolean</td></tr>
+<tr><td><code>alias_bounced_content</code></td><td>Reddedilen e-postaya gönderilen yanıt [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>alias_domain_id</code></td><td>E-posta alan adı</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
@@ -37,7 +39,7 @@
 <tr><td><code>alias_domain_id</code></td><td><a href="mail_alias_domain.html"><code>mail_alias_domain</code></a></td><td>mail_alias_domain.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_journal.html"><code>account_journal</code></a>, <a href="crm_team.html"><code>crm_team</code></a>, <a href="maintenance_team.html"><code>maintenance_team</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_recruitment_source.html"><code>hr_recruitment_source</code></a></p>
+<p><a href="account_journal.html"><code>account_journal</code></a>, <a href="crm_team.html"><code>crm_team</code></a>, <a href="maintenance_team.html"><code>maintenance_team</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_recruitment_source.html"><code>hr_recruitment_source</code></a>, <a href="mail_group.html"><code>mail_group</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_alias">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

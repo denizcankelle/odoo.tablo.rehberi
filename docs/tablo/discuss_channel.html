@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>discuss_channel tablosu: Mesajlaşma kanalları ve sohbetler | Odoo</title>
-<meta name="description" content="Odoo discuss_channel tablosu: Mesajlaşma kanalları ve sohbetler. 10 alanın Türkçe açıklaması ve tipi: name, channel_type, description, is_readonly, parent_channel_id, from_message_id.">
+<meta name="description" content="Odoo discuss_channel tablosu: Mesajlaşma kanalları ve sohbetler. 34 alanın Türkçe açıklaması ve tipi: name, channel_type, description, is_readonly, parent_channel_id, from_message_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/discuss_channel.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -27,8 +27,32 @@
 <tr><td><code>parent_channel_id</code></td><td>Üst kanal</td><td>integer</td></tr>
 <tr><td><code>from_message_id</code></td><td>Kanalın açıldığı mesaj</td><td>integer</td></tr>
 <tr><td><code>group_public_id</code></td><td>Erişebilen yetki grubu</td><td>integer</td></tr>
+<tr><td><code>default_display_mode</code></td><td>Açılış görünümü (video_full_screen: Tam ekran görüntü)</td><td>varchar</td></tr>
+<tr><td><code>discuss_category_id</code></td><td>Kanal kategorisi</td><td>integer</td></tr>
+<tr><td><code>member_indices</code></td><td>Birleştirilmiş görselde yer alan üyeler</td><td>varchar</td></tr>
+<tr><td><code>sfu_channel_uuid</code></td><td>Görüntülü görüşme sunucusundaki kanal kimliği</td><td>varchar</td></tr>
+<tr><td><code>sfu_server_url</code></td><td>Görüntülü görüşme sunucusunun adresi</td><td>varchar</td></tr>
+<tr><td><code>livechat_lang_id</code></td><td>Canlı destek ziyaretçisinin dili [<code>im_livechat</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>livechat_end_dt</code></td><td>Canlı destek görüşmesinin bitişi; sürüyorsa boş [<code>im_livechat</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>livechat_channel_id</code></td><td>Canlı destek kanalı [<code>im_livechat</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>livechat_agent_requesting_help_history</code></td><td>Yardım isteyen temsilci [<code>im_livechat</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>livechat_agent_providing_help_history</code></td><td>Yardım eden temsilci [<code>im_livechat</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>livechat_note</code></td><td>Canlı destek notu [<code>im_livechat</code> modülü]</td><td>text</td></tr>
+<tr><td><code>livechat_status</code></td><td>Canlı destek durumu. Değerler: <code>in_progress</code>, <code>need_help</code> [<code>im_livechat</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>livechat_looking_for_help_since_dt</code></td><td>Yardımın istendiği zaman [<code>im_livechat</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>livechat_outcome</code></td><td>Görüşmenin sonucu (no_answer: Yanıtlanmadı, no_agent: Temsilci yoktu, no_failure: Başarılı, escalated: Başkasına aktarıldı) [<code>im_livechat</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>livechat_start_hour</code></td><td>Görüşmenin başladığı saat [<code>im_livechat</code> modülü]</td><td>double precision</td></tr>
+<tr><td><code>livechat_week_day</code></td><td>Görüşmenin günü (0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar) [<code>im_livechat</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>chatbot_current_step_id</code></td><td>Sohbet robotunun bulunduğu adım [<code>im_livechat</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>livechat_failure</code></td><td>Başarısızlık nedeni (no_answer: Yanıtlanmadı, no_agent: Temsilci yoktu, no_failure: Sorun yok) [<code>im_livechat</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>livechat_is_escalated</code></td><td>Başka temsilciye aktarıldı mı? [<code>im_livechat</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>livechat_rating</code></td><td>Ziyaretçinin puanı (1: Memnun değil, 3: Orta, 5: Memnun) [<code>im_livechat</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>has_crm_lead</code></td><td>Müşteri adayı oluştu mu? [<code>crm_livechat</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>is_pending_chat_request</code></td><td>Temsilcinin başlattığı, ziyaretçinin henüz yanıtlamadığı sohbet mi? [<code>website_livechat</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>livechat_visitor_id</code></td><td>Site ziyaretçisi [<code>website_livechat</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>last_interest_dt</code></td><td>Son etkileşim zamanı</td><td>timestamp</td></tr>
 <tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar (50)</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke [<code>im_livechat</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
@@ -36,9 +60,17 @@
 <tr><td><code>parent_channel_id</code></td><td><a href="discuss_channel.html"><code>discuss_channel</code></a></td><td>discuss_channel.id alanına eşit</td></tr>
 <tr><td><code>from_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
 <tr><td><code>group_public_id</code></td><td><a href="res_groups.html"><code>res_groups</code></a></td><td>res_groups.id alanına eşit</td></tr>
+<tr><td><code>discuss_category_id</code></td><td><a href="discuss_category.html"><code>discuss_category</code></a></td><td>discuss_category.id alanına eşit</td></tr>
+<tr><td><code>livechat_lang_id</code></td><td><a href="res_lang.html"><code>res_lang</code></a></td><td>res_lang.id alanına eşit</td></tr>
+<tr><td><code>livechat_channel_id</code></td><td><a href="im_livechat_channel.html"><code>im_livechat_channel</code></a></td><td>im_livechat_channel.id alanına eşit</td></tr>
+<tr><td><code>livechat_agent_requesting_help_history</code></td><td><a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a></td><td>im_livechat_channel_member_history.id alanına eşit</td></tr>
+<tr><td><code>livechat_agent_providing_help_history</code></td><td><a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a></td><td>im_livechat_channel_member_history.id alanına eşit</td></tr>
+<tr><td><code>chatbot_current_step_id</code></td><td><a href="chatbot_script_step.html"><code>chatbot_script_step</code></a></td><td>chatbot_script_step.id alanına eşit</td></tr>
+<tr><td><code>livechat_visitor_id</code></td><td><a href="website_visitor.html"><code>website_visitor</code></a></td><td>website_visitor.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="calendar_event.html"><code>calendar_event</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_call_history.html"><code>discuss_call_history</code></a>, <a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="discuss_channel_last_interest_update.html"><code>discuss_channel_last_interest_update</code></a></p>
+<p><a href="crm_lead.html"><code>crm_lead</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="discuss_channel_member.html"><code>discuss_channel_member</code></a>, <a href="discuss_call_history.html"><code>discuss_call_history</code></a>, <a href="discuss_channel_rtc_session.html"><code>discuss_channel_rtc_session</code></a>, <a href="discuss_channel_last_interest_update.html"><code>discuss_channel_last_interest_update</code></a>, <a href="discuss_channel_hr_department_rel.html"><code>discuss_channel_hr_department_rel</code></a>, <a href="discuss_channel_im_livechat_expertise_rel.html"><code>discuss_channel_im_livechat_expertise_rel</code></a>, <a href="discuss_channel_res_groups_rel.html"><code>discuss_channel_res_groups_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_agent_rel.html"><code>im_livechat_channel_member_history_discuss_channel_agent_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_bot_rel.html"><code>im_livechat_channel_member_history_discuss_channel_bot_rel</code></a>, <a href="im_livechat_channel_member_history_discuss_channel_customer_rel.html"><code>im_livechat_channel_member_history_discuss_channel_customer_rel</code></a>, <a href="im_livechat_channel_member_history.html"><code>im_livechat_channel_member_history</code></a>, <a href="chatbot_message.html"><code>chatbot_message</code></a>, <a href="gamification_challenge.html"><code>gamification_challenge</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#discuss_channel">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

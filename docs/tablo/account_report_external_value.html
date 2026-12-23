@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>account_report_external_value tablosu: Mali raporlara elle girilen veya devreden değerler | Odoo</title>
-<meta name="description" content="Odoo account_report_external_value tablosu: Mali raporlara elle girilen veya devreden değerler. 6 alanın Türkçe açıklaması ve tipi: name, date, text_value, target_report_expression_id, value, company_id.">
+<meta name="description" content="Odoo account_report_external_value tablosu: Mali raporlara elle girilen veya devreden değerler. 8 alanın Türkçe açıklaması ve tipi: name, date, text_value, target_report_expression_id, carryover_origin_expression_label, carryover_origin_report_line_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report_external_value.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -23,12 +23,15 @@
 <tr><td><code>date</code></td><td>Tarih</td><td>date</td></tr>
 <tr><td><code>text_value</code></td><td>Metin değer</td><td>varchar</td></tr>
 <tr><td><code>target_report_expression_id</code></td><td>Hedef ifade</td><td>integer</td></tr>
+<tr><td><code>carryover_origin_expression_label</code></td><td>Devreden değerin geldiği ifade</td><td>varchar</td></tr>
+<tr><td><code>carryover_origin_report_line_id</code></td><td>Devreden değerin geldiği satır</td><td>integer</td></tr>
 <tr><td><code>value</code></td><td>Değer</td><td>double precision</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>target_report_expression_id</code></td><td><a href="account_report_expression.html"><code>account_report_expression</code></a></td><td>account_report_expression.id alanına eşit</td></tr>
+<tr><td><code>carryover_origin_report_line_id</code></td><td><a href="account_report_line.html"><code>account_report_line</code></a></td><td>account_report_line.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_report_external_value">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>

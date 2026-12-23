@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pos_order_line tablosu: Kasa siparişi satırları | Odoo</title>
-<meta name="description" content="Odoo pos_order_line tablosu: Kasa siparişi satırları. 32 alanın Türkçe açıklaması ve tipi: name, order_id, product_id, qty, price_unit, price_subtotal.">
+<meta name="description" content="Odoo pos_order_line tablosu: Kasa siparişi satırları. 35 alanın Türkçe açıklaması ve tipi: name, order_id, product_id, qty, price_unit, price_subtotal.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_order_line.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -39,6 +39,9 @@
 <tr><td><code>is_reward_line</code></td><td>Ödül satırı mı? [<code>pos_loyalty</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>sale_order_origin_id</code></td><td>Bağlı satış siparişi [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>sale_order_line_id</code></td><td>Bağlı satış sipariş satırı [<code>pos_sale</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>gift_card_vals</code></td><td>Satılan hediye kartının bilgileri [<code>pos_loyalty</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>combo_id</code></td><td>Kombo grubu [<code>pos_self_order</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>down_payment_details</code></td><td>Avansın ayrıntıları [<code>pos_sale</code> modülü]</td><td>text</td></tr>
 <tr><td><code>price_extra</code></td><td>Ek fiyat</td><td>double precision</td></tr>
 <tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar</td></tr>
 <tr><td><code>combo_parent_id</code></td><td>Bağlı olduğu ana kombo satırı</td><td>integer</td></tr>
@@ -59,6 +62,7 @@
 <tr><td><code>refunded_orderline_id</code></td><td><a href="pos_order_line.html"><code>pos_order_line</code></a></td><td>pos_order_line.id alanına eşit</td></tr>
 <tr><td><code>sale_order_origin_id</code></td><td><a href="sale_order.html"><code>sale_order</code></a></td><td>sale_order.id alanına eşit</td></tr>
 <tr><td><code>sale_order_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>sale_order_line.id alanına eşit</td></tr>
+<tr><td><code>combo_id</code></td><td><a href="product_combo.html"><code>product_combo</code></a></td><td>product_combo.id alanına eşit</td></tr>
 <tr><td><code>combo_parent_id</code></td><td><a href="pos_order_line.html"><code>pos_order_line</code></a></td><td>pos_order_line.id alanına eşit</td></tr>
 <tr><td><code>combo_item_id</code></td><td><a href="product_combo_item.html"><code>product_combo_item</code></a></td><td>product_combo_item.id alanına eşit</td></tr>
 <tr><td><code>event_ticket_id</code></td><td><a href="event_event_ticket.html"><code>event_event_ticket</code></a></td><td>event_event_ticket.id alanına eşit</td></tr>
@@ -68,7 +72,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="pos_prep_line.html"><code>pos_prep_line</code></a>, <a href="pos_pack_operation_lot.html"><code>pos_pack_operation_lot</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="account_tax_pos_order_line_rel.html"><code>account_tax_pos_order_line_rel</code></a></p>
+<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="pos_prep_line.html"><code>pos_prep_line</code></a>, <a href="pos_pack_operation_lot.html"><code>pos_pack_operation_lot</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="account_tax_pos_order_line_rel.html"><code>account_tax_pos_order_line_rel</code></a>, <a href="pos_order_line_product_template_attribute_value_rel.html"><code>pos_order_line_product_template_attribute_value_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_order_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

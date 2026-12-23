@@ -4,10 +4,10 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`hr_employee`](#hr_employee) | Çalışan kartları | 54 |
-| [`hr_version`](#hr_version) | Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret) | 43 |
+| [`hr_employee`](#hr_employee) | Çalışan kartları | 62 |
+| [`hr_version`](#hr_version) | Çalışanın tarihe göre değişen bilgileri (sözleşme, görev, ücret) | 46 |
 | [`hr_department`](#hr_department) | Departmanlar | 10 |
-| [`hr_job`](#hr_job) | İş pozisyonları | 31 |
+| [`hr_job`](#hr_job) | İş pozisyonları | 35 |
 | [`hr_job_tag`](#hr_job_tag) | İş pozisyonu etiketleri | 2 |
 | [`hr_employee_type`](#hr_employee_type) | Çalışan türleri | 5 |
 | [`hr_employee_category`](#hr_employee_category) | Çalışan etiketleri | 2 |
@@ -16,10 +16,10 @@
 | [`hr_departure_reason`](#hr_departure_reason) | İşten ayrılma nedenleri | 4 |
 | [`hr_work_location`](#hr_work_location) | Çalışma yerleri | 6 |
 | [`hr_payroll_structure_type`](#hr_payroll_structure_type) | Ücret yapısı türleri | 3 |
-| [`hr_expense`](#hr_expense) | Masraflar | 35 |
+| [`hr_expense`](#hr_expense) | Masraflar | 36 |
 | [`hr_expense_product_job_position_limit`](#hr_expense_product_job_position_limit) | İş pozisyonuna göre masraf sınırları | 3 |
-| [`resource_calendar`](#resource_calendar) | Çalışma takvimleri | 9 |
-| [`resource_calendar_attendance`](#resource_calendar_attendance) | Çalışma takviminin gün ve saatleri | 11 |
+| [`resource_calendar`](#resource_calendar) | Çalışma takvimleri | 11 |
+| [`resource_calendar_attendance`](#resource_calendar_attendance) | Çalışma takviminin gün ve saatleri | 17 |
 | [`resource_calendar_leaves`](#resource_calendar_leaves) | Resmî tatiller ve takvimdeki kapalı zamanlar | 10 |
 | [`resource_resource`](#resource_resource) | Kaynaklar: çalışan ve iş merkezi kayıtlarının ortak bölümü | 9 |
 
@@ -67,6 +67,14 @@
 | `last_attendance_id` | integer |  | Son yoklama kaydı [`hr_attendance` modülü] |
 | `last_check_in` | timestamp |  | Son giriş zamanı [`hr_attendance` modülü] |
 | `last_check_out` | timestamp |  | Son çıkış zamanı [`hr_attendance` modülü] |
+| `work_permit_scheduled_activity` | boolean |  | Çalışma izni bitişi için aktivite açıldı mı? |
+| `id_card_name` | varchar |  | Kimlik kartı dosyasının adı |
+| `driving_license_name` | varchar |  | Ehliyet dosyasının adı |
+| `today_location_name` | varchar |  | Bugünkü çalışma yeri |
+| `email_sent` | boolean |  | Bugün yeterli e-posta gönderdi mi? [`hr_presence` modülü] |
+| `ip_connected` | boolean |  | İş yeri IP adresinden bağlandı mı? [`hr_presence` modülü] |
+| `manually_set_present` | boolean |  | Elle burada olarak işaretlendi mi? [`hr_presence` modülü] |
+| `manually_set_presence` | boolean |  | Varlık durumu elle mi girildi? [`hr_presence` modülü] |
 | `phone_sanitized` | varchar |  | Uluslararası biçime çevrilmiş telefon |
 | `contract_template_id` | integer |  | Sözleşme şablonu |
 | `work_phone` | varchar |  | İş telefonu |
@@ -96,8 +104,6 @@
 
 **Boş olamaz:** `resource_id`, `company_id`
 
-**Açıklanmayan diğer sütunlar:** `work_permit_scheduled_activity`, `id_card_name`, `driving_license_name`, `today_location_name`, `email_sent`, `ip_connected`, `manually_set_present`, `manually_set_presence`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -124,7 +130,7 @@
 | `sunday_location_id` | [`hr_work_location`](#hr_work_location) | `hr_work_location.id` alanına eşit |
 | `message_main_attachment_id` | [`ir_attachment`](24-sistem.md#ir_attachment) | `ir_attachment.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`employee_bank_account_rel`](25-iliski-tablolari.md#employee_bank_account_rel) (`employee_id`, `bank_account_id` → [`res_partner_bank`](01-kisi-sirket-kullanici.md#res_partner_bank)); [`employee_category_rel`](25-iliski-tablolari.md#employee_category_rel) (`employee_id`, `category_id` → [`hr_employee_category`](#hr_employee_category)); `hr_employee_hr_skill_rel` (`hr_employee_id`, `hr_skill_id` → [`hr_skill`](16-ise-alim-yetkinlik.md#hr_skill))
+**Çoktan çoğa ilişki tabloları:** [`employee_bank_account_rel`](25-iliski-tablolari.md#employee_bank_account_rel) (`employee_id`, `bank_account_id` → [`res_partner_bank`](01-kisi-sirket-kullanici.md#res_partner_bank)); [`employee_category_rel`](25-iliski-tablolari.md#employee_category_rel) (`employee_id`, `category_id` → [`hr_employee_category`](#hr_employee_category)); [`hr_employee_hr_skill_rel`](25-iliski-tablolari.md#hr_employee_hr_skill_rel) (`hr_employee_id`, `hr_skill_id` → [`hr_skill`](16-ise-alim-yetkinlik.md#hr_skill))
 
 ## hr_version
 
@@ -169,6 +175,9 @@
 | `structure_type_id` | integer |  | Ücret yapısı türü |
 | `wage` | numeric |  | Brüt aylık ücret |
 | `hr_responsible_id` | integer |  | İK sorumlusu |
+| `is_custom_job_title` | boolean |  | Unvan elle mi yazıldı? |
+| `private_city_id` | integer |  | Ev adresinin şehir kaydı [`hr_address_extended` modülü] |
+| `allocation_from_working_schedule_id` | integer |  | Çalışma takviminden doğan izin hakkı [`hr_holidays` modülü] |
 | `private_street` | varchar |  | Ev adresi |
 | `private_street2` | varchar |  | Ev adresi 2 |
 | `private_city` | varchar |  | Ev adresinin şehri |
@@ -186,8 +195,6 @@
 
 **Boş olamaz:** `date_version`, `last_modified_uid`, `last_modified_date`, `marital`, `distance_home_work_unit`, `resource_calendar_id`, `hr_responsible_id`, `tz`
 
-**Açıklanmayan diğer sütunlar:** `is_custom_job_title`, `private_city_id`, `allocation_from_working_schedule_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -202,6 +209,8 @@
 | `resource_calendar_id` | [`resource_calendar`](#resource_calendar) | `resource_calendar.id` alanına eşit |
 | `structure_type_id` | [`hr_payroll_structure_type`](#hr_payroll_structure_type) | `hr_payroll_structure_type.id` alanına eşit |
 | `hr_responsible_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `private_city_id` | [`res_city`](01-kisi-sirket-kullanici.md#res_city) | `res_city.id` alanına eşit |
+| `allocation_from_working_schedule_id` | [`hr_leave_allocation`](15-izin-yoklama.md#hr_leave_allocation) | `hr_leave_allocation.id` alanına eşit |
 | `private_state_id` | [`res_country_state`](01-kisi-sirket-kullanici.md#res_country_state) | `res_country_state.id` alanına eşit |
 | `private_country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
 | `work_location_id` | [`hr_work_location`](#hr_work_location) | `hr_work_location.id` alanına eşit |
@@ -263,6 +272,9 @@ Departmanlar
 | `salary_min` | numeric |  | En düşük ücret [`hr_recruitment` modülü] |
 | `salary_max` | numeric |  | En yüksek ücret [`hr_recruitment` modülü] |
 | `payment_interval` | varchar |  | Ücretin dönemi. Değerler: `hourly`, `daily`, `weekly`, `biweekly`, `monthly`, `yearly` [`hr_recruitment` modülü] |
+| `job_properties` | jsonb |  | Ek alanların değerleri [`hr_recruitment` modülü] |
+| `website_rating` | jsonb |  | İlan sayfasındaki puan bölümü [çevrilebilir, `website_hr_recruitment` modülü] |
+| `job_details` | jsonb |  | İlan sayfasındaki süreç bilgileri [çevrilebilir, `website_hr_recruitment` modülü] |
 | `requirements` | text |  | Gereklilikler |
 | `recruiter_id` | integer |  | İşe alım sorumlusu |
 | `department_id` | integer |  | Departman |
@@ -271,6 +283,7 @@ Departmanlar
 | `address_id` | integer |  | Adres (kişi kaydı) [`hr_recruitment` modülü] |
 | `manager_id` | integer |  | Yönetici [`hr_recruitment` modülü] |
 | `industry_id` | integer |  | Sektör [`hr_recruitment` modülü] |
+| `survey_id` | integer |  | Anket [`hr_recruitment_survey` modülü] |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website_hr_recruitment` modülü] |
 | `is_published` | boolean |  | Web sitesinde yayımlandı mı? [`website_hr_recruitment` modülü] |
 | `publish_on` | timestamp |  | Yayımlanması planlanan zaman [`website_hr_recruitment` modülü] |
@@ -289,8 +302,6 @@ Departmanlar
 
 **Boş olamaz:** `name`, `payment_interval`, `alias_id`, `company_id`
 
-**Açıklanmayan diğer sütunlar:** `job_properties`, `job_details`, `website_rating`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -303,10 +314,11 @@ Departmanlar
 | `address_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `manager_id` | [`hr_employee`](#hr_employee) | `hr_employee.id` alanına eşit |
 | `industry_id` | [`res_partner_industry`](01-kisi-sirket-kullanici.md#res_partner_industry) | `res_partner_industry.id` alanına eşit |
+| `survey_id` | [`survey_survey`](23-anket-bulten.md#survey_survey) | `survey_survey.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `job_favorite_recruiter_rel` (`job_id`, `recruiter_id` → [`hr_employee`](#hr_employee)); `hr_job_res_users_rel` (`hr_job_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); `hr_job_extended_interviewer_res_users` (`hr_job_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); `hr_job_hr_job_tag_rel` (`hr_job_id`, `hr_job_tag_id` → [`hr_job_tag`](#hr_job_tag)); `hr_job_hr_skill_rel` (`hr_job_id`, `hr_skill_id` → [`hr_skill`](16-ise-alim-yetkinlik.md#hr_skill))
+**Çoktan çoğa ilişki tabloları:** [`job_favorite_recruiter_rel`](25-iliski-tablolari.md#job_favorite_recruiter_rel) (`job_id`, `recruiter_id` → [`hr_employee`](#hr_employee)); [`hr_job_res_users_rel`](25-iliski-tablolari.md#hr_job_res_users_rel) (`hr_job_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); [`hr_job_extended_interviewer_res_users`](25-iliski-tablolari.md#hr_job_extended_interviewer_res_users) (`hr_job_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); [`hr_job_hr_job_tag_rel`](25-iliski-tablolari.md#hr_job_hr_job_tag_rel) (`hr_job_id`, `hr_job_tag_id` → [`hr_job_tag`](#hr_job_tag)); [`hr_job_hr_skill_rel`](25-iliski-tablolari.md#hr_job_hr_skill_rel) (`hr_job_id`, `hr_skill_id` → [`hr_skill`](16-ise-alim-yetkinlik.md#hr_skill))
 
 ## hr_job_tag
 
@@ -546,6 +558,7 @@ Masraflar
 | `former_sheet_id` | integer |  | Eski sürümdeki masraf raporunun numarası |
 | `has_existing_bill` | boolean |  | Faturası zaten var mı? |
 | `existing_bill_id` | integer |  | Var olan fatura |
+| `attach_receipts_to_invoice` | boolean |  | Fişler müşteri faturasına eklensin mi? [`sale_expense` modülü] |
 | `analytic_distribution` | jsonb |  | Analitik dağılım: analitik hesap numarası ve yüzde çiftleri |
 | `department_id` | integer |  | Departman |
 | `product_uom_id` | integer |  | Ölçü birimi |
@@ -561,8 +574,6 @@ Masraflar
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `price_unit`, `payment_mode`, `quantity`, `currency_id`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `attach_receipts_to_invoice`
 
 **İlişkiler**
 
@@ -613,7 +624,7 @@ Masraflar
 |---|---|---|
 | `product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `hr_expense_product_job_position_limit_hr_job_rel` (`hr_expense_product_job_position_limit_id`, `hr_job_id` → [`hr_job`](#hr_job))
+**Çoktan çoğa ilişki tabloları:** [`hr_expense_product_job_position_limit_hr_job_rel`](25-iliski-tablolari.md#hr_expense_product_job_position_limit_hr_job_rel) (`hr_expense_product_job_position_limit_id`, `hr_job_id` → [`hr_job`](#hr_job))
 
 ## resource_calendar
 
@@ -634,17 +645,19 @@ Masraflar
 | `hours_per_week` | numeric |  | Haftalık saat |
 | `work_time_rate` | double precision |  | Tam zamana göre oran |
 | `calendar_type` | varchar |  | Tür (fixed: Sabit, variable: Değişken, undefined: Belirsiz) |
+| `reference_calendar_id` | integer |  | Tam zamanlı karşılaştırma takvimi |
+| `leave_accrual_plan_id` | integer |  | Takvime bağlı izin hak ediş planı [`hr_holidays` modülü] |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `calendar_type`
 
-**Açıklanmayan diğer sütunlar:** `reference_calendar_id`, `leave_accrual_plan_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
+| `reference_calendar_id` | [`resource_calendar`](#resource_calendar) | `resource_calendar.id` alanına eşit |
+| `leave_accrual_plan_id` | [`hr_leave_accrual_plan`](15-izin-yoklama.md#hr_leave_accrual_plan) | `hr_leave_accrual_plan.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
 ## resource_calendar_attendance
@@ -664,6 +677,12 @@ Masraflar
 | `day_period` | varchar |  | Günün bölümü (morning: Sabah, afternoon: Öğleden sonra, full_day: Tam gün) |
 | `duration_hours` | double precision |  | Süre (saat) |
 | `duration_based` | boolean |  | Saat aralığı yerine süreyle mi tanımlı? |
+| `recurrency_type` | varchar |  | Tekrar türü (days: Gün, weeks: Hafta) |
+| `recurrency_interval` | integer |  | Tekrar aralığı |
+| `recurrency_end_type` | varchar |  | Tekrarın bitişi (forever: Sürekli, times: Tekrar sayısı, date: Tarih) |
+| `recurrency_count` | integer |  | Tekrar sayısı |
+| `recurrency_until` | date |  | Tekrarın bittiği tarih |
+| `recurrency_excluded_occurences` | jsonb |  | Tekrardan çıkarılan günler |
 | `hour_from` | double precision |  | Başlangıç saati (9,5 = 09.30) |
 | `hour_to` | double precision |  | Bitiş saati (17,5 = 17.30) |
 | `calendar_id` | integer |  | Çalışma takvimi |
@@ -672,8 +691,6 @@ Masraflar
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `dayofweek`, `hour_from`, `hour_to`, `calendar_id`
-
-**Açıklanmayan diğer sütunlar:** `recurrency_excluded_occurences`, `recurrency_type`, `recurrency_interval`, `recurrency_end_type`, `recurrency_count`, `recurrency_until`
 
 **İlişkiler**
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>project_task_type tablosu: Görev aşamaları | Odoo</title>
-<meta name="description" content="Odoo project_task_type tablosu: Görev aşamaları. 11 alanın Türkçe açıklaması ve tipi: name, user_id, rating_active, rating_template_id, auto_validation_state, mail_template_id.">
+<meta name="description" content="Odoo project_task_type tablosu: Görev aşamaları. 14 alanın Türkçe açıklaması ve tipi: name, user_id, rating_active, rating_template_id, auto_validation_state, rating_request_deadline.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task_type.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,6 +24,9 @@
 <tr><td><code>rating_active</code></td><td>Müşteriden puan istensin mi?</td><td>boolean</td></tr>
 <tr><td><code>rating_template_id</code></td><td>Puan isteme e-postası</td><td>integer</td></tr>
 <tr><td><code>auto_validation_state</code></td><td>Puana göre durum değişsin mi?</td><td>boolean</td></tr>
+<tr><td><code>rating_request_deadline</code></td><td>Sonraki puan isteme zamanı</td><td>timestamp</td></tr>
+<tr><td><code>rating_status</code></td><td>Puan isteme zamanı (stage: Bu aşamaya gelince, periodic: Belirli aralıklarla)</td><td>varchar</td></tr>
+<tr><td><code>rating_status_period</code></td><td>Puan isteme sıklığı (daily: Günlük, weekly: Haftalık, bimonthly: Ayda iki, monthly: Aylık, quarterly: Üç aylık, yearly: Yıllık)</td><td>varchar</td></tr>
 <tr><td><code>mail_template_id</code></td><td>E-posta şablonu</td><td>integer</td></tr>
 <tr><td><code>fold</code></td><td>Kanban ekranında kapalı mı gösterilir?</td><td>boolean</td></tr>
 <tr><td><code>rotting_threshold_days</code></td><td>Kaydın bekliyor sayılması için gereken gün</td><td>integer</td></tr>

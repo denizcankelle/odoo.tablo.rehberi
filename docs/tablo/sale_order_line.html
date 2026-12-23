@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sale_order_line tablosu: Satış sipariş satırları | Odoo</title>
-<meta name="description" content="Odoo sale_order_line tablosu: Satış sipariş satırları. 60 alanın Türkçe açıklaması ve tipi: name, order_id, product_id, state, order_partner_id, salesman_id.">
+<meta name="description" content="Odoo sale_order_line tablosu: Satış sipariş satırları. 63 alanın Türkçe açıklaması ve tipi: name, order_id, product_id, state, order_partner_id, salesman_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sale_order_line.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -48,6 +48,9 @@
 <tr><td><code>project_id</code></td><td>Satırdan açılan proje [<code>sale_project</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>task_id</code></td><td>Satırdan açılan görev [<code>sale_project</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>edi_customer_product_ref</code></td><td>Müşterinin ürün kodu [<code>sale_edi_ubl</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>virtual_id</code></td><td>Kaydedilmemiş satırın geçici kimliği</td><td>varchar</td></tr>
+<tr><td><code>linked_virtual_id</code></td><td>Bağlı satırın geçici kimliği</td><td>varchar</td></tr>
+<tr><td><code>has_displayed_warning_upsell</code></td><td>Ek satış uyarısı gösterildi mi? [<code>sale_timesheet</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>alerts</code></td><td>Belgedeki uyarılar [<code>website_sale</code> modülü]</td><td>jsonb</td></tr>
 <tr><td><code>analytic_distribution</code></td><td>Analitik dağılım: analitik hesap numarası ve yüzde çiftleri</td><td>jsonb</td></tr>
 <tr><td><code>currency_id</code></td><td>Para birimi</td><td>integer</td></tr>
@@ -106,7 +109,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_booth_registration.html"><code>event_booth_registration</code></a>, <a href="sale_order_line_invoice_rel.html"><code>sale_order_line_invoice_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a></p>
+<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_booth_registration.html"><code>event_booth_registration</code></a>, <a href="sale_order_line_invoice_rel.html"><code>sale_order_line_invoice_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a>, <a href="product_template_attribute_value_sale_order_line_rel.html"><code>product_template_attribute_value_sale_order_line_rel</code></a>, <a href="sale_order_line_accrual_move_rel.html"><code>sale_order_line_accrual_move_rel</code></a>, <a href="sale_order_line_product_document_rel.html"><code>sale_order_line_product_document_rel</code></a>, <a href="sale_order_line_stock_route_rel.html"><code>sale_order_line_stock_route_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/05-satis.md#sale_order_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

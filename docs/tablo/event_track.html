@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>event_track tablosu: Etkinlik programındaki konuşma ve oturumlar | Odoo</title>
+<meta name="description" content="Odoo event_track tablosu: Etkinlik programındaki konuşma ve oturumlar. 40 alanın Türkçe açıklaması ve tipi: name, partner_id, date, user_id, event_id, stage_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_track.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "event_track", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_track.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m21">Etkinlik</a></nav>
+<h1><code>event_track</code> tablosu</h1>
+<p>Etkinlik programındaki konuşma ve oturumlar. Odoo veritabanında, Etkinlik modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>event.track</code>, <code>website_event_track</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Oturum başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>partner_id</code></td><td>Konuşmacının cari kartı</td><td>integer</td></tr>
+<tr><td><code>date</code></td><td>Başlangıç zamanı (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>user_id</code></td><td>Sorumlu</td><td>integer</td></tr>
+<tr><td><code>event_id</code></td><td>Etkinlik</td><td>integer</td></tr>
+<tr><td><code>stage_id</code></td><td>Aşama</td><td>integer</td></tr>
+<tr><td><code>partner_name</code></td><td>Konuşmacının adı</td><td>varchar</td></tr>
+<tr><td><code>partner_email</code></td><td>Konuşmacının e-postası</td><td>varchar</td></tr>
+<tr><td><code>partner_phone</code></td><td>Konuşmacının telefonu</td><td>varchar</td></tr>
+<tr><td><code>partner_biography</code></td><td>Konuşmacının özgeçmişi</td><td>text</td></tr>
+<tr><td><code>partner_function</code></td><td>Konuşmacının görevi</td><td>varchar</td></tr>
+<tr><td><code>partner_company_name</code></td><td>Konuşmacının şirketi</td><td>varchar</td></tr>
+<tr><td><code>date_end</code></td><td>Bitiş zamanı (UTC)</td><td>timestamp</td></tr>
+<tr><td><code>duration</code></td><td>Süre (saat)</td><td>double precision</td></tr>
+<tr><td><code>location_id</code></td><td>Salon</td><td>integer</td></tr>
+<tr><td><code>kanban_state</code></td><td>Durum (normal: Sürüyor, done: Sonraki aşamaya hazır, blocked: Engelli)</td><td>varchar</td></tr>
+<tr><td><code>kanban_state_label</code></td><td>Durumun ekrandaki adı</td><td>varchar</td></tr>
+<tr><td><code>wishlisted_by_default</code></td><td>Herkesin sık kullanılanlarında mı?</td><td>boolean</td></tr>
+<tr><td><code>website_cta</code></td><td>Oturum sırasında düğme gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>website_cta_title</code></td><td>Düğmenin yazısı</td><td>varchar</td></tr>
+<tr><td><code>website_cta_url</code></td><td>Düğmenin açtığı adres</td><td>varchar</td></tr>
+<tr><td><code>website_cta_delay</code></td><td>Düğmenin çıkacağı dakika</td><td>integer</td></tr>
+<tr><td><code>youtube_video_url</code></td><td>YouTube adresi [<code>website_event_track_live</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>is_youtube_replay</code></td><td>Canlı değil, kayıt mı? [<code>website_event_track_live</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>quiz_id</code></td><td>Oturumun sınavı [<code>website_event_track_quiz</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>priority</code></td><td>Öncelik. Değerler: <code>0</code>, <code>1</code>, <code>2</code>, <code>3</code></td><td>varchar</td></tr>
+<tr><td><code>contact_email</code></td><td>İlgili kişinin e-postası</td><td>varchar</td></tr>
+<tr><td><code>contact_phone</code></td><td>İlgili kişinin telefonu</td><td>varchar</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>event_event.id alanına eşit</td></tr>
+<tr><td><code>stage_id</code></td><td><a href="event_track_stage.html"><code>event_track_stage</code></a></td><td>event_track_stage.id alanına eşit</td></tr>
+<tr><td><code>location_id</code></td><td><a href="event_track_location.html"><code>event_track_location</code></a></td><td>event_track_location.id alanına eşit</td></tr>
+<tr><td><code>quiz_id</code></td><td><a href="event_quiz.html"><code>event_quiz</code></a></td><td>event_quiz.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="event_track_visitor.html"><code>event_track_visitor</code></a>, <a href="event_quiz.html"><code>event_quiz</code></a>, <a href="event_track_event_track_tag_rel.html"><code>event_track_event_track_tag_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_track">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

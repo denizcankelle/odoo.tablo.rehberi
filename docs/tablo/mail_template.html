@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mail_template tablosu: E-posta şablonları | Odoo</title>
-<meta name="description" content="Odoo mail_template tablosu: E-posta şablonları. 21 alanın Türkçe açıklaması ve tipi: name, user_id, model_id, use_default_to, partner_to, ref_ir_act_window.">
+<meta name="description" content="Odoo mail_template tablosu: E-posta şablonları. 24 alanın Türkçe açıklaması ve tipi: name, user_id, model_id, use_default_to, partner_to, ref_ir_act_window.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_template.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -26,6 +26,9 @@
 <tr><td><code>partner_to</code></td><td>Alıcı cari kartlar</td><td>varchar</td></tr>
 <tr><td><code>ref_ir_act_window</code></td><td>Kenar menü işlemi</td><td>integer</td></tr>
 <tr><td><code>scheduled_date</code></td><td>Gönderim zamanı ifadesi</td><td>varchar</td></tr>
+<tr><td><code>partner_cc</code></td><td>Bilgi alıcısı cari kartlar</td><td>varchar</td></tr>
+<tr><td><code>email_layout_force_header</code></td><td>Üst bölüm her zaman eklensin mi?</td><td>boolean</td></tr>
+<tr><td><code>email_layout_force_footer</code></td><td>Alt bölüm her zaman eklensin mi?</td><td>boolean</td></tr>
 <tr><td><code>template_fs</code></td><td>Şablonun sıfırlanacağı dosya</td><td>varchar</td></tr>
 <tr><td><code>lang</code></td><td>Dil</td><td>varchar</td></tr>
 <tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
@@ -49,7 +52,7 @@
 <tr><td><code>mail_server_id</code></td><td><a href="ir_mail_server.html"><code>ir_mail_server</code></a></td><td>ir_mail_server.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_company.html"><code>res_company</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_template.html"><code>sale_order_template</code></a>, <a href="project_project_stage.html"><code>project_project_stage</code></a>, <a href="project_task_type.html"><code>project_task_type</code></a>, <a href="hr_applicant_refuse_reason.html"><code>hr_applicant_refuse_reason</code></a>, <a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a>, <a href="website.html"><code>website</code></a>, <a href="loyalty_mail.html"><code>loyalty_mail</code></a>, <a href="calendar_alarm.html"><code>calendar_alarm</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a></p>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_template.html"><code>sale_order_template</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="project_project_stage.html"><code>project_project_stage</code></a>, <a href="project_task_type.html"><code>project_task_type</code></a>, <a href="hr_applicant_refuse_reason.html"><code>hr_applicant_refuse_reason</code></a>, <a href="hr_recruitment_stage.html"><code>hr_recruitment_stage</code></a>, <a href="pos_preset.html"><code>pos_preset</code></a>, <a href="website.html"><code>website</code></a>, <a href="loyalty_mail.html"><code>loyalty_mail</code></a>, <a href="calendar_alarm.html"><code>calendar_alarm</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="event_track_stage.html"><code>event_track_stage</code></a>, <a href="survey_survey.html"><code>survey_survey</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="email_template_attachment_rel.html"><code>email_template_attachment_rel</code></a>, <a href="mail_activity_type_mail_template_rel.html"><code>mail_activity_type_mail_template_rel</code></a>, <a href="mail_template_ir_actions_report_rel.html"><code>mail_template_ir_actions_report_rel</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a>, <a href="gamification_challenge.html"><code>gamification_challenge</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#mail_template">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

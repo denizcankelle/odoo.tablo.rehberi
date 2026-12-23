@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>res_groups tablosu: Yetki grupları | Odoo</title>
-<meta name="description" content="Odoo res_groups tablosu: Yetki grupları. 8 alanın Türkçe açıklaması ve tipi: name, comment, api_key_duration, privilege_id, share, lock_timeout.">
+<meta name="description" content="Odoo res_groups tablosu: Yetki grupları. 10 alanın Türkçe açıklaması ve tipi: name, comment, api_key_duration, privilege_id, share, lock_timeout.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/res_groups.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -27,6 +27,8 @@
 <tr><td><code>share</code></td><td>Dış kullanıcılar için mi?</td><td>boolean</td></tr>
 <tr><td><code>lock_timeout</code></td><td>Oturumun kapanma süresi [<code>auth_timeout</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>lock_timeout_inactivity</code></td><td>İşlem yapılmayınca kapanma süresi [<code>auth_timeout</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>lock_timeout_mfa</code></td><td>Oturum dolunca iki aşamalı doğrulama istensin mi? [<code>auth_timeout</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>lock_timeout_inactivity_mfa</code></td><td>Hareketsizlikten sonra iki aşamalı doğrulama istensin mi? [<code>auth_timeout</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
@@ -34,7 +36,7 @@
 <tr><td><code>privilege_id</code></td><td><a href="res_groups_privilege.html"><code>res_groups_privilege</code></a></td><td>res_groups_privilege.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="digest_tip.html"><code>digest_tip</code></a>, <a href="ir_access.html"><code>ir_access</code></a>, <a href="res_groups_users_rel.html"><code>res_groups_users_rel</code></a>, <a href="res_groups_implied_rel.html"><code>res_groups_implied_rel</code></a>, <a href="ir_act_server_group_rel.html"><code>ir_act_server_group_rel</code></a>, <a href="ir_ui_menu_group_rel.html"><code>ir_ui_menu_group_rel</code></a></p>
+<p><a href="pos_config.html"><code>pos_config</code></a>, <a href="discuss_channel.html"><code>discuss_channel</code></a>, <a href="digest_tip.html"><code>digest_tip</code></a>, <a href="mail_group.html"><code>mail_group</code></a>, <a href="ir_access.html"><code>ir_access</code></a>, <a href="res_groups_users_rel.html"><code>res_groups_users_rel</code></a>, <a href="res_groups_implied_rel.html"><code>res_groups_implied_rel</code></a>, <a href="ir_act_server_group_rel.html"><code>ir_act_server_group_rel</code></a>, <a href="ir_ui_menu_group_rel.html"><code>ir_ui_menu_group_rel</code></a>, <a href="discuss_channel_res_groups_rel.html"><code>discuss_channel_res_groups_rel</code></a>, <a href="ir_act_window_group_rel.html"><code>ir_act_window_group_rel</code></a>, <a href="ir_embedded_actions_res_groups_rel.html"><code>ir_embedded_actions_res_groups_rel</code></a>, <a href="ir_model_fields_group_rel.html"><code>ir_model_fields_group_rel</code></a>, <a href="ir_ui_view_group_rel.html"><code>ir_ui_view_group_rel</code></a>, <a href="mail_canned_response_res_groups_rel.html"><code>mail_canned_response_res_groups_rel</code></a>, <a href="rel_upload_groups.html"><code>rel_upload_groups</code></a>, <a href="res_groups_report_rel.html"><code>res_groups_report_rel</code></a>, <a href="res_groups_slide_channel_rel.html"><code>res_groups_slide_channel_rel</code></a>, <a href="res_groups_spreadsheet_dashboard_rel.html"><code>res_groups_spreadsheet_dashboard_rel</code></a>, <a href="res_groups_website_menu_rel.html"><code>res_groups_website_menu_rel</code></a>, <a href="forum_forum.html"><code>forum_forum</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/01-kisi-sirket-kullanici.md#res_groups">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pos_printer tablosu: Mutfak ve fiş yazıcıları | Odoo</title>
-<meta name="description" content="Odoo pos_printer tablosu: Mutfak ve fiş yazıcıları. 6 alanın Türkçe açıklaması ve tipi: name, printer_type, use_type, printer_ip, paper_size, is_split_per_product.">
+<meta name="description" content="Odoo pos_printer tablosu: Mutfak ve fiş yazıcıları. 9 alanın Türkçe açıklaması ve tipi: name, printer_type, use_type, printer_ip, paper_size, is_split_per_product.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_printer.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -25,7 +25,12 @@
 <tr><td><code>printer_ip</code></td><td>IP adresi</td><td>varchar</td></tr>
 <tr><td><code>paper_size</code></td><td>Kâğıt genişliği</td><td>varchar</td></tr>
 <tr><td><code>is_split_per_product</code></td><td>Her ürün ayrı mı yazdırılsın?</td><td>boolean</td></tr>
+<tr><td><code>use_lna</code></td><td>Yazıcıya tarayıcının yerel ağ izniyle mi bağlanılsın?</td><td>boolean</td></tr>
+<tr><td><code>use_cashdrawer</code></td><td>Para çekmecesi bağlı mı?</td><td>boolean</td></tr>
+<tr><td><code>timeout</code></td><td>Bağlantı zaman aşımı (milisaniye)</td><td>integer</td></tr>
 </tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="pos_config_printer_rel.html"><code>pos_config_printer_rel</code></a>, <a href="pos_config_receipt_printer_rel.html"><code>pos_config_receipt_printer_rel</code></a>, <a href="printer_category_rel.html"><code>printer_category_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_printer">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

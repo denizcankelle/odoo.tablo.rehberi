@@ -8,8 +8,8 @@
 | [`loyalty_card`](#loyalty_card) | Müşterilerin kart ve kuponları | 8 |
 | [`loyalty_history`](#loyalty_history) | Kart puan hareketleri | 9 |
 | [`loyalty_reward`](#loyalty_reward) | Program ödülleri | 18 |
-| [`loyalty_rule`](#loyalty_rule) | Puan kazanma kuralları | 15 |
-| [`loyalty_mail`](#loyalty_mail) | Program e-postalarının gönderim zamanları | 5 |
+| [`loyalty_rule`](#loyalty_rule) | Puan kazanma kuralları | 16 |
+| [`loyalty_mail`](#loyalty_mail) | Program e-postalarının gönderim zamanları | 6 |
 
 ## loyalty_program
 
@@ -54,7 +54,7 @@ Kupon, promosyon, hediye kartı ve sadakat programları
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `loyalty_program_product_pricelist_rel` (`loyalty_program_id`, `product_pricelist_id` → [`product_pricelist`](08-urun.md#product_pricelist)); `loyalty_program_res_partner_rel` (`loyalty_program_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); `loyalty_program_pos_config_rel` (`loyalty_program_id`, `pos_config_id` → [`pos_config`](17-satis-noktasi.md#pos_config))
+**Çoktan çoğa ilişki tabloları:** [`loyalty_program_product_pricelist_rel`](25-iliski-tablolari.md#loyalty_program_product_pricelist_rel) (`loyalty_program_id`, `product_pricelist_id` → [`product_pricelist`](08-urun.md#product_pricelist)); [`loyalty_program_res_partner_rel`](25-iliski-tablolari.md#loyalty_program_res_partner_rel) (`loyalty_program_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`loyalty_program_pos_config_rel`](25-iliski-tablolari.md#loyalty_program_pos_config_rel) (`loyalty_program_id`, `pos_config_id` → [`pos_config`](17-satis-noktasi.md#pos_config))
 
 ## loyalty_card
 
@@ -167,7 +167,7 @@ Program ödülleri
 | `program_id` | [`loyalty_program`](#loyalty_program) | `loyalty_program.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `loyalty_reward_product_product_rel` (`loyalty_reward_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
+**Çoktan çoğa ilişki tabloları:** [`loyalty_reward_product_product_rel`](25-iliski-tablolari.md#loyalty_reward_product_product_rel) (`loyalty_reward_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
 
 ## loyalty_rule
 
@@ -192,14 +192,13 @@ Puan kazanma kuralları
 | `minimum_amount` | numeric |  | En az tutar |
 | `minimum_amount_tax_mode` | varchar |  | En az tutarın vergisi (incl: Dahil, excl: Hariç) |
 | `mode` | varchar |  | Uygulanma (auto: Kendiliğinden, with_code: Kodla) |
+| `promo_barcode` | varchar |  | İndirim kodunun barkodu [`pos_loyalty` modülü] |
 | `program_id` | integer |  | Sadakat programı |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website_sale_loyalty` modülü] |
 
 **Boş olamaz:** `reward_point_mode`, `minimum_amount_tax_mode`, `program_id`
-
-**Açıklanmayan diğer sütunlar:** `promo_barcode`
 
 **İlişkiler**
 
@@ -227,17 +226,17 @@ Program e-postalarının gönderim zamanları
 |---|---|---|---|
 | `trigger` | varchar |  | Gönderim zamanı (create: Oluşunca, points_reach: Puana ulaşınca) |
 | `points` | double precision |  | Ulaşılması gereken puan |
+| `pos_report_print_id` | integer |  | Kasada yazdırılacak rapor [`pos_loyalty` modülü] |
 | `program_id` | integer |  | Sadakat programı |
 | `mail_template_id` | integer |  | E-posta şablonu |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 
 **Boş olamaz:** `trigger`, `program_id`, `mail_template_id`
 
-**Açıklanmayan diğer sütunlar:** `pos_report_print_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
+| `pos_report_print_id` | [`ir_act_report_xml`](24-sistem.md#ir_act_report_xml) | `ir_act_report_xml.id` alanına eşit |
 | `program_id` | [`loyalty_program`](#loyalty_program) | `loyalty_program.id` alanına eşit |
 | `mail_template_id` | [`mail_template`](21-mesajlasma.md#mail_template) | `mail_template.id` alanına eşit |

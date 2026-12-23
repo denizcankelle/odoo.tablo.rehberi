@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mail_poll tablosu: Kanal oylamaları | Odoo</title>
-<meta name="description" content="Odoo mail_poll tablosu: Kanal oylamaları. 4 alanın Türkçe açıklaması ve tipi: poll_question, allow_multiple_options, poll_end_dt, start_message_id.">
+<meta name="description" content="Odoo mail_poll tablosu: Kanal oylamaları. 5 alanın Türkçe açıklaması ve tipi: poll_question, allow_multiple_options, poll_end_dt, start_message_id, end_message_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/mail_poll.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,10 +24,12 @@
 <tr><td><code>allow_multiple_options</code></td><td>Birden çok seçim olur mu?</td><td>boolean</td></tr>
 <tr><td><code>poll_end_dt</code></td><td>Bitiş zamanı</td><td>timestamp</td></tr>
 <tr><td><code>start_message_id</code></td><td>Oylamanın mesajı</td><td>integer</td></tr>
+<tr><td><code>end_message_id</code></td><td>Oylama sonucunun mesajı</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>start_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
+<tr><td><code>end_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="mail_poll_option.html"><code>mail_poll_option</code></a></p>

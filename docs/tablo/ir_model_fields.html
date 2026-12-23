@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_model_fields tablosu: Model alanları | Odoo</title>
-<meta name="description" content="Odoo ir_model_fields tablosu: Model alanları. 28 alanın Türkçe açıklaması ve tipi: name, state, model, relation, relation_field, relation_table.">
+<meta name="description" content="Odoo ir_model_fields tablosu: Model alanları. 42 alanın Türkçe açıklaması ve tipi: name, state, model, relation, relation_field, relation_table.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_model_fields.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -43,6 +43,20 @@
 <tr><td><code>depends</code></td><td>Hesabın bağlı olduğu alanlar</td><td>varchar</td></tr>
 <tr><td><code>currency_field</code></td><td>Para birimi alanı</td><td>varchar</td></tr>
 <tr><td><code>tracking</code></td><td>Değişikliği izlensin mi? [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>relation_field_id</code></td><td>Karşı modeldeki alanın kaydı</td><td>integer</td></tr>
+<tr><td><code>related_field_id</code></td><td>Değerin alındığı alanın kaydı</td><td>integer</td></tr>
+<tr><td><code>relation_model_field</code></td><td>Çoklu model bağlantılarında model adını tutan alan</td><td>varchar</td></tr>
+<tr><td><code>group_expand</code></td><td>Kanban gruplamasında boş gruplar da gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>sanitize</code></td><td>HTML içeriği zararlı kodlardan temizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_overridable</code></td><td>Temizleme yetkili kullanıcılarca aşılabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_tags</code></td><td>HTML etiketleri temizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_attributes</code></td><td>HTML öznitelikleri temizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_style</code></td><td>Biçim (style) kodları temizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>sanitize_form</code></td><td>Form etiketleri temizlensin mi?</td><td>boolean</td></tr>
+<tr><td><code>strip_style</code></td><td>Biçim kodları tümden atılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>strip_classes</code></td><td>CSS sınıfları tümden atılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>serialization_field_id</code></td><td>Değerin içinde saklandığı ortak alan (seyrek alanlarda) [<code>base_sparse_field</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>website_form_blacklisted</code></td><td>Web formlarında kullanımı yasak mı? [<code>website</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>model_id</code></td><td>Model kaydı</td><td>integer</td></tr>
 <tr><td><code>help</code></td><td>Yardım metni [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>index</code></td><td>İndeks veya sıra. Değerler: <code>btree</code>, <code>btree_not_null</code>, <code>trigram</code></td><td>varchar</td></tr>
@@ -51,10 +65,13 @@
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>relation_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+<tr><td><code>related_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+<tr><td><code>serialization_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
 <tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="crm_lead_scoring_frequency_field.html"><code>crm_lead_scoring_frequency_field</code></a>, <a href="website_sale_extra_field.html"><code>website_sale_extra_field</code></a>, <a href="mail_tracking_value.html"><code>mail_tracking_value</code></a>, <a href="ir_model_fields_selection.html"><code>ir_model_fields_selection</code></a>, <a href="ir_model_inherit.html"><code>ir_model_inherit</code></a>, <a href="ir_default.html"><code>ir_default</code></a>, <a href="base_automation.html"><code>base_automation</code></a></p>
+<p><a href="crm_lead_scoring_frequency_field.html"><code>crm_lead_scoring_frequency_field</code></a>, <a href="website_sale_extra_field.html"><code>website_sale_extra_field</code></a>, <a href="mail_tracking_value.html"><code>mail_tracking_value</code></a>, <a href="ir_model.html"><code>ir_model</code></a>, <a href="ir_model_fields_selection.html"><code>ir_model_fields_selection</code></a>, <a href="ir_model_inherit.html"><code>ir_model_inherit</code></a>, <a href="ir_default.html"><code>ir_default</code></a>, <a href="ir_act_server.html"><code>ir_act_server</code></a>, <a href="base_automation.html"><code>base_automation</code></a>, <a href="properties_base_definition.html"><code>properties_base_definition</code></a>, <a href="data_recycle_model.html"><code>data_recycle_model</code></a>, <a href="base_automation_ir_model_fields_rel.html"><code>base_automation_ir_model_fields_rel</code></a>, <a href="base_automation_onchange_fields_rel.html"><code>base_automation_onchange_fields_rel</code></a>, <a href="ir_act_server_webhook_field_rel.html"><code>ir_act_server_webhook_field_rel</code></a>, <a href="ir_model_fields_group_rel.html"><code>ir_model_fields_group_rel</code></a>, <a href="gamification_goal_definition.html"><code>gamification_goal_definition</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_model_fields">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

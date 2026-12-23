@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>digest_digest tablosu: Özet e-postaları | Odoo</title>
-<meta name="description" content="Odoo digest_digest tablosu: Özet e-postaları. 10 alanın Türkçe açıklaması ve tipi: name, state, periodicity, next_run_date, kpi_res_users_connected, kpi_mail_message_total.">
+<meta name="description" content="Odoo digest_digest tablosu: Özet e-postaları. 27 alanın Türkçe açıklaması ve tipi: name, state, periodicity, next_run_date, kpi_res_users_connected, kpi_mail_message_total.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/digest_digest.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -28,12 +28,31 @@
 <tr><td><code>kpi_account_total_revenue</code></td><td>Gelir gösterilsin mi? [<code>account</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>kpi_all_sale_total</code></td><td>Satış toplamı gösterilsin mi? [<code>sale_management</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>kpi_crm_lead_created</code></td><td>Yeni aday sayısı gösterilsin mi? [<code>crm</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_crm_opportunities_won</code></td><td>Kazanılan fırsatlar gösterilsin mi? [<code>crm</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_registrations</code></td><td>Etkinlik kayıtları gösterilsin mi? [<code>event</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_livechat_rating</code></td><td>Canlı destek memnuniyeti gösterilsin mi? [<code>im_livechat</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_livechat_conversations</code></td><td>Canlı destek görüşme sayısı gösterilsin mi? [<code>im_livechat</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_livechat_response</code></td><td>Canlı destek yanıt süresi gösterilsin mi? [<code>im_livechat</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_project_task_opened</code></td><td>Açık görevler gösterilsin mi? [<code>project</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_stock_delivery_count</code></td><td>Sevkiyat sayısı gösterilsin mi? [<code>stock</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_stock_receipt_count</code></td><td>Teslim alma sayısı gösterilsin mi? [<code>stock</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_answers</code></td><td>Anket katılımcı sayısı gösterilsin mi? [<code>survey</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_certified_participants</code></td><td>Sertifika alan sayısı gösterilsin mi? [<code>survey</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_website_visitor_count</code></td><td>Site ziyaretçi sayısı gösterilsin mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_website_track_count</code></td><td>İzlenen sayfa sayısı gösterilsin mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_hr_recruitment_new_colleagues</code></td><td>Yeni çalışan sayısı gösterilsin mi? [<code>hr_recruitment</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_pos_total</code></td><td>Kasa satışı gösterilsin mi? [<code>point_of_sale</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_certified_attendees</code></td><td>Kursta sertifika alan sayısı gösterilsin mi? [<code>website_slides</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_nbr_of_new_attendees</code></td><td>Yeni kurs katılımcısı sayısı gösterilsin mi? [<code>website_slides</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>kpi_website_sale_total</code></td><td>Mağaza satışı gösterilsin mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="digest_digest_res_users_rel.html"><code>digest_digest_res_users_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#digest_digest">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

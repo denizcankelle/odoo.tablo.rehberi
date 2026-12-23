@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>event_registration tablosu: Etkinlik katılımcıları | Odoo</title>
-<meta name="description" content="Odoo event_registration tablosu: Etkinlik katılımcıları. 24 alanın Türkçe açıklaması ve tipi: name, partner_id, state, date_closed, event_begin_date, barcode.">
+<meta name="description" content="Odoo event_registration tablosu: Etkinlik katılımcıları. 25 alanın Türkçe açıklaması ve tipi: name, partner_id, state, date_closed, event_begin_date, barcode.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/event_registration.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -30,6 +30,7 @@
 <tr><td><code>utm_campaign_id</code></td><td>Kampanya</td><td>integer</td></tr>
 <tr><td><code>utm_source_id</code></td><td>Kaynak</td><td>integer</td></tr>
 <tr><td><code>utm_medium_id</code></td><td>Kanal</td><td>integer</td></tr>
+<tr><td><code>registration_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
 <tr><td><code>event_id</code></td><td>Etkinlik</td><td>integer</td></tr>
 <tr><td><code>event_slot_id</code></td><td>Etkinliğin saat dilimi</td><td>integer</td></tr>
 <tr><td><code>event_ticket_id</code></td><td>Etkinlik bileti</td><td>integer</td></tr>
@@ -61,7 +62,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="event_mail.html"><code>event_mail</code></a>, <a href="event_mail_registration.html"><code>event_mail_registration</code></a>, <a href="event_mail_slot.html"><code>event_mail_slot</code></a>, <a href="event_registration_answer.html"><code>event_registration_answer</code></a></p>
+<p><a href="event_mail.html"><code>event_mail</code></a>, <a href="event_mail_registration.html"><code>event_mail_registration</code></a>, <a href="event_mail_slot.html"><code>event_mail_slot</code></a>, <a href="event_registration_answer.html"><code>event_registration_answer</code></a>, <a href="crm_lead_event_registration_rel.html"><code>crm_lead_event_registration_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/22-etkinlik.md#event_registration">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

@@ -5,20 +5,20 @@
 | Tablo | Açıklama | Alan |
 |---|---|---|
 | [`stock_quant`](#stock_quant) | Eldeki stok: ürün, konum, lot, paket ve sahip bazında | 18 |
-| [`stock_move`](#stock_move) | Stok hareketleri | 62 |
+| [`stock_move`](#stock_move) | Stok hareketleri | 65 |
 | [`stock_move_line`](#stock_move_line) | Stok hareket ayrıntıları: lot, seri, paket ve raf | 23 |
-| [`stock_picking`](#stock_picking) | Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer | 35 |
-| [`stock_picking_type`](#stock_picking_type) | Stok işlem türleri (teslim alma, sevkiyat, transfer) | 26 |
+| [`stock_picking`](#stock_picking) | Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer | 36 |
+| [`stock_picking_type`](#stock_picking_type) | Stok işlem türleri (teslim alma, sevkiyat, transfer) | 74 |
 | [`stock_picking_batch`](#stock_picking_batch) | Toplu transferler ve toplama dalgaları | 15 |
 | [`stock_location`](#stock_location) | Stok konumları (depo içi yer, müşteri, tedarikçi, sayım farkı) | 16 |
-| [`stock_warehouse`](#stock_warehouse) | Depolar | 34 |
+| [`stock_warehouse`](#stock_warehouse) | Depolar | 48 |
 | [`stock_lot`](#stock_lot) | Lot ve seri numaraları | 13 |
 | [`stock_package`](#stock_package) | Paket ve paletler | 10 |
 | [`stock_package_type`](#stock_package_type) | Paket türleri ve ölçüleri | 13 |
-| [`stock_package_history`](#stock_package_history) | Paket hareketlerinin geçmişi | 9 |
+| [`stock_package_history`](#stock_package_history) | Paket hareketlerinin geçmişi | 11 |
 | [`stock_route`](#stock_route) | Stok rotaları | 12 |
-| [`stock_rule`](#stock_rule) | Stok kuralları (çekme, itme, satınalma, üretim) | 18 |
-| [`stock_warehouse_orderpoint`](#stock_warehouse_orderpoint) | Asgari ve azami stok kuralları (ikmal) | 19 |
+| [`stock_rule`](#stock_rule) | Stok kuralları (çekme, itme, satınalma, üretim) | 19 |
+| [`stock_warehouse_orderpoint`](#stock_warehouse_orderpoint) | Asgari ve azami stok kuralları (ikmal) | 20 |
 | [`stock_putaway_rule`](#stock_putaway_rule) | Yerleştirme kuralları | 9 |
 | [`stock_storage_category`](#stock_storage_category) | Depolama kategorileri | 4 |
 | [`stock_storage_category_capacity`](#stock_storage_category_capacity) | Depolama kategorisinin kapasitesi | 4 |
@@ -28,7 +28,7 @@
 | [`stock_landed_cost`](#stock_landed_cost) | Ek maliyet belgeleri (navlun, gümrük gibi) | 10 |
 | [`stock_landed_cost_lines`](#stock_landed_cost_lines) | Ek maliyet kalemleri | 6 |
 | [`stock_valuation_adjustment_lines`](#stock_valuation_adjustment_lines) | Ek maliyetin ürünlere dağılımı | 11 |
-| [`delivery_carrier`](#delivery_carrier) | Teslimat yöntemleri ve kargo firmaları | 24 |
+| [`delivery_carrier`](#delivery_carrier) | Teslimat yöntemleri ve kargo firmaları | 31 |
 | [`delivery_price_rule`](#delivery_price_rule) | Teslimat ücreti kuralları | 8 |
 | [`delivery_zip_prefix`](#delivery_zip_prefix) | Teslimat yapılan posta kodu ön ekleri | 1 |
 
@@ -140,12 +140,15 @@ Stok hareketleri
 | `repair_id` | integer |  | Onarım emri [`repair` modülü] |
 | `repair_line_type` | varchar |  | Onarım satırı (add: Takılan, remove: Sökülen, recycle: Geri kazanılan) [`repair` modülü] |
 | `additional` | boolean |  | Transfere sonradan mı eklendi? |
+| `procure_method` | varchar |  | Temin yöntemi (make_to_stock: Stoktan, make_to_order: Önceki hareketten) |
 | `delay_alert_date` | timestamp |  | Gecikme uyarı tarihi |
 | `description_picking_manual` | text |  | Elle yazılan açıklama |
+| `next_serial` | varchar |  | Üretilecek ilk seri veya lot numarası |
+| `next_serial_count` | integer |  | Üretilecek seri veya lot sayısı |
+| `should_replenish_scrapped` | boolean |  | Hurdaya ayrılan miktar yeniden temin edilsin mi? |
 | `priority` | varchar |  | Öncelik. Değerler: `0`, `1` |
 | `forecasted_location_id` | integer |  | İhtiyacın hesaplandığı son konum |
 | `picked` | boolean |  | Toplandı mı? |
-| `procure_method` | varchar |  | Temin yöntemi (make_to_stock: Stoktan, make_to_order: Siparişe özel, mts_else_mto: Stok yoksa siparişe özel) |
 | `propagate_cancel` | boolean |  | İptal sonraki harekete yansısın mı? |
 | `picking_type_id` | integer |  | Stok işlem türü |
 | `orderpoint_id` | integer |  | Asgari stok kuralı |
@@ -157,8 +160,6 @@ Stok hareketleri
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `product_id`, `date`, `product_uom_qty`, `uom_id`, `location_id`, `location_dest_id`, `procure_method`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `next_serial`, `next_serial_count`, `should_replenish_scrapped`
 
 **İlişkiler**
 
@@ -194,7 +195,7 @@ Stok hareketleri
 | `operation_id` | [`mrp_routing_workcenter`](10-uretim.md#mrp_routing_workcenter) | `mrp_routing_workcenter.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `template_attribute_value_stock_move_rel` (`move_id`, `template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`stock_move_move_rel`](25-iliski-tablolari.md#stock_move_move_rel) (`move_orig_id`, `move_dest_id` → [`stock_move`](#stock_move)); [`stock_reference_move_rel`](25-iliski-tablolari.md#stock_reference_move_rel) (`move_id`, `reference_id` → [`stock_reference`](#stock_reference)); `stock_route_move` (`move_id`, `route_id` → [`stock_route`](#stock_route)); `stock_move_stock_scrap_reason_tag_rel` (`stock_move_id`, `stock_scrap_reason_tag_id` → [`stock_scrap_reason_tag`](#stock_scrap_reason_tag)); `account_analytic_line_stock_move_rel` (`stock_move_id`, `account_analytic_line_id` → [`account_analytic_line`](03-analitik.md#account_analytic_line)); `stock_move_created_purchase_line_rel` (`move_id`, `created_purchase_line_id` → [`purchase_order_line`](07-satinalma.md#purchase_order_line))
+**Çoktan çoğa ilişki tabloları:** [`template_attribute_value_stock_move_rel`](25-iliski-tablolari.md#template_attribute_value_stock_move_rel) (`move_id`, `template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value)); [`stock_move_move_rel`](25-iliski-tablolari.md#stock_move_move_rel) (`move_orig_id`, `move_dest_id` → [`stock_move`](#stock_move)); [`stock_reference_move_rel`](25-iliski-tablolari.md#stock_reference_move_rel) (`move_id`, `reference_id` → [`stock_reference`](#stock_reference)); [`stock_route_move`](25-iliski-tablolari.md#stock_route_move) (`move_id`, `route_id` → [`stock_route`](#stock_route)); [`stock_move_stock_scrap_reason_tag_rel`](25-iliski-tablolari.md#stock_move_stock_scrap_reason_tag_rel) (`stock_move_id`, `stock_scrap_reason_tag_id` → [`stock_scrap_reason_tag`](#stock_scrap_reason_tag)); [`account_analytic_line_stock_move_rel`](25-iliski-tablolari.md#account_analytic_line_stock_move_rel) (`stock_move_id`, `account_analytic_line_id` → [`account_analytic_line`](03-analitik.md#account_analytic_line)); [`stock_move_created_purchase_line_rel`](25-iliski-tablolari.md#stock_move_created_purchase_line_rel) (`move_id`, `created_purchase_line_id` → [`purchase_order_line`](07-satinalma.md#purchase_order_line))
 
 ## stock_move_line
 
@@ -297,6 +298,7 @@ Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer
 | `weight` | numeric |  | Ağırlık [`stock_delivery` modülü] |
 | `return_reason_id` | integer |  | İade nedeni [`sale_stock` modülü] |
 | `picking_properties` | jsonb |  | Ek alanların değerleri |
+| `show_return` | boolean |  | İade düğmesi gösterilsin mi? |
 | `picking_type_id` | integer |  | Stok işlem türü |
 | `owner_id` | integer |  | Malın sahibi (konsinye stokta dolu) |
 | `shipping_weight` | numeric |  | Sevk ağırlığı |
@@ -308,8 +310,6 @@ Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website_sale_stock` modülü] |
 
 **Boş olamaz:** `move_type`, `location_id`, `location_dest_id`, `picking_type_id`
-
-**Açıklanmayan diğer sütunlar:** `show_return`
 
 **İlişkiler**
 
@@ -333,7 +333,7 @@ Transfer belgeleri (irsaliye): teslim alma, sevkiyat, depo içi transfer
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `stock_package_history_stock_picking_rel` (`stock_picking_id`, `stock_package_history_id` → [`stock_package_history`](#stock_package_history))
+**Çoktan çoğa ilişki tabloları:** [`stock_package_history_stock_picking_rel`](25-iliski-tablolari.md#stock_package_history_stock_picking_rel) (`stock_picking_id`, `stock_package_history_id` → [`stock_package_history`](#stock_package_history))
 
 ## stock_picking_type
 
@@ -368,6 +368,54 @@ Stok işlem türleri (teslim alma, sevkiyat, transfer)
 | `analytic_costs` | boolean |  | Maliyet projeye yazılsın mı? [`project_stock_account` modülü] |
 | `dispatch_management` | boolean |  | Sevkiyat planlaması kullanılsın mı? [`stock_fleet` modülü] |
 | `barcode` | varchar |  | Barkod |
+| `allocated_location_id` | integer |  | Siparişe ayrılan malın konumu |
+| `set_package_type` | boolean |  | Paket türü sorulsun mu? |
+| `reservation_days_before_priority` | integer |  | Acil belgelerde kaç gün önce rezerve edileceği |
+| `auto_show_allocation_report` | boolean |  | Dağıtım raporu kendiliğinden açılsın mı? |
+| `auto_print_delivery_slip` | boolean |  | Sevk irsaliyesi kendiliğinden yazdırılsın mı? |
+| `auto_print_return_slip` | boolean |  | İade belgesi kendiliğinden yazdırılsın mı? |
+| `auto_print_product_labels` | boolean |  | Ürün etiketleri kendiliğinden yazdırılsın mı? |
+| `product_label_format` | varchar |  | Ürün etiketi biçimi |
+| `auto_print_lot_labels` | boolean |  | Lot etiketleri kendiliğinden yazdırılsın mı? |
+| `lot_label_format` | varchar |  | Lot etiketi biçimi |
+| `auto_print_reception_report` | boolean |  | Dağıtım raporu kendiliğinden yazdırılsın mı? |
+| `auto_print_reception_report_labels` | boolean |  | Dağıtım etiketleri kendiliğinden yazdırılsın mı? |
+| `auto_print_packages` | boolean |  | Paket listesi kendiliğinden yazdırılsın mı? |
+| `auto_print_package_label` | boolean |  | Paket etiketi kendiliğinden yazdırılsın mı? |
+| `package_label_to_print` | varchar |  | Paket etiketi biçimi (pdf: PDF, zpl: Etiket yazıcısı) |
+| `batch_group_by_partner` | boolean |  | Toplu transfer cariye göre mi ayrılsın? |
+| `batch_group_by_destination` | boolean |  | Toplu transfer hedef ülkeye göre mi ayrılsın? |
+| `batch_group_by_src_loc` | boolean |  | Toplu transfer çıkış konumuna göre mi ayrılsın? |
+| `batch_group_by_dest_loc` | boolean |  | Toplu transfer giriş konumuna göre mi ayrılsın? |
+| `batch_group_by_carrier` | boolean |  | Toplu transfer teslimat yöntemine göre mi ayrılsın? [`stock_delivery` modülü] |
+| `batch_max_weight` | integer |  | Toplu transferde en yüksek ağırlık [`stock_delivery` modülü] |
+| `batch_auto_confirm` | boolean |  | Toplu transfer kendiliğinden onaylansın mı? |
+| `batch_properties_definition` | jsonb |  | Toplu transferlerdeki ek alanların tanımı |
+| `wave_group_by_product` | boolean |  | Toplama dalgası ürüne göre mi ayrılsın? |
+| `wave_group_by_category` | boolean |  | Toplama dalgası ürün kategorisine göre mi ayrılsın? |
+| `wave_group_by_location` | boolean |  | Toplama dalgası konuma göre mi ayrılsın? |
+| `wave_group_by_date` | boolean |  | Toplama dalgası tarihe göre mi ayrılsın? |
+| `wave_date_granularity` | varchar |  | Dalgada tarih aralığı (day: Gün, week: Hafta) |
+| `use_create_components_lots` | boolean |  | Bileşenler için yeni lot açılabilir mi? [`mrp` modülü] |
+| `auto_confirm_production` | boolean |  | Üretim emri kendiliğinden onaylansın mı? [`mrp` modülü] |
+| `auto_print_done_production_order` | boolean |  | Biten üretim emri yazdırılsın mı? [`mrp` modülü] |
+| `auto_print_done_mrp_product_labels` | boolean |  | Üretilen ürünün etiketi yazdırılsın mı? [`mrp` modülü] |
+| `mrp_product_label_to_print` | varchar |  | Üretimde ürün etiketi biçimi [`mrp` modülü] |
+| `auto_print_done_mrp_lot` | boolean |  | Üretilen lotun etiketi yazdırılsın mı? [`mrp` modülü] |
+| `done_mrp_lot_label_to_print` | varchar |  | Üretilen lot etiketinin biçimi [`mrp` modülü] |
+| `auto_print_mrp_reception_report` | boolean |  | Üretimde dağıtım raporu yazdırılsın mı? [`mrp` modülü] |
+| `auto_print_mrp_reception_report_labels` | boolean |  | Üretimde dağıtım etiketleri yazdırılsın mı? [`mrp` modülü] |
+| `auto_print_generated_mrp_lot` | boolean |  | Lot numarası oluşunca etiketi yazdırılsın mı? [`mrp` modülü] |
+| `generated_mrp_lot_label_to_print` | varchar |  | Oluşan lot etiketinin biçimi [`mrp` modülü] |
+| `wo_properties_definition` | jsonb |  | İş emirlerindeki ek alanların tanımı [`mrp` modülü] |
+| `auto_print_cmr_report` | boolean |  | CMR taşıma belgesi yazdırılsın mı? [`stock_fleet` modülü] |
+| `default_product_location_src_id` | integer |  | Onarılan ürünün alındığı konum [`repair` modülü] |
+| `default_product_location_dest_id` | integer |  | Onarılan ürünün konduğu konum [`repair` modülü] |
+| `default_remove_location_dest_id` | integer |  | Sökülen parçaların konumu [`repair` modülü] |
+| `default_recycle_location_dest_id` | integer |  | Geri kazanılan parçaların konumu [`repair` modülü] |
+| `repair_properties_definition` | jsonb |  | Onarım emirlerindeki ek alanların tanımı [`repair` modülü] |
+| `auto_print_carrier_labels` | boolean |  | Kargo etiketleri yazdırılsın mı? [`stock_delivery` modülü] |
+| `auto_print_export_documents` | boolean |  | İhracat belgeleri yazdırılsın mı? [`stock_delivery` modülü] |
 | `sequence_id` | integer |  | Numara serisi |
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 | `sequence` | integer |  | Sıra |
@@ -375,8 +423,6 @@ Stok işlem türleri (teslim alma, sevkiyat, transfer)
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `code`, `move_type`, `default_location_src_id`, `default_location_dest_id`, `reservation_method`, `create_backorder`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `allocated_location_id`, `set_package_type`, `reservation_days_before_priority`, `auto_show_allocation_report`, `auto_print_delivery_slip`, `auto_print_return_slip`, `auto_print_product_labels`, `product_label_format`, `auto_print_lot_labels`, `lot_label_format`, `auto_print_reception_report`, `auto_print_reception_report_labels`, `auto_print_packages`, `auto_print_package_label`, `package_label_to_print`, `batch_group_by_partner`, `batch_group_by_destination`, `batch_group_by_src_loc`, `batch_group_by_dest_loc`, `wave_group_by_product`, `wave_group_by_category`, `wave_group_by_location`, `wave_group_by_date`, `wave_date_granularity`, `batch_auto_confirm`, `batch_properties_definition`, `use_create_components_lots`, `auto_confirm_production`, `auto_print_done_production_order`, `auto_print_done_mrp_product_labels`, `mrp_product_label_to_print`, `auto_print_done_mrp_lot`, `done_mrp_lot_label_to_print`, `auto_print_mrp_reception_report`, `auto_print_mrp_reception_report_labels`, `auto_print_generated_mrp_lot`, `generated_mrp_lot_label_to_print`, `wo_properties_definition`, `auto_print_cmr_report`, `default_product_location_src_id`, `default_product_location_dest_id`, `default_remove_location_dest_id`, `default_recycle_location_dest_id`, `repair_properties_definition`, `auto_print_carrier_labels`, `auto_print_export_documents`, `batch_group_by_carrier`, `batch_max_weight`
 
 **İlişkiler**
 
@@ -386,10 +432,15 @@ Stok işlem türleri (teslim alma, sevkiyat, transfer)
 | `default_location_dest_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
 | `return_picking_type_id` | [`stock_picking_type`](#stock_picking_type) | `stock_picking_type.id` alanına eşit |
 | `warehouse_id` | [`stock_warehouse`](#stock_warehouse) | `stock_warehouse.id` alanına eşit |
+| `allocated_location_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
+| `default_product_location_src_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
+| `default_product_location_dest_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
+| `default_remove_location_dest_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
+| `default_recycle_location_dest_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
 | `sequence_id` | [`ir_sequence`](24-sistem.md#ir_sequence) | `ir_sequence.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `picking_type_favorite_user_rel` (`picking_type_id`, `user_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); `product_category_stock_picking_type_rel` (`stock_picking_type_id`, `product_category_id` → [`product_category`](08-urun.md#product_category)); `stock_location_stock_picking_type_rel` (`stock_picking_type_id`, `stock_location_id` → [`stock_location`](#stock_location)); `dock_location_stock_picking_type_rel` (`stock_picking_type_id`, `stock_location_id` → [`stock_location`](#stock_location))
+**Çoktan çoğa ilişki tabloları:** [`picking_type_favorite_user_rel`](25-iliski-tablolari.md#picking_type_favorite_user_rel) (`picking_type_id`, `user_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); [`product_category_stock_picking_type_rel`](25-iliski-tablolari.md#product_category_stock_picking_type_rel) (`stock_picking_type_id`, `product_category_id` → [`product_category`](08-urun.md#product_category)); [`stock_location_stock_picking_type_rel`](25-iliski-tablolari.md#stock_location_stock_picking_type_rel) (`stock_picking_type_id`, `stock_location_id` → [`stock_location`](#stock_location)); [`dock_location_stock_picking_type_rel`](25-iliski-tablolari.md#dock_location_stock_picking_type_rel) (`stock_picking_type_id`, `stock_location_id` → [`stock_location`](#stock_location))
 
 ## stock_picking_batch
 
@@ -522,13 +573,25 @@ Depolar
 | `subcontracting_to_resupply` | boolean |  | Fasoncuya malzeme gönderilsin mi? [`mrp_subcontracting` modülü] |
 | `pbm_loc_id` | integer |  | Üretim öncesi konumu [`mrp` modülü] |
 | `sam_loc_id` | integer |  | Üretim sonrası konumu [`mrp` modülü] |
+| `manufacture_mto_pull_id` | integer |  | Siparişe özel üretim kuralı [`mrp` modülü] |
+| `pbm_mto_pull_id` | integer |  | Üretim öncesi toplama kuralı [`mrp` modülü] |
+| `sam_rule_id` | integer |  | Üretim sonrası stoğa alma kuralı [`mrp` modülü] |
+| `pbm_type_id` | integer |  | Üretim öncesi toplama işlem türü [`mrp` modülü] |
+| `sam_type_id` | integer |  | Üretim sonrası stoğa alma işlem türü [`mrp` modülü] |
+| `pbm_route_id` | integer |  | Üretim öncesi toplama rotası [`mrp` modülü] |
+| `subcontracting_mto_pull_id` | integer |  | Siparişe özel fason kuralı [`mrp_subcontracting` modülü] |
+| `subcontracting_pull_id` | integer |  | Stoktan fason kuralı [`mrp_subcontracting` modülü] |
+| `subcontracting_route_id` | integer |  | Fasoncuya ikmal rotası [`mrp_subcontracting` modülü] |
+| `subcontracting_type_id` | integer |  | Fason işlem türü [`mrp_subcontracting` modülü] |
+| `subcontracting_resupply_type_id` | integer |  | Fasoncuya malzeme gönderme işlem türü [`mrp_subcontracting` modülü] |
+| `repair_mto_pull_id` | integer |  | Siparişe özel onarım kuralı [`repair` modülü] |
+| `subcontracting_dropshipping_pull_id` | integer |  | Fasoncuya doğrudan sevkiyat kuralı [`mrp_subcontracting_dropshipping` modülü] |
+| `opening_hours` | integer |  | Mağazadan teslim saatleri [`website_sale_collect` modülü] |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`, `code`, `view_location_id`, `lot_stock_id`, `reception_steps`, `delivery_steps`, `manufacture_steps`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `manufacture_mto_pull_id`, `pbm_mto_pull_id`, `sam_rule_id`, `pbm_type_id`, `sam_type_id`, `pbm_route_id`, `subcontracting_mto_pull_id`, `subcontracting_pull_id`, `subcontracting_route_id`, `subcontracting_type_id`, `subcontracting_resupply_type_id`, `repair_mto_pull_id`, `subcontracting_dropshipping_pull_id`, `opening_hours`
 
 **İlişkiler**
 
@@ -559,6 +622,20 @@ Depolar
 | `repair_type_id` | [`stock_picking_type`](#stock_picking_type) | `stock_picking_type.id` alanına eşit |
 | `pbm_loc_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
 | `sam_loc_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
+| `manufacture_mto_pull_id` | [`stock_rule`](#stock_rule) | `stock_rule.id` alanına eşit |
+| `pbm_mto_pull_id` | [`stock_rule`](#stock_rule) | `stock_rule.id` alanına eşit |
+| `sam_rule_id` | [`stock_rule`](#stock_rule) | `stock_rule.id` alanına eşit |
+| `pbm_type_id` | [`stock_picking_type`](#stock_picking_type) | `stock_picking_type.id` alanına eşit |
+| `sam_type_id` | [`stock_picking_type`](#stock_picking_type) | `stock_picking_type.id` alanına eşit |
+| `pbm_route_id` | [`stock_route`](#stock_route) | `stock_route.id` alanına eşit |
+| `subcontracting_mto_pull_id` | [`stock_rule`](#stock_rule) | `stock_rule.id` alanına eşit |
+| `subcontracting_pull_id` | [`stock_rule`](#stock_rule) | `stock_rule.id` alanına eşit |
+| `subcontracting_route_id` | [`stock_route`](#stock_route) | `stock_route.id` alanına eşit |
+| `subcontracting_type_id` | [`stock_picking_type`](#stock_picking_type) | `stock_picking_type.id` alanına eşit |
+| `subcontracting_resupply_type_id` | [`stock_picking_type`](#stock_picking_type) | `stock_picking_type.id` alanına eşit |
+| `repair_mto_pull_id` | [`stock_rule`](#stock_rule) | `stock_rule.id` alanına eşit |
+| `subcontracting_dropshipping_pull_id` | [`stock_rule`](#stock_rule) | `stock_rule.id` alanına eşit |
+| `opening_hours` | [`resource_calendar`](14-calisan.md#resource_calendar) | `resource_calendar.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
 **Çoktan çoğa ilişki tabloları:** [`stock_route_warehouse`](25-iliski-tablolari.md#stock_route_warehouse) (`warehouse_id`, `route_id` → [`stock_route`](#stock_route)); [`stock_wh_resupply_table`](25-iliski-tablolari.md#stock_wh_resupply_table) (`supplied_wh_id`, `supplier_wh_id` → [`stock_warehouse`](#stock_warehouse))
@@ -601,7 +678,7 @@ Lot ve seri numaraları
 | `location_id` | [`stock_location`](#stock_location) | `stock_location.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `res_partner_stock_lot_rel` (`stock_lot_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
+**Çoktan çoğa ilişki tabloları:** [`res_partner_stock_lot_rel`](25-iliski-tablolari.md#res_partner_stock_lot_rel) (`stock_lot_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## stock_package
 
@@ -675,7 +752,7 @@ Paket türleri ve ölçüleri
 | `sequence_id` | [`ir_sequence`](24-sistem.md#ir_sequence) | `ir_sequence.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `stock_package_type_stock_route_rel` (`stock_package_type_id`, `stock_route_id` → [`stock_route`](#stock_route))
+**Çoktan çoğa ilişki tabloları:** [`stock_package_type_stock_route_rel`](25-iliski-tablolari.md#stock_package_type_stock_route_rel) (`stock_package_type_id`, `stock_route_id` → [`stock_route`](#stock_route))
 
 ## stock_package_history
 
@@ -695,6 +772,8 @@ Paket hareketlerinin geçmişi
 | `parent_orig_id` | integer |  | Önceki üst paket |
 | `parent_dest_id` | integer |  | Yeni üst paket |
 | `outermost_dest_id` | integer |  | En dıştaki paket |
+| `parent_orig_name` | varchar |  | Önceki üst paketin numarası |
+| `parent_dest_name` | varchar |  | Yeni üst paketin numarası |
 | `location_id` | integer |  | Stok konumu |
 | `location_dest_id` | integer |  | Hedef stok konumu |
 | `package_id` | integer |  | Paket |
@@ -702,8 +781,6 @@ Paket hareketlerinin geçmişi
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `package_name`, `package_id`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `parent_orig_name`, `parent_dest_name`
 
 **İlişkiler**
 
@@ -718,7 +795,7 @@ Paket hareketlerinin geçmişi
 | `production_id` | [`mrp_production`](10-uretim.md#mrp_production) | `mrp_production.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `stock_package_history_stock_picking_rel` (`stock_package_history_id`, `stock_picking_id` → [`stock_picking`](#stock_picking))
+**Çoktan çoğa ilişki tabloları:** [`stock_package_history_stock_picking_rel`](25-iliski-tablolari.md#stock_package_history_stock_picking_rel) (`stock_package_history_id`, `stock_picking_id` → [`stock_picking`](#stock_picking))
 
 ## stock_route
 
@@ -779,6 +856,7 @@ Stok kuralları (çekme, itme, satınalma, üretim)
 | `delay` | integer |  | Süre (gün) |
 | `auto` | varchar |  | Otomatik hareket (manual: Ayrı işlem, transparent: Adım eklemeden) |
 | `route_sequence` | integer |  | Rotanın sırası |
+| `push_domain` | varchar |  | İtme kuralının geçerli olduğu hareketlerin süzgeci |
 | `route_id` | integer |  | Stok rotası |
 | `procure_method` | varchar |  | Temin yöntemi (make_to_stock: Stoktan, make_to_order: Siparişe özel, mts_else_mto: Stok yoksa siparişe özel) |
 | `picking_type_id` | integer |  | Stok işlem türü |
@@ -789,8 +867,6 @@ Stok kuralları (çekme, itme, satınalma, üretim)
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `action`, `location_dest_id`, `auto`, `route_id`, `procure_method`, `picking_type_id`
-
-**Açıklanmayan diğer sütunlar:** `push_domain`
 
 **İlişkiler**
 
@@ -830,15 +906,14 @@ Asgari ve azami stok kuralları (ikmal)
 | `deadline_date` | date |  | En geç sipariş tarihi |
 | `replenishment_uom_id` | integer |  | Sipariş katı |
 | `supplier_id` | integer |  | Tedarikçi fiyat satırı [`purchase_stock` modülü] |
+| `min_max_based_on_factor` | integer |  | Hesaplanan ihtiyaca uygulanan yüzde |
 | `warehouse_id` | integer |  | Depo |
 | `location_id` | integer |  | Stok konumu |
 | `route_id` | integer |  | Stok rotası |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 
-**Boş olamaz:** `name`, `product_id`, `trigger`, `product_min_qty`, `product_max_qty`, `daily_demand`, `min_max_based_on`, `warehouse_id`, `location_id`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `min_max_based_on_factor`
+**Boş olamaz:** `name`, `product_id`, `trigger`, `product_min_qty`, `product_max_qty`, `daily_demand`, `min_max_based_on`, `min_max_based_on_factor`, `warehouse_id`, `location_id`, `company_id`
 
 **İlişkiler**
 
@@ -888,7 +963,7 @@ Yerleştirme kuralları
 | `storage_category_id` | [`stock_storage_category`](#stock_storage_category) | `stock_storage_category.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `stock_package_type_stock_putaway_rule_rel` (`stock_putaway_rule_id`, `stock_package_type_id` → [`stock_package_type`](#stock_package_type))
+**Çoktan çoğa ilişki tabloları:** [`stock_package_type_stock_putaway_rule_rel`](25-iliski-tablolari.md#stock_package_type_stock_putaway_rule_rel) (`stock_putaway_rule_id`, `stock_package_type_id` → [`stock_package_type`](#stock_package_type))
 
 ## stock_storage_category
 
@@ -962,7 +1037,7 @@ Stok belgelerini birbirine bağlayan referanslar
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** [`stock_reference_move_rel`](25-iliski-tablolari.md#stock_reference_move_rel) (`reference_id`, `move_id` → [`stock_move`](#stock_move)); [`stock_reference_production_rel`](25-iliski-tablolari.md#stock_reference_production_rel) (`reference_id`, `production_id` → [`mrp_production`](10-uretim.md#mrp_production)); `stock_reference_pos_order_rel` (`reference_id`, `pos_order_id` → [`pos_order`](17-satis-noktasi.md#pos_order)); [`stock_reference_purchase_rel`](25-iliski-tablolari.md#stock_reference_purchase_rel) (`reference_id`, `purchase_id` → [`purchase_order`](07-satinalma.md#purchase_order)); [`stock_reference_sale_rel`](25-iliski-tablolari.md#stock_reference_sale_rel) (`reference_id`, `sale_id` → [`sale_order`](05-satis.md#sale_order))
+**Çoktan çoğa ilişki tabloları:** [`stock_reference_move_rel`](25-iliski-tablolari.md#stock_reference_move_rel) (`reference_id`, `move_id` → [`stock_move`](#stock_move)); [`stock_reference_production_rel`](25-iliski-tablolari.md#stock_reference_production_rel) (`reference_id`, `production_id` → [`mrp_production`](10-uretim.md#mrp_production)); [`stock_reference_pos_order_rel`](25-iliski-tablolari.md#stock_reference_pos_order_rel) (`reference_id`, `pos_order_id` → [`pos_order`](17-satis-noktasi.md#pos_order)); [`stock_reference_purchase_rel`](25-iliski-tablolari.md#stock_reference_purchase_rel) (`reference_id`, `purchase_id` → [`purchase_order`](07-satinalma.md#purchase_order)); [`stock_reference_sale_rel`](25-iliski-tablolari.md#stock_reference_sale_rel) (`reference_id`, `sale_id` → [`sale_order`](05-satis.md#sale_order))
 
 ## stock_scrap_reason_tag
 
@@ -1033,7 +1108,7 @@ Ek maliyet belgeleri (navlun, gümrük gibi)
 | `account_move_id` | [`account_move`](02-muhasebe.md#account_move) | `account_move.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`stock_landed_cost_stock_picking_rel`](25-iliski-tablolari.md#stock_landed_cost_stock_picking_rel) (`stock_landed_cost_id`, `stock_picking_id` → [`stock_picking`](#stock_picking)); `mrp_production_stock_landed_cost_rel` (`stock_landed_cost_id`, `mrp_production_id` → [`mrp_production`](10-uretim.md#mrp_production))
+**Çoktan çoğa ilişki tabloları:** [`stock_landed_cost_stock_picking_rel`](25-iliski-tablolari.md#stock_landed_cost_stock_picking_rel) (`stock_landed_cost_id`, `stock_picking_id` → [`stock_picking`](#stock_picking)); [`mrp_production_stock_landed_cost_rel`](25-iliski-tablolari.md#mrp_production_stock_landed_cost_rel) (`stock_landed_cost_id`, `mrp_production_id` → [`mrp_production`](10-uretim.md#mrp_production))
 
 ## stock_landed_cost_lines
 
@@ -1064,7 +1139,7 @@ Ek maliyet kalemleri
 | `cost_id` | [`stock_landed_cost`](#stock_landed_cost) | `stock_landed_cost.id` alanına eşit |
 | `account_id` | [`account_account`](02-muhasebe.md#account_account) | `account_account.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `product_product_stock_landed_cost_lines_rel` (`stock_landed_cost_lines_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
+**Çoktan çoğa ilişki tabloları:** [`product_product_stock_landed_cost_lines_rel`](25-iliski-tablolari.md#product_product_stock_landed_cost_lines_rel) (`stock_landed_cost_lines_id`, `product_product_id` → [`product_product`](08-urun.md#product_product))
 
 ## stock_valuation_adjustment_lines
 
@@ -1128,6 +1203,13 @@ Teslimat yöntemleri ve kargo firmaları
 | `max_volume` | double precision |  | En yüksek hacim |
 | `carrier_description` | jsonb |  | Müşteriye gösterilen açıklama [çevrilebilir] |
 | `shipping_insurance` | integer |  | Sigorta yüzdesi |
+| `debug_logging` | boolean |  | Kargo bağlantısı günlüğe yazılsın mı? |
+| `return_label_on_delivery` | boolean |  | Sevkiyatta iade etiketi de üretilsin mi? |
+| `get_return_label_from_portal` | boolean |  | Müşteri iade etiketini portaldan alabilsin mi? |
+| `enable_delivery_estimate` | boolean |  | Tahminî teslim tarihi gösterilsin mi? [`website_sale` modülü] |
+| `delivery_estimate_lead_days` | integer |  | Tahminde hazırlık süresi (gün) [`website_sale` modülü] |
+| `delivery_estimate_range_days` | integer |  | Tahminde tarih aralığı (gün) [`website_sale` modülü] |
+| `delivery_calendar_id` | integer |  | Tahminde kullanılan çalışma takvimi [`website_sale` modülü] |
 | `max_weight` | double precision |  | En yüksek ağırlık |
 | `fixed_price` | double precision |  | Sabit fiyat |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website_sale` modülü] |
@@ -1140,17 +1222,16 @@ Teslimat yöntemleri ve kargo firmaları
 
 **Boş olamaz:** `name`, `product_id`, `delivery_type`, `invoice_policy`
 
-**Açıklanmayan diğer sütunlar:** `debug_logging`, `return_label_on_delivery`, `get_return_label_from_portal`, `enable_delivery_estimate`, `delivery_estimate_lead_days`, `delivery_estimate_range_days`, `delivery_calendar_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
+| `delivery_calendar_id` | [`resource_calendar`](14-calisan.md#resource_calendar) | `resource_calendar.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `delivery_carrier_country_rel` (`carrier_id`, `country_id` → [`res_country`](01-kisi-sirket-kullanici.md#res_country)); `delivery_carrier_state_rel` (`carrier_id`, `state_id` → [`res_country_state`](01-kisi-sirket-kullanici.md#res_country_state)); `delivery_zip_prefix_rel` (`carrier_id`, `zip_prefix_id` → [`delivery_zip_prefix`](#delivery_zip_prefix)); `product_tag_delivery_carrier_must_have_rel` (`delivery_carrier_id`, `product_tag_id` → [`product_tag`](08-urun.md#product_tag)); `product_tag_delivery_carrier_excluded_rel` (`delivery_carrier_id`, `product_tag_id` → [`product_tag`](08-urun.md#product_tag)); `stock_route_shipping` (`shipping_id`, `route_id` → [`stock_route`](#stock_route)); `delivery_carrier_stock_warehouse_rel` (`delivery_carrier_id`, `stock_warehouse_id` → [`stock_warehouse`](#stock_warehouse))
+**Çoktan çoğa ilişki tabloları:** [`delivery_carrier_country_rel`](25-iliski-tablolari.md#delivery_carrier_country_rel) (`carrier_id`, `country_id` → [`res_country`](01-kisi-sirket-kullanici.md#res_country)); [`delivery_carrier_state_rel`](25-iliski-tablolari.md#delivery_carrier_state_rel) (`carrier_id`, `state_id` → [`res_country_state`](01-kisi-sirket-kullanici.md#res_country_state)); [`delivery_zip_prefix_rel`](25-iliski-tablolari.md#delivery_zip_prefix_rel) (`carrier_id`, `zip_prefix_id` → [`delivery_zip_prefix`](#delivery_zip_prefix)); [`product_tag_delivery_carrier_must_have_rel`](25-iliski-tablolari.md#product_tag_delivery_carrier_must_have_rel) (`delivery_carrier_id`, `product_tag_id` → [`product_tag`](08-urun.md#product_tag)); [`product_tag_delivery_carrier_excluded_rel`](25-iliski-tablolari.md#product_tag_delivery_carrier_excluded_rel) (`delivery_carrier_id`, `product_tag_id` → [`product_tag`](08-urun.md#product_tag)); [`stock_route_shipping`](25-iliski-tablolari.md#stock_route_shipping) (`shipping_id`, `route_id` → [`stock_route`](#stock_route)); [`delivery_carrier_stock_warehouse_rel`](25-iliski-tablolari.md#delivery_carrier_stock_warehouse_rel) (`delivery_carrier_id`, `stock_warehouse_id` → [`stock_warehouse`](#stock_warehouse))
 
 ## delivery_price_rule
 

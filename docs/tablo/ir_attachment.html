@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_attachment tablosu: Dosya ekleri, görseller ve belgeler | Odoo</title>
-<meta name="description" content="Odoo ir_attachment tablosu: Dosya ekleri, görseller ve belgeler. 18 alanın Türkçe açıklaması ve tipi: name, type, res_model, res_id, res_field, url.">
+<meta name="description" content="Odoo ir_attachment tablosu: Dosya ekleri, görseller ve belgeler. 19 alanın Türkçe açıklaması ve tipi: name, type, res_model, res_id, res_field, url.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_attachment.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -33,6 +33,7 @@
 <tr><td><code>checksum</code></td><td>SHA-1 özeti</td><td>varchar (40)</td></tr>
 <tr><td><code>mimetype</code></td><td>Dosya türü</td><td>varchar</td></tr>
 <tr><td><code>index_content</code></td><td>Aranabilir metin içeriği</td><td>text</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Temadaki kaynağı [<code>website</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
 <tr><td><code>key</code></td><td>Anahtar [<code>website</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
@@ -45,7 +46,7 @@
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_edi_document.html"><code>account_edi_document</code></a>, <a href="product_document.html"><code>product_document</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="message_attachment_rel.html"><code>message_attachment_rel</code></a></p>
+<p><a href="account_move.html"><code>account_move</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="account_edi_document.html"><code>account_edi_document</code></a>, <a href="quotation_document.html"><code>quotation_document</code></a>, <a href="product_document.html"><code>product_document</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_employee.html"><code>hr_employee</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_applicant.html"><code>hr_applicant</code></a>, <a href="discuss_voice_metadata.html"><code>discuss_voice_metadata</code></a>, <a href="snailmail_letter.html"><code>snailmail_letter</code></a>, <a href="message_attachment_rel.html"><code>message_attachment_rel</code></a>, <a href="account_bank_statement_ir_attachment_rel.html"><code>account_bank_statement_ir_attachment_rel</code></a>, <a href="activity_attachment_rel.html"><code>activity_attachment_rel</code></a>, <a href="email_template_attachment_rel.html"><code>email_template_attachment_rel</code></a>, <a href="ir_attachment_pos_config_rel.html"><code>ir_attachment_pos_config_rel</code></a>, <a href="mass_mailing_ir_attachments_rel.html"><code>mass_mailing_ir_attachments_rel</code></a>, <a href="pos_self_order_background_rels.html"><code>pos_self_order_background_rels</code></a>, <a href="scheduled_message_attachment_rel.html"><code>scheduled_message_attachment_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_attachment">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

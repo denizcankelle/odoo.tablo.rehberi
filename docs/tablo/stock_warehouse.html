@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>stock_warehouse tablosu: Depolar | Odoo</title>
-<meta name="description" content="Odoo stock_warehouse tablosu: Depolar. 34 alanın Türkçe açıklaması ve tipi: name, code, partner_id, view_location_id, lot_stock_id, reception_steps.">
+<meta name="description" content="Odoo stock_warehouse tablosu: Depolar. 48 alanın Türkçe açıklaması ve tipi: name, code, partner_id, view_location_id, lot_stock_id, reception_steps.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_warehouse.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -51,6 +51,20 @@
 <tr><td><code>subcontracting_to_resupply</code></td><td>Fasoncuya malzeme gönderilsin mi? [<code>mrp_subcontracting</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>pbm_loc_id</code></td><td>Üretim öncesi konumu [<code>mrp</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>sam_loc_id</code></td><td>Üretim sonrası konumu [<code>mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>manufacture_mto_pull_id</code></td><td>Siparişe özel üretim kuralı [<code>mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pbm_mto_pull_id</code></td><td>Üretim öncesi toplama kuralı [<code>mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>sam_rule_id</code></td><td>Üretim sonrası stoğa alma kuralı [<code>mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pbm_type_id</code></td><td>Üretim öncesi toplama işlem türü [<code>mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>sam_type_id</code></td><td>Üretim sonrası stoğa alma işlem türü [<code>mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>pbm_route_id</code></td><td>Üretim öncesi toplama rotası [<code>mrp</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_mto_pull_id</code></td><td>Siparişe özel fason kuralı [<code>mrp_subcontracting</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_pull_id</code></td><td>Stoktan fason kuralı [<code>mrp_subcontracting</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_route_id</code></td><td>Fasoncuya ikmal rotası [<code>mrp_subcontracting</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_type_id</code></td><td>Fason işlem türü [<code>mrp_subcontracting</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_resupply_type_id</code></td><td>Fasoncuya malzeme gönderme işlem türü [<code>mrp_subcontracting</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>repair_mto_pull_id</code></td><td>Siparişe özel onarım kuralı [<code>repair</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>subcontracting_dropshipping_pull_id</code></td><td>Fasoncuya doğrudan sevkiyat kuralı [<code>mrp_subcontracting_dropshipping</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>opening_hours</code></td><td>Mağazadan teslim saatleri [<code>website_sale_collect</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
@@ -82,10 +96,24 @@
 <tr><td><code>repair_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
 <tr><td><code>pbm_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
 <tr><td><code>sam_loc_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>manufacture_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>stock_rule.id alanına eşit</td></tr>
+<tr><td><code>pbm_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>stock_rule.id alanına eşit</td></tr>
+<tr><td><code>sam_rule_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>stock_rule.id alanına eşit</td></tr>
+<tr><td><code>pbm_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>sam_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>pbm_route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>stock_route.id alanına eşit</td></tr>
+<tr><td><code>subcontracting_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>stock_rule.id alanına eşit</td></tr>
+<tr><td><code>subcontracting_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>stock_rule.id alanına eşit</td></tr>
+<tr><td><code>subcontracting_route_id</code></td><td><a href="stock_route.html"><code>stock_route</code></a></td><td>stock_route.id alanına eşit</td></tr>
+<tr><td><code>subcontracting_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>subcontracting_resupply_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
+<tr><td><code>repair_mto_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>stock_rule.id alanına eşit</td></tr>
+<tr><td><code>subcontracting_dropshipping_pull_id</code></td><td><a href="stock_rule.html"><code>stock_rule</code></a></td><td>stock_rule.id alanına eşit</td></tr>
+<tr><td><code>opening_hours</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>resource_calendar.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_users.html"><code>res_users</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_location.html"><code>stock_location</code></a>, <a href="stock_route.html"><code>stock_route</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="stock_route_warehouse.html"><code>stock_route_warehouse</code></a>, <a href="stock_wh_resupply_table.html"><code>stock_wh_resupply_table</code></a></p>
+<p><a href="res_users.html"><code>res_users</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_location.html"><code>stock_location</code></a>, <a href="stock_route.html"><code>stock_route</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="stock_route_warehouse.html"><code>stock_route_warehouse</code></a>, <a href="stock_wh_resupply_table.html"><code>stock_wh_resupply_table</code></a>, <a href="delivery_carrier_stock_warehouse_rel.html"><code>delivery_carrier_stock_warehouse_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_warehouse">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

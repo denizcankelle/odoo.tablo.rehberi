@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>project_task tablosu: Görevler | Odoo</title>
-<meta name="description" content="Odoo project_task tablosu: Görevler. 43 alanın Türkçe açıklaması ve tipi: name, partner_id, state, description, project_id, stage_id.">
+<meta name="description" content="Odoo project_task tablosu: Görevler. 46 alanın Türkçe açıklaması ve tipi: name, partner_id, state, description, project_id, stage_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_task.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -46,6 +46,9 @@
 <tr><td><code>overtime</code></td><td>Ayrılan süreyi aşan kısım [<code>hr_timesheet</code> modülü]</td><td>double precision</td></tr>
 <tr><td><code>sale_line_id</code></td><td>Satış sipariş satırı [<code>sale_project</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>displayed_image_id</code></td><td>Kapak görseli</td><td>integer</td></tr>
+<tr><td><code>html_field_history</code></td><td>Açıklamanın önceki sürümleri</td><td>jsonb</td></tr>
+<tr><td><code>has_template_ancestor</code></td><td>Bir şablon görevin altında mı?</td><td>boolean</td></tr>
+<tr><td><code>partner_company_name</code></td><td>Web formunda yazılan şirket adı [<code>website_project</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>date_last_stage_update</code></td><td>Aşamanın son değiştiği zaman</td><td>timestamp</td></tr>
 <tr><td><code>partner_phone</code></td><td>Kişinin telefonu</td><td>varchar</td></tr>
 <tr><td><code>email_from</code></td><td>Gönderen e-posta adresi</td><td>varchar</td></tr>
@@ -78,7 +81,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="project_task_user_rel.html"><code>project_task_user_rel</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_tags_project_task_rel.html"><code>project_tags_project_task_rel</code></a>, <a href="task_dependencies_rel.html"><code>task_dependencies_rel</code></a></p>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="project_task_user_rel.html"><code>project_task_user_rel</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_tags_project_task_rel.html"><code>project_tags_project_task_rel</code></a>, <a href="task_dependencies_rel.html"><code>task_dependencies_rel</code></a>, <a href="project_role_project_task_rel.html"><code>project_role_project_task_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/13-proje.md#project_task">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

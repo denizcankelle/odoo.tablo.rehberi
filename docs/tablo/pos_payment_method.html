@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pos_payment_method tablosu: Kasa ödeme yöntemleri | Odoo</title>
-<meta name="description" content="Odoo pos_payment_method tablosu: Kasa ödeme yöntemleri. 9 alanın Türkçe açıklaması ve tipi: name, type, journal_id, receivable_account_id, outstanding_account_id, qr_code_method.">
+<meta name="description" content="Odoo pos_payment_method tablosu: Kasa ödeme yöntemleri. 12 alanın Türkçe açıklaması ve tipi: name, type, journal_id, receivable_account_id, outstanding_account_id, account_bank_statement_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_payment_method.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,6 +24,9 @@
 <tr><td><code>journal_id</code></td><td>Yevmiye</td><td>integer</td></tr>
 <tr><td><code>receivable_account_id</code></td><td>Ara hesap</td><td>integer</td></tr>
 <tr><td><code>outstanding_account_id</code></td><td>Bankaya geçene kadar beklediği hesap</td><td>integer</td></tr>
+<tr><td><code>account_bank_statement_id</code></td><td>Kasa ekstresi</td><td>integer</td></tr>
+<tr><td><code>payment_method_type</code></td><td>Bağlantı (none: Yok, terminal: Ödeme cihazı, external_qr: Hızlı QR, cash_machine: Para makinesi, bank_qr_code: Banka QR kodu)</td><td>varchar</td></tr>
+<tr><td><code>payment_provider</code></td><td>Ödeme cihazı sağlayıcısı</td><td>varchar</td></tr>
 <tr><td><code>qr_code_method</code></td><td>QR kod yöntemi</td><td>varchar</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 <tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
@@ -34,10 +37,11 @@
 <tr><td><code>journal_id</code></td><td><a href="account_journal.html"><code>account_journal</code></a></td><td>account_journal.id alanına eşit</td></tr>
 <tr><td><code>receivable_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
 <tr><td><code>outstanding_account_id</code></td><td><a href="account_account.html"><code>account_account</code></a></td><td>account_account.id alanına eşit</td></tr>
+<tr><td><code>account_bank_statement_id</code></td><td><a href="account_bank_statement.html"><code>account_bank_statement</code></a></td><td>account_bank_statement.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_payment.html"><code>account_payment</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_config_pos_payment_method_rel.html"><code>pos_config_pos_payment_method_rel</code></a></p>
+<p><a href="account_payment.html"><code>account_payment</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="pos_config_pos_payment_method_rel.html"><code>pos_config_pos_payment_method_rel</code></a>, <a href="payment_provider_pos_payment_method_rel.html"><code>payment_provider_pos_payment_method_rel</code></a>, <a href="pos_payment_method_config_fast_validation_relation.html"><code>pos_payment_method_config_fast_validation_relation</code></a>, <a href="pos_payment_method_res_currency_rel.html"><code>pos_payment_method_res_currency_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_payment_method">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

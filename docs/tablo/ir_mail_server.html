@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_mail_server tablosu: Giden e-posta sunucuları | Odoo</title>
-<meta name="description" content="Odoo ir_mail_server tablosu: Giden e-posta sunucuları. 10 alanın Türkçe açıklaması ve tipi: name, smtp_host, smtp_port, smtp_user, smtp_authentication, smtp_encryption.">
+<meta name="description" content="Odoo ir_mail_server tablosu: Giden e-posta sunucuları. 22 alanın Türkçe açıklaması ve tipi: name, smtp_host, smtp_port, smtp_user, smtp_authentication, smtp_encryption.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_mail_server.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -27,6 +27,18 @@
 <tr><td><code>smtp_authentication</code></td><td>Kimlik doğrulama (login: Kullanıcı adı, certificate: Sertifika, cli: Komut satırı, gmail: Gmail, outlook: Outlook)</td><td>varchar</td></tr>
 <tr><td><code>smtp_encryption</code></td><td>Şifreleme. Değerler: <code>none</code>, <code>starttls_strict</code>, <code>starttls</code>, <code>ssl_strict</code>, <code>ssl</code></td><td>varchar</td></tr>
 <tr><td><code>from_filter</code></td><td>Bu sunucuyu kullanan gönderenler</td><td>varchar</td></tr>
+<tr><td><code>smtp_pass</code></td><td>Parola (sorgulamayın)</td><td>varchar</td></tr>
+<tr><td><code>smtp_ssl_certificate</code></td><td>İstemci sertifikası</td><td>bytea</td></tr>
+<tr><td><code>smtp_ssl_private_key</code></td><td>Özel anahtar (sorgulamayın)</td><td>bytea</td></tr>
+<tr><td><code>smtp_debug</code></td><td>Bağlantı ayrıntıları günlüğe yazılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>owner_limit_time</code></td><td>Kişisel sunucuda gönderim sayacının başladığı an [<code>mail</code> modülü]</td><td>timestamp</td></tr>
+<tr><td><code>owner_limit_count</code></td><td>Kişisel sunucuda son dakikada gönderilen e-posta sayısı [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>google_gmail_refresh_token</code></td><td>Gmail yenileme anahtarı (gizli) [<code>google_gmail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token</code></td><td>Gmail erişim anahtarı (gizli) [<code>google_gmail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>google_gmail_access_token_expiration</code></td><td>Gmail anahtarının bitişi (Unix zamanı) [<code>google_gmail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>microsoft_outlook_refresh_token</code></td><td>Outlook yenileme anahtarı (gizli) [<code>microsoft_outlook</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token</code></td><td>Outlook erişim anahtarı (gizli) [<code>microsoft_outlook</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_outlook_access_token_expiration</code></td><td>Outlook anahtarının bitişi (Unix zamanı) [<code>microsoft_outlook</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>owner_user_id</code></td><td>Sahibi olan kullanıcı [<code>mail</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>

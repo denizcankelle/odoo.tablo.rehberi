@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>payment_provider tablosu: Çevrim içi ödeme sağlayıcıları | Odoo</title>
-<meta name="description" content="Odoo payment_provider tablosu: Çevrim içi ödeme sağlayıcıları. 21 alanın Türkçe açıklaması ve tipi: name, code, allow_tokenization, allow_express_checkout, capture_manually, maximum_amount.">
+<meta name="description" content="Odoo payment_provider tablosu: Çevrim içi ödeme sağlayıcıları. 29 alanın Türkçe açıklaması ve tipi: name, code, allow_tokenization, allow_express_checkout, capture_manually, maximum_amount.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/payment_provider.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -32,6 +32,14 @@
 <tr><td><code>pending_msg</code></td><td>Bekleyen ödeme mesajı [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>done_msg</code></td><td>Başarılı ödeme mesajı [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>cancel_msg</code></td><td>İptal mesajı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>auth_msg</code></td><td>Yetkilendirme mesajı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>redirect_form_view_id</code></td><td>Yönlendirme formu şablonu</td><td>integer</td></tr>
+<tr><td><code>inline_form_view_id</code></td><td>Sayfa içi ödeme formu şablonu</td><td>integer</td></tr>
+<tr><td><code>token_inline_form_view_id</code></td><td>Kayıtlı kart formu şablonu</td><td>integer</td></tr>
+<tr><td><code>express_checkout_form_view_id</code></td><td>Hızlı ödeme formu şablonu</td><td>integer</td></tr>
+<tr><td><code>iyzico_key_id</code></td><td>iyzico API anahtarı (gizli) [<code>payment_iyzico</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>iyzico_key_secret</code></td><td>iyzico gizli anahtarı (sorgulamayın) [<code>payment_iyzico</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>so_reference_type</code></td><td>Havale açıklaması (so_name: Belge numarası, partner: Müşteri numarası) [<code>sale</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>is_live</code></td><td>Gerçek ortam mı? false ise deneme</td><td>boolean</td></tr>
 <tr><td><code>module_id</code></td><td>Modül</td><td>integer</td></tr>
 <tr><td><code>qr_code</code></td><td>QR kod [<code>payment_custom</code> modülü]</td><td>boolean</td></tr>
@@ -44,13 +52,17 @@
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>redirect_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>ir_ui_view.id alanına eşit</td></tr>
+<tr><td><code>inline_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>ir_ui_view.id alanına eşit</td></tr>
+<tr><td><code>token_inline_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>ir_ui_view.id alanına eşit</td></tr>
+<tr><td><code>express_checkout_form_view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>ir_ui_view.id alanına eşit</td></tr>
 <tr><td><code>module_id</code></td><td><a href="ir_module_module.html"><code>ir_module_module</code></a></td><td>ir_module_module.id alanına eşit</td></tr>
 <tr><td><code>partner_bank_id</code></td><td><a href="res_partner_bank.html"><code>res_partner_bank</code></a></td><td>res_partner_bank.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_method.html"><code>payment_method</code></a>, <a href="payment_token.html"><code>payment_token</code></a></p>
+<p><a href="account_payment_method_line.html"><code>account_payment_method_line</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="payment_method.html"><code>payment_method</code></a>, <a href="payment_token.html"><code>payment_token</code></a>, <a href="payment_country_rel.html"><code>payment_country_rel</code></a>, <a href="payment_currency_rel.html"><code>payment_currency_rel</code></a>, <a href="payment_provider_pos_payment_method_rel.html"><code>payment_provider_pos_payment_method_rel</code></a>, <a href="payment_provider_product_pricelist_rel.html"><code>payment_provider_product_pricelist_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/04-cevrimici-odeme.md#payment_provider">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

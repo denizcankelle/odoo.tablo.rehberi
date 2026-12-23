@@ -1,6 +1,6 @@
 # Odoo Tablo Rehberi
 
-Odoo Community veritabanının (PostgreSQL) tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 482 tablo ve 4.844 alan; tipleri, açıklamaları, kodları ve ilişkileriyle burada. Odoo 20.0'a göre hazırlandı, 18.0 ve 19.0 farkları ayrı sayfadadır.
+Odoo Community veritabanının (PostgreSQL) tabloları için modüllere ayrılmış Türkçe başvuru kaynağı. 856 tablo ve 7.111 alan; tipleri, açıklamaları, kodları ve ilişkileriyle burada. Odoo 20.0'a göre hazırlandı, 18.0 ve 19.0 farkları ayrı sayfadadır.
 
 > **Not:** Açıklamalar yapay zekâ yardımıyla hazırlanmıştır. Bu proje Odoo'nun resmî dokümanı değildir ve hata içerebilir. Tablolar sürüme ve kurulu modüllere göre değişir; kullanmadan önce kendi sisteminizde kontrol edin.
 
@@ -10,12 +10,12 @@ Odoo Community veritabanının (PostgreSQL) tabloları için modüllere ayrılm�
 
 | Modül | Tablo sayısı |
 |---|---|
-| [Kişi, Şirket ve Kullanıcı](moduller/01-kisi-sirket-kullanici.md) | 22 |
-| [Muhasebe ve Fatura](moduller/02-muhasebe.md) | 35 |
+| [Kişi, Şirket ve Kullanıcı](moduller/01-kisi-sirket-kullanici.md) | 26 |
+| [Muhasebe ve Fatura](moduller/02-muhasebe.md) | 36 |
 | [Analitik Muhasebe](moduller/03-analitik.md) | 6 |
 | [Çevrim İçi Ödeme](moduller/04-cevrimici-odeme.md) | 5 |
-| [Satış](moduller/05-satis.md) | 10 |
-| [CRM ve Kampanya](moduller/06-crm.md) | 14 |
+| [Satış](moduller/05-satis.md) | 12 |
+| [CRM ve Kampanya](moduller/06-crm.md) | 21 |
 | [Satınalma](moduller/07-satinalma.md) | 5 |
 | [Ürün, Fiyat ve Birim](moduller/08-urun.md) | 21 |
 | [Stok ve Teslimat](moduller/09-stok.md) | 27 |
@@ -26,24 +26,30 @@ Odoo Community veritabanının (PostgreSQL) tabloları için modüllere ayrılm�
 | [Çalışan ve Çalışma Takvimi](moduller/14-calisan.md) | 18 |
 | [İzin ve Yoklama](moduller/15-izin-yoklama.md) | 10 |
 | [İşe Alım ve Yetkinlik](moduller/16-ise-alim-yetkinlik.md) | 16 |
-| [Satış Noktası (POS)](moduller/17-satis-noktasi.md) | 19 |
+| [Satış Noktası (POS)](moduller/17-satis-noktasi.md) | 20 |
 | [Web Sitesi ve Mağaza](moduller/18-web-magaza.md) | 19 |
 | [Kupon ve Sadakat](moduller/19-sadakat.md) | 6 |
 | [Takvim](moduller/20-takvim.md) | 8 |
-| [Mesajlaşma, E-posta ve SMS](moduller/21-mesajlasma.md) | 45 |
-| [Etkinlik](moduller/22-etkinlik.md) | 25 |
-| [Anket ve Toplu Gönderim](moduller/23-anket-bulten.md) | 12 |
-| [Sistem ve Yetki](moduller/24-sistem.md) | 42 |
-| [Çoktan Çoğa İlişki Tabloları](moduller/25-iliski-tablolari.md) | 68 |
+| [Mesajlaşma, E-posta ve SMS](moduller/21-mesajlasma.md) | 55 |
+| [Etkinlik](moduller/22-etkinlik.md) | 34 |
+| [Anket ve Toplu Gönderim](moduller/23-anket-bulten.md) | 16 |
+| [Sistem ve Yetki](moduller/24-sistem.md) | 69 |
+| [Çoktan Çoğa İlişki Tabloları](moduller/25-iliski-tablolari.md) | 328 |
 | [Türkiye e-Belge (18.0 ve 19.0)](moduller/26-turkiye-e-belge.md) | 4 |
+| [Blog ve Forum](moduller/27-blog-forum.md) | 10 |
+| [E-Öğrenme](moduller/28-e-ogrenme.md) | 11 |
+| [Canlı Destek](moduller/29-canli-destek.md) | 8 |
+| [Oyunlaştırma](moduller/30-oyunlastirma.md) | 8 |
+| [Yemek Siparişi](moduller/31-yemek.md) | 8 |
+| [Hesap Tablosu Panoları](moduller/32-pano.md) | 4 |
 
-68 tablo, Odoo'daki çoktan çoğa alanların ilişki tablosudur; bunlar yalnızca iki numara tutar.
+328 tablo, Odoo'daki çoktan çoğa alanların ilişki tablosudur; bunlar yalnızca iki numara tutar.
 
 ## Diğer dosyalar
 
 - [Bütün tabloların listesi](https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html): her tablo için ayrı sayfa
-- [Hızlı başlangıç: en çok kullanılan tablolar, temel kavramlar ve kod listeleri](odoo/tablolar.md)
-- [Hazır raporlar](odoo/raporlar/README.md): yaşlandırma, cari bakiye, mizan, stok, açık siparişler, aylık satış, üretim, kasa, izin
+- [Hızlı başlangıç: en çok kullanılan tablolar, temel kavramlar, kod listeleri ve Enterprise konuları](odoo/tablolar.md)
+- [Hazır raporlar](odoo/raporlar/README.md): yaşlandırma, cari bakiye, mizan, stok, açık siparişler, aylık satış, üretim, kasa, izin, son kullanma, fason stok, zaman çizelgesi, e-posta sonuçları
 - [Sürüm farkları: 18.0, 19.0 ve 20.0](odoo/surum-farklari.md)
 - [Türkiye'ye özel bilgiler](odoo/turkiye.md): e-Fatura ve e-İrsaliye sütunları, vergi dairesi, tevkifat
 - [Tablo ilişki şeması](odoo/iliski-semasi.md)
@@ -59,7 +65,8 @@ Bütün programlarda birden arama ve tablo karşılıkları: [ERP Tablo Rehberi]
 - **Sistem alanları:** Tablolarda ayrıca `id` (birincil anahtar), `create_uid` (kaydı açan kullanıcı), `create_date` (açılma zamanı), `write_uid` (son değiştiren) ve `write_date` (son değişiklik zamanı) vardır. Bunlar her tabloda tekrar yazılmadı. İlişki tablolarında bulunmazlar.
 - **Köşeli parantez:** `[çevrilebilir]` sütun `jsonb` olarak dillere göre, `[şirkete göre]` sütun `jsonb` olarak şirketlere göre değer tutar. `[... modülü]` yazıyorsa sütun yalnızca o modül kuruluysa bulunur. Nasıl okunacağı [hızlı başlangıç sayfasındadır](odoo/tablolar.md#çevrilebilir-alanlar).
 - **Yalnızca gerçek sütunlar:** Odoo ekranında görünüp veritabanında saklanmayan hesaplama alanları burada yoktur. Dosya ve görsel alanları `ir_attachment` tablosundadır.
-- **Açıklanmayan sütunlar:** Ayar ve görünüm amaçlı 627 sütunun yalnızca adı yazıldı. Ödeme cihazı, harita, sosyal ağ gibi dış hizmetlere bağlanan modüllerin ek sütunları ve başka ülkelere özel modüller alınmadı.
+- **Açıklanmayan sütunlar:** Görünümle ilgili 21 sütunun yalnızca adı yazıldı.
+- **Alınmayanlar:** Community uygulamalarının hepsi buradadır. Yalnızca şunlar yok: başka ülkelere özel yerelleştirme modülleri, yabancı ödeme kuruluşlarının ve ödeme cihazlarının eklediği sütunlar (iyzico hariç), Peppol ayar sütunları, site temalarının şablon tabloları, deneme ve örnek veri tabloları, geçici sihirbaz tabloları.
 - **Tip:** PostgreSQL tipidir. Ondalık sayılar çoğunlukla `numeric`, sınırsız hassasiyetlidir; Odoo yuvarlamayı kendi yapar.
 - **Enterprise:** Enterprise modüllerinin tabloları burada yoktur, kaynak kodları herkese açık değildir.
 - **Eklentiler ve kendi alanlarınız:** Odoo Studio ve elle eklenen alanlar `x_` ile başlar.
@@ -67,7 +74,7 @@ Bütün programlarda birden arama ve tablo karşılıkları: [ERP Tablo Rehberi]
 
 ## Nasıl hazırlandı?
 
-Odoo'nun Python model dosyaları çalıştırılmadan çözümlendi; modüllerin birbirine eklediği alanlar Odoo'nun kendi kurallarına göre birleştirildi. Tablo adı, sütun adı, tip, zorunluluk, kod değeri ve ilişkilerin tamamı bu kaynaktan gelir. Alan adları ayrıca Odoo'nun çeviri şablonlarındaki alan listesiyle karşılaştırıldı: yüzde 98,6'sı orada da bulundu, kalanların çoğu kaynakta çeviriye kapatılmış alanlardır. Kurulu bir Odoo veritabanıyla karşılaştırma yapılmadı; bunun için [doğrulama aracını](dogrulama/README.md) kullanabilirsiniz.
+Odoo'nun Python model dosyaları çalıştırılmadan çözümlendi; modüllerin birbirine eklediği alanlar Odoo'nun kendi kurallarına göre birleştirildi. Tablo adı, sütun adı, tip, zorunluluk, kod değeri ve ilişkilerin tamamı bu kaynaktan gelir. Alan adları ayrıca Odoo'nun çeviri şablonlarındaki alan listesiyle karşılaştırıldı: yüzde 98,4'ü orada da bulundu, kalanların çoğu kaynakta çeviriye kapatılmış alanlardır. Kurulu bir Odoo veritabanıyla karşılaştırma yapılmadı; bunun için [doğrulama aracını](dogrulama/README.md) kullanabilirsiniz.
 
 Hazır raporlar uydurma veriyle PostgreSQL 16 ve DuckDB üzerinde çalıştırıldı, sonuçlar elle hesaplanan değerlerle karşılaştırıldı.
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>survey_question_answer tablosu: Soruların seçenekleri | Odoo</title>
-<meta name="description" content="Odoo survey_question_answer tablosu: Soruların seçenekleri. 6 alanın Türkçe açıklaması ve tipi: is_correct, matrix_question_id, question_id, value, answer_score, sequence.">
+<meta name="description" content="Odoo survey_question_answer tablosu: Soruların seçenekleri. 8 alanın Türkçe açıklaması ve tipi: is_correct, matrix_question_id, question_id, value_image_filename, generate_lead, value.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_question_answer.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -22,6 +22,8 @@
 <tr><td><code>is_correct</code></td><td>Doğru yanıt mı?</td><td>boolean</td></tr>
 <tr><td><code>matrix_question_id</code></td><td>Satırı olduğu tablo sorusu</td><td>integer</td></tr>
 <tr><td><code>question_id</code></td><td>Soru</td><td>integer</td></tr>
+<tr><td><code>value_image_filename</code></td><td>Görsel dosyasının adı</td><td>varchar</td></tr>
+<tr><td><code>generate_lead</code></td><td>Bu yanıt müşteri adayı oluştursun mu? [<code>survey_crm</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>value</code></td><td>Değer [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>answer_score</code></td><td>Puan</td><td>double precision</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
@@ -32,7 +34,7 @@
 <tr><td><code>question_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>survey_question.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="survey_user_input_line.html"><code>survey_user_input_line</code></a></p>
+<p><a href="survey_user_input_line.html"><code>survey_user_input_line</code></a>, <a href="survey_question_survey_question_answer_rel.html"><code>survey_question_survey_question_answer_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#survey_question_answer">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

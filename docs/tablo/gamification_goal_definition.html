@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gamification_goal_definition tablosu: Hedef tanımları | Odoo</title>
+<meta name="description" content="Odoo gamification_goal_definition tablosu: Hedef tanımları. 17 alanın Türkçe açıklaması ve tipi: name, monetary, suffix, computation_mode, display_mode, model_id.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/gamification_goal_definition.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "gamification_goal_definition", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/gamification_goal_definition.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m29">Oyunlaştırma</a></nav>
+<h1><code>gamification_goal_definition</code> tablosu</h1>
+<p>Hedef tanımları. Odoo veritabanında, Oyunlaştırma modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>gamification.goal.definition</code>, <code>gamification</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Hedef adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>monetary</code></td><td>Değer para mı?</td><td>boolean</td></tr>
+<tr><td><code>suffix</code></td><td>Birim (ör. adet) [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>computation_mode</code></td><td>Hesaplama (manually: Elle, count: Kayıt sayısı, sum: Alan toplamı, python: Python kodu)</td><td>varchar</td></tr>
+<tr><td><code>display_mode</code></td><td>Gösterim (progress: İlerleme, boolean: Yapıldı veya yapılmadı)</td><td>varchar</td></tr>
+<tr><td><code>model_id</code></td><td>Ölçülen model</td><td>integer</td></tr>
+<tr><td><code>field_id</code></td><td>Toplanan alan</td><td>integer</td></tr>
+<tr><td><code>field_date_id</code></td><td>Dönemi belirleyen tarih alanı</td><td>integer</td></tr>
+<tr><td><code>domain</code></td><td>Kayıt süzgeci</td><td>varchar</td></tr>
+<tr><td><code>batch_mode</code></td><td>Bütün kullanıcılar tek sorguyla mı hesaplanır?</td><td>boolean</td></tr>
+<tr><td><code>batch_distinctive_field</code></td><td>Kaydın hangi kullanıcıya ait olduğunu gösteren alan</td><td>integer</td></tr>
+<tr><td><code>batch_user_expression</code></td><td>Bu alanla karşılaştırılan kullanıcı ifadesi</td><td>varchar</td></tr>
+<tr><td><code>compute_code</code></td><td>Python hesaplama kodu</td><td>text</td></tr>
+<tr><td><code>condition</code></td><td>Başarı yönü (higher: Yüksek olan iyi, lower: Düşük olan iyi)</td><td>varchar</td></tr>
+<tr><td><code>action_id</code></td><td>Hedefi güncellemek için açılan ekran</td><td>integer</td></tr>
+<tr><td><code>res_id_field</code></td><td>Açılan ekranda kullanıcı kaydını bulan alan</td><td>varchar</td></tr>
+<tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+<tr><td><code>field_date_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+<tr><td><code>batch_distinctive_field</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+<tr><td><code>action_id</code></td><td><a href="ir_act_window.html"><code>ir_act_window</code></a></td><td>ir_act_window.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="badge_unlocked_definition_rel.html"><code>badge_unlocked_definition_rel</code></a>, <a href="gamification_challenge_line.html"><code>gamification_challenge_line</code></a>, <a href="gamification_goal.html"><code>gamification_goal</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/30-oyunlastirma.md#gamification_goal_definition">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

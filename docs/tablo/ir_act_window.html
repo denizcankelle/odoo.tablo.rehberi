@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_act_window tablosu: Ekran açan işlemler | Odoo</title>
-<meta name="description" content="Odoo ir_act_window tablosu: Ekran açan işlemler. 18 alanın Türkçe açıklaması ve tipi: name, type, res_model, domain, view_mode, target.">
+<meta name="description" content="Odoo ir_act_window tablosu: Ekran açan işlemler. 21 alanın Türkçe açıklaması ve tipi: name, type, res_model, domain, view_mode, target.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_window.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -28,6 +28,9 @@
 <tr><td><code>res_id</code></td><td>Doğrudan açılan kayıt</td><td>integer</td></tr>
 <tr><td><code>search_view_id</code></td><td>Arama görünümü</td><td>integer</td></tr>
 <tr><td><code>usage</code></td><td>Kullanım yeri</td><td>varchar</td></tr>
+<tr><td><code>mobile_view_mode</code></td><td>Telefonda ilk açılan ekran türü</td><td>varchar</td></tr>
+<tr><td><code>filter</code></td><td>Süzgeç olarak mı kullanılır?</td><td>boolean</td></tr>
+<tr><td><code>cache</code></td><td>Veriler tarayıcıda önbelleğe alınsın mı?</td><td>boolean</td></tr>
 <tr><td><code>path</code></td><td>Yol</td><td>varchar</td></tr>
 <tr><td><code>help</code></td><td>Yardım metni [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>explanation</code></td><td>Kaydın ne işe yaradığını anlatan metin</td><td>text</td></tr>
@@ -45,7 +48,7 @@
 <tr><td><code>view_id</code></td><td><a href="ir_ui_view.html"><code>ir_ui_view</code></a></td><td>ir_ui_view.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="mail_template.html"><code>mail_template</code></a>, <a href="sms_template.html"><code>sms_template</code></a>, <a href="ir_act_window_view.html"><code>ir_act_window_view</code></a></p>
+<p><a href="account_report_column.html"><code>account_report_column</code></a>, <a href="mail_template.html"><code>mail_template</code></a>, <a href="sms_template.html"><code>sms_template</code></a>, <a href="ir_act_window_view.html"><code>ir_act_window_view</code></a>, <a href="ir_embedded_actions.html"><code>ir_embedded_actions</code></a>, <a href="res_users_settings_embedded_action.html"><code>res_users_settings_embedded_action</code></a>, <a href="ir_act_window_group_rel.html"><code>ir_act_window_group_rel</code></a>, <a href="gamification_goal_definition.html"><code>gamification_goal_definition</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_act_window">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

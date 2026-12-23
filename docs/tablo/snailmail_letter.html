@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>snailmail_letter tablosu: Postayla gönderilen belgeler | Odoo</title>
+<meta name="description" content="Odoo snailmail_letter tablosu: Postayla gönderilen belgeler. 21 alanın Türkçe açıklaması ve tipi: partner_id, state, user_id, model, res_id, report_template.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/snailmail_letter.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "snailmail_letter", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/snailmail_letter.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m20">Mesajlaşma, E-posta ve SMS</a></nav>
+<h1><code>snailmail_letter</code> tablosu</h1>
+<p>Postayla gönderilen belgeler. Odoo veritabanında, Mesajlaşma, E-posta ve SMS modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>snailmail.letter</code>, <code>snailmail</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td>Alıcı</td><td>integer</td></tr>
+<tr><td><code>state</code></td><td>Durum (pending: Sırada, process: İşleniyor, sent: Gönderildi, error: Hata, canceled: İptal)</td><td>varchar</td></tr>
+<tr><td><code>user_id</code></td><td>Kullanıcı (sorumlu)</td><td>integer</td></tr>
+<tr><td><code>model</code></td><td>Belgenin modeli</td><td>varchar</td></tr>
+<tr><td><code>res_id</code></td><td>Belgenin numarası</td><td>integer</td></tr>
+<tr><td><code>report_template</code></td><td>Yazdırılan rapor</td><td>integer</td></tr>
+<tr><td><code>attachment_id</code></td><td>Dosya</td><td>integer</td></tr>
+<tr><td><code>cover</code></td><td>Kapak sayfası var mı?</td><td>boolean</td></tr>
+<tr><td><code>duplex</code></td><td>İki yüzlü mü?</td><td>boolean</td></tr>
+<tr><td><code>color</code></td><td>Renkli mi?</td><td>boolean</td></tr>
+<tr><td><code>error_code</code></td><td>Hata kodu</td><td>varchar</td></tr>
+<tr><td><code>info_msg</code></td><td>Bilgi mesajı</td><td>text</td></tr>
+<tr><td><code>letter_uid</code></td><td>Posta hizmetindeki numara</td><td>varchar</td></tr>
+<tr><td><code>street</code></td><td>Adres</td><td>varchar</td></tr>
+<tr><td><code>street2</code></td><td>Adres 2</td><td>varchar</td></tr>
+<tr><td><code>zip</code></td><td>Posta kodu</td><td>varchar</td></tr>
+<tr><td><code>city</code></td><td>Şehir veya ilçe</td><td>varchar</td></tr>
+<tr><td><code>state_id</code></td><td>İl</td><td>integer</td></tr>
+<tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+<tr><td><code>message_id</code></td><td>Mesaj</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>report_template</code></td><td><a href="ir_act_report_xml.html"><code>ir_act_report_xml</code></a></td><td>ir_act_report_xml.id alanına eşit</td></tr>
+<tr><td><code>attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>ir_attachment.id alanına eşit</td></tr>
+<tr><td><code>state_id</code></td><td><a href="res_country_state.html"><code>res_country_state</code></a></td><td>res_country_state.id alanına eşit</td></tr>
+<tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+<tr><td><code>message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="mail_notification.html"><code>mail_notification</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/21-mesajlasma.md#snailmail_letter">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

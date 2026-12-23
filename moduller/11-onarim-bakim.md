@@ -4,12 +4,12 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`repair_order`](#repair_order) | Onarım emirleri | 26 |
+| [`repair_order`](#repair_order) | Onarım emirleri | 27 |
 | [`repair_service_line`](#repair_service_line) | Onarımda verilen hizmetler | 6 |
 | [`repair_tags`](#repair_tags) | Onarım etiketleri | 2 |
-| [`maintenance_equipment`](#maintenance_equipment) | Bakımı yapılan ekipmanlar | 26 |
-| [`maintenance_equipment_category`](#maintenance_equipment_category) | Ekipman kategorileri | 6 |
-| [`maintenance_request`](#maintenance_request) | Bakım istekleri | 23 |
+| [`maintenance_equipment`](#maintenance_equipment) | Bakımı yapılan ekipmanlar | 28 |
+| [`maintenance_equipment_category`](#maintenance_equipment_category) | Ekipman kategorileri | 7 |
+| [`maintenance_request`](#maintenance_request) | Bakım istekleri | 24 |
 | [`maintenance_stage`](#maintenance_stage) | Bakım aşamaları | 3 |
 | [`maintenance_team`](#maintenance_team) | Bakım ekipleri | 5 |
 
@@ -48,6 +48,7 @@ Onarım emirleri
 | `recycle_location_id` | integer |  | Geri kazanılan parçaların konumu |
 | `is_parts_available` | boolean |  | Bütün parçalar hazır mı? |
 | `is_parts_late` | boolean |  | Geciken parça var mı? |
+| `repair_properties` | jsonb |  | Ek alanların değerleri |
 | `uom_id` | integer |  | Ölçü birimi |
 | `lot_id` | integer |  | Lot veya seri numarası |
 | `picking_type_id` | integer |  | Stok işlem türü |
@@ -55,8 +56,6 @@ Onarım emirleri
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `schedule_date`, `product_location_src_id`, `product_location_dest_id`, `location_id`, `location_dest_id`, `parts_location_id`, `recycle_location_id`, `picking_type_id`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `repair_properties`
 
 **İlişkiler**
 
@@ -80,7 +79,7 @@ Onarım emirleri
 | `sale_order_line_id` | [`sale_order_line`](05-satis.md#sale_order_line) | `sale_order_line.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `repair_order_repair_tags_rel` (`repair_order_id`, `repair_tags_id` → [`repair_tags`](#repair_tags)); `stock_reference_repair_rel` (`repair_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference))
+**Çoktan çoğa ilişki tabloları:** [`repair_order_repair_tags_rel`](25-iliski-tablolari.md#repair_order_repair_tags_rel) (`repair_order_id`, `repair_tags_id` → [`repair_tags`](#repair_tags)); [`stock_reference_repair_rel`](25-iliski-tablolari.md#stock_reference_repair_rel) (`repair_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference))
 
 ## repair_service_line
 
@@ -161,6 +160,8 @@ Bakımı yapılan ekipmanlar
 | `expected_mtbf` | integer |  | Arızalar arası beklenen süre (gün) |
 | `location_id` | integer |  | Stok konumu [`stock_maintenance` modülü] |
 | `cost` | double precision |  | Alış bedeli |
+| `equipment_properties` | jsonb |  | Ek alanların değerleri |
+| `equipment_req_properties_definition` | jsonb |  | Bakım isteklerindeki ek alanların tanımı |
 | `maintenance_team_id` | integer |  | Bakım ekibi |
 | `technician_user_id` | integer |  | Teknisyen |
 | `note` | text |  | Not |
@@ -170,8 +171,6 @@ Bakımı yapılan ekipmanlar
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
 **Boş olamaz:** `name`, `effective_date`, `equipment_assign_to`
-
-**Açıklanmayan diğer sütunlar:** `equipment_properties`, `equipment_req_properties_definition`
 
 **İlişkiler**
 
@@ -202,14 +201,13 @@ Ekipman kategorileri
 |---|---|---|---|
 | `name` | jsonb |  | Ad [çevrilebilir] |
 | `technician_user_id` | integer |  | Sorumlu teknisyen |
+| `equipment_properties_definition` | jsonb |  | Ekipmanlardaki ek alanların tanımı |
 | `note` | jsonb |  | Not [çevrilebilir] |
 | `fold` | boolean |  | Kanban ekranında kapalı mı gösterilir? |
 | `company_id` | integer |  | Şirket |
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
 **Boş olamaz:** `name`
-
-**Açıklanmayan diğer sütunlar:** `equipment_properties_definition`
 
 **İlişkiler**
 
@@ -245,6 +243,7 @@ Bakım istekleri
 | `recurring_maintenance` | boolean |  | Tekrarlı mı? |
 | `description` | text |  | Açıklama |
 | `instruction_text` | text |  | Talimat metni |
+| `equipment_req_properties` | jsonb |  | Ek alanların değerleri |
 | `category_id` | integer |  | Kategori |
 | `maintenance_team_id` | integer |  | Bakım ekibi |
 | `repeat_interval` | integer |  | Tekrar aralığı |
@@ -255,8 +254,6 @@ Bakım istekleri
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
 **Boş olamaz:** `name`, `state`, `maintenance_team_id`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `equipment_req_properties`
 
 **İlişkiler**
 
@@ -290,7 +287,7 @@ Bakım aşamaları
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** `maintenance_stage_maintenance_team_rel` (`maintenance_stage_id`, `maintenance_team_id` → [`maintenance_team`](#maintenance_team))
+**Çoktan çoğa ilişki tabloları:** [`maintenance_stage_maintenance_team_rel`](25-iliski-tablolari.md#maintenance_stage_maintenance_team_rel) (`maintenance_stage_id`, `maintenance_team_id` → [`maintenance_team`](#maintenance_team))
 
 ## maintenance_team
 
@@ -319,4 +316,4 @@ Bakım ekipleri
 | `alias_id` | [`mail_alias`](21-mesajlasma.md#mail_alias) | `mail_alias.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `maintenance_team_users_rel` (`maintenance_team_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+**Çoktan çoğa ilişki tabloları:** [`maintenance_team_users_rel`](25-iliski-tablolari.md#maintenance_team_users_rel) (`maintenance_team_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))

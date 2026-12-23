@@ -33,6 +33,10 @@ SELECT latest_version FROM ir_module_module WHERE name = 'base';
 | `sale_order_option` | 18.0 | [`sale_order_line`](../moduller/05-satis.md#sale_order_line), `is_optional` alanı |
 | `account_fiscal_position_tax` | 18.0 | [`account_fiscal_position_account_tax_rel`](../moduller/25-iliski-tablolari.md#account_fiscal_position_account_tax_rel) ve `account_tax_alternatives` |
 | `res_partner_title` | 18.0 | Karşılığı yok |
+| `bus_presence` | 18.0 | [`mail_presence`](../moduller/21-mesajlasma.md#mail_presence) |
+| `sale_order_template_option` | 18.0 | [`sale_order_template_line`](../moduller/05-satis.md#sale_order_template_line), `is_optional` alanı |
+| `membership_membership_line` | 18.0 | Üyelik satırı kalktı; düzeyler [`res_partner_grade`](../moduller/01-kisi-sirket-kullanici.md#res_partner_grade) tablosunda |
+| `im_livechat_conversation_tag` | 19.0 | Karşılığı yok |
 
 ## Adı veya yeri değişen sütunlar
 

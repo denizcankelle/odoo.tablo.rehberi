@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>stock_rule tablosu: Stok kuralları (çekme, itme, satınalma, üretim) | Odoo</title>
-<meta name="description" content="Odoo stock_rule tablosu: Stok kuralları (çekme, itme, satınalma, üretim). 18 alanın Türkçe açıklaması ve tipi: name, action, location_src_id, location_dest_id, location_dest_from_rule, partner_address_id.">
+<meta name="description" content="Odoo stock_rule tablosu: Stok kuralları (çekme, itme, satınalma, üretim). 19 alanın Türkçe açıklaması ve tipi: name, action, location_src_id, location_dest_id, location_dest_from_rule, partner_address_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_rule.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -29,6 +29,7 @@
 <tr><td><code>delay</code></td><td>Süre (gün)</td><td>integer</td></tr>
 <tr><td><code>auto</code></td><td>Otomatik hareket (manual: Ayrı işlem, transparent: Adım eklemeden)</td><td>varchar</td></tr>
 <tr><td><code>route_sequence</code></td><td>Rotanın sırası</td><td>integer</td></tr>
+<tr><td><code>push_domain</code></td><td>İtme kuralının geçerli olduğu hareketlerin süzgeci</td><td>varchar</td></tr>
 <tr><td><code>route_id</code></td><td>Stok rotası</td><td>integer</td></tr>
 <tr><td><code>procure_method</code></td><td>Temin yöntemi (make_to_stock: Stoktan, make_to_order: Siparişe özel, mts_else_mto: Stok yoksa siparişe özel)</td><td>varchar</td></tr>
 <tr><td><code>picking_type_id</code></td><td>Stok işlem türü</td><td>integer</td></tr>

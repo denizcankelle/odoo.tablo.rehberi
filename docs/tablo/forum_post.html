@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>forum_post tablosu: Forum soruları ve yanıtları | Odoo</title>
+<meta name="description" content="Odoo forum_post tablosu: Forum soruları ve yanıtları. 28 alanın Türkçe açıklaması ve tipi: name, state, forum_id, parent_id, content, plain_content.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/forum_post.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "forum_post", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/forum_post.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m26">Blog ve Forum</a></nav>
+<h1><code>forum_post</code> tablosu</h1>
+<p>Forum soruları ve yanıtları. Odoo veritabanında, Blog ve Forum modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>forum.post</code>, <code>website_forum</code> modülüyle gelir.</p>
+<p class="not"><code>parent_id</code> boşsa soru, doluysa o soruya verilen yanıttır. Soran veya yanıtlayan kişi <code>create_uid</code> alanındadır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Başlık (yanıtlarda boş olabilir)</td><td>varchar</td></tr>
+<tr><td><code>state</code></td><td>Durum (active: Yayında, pending: Onay bekliyor, close: Kapalı, offensive: Uygunsuz, flagged: Bildirildi)</td><td>varchar</td></tr>
+<tr><td><code>forum_id</code></td><td>Forum</td><td>integer</td></tr>
+<tr><td><code>parent_id</code></td><td>Yanıtlanan soru</td><td>integer</td></tr>
+<tr><td><code>content</code></td><td>HTML içerik</td><td>text</td></tr>
+<tr><td><code>plain_content</code></td><td>Düz metin içerik</td><td>text</td></tr>
+<tr><td><code>views</code></td><td>Görüntülenme sayısı</td><td>integer</td></tr>
+<tr><td><code>write_date_content</code></td><td>İçeriğin son değiştiği zaman</td><td>timestamp</td></tr>
+<tr><td><code>last_activity_date</code></td><td>Son etkinlik zamanı</td><td>timestamp</td></tr>
+<tr><td><code>relevancy</code></td><td>İlgililik puanı</td><td>double precision</td></tr>
+<tr><td><code>vote_count</code></td><td>Oy toplamı</td><td>integer</td></tr>
+<tr><td><code>favourite_count</code></td><td>Sık kullanılanlara ekleyen sayısı</td><td>integer</td></tr>
+<tr><td><code>is_correct</code></td><td>Doğru yanıt seçildi mi?</td><td>boolean</td></tr>
+<tr><td><code>self_reply</code></td><td>Kendi sorusuna mı yanıt verdi?</td><td>boolean</td></tr>
+<tr><td><code>child_count</code></td><td>Yanıt sayısı</td><td>integer</td></tr>
+<tr><td><code>has_validated_answer</code></td><td>Kabul edilen yanıtı var mı?</td><td>boolean</td></tr>
+<tr><td><code>flag_user_id</code></td><td>Uygunsuz bildiren</td><td>integer</td></tr>
+<tr><td><code>moderator_id</code></td><td>İnceleyen</td><td>integer</td></tr>
+<tr><td><code>closed_reason_id</code></td><td>Kapatma nedeni</td><td>integer</td></tr>
+<tr><td><code>closed_uid</code></td><td>Kapatan</td><td>integer</td></tr>
+<tr><td><code>closed_date</code></td><td>Kapatılma zamanı</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>forum_id</code></td><td><a href="forum_forum.html"><code>forum_forum</code></a></td><td>forum_forum.id alanına eşit</td></tr>
+<tr><td><code>parent_id</code></td><td><a href="forum_post.html"><code>forum_post</code></a></td><td>forum_post.id alanına eşit</td></tr>
+<tr><td><code>flag_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>moderator_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>closed_reason_id</code></td><td><a href="forum_post_reason.html"><code>forum_post_reason</code></a></td><td>forum_post_reason.id alanına eşit</td></tr>
+<tr><td><code>closed_uid</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="forum_post_follower_rel.html"><code>forum_post_follower_rel</code></a>, <a href="forum_post_res_users_rel.html"><code>forum_post_res_users_rel</code></a>, <a href="forum_tag_rel.html"><code>forum_tag_rel</code></a>, <a href="forum_post_comment.html"><code>forum_post_comment</code></a>, <a href="forum_post_vote.html"><code>forum_post_vote</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/27-blog-forum.md#forum_post">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

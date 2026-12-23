@@ -4,10 +4,10 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`project_project`](#project_project) | Projeler | 32 |
+| [`project_project`](#project_project) | Projeler | 33 |
 | [`project_project_stage`](#project_project_stage) | Proje aşamaları | 8 |
-| [`project_task`](#project_task) | Görevler | 43 |
-| [`project_task_type`](#project_task_type) | Görev aşamaları | 11 |
+| [`project_task`](#project_task) | Görevler | 46 |
+| [`project_task_type`](#project_task_type) | Görev aşamaları | 14 |
 | [`project_task_user_rel`](#project_task_user_rel) | Görevlerin sorumluları ve kişisel aşamaları | 3 |
 | [`project_task_recurrence`](#project_task_recurrence) | Görev tekrar kuralları | 4 |
 | [`project_milestone`](#project_milestone) | Kilometre taşları | 8 |
@@ -51,6 +51,7 @@ Projeler
 | `reinvoiced_sale_order_id` | integer |  | Masrafların yansıtıldığı sipariş [`sale_project` modülü] |
 | `timesheet_product_id` | integer |  | Zaman çizelgesi faturalanırken kullanılan ürün [`sale_timesheet` modülü] |
 | `lead_id` | integer |  | Kaynak satış fırsatı [`crm_sale_project` modülü] |
+| `billing_type` | varchar |  | Faturalama (not_billable: Faturalanmaz, manually: Elle faturalanır) [`sale_timesheet` modülü] |
 | `alias_id` | integer |  | Bağlı e-posta takma adı |
 | `description` | text |  | Açıklama |
 | `date_last_stage_update` | timestamp |  | Aşamanın son değiştiği zaman |
@@ -62,9 +63,7 @@ Projeler
 | `company_id` | integer |  | Şirket |
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
-**Boş olamaz:** `name`, `privacy_visibility`, `last_update_status`, `alias_id`
-
-**Açıklanmayan diğer sütunlar:** `billing_type`
+**Boş olamaz:** `name`, `privacy_visibility`, `last_update_status`, `billing_type`, `alias_id`
 
 **İlişkiler**
 
@@ -82,7 +81,7 @@ Projeler
 | `alias_id` | [`mail_alias`](21-mesajlasma.md#mail_alias) | `mail_alias.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `project_favorite_user_rel` (`project_id`, `user_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); [`project_task_type_rel`](25-iliski-tablolari.md#project_task_type_rel) (`project_id`, `type_id` → [`project_task_type`](#project_task_type)); `project_allowed_internal_users_rel` (`project_project_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); `project_project_project_tags_rel` (`project_project_id`, `project_tags_id` → [`project_tags`](#project_tags))
+**Çoktan çoğa ilişki tabloları:** [`project_favorite_user_rel`](25-iliski-tablolari.md#project_favorite_user_rel) (`project_id`, `user_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); [`project_task_type_rel`](25-iliski-tablolari.md#project_task_type_rel) (`project_id`, `type_id` → [`project_task_type`](#project_task_type)); [`project_allowed_internal_users_rel`](25-iliski-tablolari.md#project_allowed_internal_users_rel) (`project_project_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users)); [`project_project_project_tags_rel`](25-iliski-tablolari.md#project_project_project_tags_rel) (`project_project_id`, `project_tags_id` → [`project_tags`](#project_tags))
 
 ## project_project_stage
 
@@ -155,6 +154,9 @@ Görevler
 | `overtime` | double precision |  | Ayrılan süreyi aşan kısım [`hr_timesheet` modülü] |
 | `sale_line_id` | integer |  | Satış sipariş satırı [`sale_project` modülü] |
 | `displayed_image_id` | integer |  | Kapak görseli |
+| `html_field_history` | jsonb |  | Açıklamanın önceki sürümleri |
+| `has_template_ancestor` | boolean |  | Bir şablon görevin altında mı? |
+| `partner_company_name` | varchar |  | Web formunda yazılan şirket adı [`website_project` modülü] |
 | `date_last_stage_update` | timestamp |  | Aşamanın son değiştiği zaman |
 | `partner_phone` | varchar |  | Kişinin telefonu |
 | `email_from` | varchar |  | Gönderen e-posta adresi |
@@ -175,8 +177,6 @@ Görevler
 
 **Boş olamaz:** `name`, `state`
 
-**Açıklanmayan diğer sütunlar:** `html_field_history`, `has_template_ancestor`, `partner_company_name`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -192,7 +192,7 @@ Görevler
 | `sale_order_id` | [`sale_order`](05-satis.md#sale_order) | `sale_order.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`project_tags_project_task_rel`](25-iliski-tablolari.md#project_tags_project_task_rel) (`project_task_id`, `project_tags_id` → [`project_tags`](#project_tags)); `project_role_project_task_rel` (`project_task_id`, `project_role_id` → [`project_role`](#project_role)); [`task_dependencies_rel`](25-iliski-tablolari.md#task_dependencies_rel) (`task_id`, `depends_on_id` → [`project_task`](#project_task))
+**Çoktan çoğa ilişki tabloları:** [`project_tags_project_task_rel`](25-iliski-tablolari.md#project_tags_project_task_rel) (`project_task_id`, `project_tags_id` → [`project_tags`](#project_tags)); [`project_role_project_task_rel`](25-iliski-tablolari.md#project_role_project_task_rel) (`project_task_id`, `project_role_id` → [`project_role`](#project_role)); [`task_dependencies_rel`](25-iliski-tablolari.md#task_dependencies_rel) (`task_id`, `depends_on_id` → [`project_task`](#project_task))
 
 ## project_task_type
 
@@ -211,6 +211,9 @@ Görev aşamaları
 | `rating_active` | boolean |  | Müşteriden puan istensin mi? |
 | `rating_template_id` | integer |  | Puan isteme e-postası |
 | `auto_validation_state` | boolean |  | Puana göre durum değişsin mi? |
+| `rating_request_deadline` | timestamp |  | Sonraki puan isteme zamanı |
+| `rating_status` | varchar |  | Puan isteme zamanı (stage: Bu aşamaya gelince, periodic: Belirli aralıklarla) |
+| `rating_status_period` | varchar |  | Puan isteme sıklığı (daily: Günlük, weekly: Haftalık, bimonthly: Ayda iki, monthly: Aylık, quarterly: Üç aylık, yearly: Yıllık) |
 | `mail_template_id` | integer |  | E-posta şablonu |
 | `fold` | boolean |  | Kanban ekranında kapalı mı gösterilir? |
 | `rotting_threshold_days` | integer |  | Kaydın bekliyor sayılması için gereken gün |
@@ -218,9 +221,7 @@ Görev aşamaları
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `sequence` | integer |  | Sıra |
 
-**Boş olamaz:** `name`
-
-**Açıklanmayan diğer sütunlar:** `rating_request_deadline`, `rating_status`, `rating_status_period`
+**Boş olamaz:** `name`, `rating_status`, `rating_status_period`
 
 **İlişkiler**
 
@@ -360,7 +361,7 @@ Görev ve proje etiketleri
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** [`project_tags_project_task_rel`](25-iliski-tablolari.md#project_tags_project_task_rel) (`project_tags_id`, `project_task_id` → [`project_task`](#project_task)); `project_project_project_tags_rel` (`project_tags_id`, `project_project_id` → [`project_project`](#project_project))
+**Çoktan çoğa ilişki tabloları:** [`project_tags_project_task_rel`](25-iliski-tablolari.md#project_tags_project_task_rel) (`project_tags_id`, `project_task_id` → [`project_task`](#project_task)); [`project_project_project_tags_rel`](25-iliski-tablolari.md#project_project_project_tags_rel) (`project_tags_id`, `project_project_id` → [`project_project`](#project_project))
 
 ## project_role
 
@@ -383,7 +384,7 @@ Proje rolleri
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** `project_role_res_users_rel` (`project_role_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+**Çoktan çoğa ilişki tabloları:** [`project_role_res_users_rel`](25-iliski-tablolari.md#project_role_res_users_rel) (`project_role_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
 
 ## project_collaborator
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>calendar_recurrence tablosu: Toplantı tekrar kuralları | Odoo</title>
-<meta name="description" content="Odoo calendar_recurrence tablosu: Toplantı tekrar kuralları. 20 alanın Türkçe açıklaması ve tipi: name, base_event_id, rrule, rrule_type, end_type, until.">
+<meta name="description" content="Odoo calendar_recurrence tablosu: Toplantı tekrar kuralları. 28 alanın Türkçe açıklaması ve tipi: name, base_event_id, rrule, rrule_type, end_type, until.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_recurrence.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -39,10 +39,19 @@
 <tr><td><code>byday</code></td><td>Ayın kaçıncı haftası (1: Birinci, 2: İkinci, 3: Üçüncü, 4: Dördüncü, -1: Son)</td><td>varchar</td></tr>
 <tr><td><code>count</code></td><td>Tekrar sayısı</td><td>integer</td></tr>
 <tr><td><code>interval</code></td><td>Tekrar aralığı</td><td>integer</td></tr>
+<tr><td><code>google_id</code></td><td>Google&#x27;daki kayıt numarası [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>need_sync</code></td><td>Google&#x27;a gönderilmesi gerekiyor mu? [<code>google_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>last_google_calendar_sync_path</code></td><td>Son Google eşitlemesinin yolu [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>microsoft_id</code></td><td>Outlook&#x27;taki kayıt numarası [<code>microsoft_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>ms_universal_event_id</code></td><td>Outlook&#x27;taki evrensel kayıt numarası [<code>microsoft_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>need_sync_m</code></td><td>Outlook&#x27;a gönderilmesi gerekiyor mu? [<code>microsoft_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>trigger_id</code></td><td>Sonraki hatırlatma tetikleyicisi</td><td>integer</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez [<code>google_calendar</code> modülü]</td><td>boolean</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>base_event_id</code></td><td><a href="calendar_event.html"><code>calendar_event</code></a></td><td>calendar_event.id alanına eşit</td></tr>
+<tr><td><code>trigger_id</code></td><td><a href="ir_cron_trigger.html"><code>ir_cron_trigger</code></a></td><td>ir_cron_trigger.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="calendar_event.html"><code>calendar_event</code></a></p>

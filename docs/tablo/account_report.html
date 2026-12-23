@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>account_report tablosu: Mali rapor tanımları | Odoo</title>
-<meta name="description" content="Odoo account_report tablosu: Mali rapor tanımları. 17 alanın Türkçe açıklaması ve tipi: name, root_report_id, use_sections, only_tax_exigible, availability_condition, load_more_limit.">
+<meta name="description" content="Odoo account_report tablosu: Mali rapor tanımları. 35 alanın Türkçe açıklaması ve tipi: name, root_report_id, use_sections, only_tax_exigible, availability_condition, load_more_limit.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/account_report.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -32,6 +32,24 @@
 <tr><td><code>filter_show_draft</code></td><td>Taslaklar seçilebilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>filter_journals</code></td><td>Yevmiye seçilebilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>filter_partner</code></td><td>Cari seçilebilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>active_fallback</code></td><td>Etkinlik seçimi boşken kullanılan değer</td><td>boolean</td></tr>
+<tr><td><code>active_selection</code></td><td>Şirkete göre etkin mi?. Değerler: <code>False</code>, <code>True</code> [şirkete göre]</td><td>jsonb</td></tr>
+<tr><td><code>search_bar</code></td><td>Arama kutusu olsun mu?</td><td>boolean</td></tr>
+<tr><td><code>allow_foreign_vat</code></td><td>Yabancı vergi numarası için kullanılabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>use_fiscal_periods</code></td><td>Mali dönemler kullanılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>currency_translation</code></td><td>Kur çevrimi (current: Güncel kur, cta: Çevrim farkı hesabıyla)</td><td>varchar</td></tr>
+<tr><td><code>enable_snapshots</code></td><td>Raporun anlık kopyası saklanabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>filter_multi_company</code></td><td>Çok şirket seçimi (selector: Şirket seçici, tax_units: Vergi birimleri)</td><td>varchar</td></tr>
+<tr><td><code>filter_unreconciled</code></td><td>Yalnızca açık kalemler seçilebilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>filter_unfold_all</code></td><td>Bütün satırlar açılabilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>filter_hide_0_lines</code></td><td>Sıfır satırları gizleme (by_default: Açık gelir, optional: İsteğe bağlı, never: Yok)</td><td>varchar</td></tr>
+<tr><td><code>filter_period_comparison</code></td><td>Dönem karşılaştırması olsun mu?</td><td>boolean</td></tr>
+<tr><td><code>filter_growth_comparison</code></td><td>Büyüme oranı gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>filter_line_comparison</code></td><td>Satırlar karşılaştırılabilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>filter_hierarchy</code></td><td>Hesap hiyerarşisi (by_default: Açık gelir, optional: İsteğe bağlı, never: Yok)</td><td>varchar</td></tr>
+<tr><td><code>filter_account_type</code></td><td>Hesap türü seçimi (both: Alacak ve borç, payable: Borç, receivable: Alacak, disabled: Kapalı)</td><td>varchar</td></tr>
+<tr><td><code>filter_aml_ir_filters</code></td><td>Kayıtlı aramalar kullanılabilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>filter_budgets</code></td><td>Bütçe seçilebilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>groupby</code></td><td>Gruplama alanı</td><td>varchar</td></tr>
 <tr><td><code>user_groupby</code></td><td>Kullanıcının seçtiği gruplama</td><td>varchar</td></tr>
 <tr><td><code>chart_template</code></td><td>Kullanılan hesap planı şablonu</td><td>varchar</td></tr>
@@ -44,7 +62,7 @@
 <tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>res_country.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_report_line.html"><code>account_report_line</code></a>, <a href="account_report_column.html"><code>account_report_column</code></a></p>
+<p><a href="account_report_line.html"><code>account_report_line</code></a>, <a href="account_report_column.html"><code>account_report_column</code></a>, <a href="account_report_section_rel.html"><code>account_report_section_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/02-muhasebe.md#account_report">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

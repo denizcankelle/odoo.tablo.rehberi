@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lunch_product tablosu: Yemekler | Odoo</title>
+<meta name="description" content="Odoo lunch_product tablosu: Yemekler. 8 alanın Türkçe açıklaması ve tipi: name, category_id, supplier_id, price, new_until, description.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/lunch_product.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "lunch_product", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/lunch_product.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m30">Yemek Siparişi</a></nav>
+<h1><code>lunch_product</code> tablosu</h1>
+<p>Yemekler. Odoo veritabanında, Yemek Siparişi modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>lunch.product</code>, <code>lunch</code> modülüyle gelir.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Yemek adı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>category_id</code></td><td>Kategori</td><td>integer</td></tr>
+<tr><td><code>supplier_id</code></td><td>Yemek firması</td><td>integer</td></tr>
+<tr><td><code>price</code></td><td>Fiyat</td><td>numeric</td></tr>
+<tr><td><code>new_until</code></td><td>Yeni etiketinin gösterileceği son gün</td><td>date</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>company_id</code></td><td>Şirket</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>category_id</code></td><td><a href="lunch_product_category.html"><code>lunch_product_category</code></a></td><td>lunch_product_category.id alanına eşit</td></tr>
+<tr><td><code>supplier_id</code></td><td><a href="lunch_supplier.html"><code>lunch_supplier</code></a></td><td>lunch_supplier.id alanına eşit</td></tr>
+<tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="lunch_product_favorite_user_rel.html"><code>lunch_product_favorite_user_rel</code></a>, <a href="lunch_order.html"><code>lunch_order</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/31-yemek.md#lunch_product">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>website_track tablosu: Ziyaret edilen sayfalar | Odoo</title>
-<meta name="description" content="Odoo website_track tablosu: Ziyaret edilen sayfalar. 6 alanın Türkçe açıklaması ve tipi: product_id, visit_datetime, url, page_id, visitor_id, event_id.">
+<meta name="description" content="Odoo website_track tablosu: Ziyaret edilen sayfalar. 8 alanın Türkçe açıklaması ve tipi: product_id, visit_datetime, url, page_id, blog_post_id, slide_channel_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/website_track.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -23,6 +23,8 @@
 <tr><td><code>visit_datetime</code></td><td>Ziyaret zamanı</td><td>timestamp</td></tr>
 <tr><td><code>url</code></td><td>Adres</td><td>text</td></tr>
 <tr><td><code>page_id</code></td><td>Site sayfası</td><td>integer</td></tr>
+<tr><td><code>blog_post_id</code></td><td>Okunan blog yazısı [<code>website_blog</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>slide_channel_id</code></td><td>Bakılan kurs [<code>website_slides</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>visitor_id</code></td><td>Site ziyaretçisi</td><td>integer</td></tr>
 <tr><td><code>event_id</code></td><td>Etkinlik [<code>website_event</code> modülü]</td><td>integer</td></tr>
 </tbody></table>
@@ -30,6 +32,8 @@
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>product_id</code></td><td><a href="product_product.html"><code>product_product</code></a></td><td>product_product.id alanına eşit</td></tr>
 <tr><td><code>page_id</code></td><td><a href="website_page.html"><code>website_page</code></a></td><td>website_page.id alanına eşit</td></tr>
+<tr><td><code>blog_post_id</code></td><td><a href="blog_post.html"><code>blog_post</code></a></td><td>blog_post.id alanına eşit</td></tr>
+<tr><td><code>slide_channel_id</code></td><td><a href="slide_channel.html"><code>slide_channel</code></a></td><td>slide_channel.id alanına eşit</td></tr>
 <tr><td><code>visitor_id</code></td><td><a href="website_visitor.html"><code>website_visitor</code></a></td><td>website_visitor.id alanına eşit</td></tr>
 <tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>event_event.id alanına eşit</td></tr>
 </tbody></table>

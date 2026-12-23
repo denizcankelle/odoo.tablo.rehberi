@@ -1,28 +1,29 @@
 # Satış Noktası (POS) Modülü
 
-[← Ana sayfa](../README.md) · 19 tablo
+[← Ana sayfa](../README.md) · 20 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`pos_order`](#pos_order) | Kasa siparişleri (fişler) | 43 |
-| [`pos_order_line`](#pos_order_line) | Kasa siparişi satırları | 32 |
-| [`pos_payment`](#pos_payment) | Kasa ödemeleri | 25 |
-| [`pos_payment_method`](#pos_payment_method) | Kasa ödeme yöntemleri | 9 |
+| [`pos_order`](#pos_order) | Kasa siparişleri (fişler) | 54 |
+| [`pos_order_line`](#pos_order_line) | Kasa siparişi satırları | 35 |
+| [`pos_payment`](#pos_payment) | Kasa ödemeleri | 27 |
+| [`pos_payment_method`](#pos_payment_method) | Kasa ödeme yöntemleri | 12 |
 | [`pos_session`](#pos_session) | Kasa oturumları (açılış ve kapanış) | 12 |
-| [`pos_config`](#pos_config) | Satış noktaları (kasa tanımları) | 45 |
+| [`pos_config`](#pos_config) | Satış noktaları (kasa tanımları) | 100 |
 | [`pos_category`](#pos_category) | Kasa ürün kategorileri | 10 |
 | [`pos_bill`](#pos_bill) | Banknot ve madeni para listesi | 2 |
-| [`pos_printer`](#pos_printer) | Mutfak ve fiş yazıcıları | 6 |
+| [`pos_printer`](#pos_printer) | Mutfak ve fiş yazıcıları | 9 |
 | [`pos_note`](#pos_note) | Hazır kasa notları | 3 |
-| [`pos_preset`](#pos_preset) | Hazır sipariş türleri (masada, paket, teslimat) | 14 |
+| [`pos_preset`](#pos_preset) | Hazır sipariş türleri (masada, paket, teslimat) | 33 |
 | [`pos_prep_order`](#pos_prep_order) | Mutfağa gönderilen siparişler | 2 |
 | [`pos_prep_line`](#pos_prep_line) | Mutfağa gönderilen sipariş satırları | 7 |
 | [`pos_snooze`](#pos_snooze) | Kasada geçici olarak satışa kapatılan ürünler | 5 |
 | [`pos_pack_operation_lot`](#pos_pack_operation_lot) | Kasa satırlarının lot ve seri numaraları | 2 |
 | [`pos_course`](#pos_course) | Servis sıraları (çorba, ana yemek gibi) | 2 |
 | [`restaurant_floor`](#restaurant_floor) | Restoran salonları | 4 |
-| [`restaurant_table`](#restaurant_table) | Restoran masaları | 7 |
+| [`restaurant_table`](#restaurant_table) | Restoran masaları | 8 |
 | [`restaurant_order_course`](#restaurant_order_course) | Siparişteki servis sıraları | 7 |
+| [`pos_self_order_custom_link`](#pos_self_order_custom_link) | Kendi siparişi ekranındaki özel bağlantılar | 5 |
 
 ## pos_order
 
@@ -73,6 +74,17 @@ Kasa siparişleri (fişler)
 | `currency_rate` | numeric |  | Kur |
 | `ticket_code` | varchar |  | Fişten fatura istemek için kod |
 | `crm_team_id` | integer |  | Satış ekibi [`pos_sale` modülü] |
+| `print_history` | jsonb |  | Mutfağa yazdırılanların geçmişi |
+| `has_deleted_line` | boolean |  | Silinen satırı var mı? |
+| `defer_invoice_pdf` | boolean |  | Fatura PDF'i sonra mı üretilsin? |
+| `applied_codes` | jsonb |  | Uygulanan indirim kodları [`pos_loyalty` modülü] |
+| `active_rewards` | jsonb |  | Uygulanan ödüller [`pos_loyalty` modülü] |
+| `active_payment_programs` | jsonb |  | Ödemede kullanılan hediye kartı veya cüzdan programları [`pos_loyalty` modülü] |
+| `disabled_program_ids` | jsonb |  | Kasiyerin kapattığı programlar [`pos_loyalty` modülü] |
+| `next_online_payment_amount` | numeric |  | Çevrim içi ödenecek sonraki tutar [`pos_online_payment` modülü] |
+| `table_stand_number` | varchar |  | Müşteriye verilen masa numaratörü [`pos_self_order` modülü] |
+| `self_ordering_table_id` | integer |  | Kendi siparişinin verildiği masa [`pos_self_order` modülü] |
+| `use_self_order_online_payment` | boolean |  | Kendi siparişi çevrim içi ödenecek mi? [`pos_online_payment_self_order` modülü] |
 | `pricelist_id` | integer |  | Fiyat listesi |
 | `sequence_number` | integer |  | Numaranın sayı bölümü |
 | `fiscal_position_id` | integer |  | Vergi ve hesap eşleme kuralı (mali konum) |
@@ -83,8 +95,6 @@ Kasa siparişleri (fişler)
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `amount_total`, `amount_tax`, `amount_paid`, `amount_return`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `print_history`, `has_deleted_line`, `defer_invoice_pdf`, `applied_codes`, `active_rewards`, `active_payment_programs`, `disabled_program_ids`
 
 **İlişkiler**
 
@@ -100,11 +110,12 @@ Kasa siparişleri (fişler)
 | `preset_id` | [`pos_preset`](#pos_preset) | `pos_preset.id` alanına eşit |
 | `table_id` | [`restaurant_table`](#restaurant_table) | `restaurant_table.id` alanına eşit |
 | `crm_team_id` | [`crm_team`](05-satis.md#crm_team) | `crm_team.id` alanına eşit |
+| `self_ordering_table_id` | [`restaurant_table`](#restaurant_table) | `restaurant_table.id` alanına eşit |
 | `pricelist_id` | [`product_pricelist`](08-urun.md#product_pricelist) | `product_pricelist.id` alanına eşit |
 | `fiscal_position_id` | [`account_fiscal_position`](02-muhasebe.md#account_fiscal_position) | `account_fiscal_position.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `stock_reference_pos_order_rel` (`pos_order_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference))
+**Çoktan çoğa ilişki tabloları:** [`stock_reference_pos_order_rel`](25-iliski-tablolari.md#stock_reference_pos_order_rel) (`pos_order_id`, `reference_id` → [`stock_reference`](09-stok.md#stock_reference))
 
 ## pos_order_line
 
@@ -138,6 +149,9 @@ Kasa siparişi satırları
 | `is_reward_line` | boolean |  | Ödül satırı mı? [`pos_loyalty` modülü] |
 | `sale_order_origin_id` | integer |  | Bağlı satış siparişi [`pos_sale` modülü] |
 | `sale_order_line_id` | integer |  | Bağlı satış sipariş satırı [`pos_sale` modülü] |
+| `gift_card_vals` | jsonb |  | Satılan hediye kartının bilgileri [`pos_loyalty` modülü] |
+| `combo_id` | integer |  | Kombo grubu [`pos_self_order` modülü] |
+| `down_payment_details` | text |  | Avansın ayrıntıları [`pos_sale` modülü] |
 | `price_extra` | double precision |  | Ek fiyat |
 | `uuid` | varchar |  | Benzersiz kimlik |
 | `combo_parent_id` | integer |  | Bağlı olduğu ana kombo satırı |
@@ -153,8 +167,6 @@ Kasa siparişi satırları
 
 **Boş olamaz:** `name`, `order_id`, `product_id`, `price_subtotal`, `price_subtotal_incl`
 
-**Açıklanmayan diğer sütunlar:** `gift_card_vals`, `down_payment_details`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -164,6 +176,7 @@ Kasa siparişi satırları
 | `refunded_orderline_id` | [`pos_order_line`](#pos_order_line) | `pos_order_line.id` alanına eşit |
 | `sale_order_origin_id` | [`sale_order`](05-satis.md#sale_order) | `sale_order.id` alanına eşit |
 | `sale_order_line_id` | [`sale_order_line`](05-satis.md#sale_order_line) | `sale_order_line.id` alanına eşit |
+| `combo_id` | [`product_combo`](08-urun.md#product_combo) | `product_combo.id` alanına eşit |
 | `combo_parent_id` | [`pos_order_line`](#pos_order_line) | `pos_order_line.id` alanına eşit |
 | `combo_item_id` | [`product_combo_item`](08-urun.md#product_combo_item) | `product_combo_item.id` alanına eşit |
 | `event_ticket_id` | [`event_event_ticket`](22-etkinlik.md#event_event_ticket) | `event_event_ticket.id` alanına eşit |
@@ -172,7 +185,7 @@ Kasa siparişi satırları
 | `course_id` | [`restaurant_order_course`](#restaurant_order_course) | `restaurant_order_course.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`account_tax_pos_order_line_rel`](25-iliski-tablolari.md#account_tax_pos_order_line_rel) (`pos_order_line_id`, `account_tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); `pos_order_line_product_template_attribute_value_rel` (`pos_order_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
+**Çoktan çoğa ilişki tabloları:** [`account_tax_pos_order_line_rel`](25-iliski-tablolari.md#account_tax_pos_order_line_rel) (`pos_order_line_id`, `account_tax_id` → [`account_tax`](02-muhasebe.md#account_tax)); [`pos_order_line_product_template_attribute_value_rel`](25-iliski-tablolari.md#pos_order_line_product_template_attribute_value_rel) (`pos_order_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
 
 ## pos_payment
 
@@ -207,6 +220,8 @@ Kasa ödemeleri
 | `transaction_id` | varchar |  | Ödeme cihazı işlem numarası |
 | `account_move_id` | integer |  | Muhasebe fişi |
 | `session_id` | integer |  | Kasa oturumu |
+| `payment_method_payment_mode` | varchar |  | Ödeme cihazındaki yöntem |
+| `online_account_payment_id` | integer |  | Çevrim içi ödemenin muhasebe kaydı [`pos_online_payment` modülü] |
 | `amount_currency` | numeric |  | İşlem para biriminde tutar |
 | `foreign_currency_id` | integer |  | İşlemin kendi para birimi |
 | `currency_rate` | double precision |  | Belge tarihindeki kur |
@@ -215,8 +230,6 @@ Kasa ödemeleri
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `pos_order_id`, `amount`, `payment_method_id`, `payment_date`
-
-**Açıklanmayan diğer sütunlar:** `payment_method_payment_mode`
 
 **İlişkiler**
 
@@ -227,6 +240,7 @@ Kasa ödemeleri
 | `payment_method_id` | [`pos_payment_method`](#pos_payment_method) | `pos_payment_method.id` alanına eşit |
 | `account_move_id` | [`account_move`](02-muhasebe.md#account_move) | `account_move.id` alanına eşit |
 | `session_id` | [`pos_session`](#pos_session) | `pos_session.id` alanına eşit |
+| `online_account_payment_id` | [`account_payment`](02-muhasebe.md#account_payment) | `account_payment.id` alanına eşit |
 | `foreign_currency_id` | [`res_currency`](01-kisi-sirket-kullanici.md#res_currency) | `res_currency.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
@@ -247,14 +261,15 @@ Kasa ödeme yöntemleri
 | `journal_id` | integer |  | Yevmiye |
 | `receivable_account_id` | integer |  | Ara hesap |
 | `outstanding_account_id` | integer |  | Bankaya geçene kadar beklediği hesap |
+| `account_bank_statement_id` | integer |  | Kasa ekstresi |
+| `payment_method_type` | varchar |  | Bağlantı (none: Yok, terminal: Ödeme cihazı, external_qr: Hızlı QR, cash_machine: Para makinesi, bank_qr_code: Banka QR kodu) |
+| `payment_provider` | varchar |  | Ödeme cihazı sağlayıcısı |
 | `qr_code_method` | varchar |  | QR kod yöntemi |
 | `sequence` | integer |  | Sıra |
 | `company_id` | integer |  | Şirket |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 
-**Boş olamaz:** `name`, `type`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `account_bank_statement_id`, `payment_method_type`, `payment_provider`
+**Boş olamaz:** `name`, `type`, `payment_method_type`, `company_id`
 
 **İlişkiler**
 
@@ -263,9 +278,10 @@ Kasa ödeme yöntemleri
 | `journal_id` | [`account_journal`](02-muhasebe.md#account_journal) | `account_journal.id` alanına eşit |
 | `receivable_account_id` | [`account_account`](02-muhasebe.md#account_account) | `account_account.id` alanına eşit |
 | `outstanding_account_id` | [`account_account`](02-muhasebe.md#account_account) | `account_account.id` alanına eşit |
+| `account_bank_statement_id` | [`account_bank_statement`](02-muhasebe.md#account_bank_statement) | `account_bank_statement.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`pos_config_pos_payment_method_rel`](25-iliski-tablolari.md#pos_config_pos_payment_method_rel) (`pos_payment_method_id`, `pos_config_id` → [`pos_config`](#pos_config)); `pos_payment_method_res_currency_rel` (`pos_payment_method_id`, `res_currency_id` → [`res_currency`](01-kisi-sirket-kullanici.md#res_currency))
+**Çoktan çoğa ilişki tabloları:** [`pos_config_pos_payment_method_rel`](25-iliski-tablolari.md#pos_config_pos_payment_method_rel) (`pos_payment_method_id`, `pos_config_id` → [`pos_config`](#pos_config)); [`pos_payment_method_res_currency_rel`](25-iliski-tablolari.md#pos_payment_method_res_currency_rel) (`pos_payment_method_id`, `res_currency_id` → [`res_currency`](01-kisi-sirket-kullanici.md#res_currency)); [`payment_provider_pos_payment_method_rel`](25-iliski-tablolari.md#payment_provider_pos_payment_method_rel) (`pos_payment_method_id`, `payment_provider_id` → [`payment_provider`](04-cevrimici-odeme.md#payment_provider))
 
 ## pos_session
 
@@ -305,7 +321,7 @@ Kasa oturumları (açılış ve kapanış)
 | `config_id` | [`pos_config`](#pos_config) | `pos_config.id` alanına eşit |
 | `bank_statement_id` | [`account_bank_statement`](02-muhasebe.md#account_bank_statement) | `account_bank_statement.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `hr_employee_pos_session_rel` (`pos_session_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee))
+**Çoktan çoğa ilişki tabloları:** [`hr_employee_pos_session_rel`](25-iliski-tablolari.md#hr_employee_pos_session_rel) (`pos_session_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee))
 
 ## pos_config
 
@@ -353,6 +369,61 @@ Satış noktaları (kasa tanımları)
 | `default_screen` | varchar |  | Açılış ekranı (tables: Masalar, register: Kasa) [`pos_restaurant` modülü] |
 | `down_payment_product_id` | integer |  | Avans ürünü [`pos_sale` modülü] |
 | `last_data_change` | timestamp |  | Ayarların son değiştiği zaman |
+| `use_order_printer` | boolean |  | Sipariş yazıcısı kullanılsın mı? |
+| `session_closing_daily_hour` | double precision |  | Günlük kapanış saati |
+| `order_seq_id` | integer |  | Sipariş numara serisi |
+| `order_backend_seq_id` | integer |  | Arka ofis sipariş numara serisi |
+| `order_line_seq_id` | integer |  | Sipariş satırı numara serisi |
+| `device_seq_id` | integer |  | Cihaz numara serisi |
+| `iface_big_scrollbars` | boolean |  | Büyük kaydırma çubuğu kullanılsın mı? |
+| `iface_group_by_categ` | boolean |  | Ürünler kategoriye göre gruplansın mı? |
+| `customer_display_bg_img_name` | varchar |  | Müşteri ekranı arka plan dosyası |
+| `is_margins_costs_accessible_to_every_user` | boolean |  | Kâr ve maliyeti herkes görebilsin mi? |
+| `basic_receipt` | boolean |  | Fiyatsız hediye fişi basılabilsin mi? |
+| `group_pos_manager_id` | integer |  | Kasa yöneticisi grubu |
+| `group_pos_user_id` | integer |  | Kasa kullanıcısı grubu |
+| `set_tip_after_payment` | boolean |  | Bahşiş ödemeden sonra girilebilsin mi? |
+| `tip_percentage_1` | integer |  | Önerilen birinci bahşiş yüzdesi |
+| `tip_percentage_2` | integer |  | Önerilen ikinci bahşiş yüzdesi |
+| `tip_percentage_3` | integer |  | Önerilen üçüncü bahşiş yüzdesi |
+| `tax_regime_selection` | boolean |  | Satışta mali konum seçilebilsin mi? |
+| `module_pos_avatax` | boolean |  | AvaTax kullanılsın mı? |
+| `module_pos_appointment` | boolean |  | Çevrim içi rezervasyon kullanılsın mı? |
+| `module_pos_sms` | boolean |  | SMS kullanılsın mı? |
+| `use_header_or_footer` | boolean |  | Fişe özel üst ve alt yazı eklensin mi? |
+| `other_devices` | boolean |  | Bağlı başka cihaz var mı? |
+| `preparation_devices` | boolean |  | Hazırlık yazıcısı veya ekranı var mı? |
+| `auto_validate_electronic_payment` | boolean |  | Kart ödemesi onaylanınca sipariş kendiliğinden kapansın mı? |
+| `show_product_images` | boolean |  | Ürün görselleri gösterilsin mi? |
+| `show_category_images` | boolean |  | Kategori görselleri gösterilsin mi? |
+| `use_closing_entry_by_product` | boolean |  | Kapanış belgesi ürün bazında mı olsun? |
+| `fallback_nomenclature_id` | integer |  | Yedek barkod kuralları |
+| `use_custom_receipt_info` | boolean |  | Fişte şirketten farklı bilgi yazılsın mı? |
+| `custom_email` | varchar |  | Fişte yazan e-posta |
+| `custom_website` | varchar |  | Fişte yazan web sitesi |
+| `custom_receipt_address` | varchar |  | Fişte yazan özel adres |
+| `receipt_address` | varchar |  | Fişe basılan adres |
+| `custom_logo_name` | varchar |  | Fiş logosunun dosya adı |
+| `custom_phone` | varchar |  | Fişte yazan telefon |
+| `use_fast_payment` | boolean |  | Tek dokunuşla ödeme kullanılsın mı? |
+| `iface_printbill` | boolean |  | Ödemeden önce hesap yazdırılabilsin mi? |
+| `use_download_invoice` | boolean |  | Fatura kasada indirilsin mi? |
+| `iface_discount` | boolean |  | Siparişe iskonto yapılabilsin mi? [`pos_discount` modülü] |
+| `discount_pc` | double precision |  | Varsayılan iskonto yüzdesi [`pos_discount` modülü] |
+| `discount_product_id` | integer |  | İskonto ürünü [`pos_discount` modülü] |
+| `use_show_items_on_course_ticket` | boolean |  | Servis fişinde ürünler yazılsın mı? [`pos_restaurant` modülü] |
+| `floor_plan_settings` | jsonb |  | Salon planı ayarları [`pos_restaurant` modülü] |
+| `sms_receipt_template_id` | integer |  | Fiş SMS şablonu [`pos_sms` modülü] |
+| `self_ordering_mode` | varchar |  | Müşterinin kendi siparişi (nothing: Kapalı, consultation: QR menü, mobile: QR menü ve sipariş, kiosk: Kiosk) [`pos_self_order` modülü] |
+| `self_ordering_service_mode` | varchar |  | Kendi siparişinde teslim (counter: Teslim noktası, table: Masaya, dynamic_qr: Her müşteriye ayrı QR) [`pos_self_order` modülü] |
+| `self_ordering_default_language_id` | integer |  | Kendi siparişinde varsayılan dil [`pos_self_order` modülü] |
+| `self_ordering_default_user_id` | integer |  | Kendi siparişlerinin yazıldığı kullanıcı [`pos_self_order` modülü] |
+| `self_ordering_pay_after` | varchar |  | Kendi siparişinde ödeme zamanı (ör. meal: Yemekten sonra) [`pos_self_order` modülü] |
+| `self_ordering_image_brand_name` | varchar |  | Kiosk logosunun dosya adı [`pos_self_order` modülü] |
+| `has_paper` | boolean |  | Kiosk yazıcısında kâğıt var mı? [`pos_self_order` modülü] |
+| `self_ordering_primary_color` | varchar |  | Kiosk ana rengi [`pos_self_order` modülü] |
+| `self_order_online_payment_method_id` | integer |  | Kendi siparişinde çevrim içi ödeme yöntemi [`pos_online_payment_self_order` modülü] |
+| `default_product_id` | integer |  | Satış siparişi aktarılırken kullanılan yedek ürün [`pos_sale` modülü] |
 | `uuid` | varchar |  | Benzersiz kimlik |
 | `pricelist_id` | integer |  | Fiyat listesi |
 | `email` | varchar |  | E-posta adresi |
@@ -365,9 +436,7 @@ Satış noktaları (kasa tanımları)
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 
-**Boş olamaz:** `name`, `picking_type_id`, `closing_journal_id`, `default_partner_id`, `iface_tax_included`, `down_payment_product_id`, `picking_policy`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `use_order_printer`, `session_closing_daily_hour`, `order_seq_id`, `order_backend_seq_id`, `order_line_seq_id`, `device_seq_id`, `iface_big_scrollbars`, `iface_group_by_categ`, `customer_display_bg_img_name`, `is_margins_costs_accessible_to_every_user`, `basic_receipt`, `group_pos_manager_id`, `group_pos_user_id`, `set_tip_after_payment`, `tip_percentage_1`, `tip_percentage_2`, `tip_percentage_3`, `tax_regime_selection`, `module_pos_avatax`, `module_pos_appointment`, `use_header_or_footer`, `other_devices`, `preparation_devices`, `auto_validate_electronic_payment`, `show_product_images`, `show_category_images`, `module_pos_sms`, `use_closing_entry_by_product`, `fallback_nomenclature_id`, `use_custom_receipt_info`, `custom_email`, `custom_website`, `custom_receipt_address`, `receipt_address`, `custom_logo_name`, `custom_phone`, `use_fast_payment`, `iface_printbill`, `use_download_invoice`, `iface_discount`, `discount_pc`, `discount_product_id`, `use_show_items_on_course_ticket`, `floor_plan_settings`, `sms_receipt_template_id`, `default_product_id`
+**Boş olamaz:** `name`, `picking_type_id`, `closing_journal_id`, `default_partner_id`, `iface_tax_included`, `down_payment_product_id`, `self_ordering_mode`, `self_ordering_service_mode`, `self_ordering_pay_after`, `default_product_id`, `picking_policy`, `company_id`
 
 **İlişkiler**
 
@@ -384,12 +453,25 @@ Satış noktaları (kasa tanımları)
 | `default_preset_id` | [`pos_preset`](#pos_preset) | `pos_preset.id` alanına eşit |
 | `warehouse_id` | [`stock_warehouse`](09-stok.md#stock_warehouse) | `stock_warehouse.id` alanına eşit |
 | `down_payment_product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
+| `order_seq_id` | [`ir_sequence`](24-sistem.md#ir_sequence) | `ir_sequence.id` alanına eşit |
+| `order_backend_seq_id` | [`ir_sequence`](24-sistem.md#ir_sequence) | `ir_sequence.id` alanına eşit |
+| `order_line_seq_id` | [`ir_sequence`](24-sistem.md#ir_sequence) | `ir_sequence.id` alanına eşit |
+| `device_seq_id` | [`ir_sequence`](24-sistem.md#ir_sequence) | `ir_sequence.id` alanına eşit |
+| `group_pos_manager_id` | [`res_groups`](01-kisi-sirket-kullanici.md#res_groups) | `res_groups.id` alanına eşit |
+| `group_pos_user_id` | [`res_groups`](01-kisi-sirket-kullanici.md#res_groups) | `res_groups.id` alanına eşit |
+| `fallback_nomenclature_id` | [`barcode_nomenclature`](08-urun.md#barcode_nomenclature) | `barcode_nomenclature.id` alanına eşit |
+| `discount_product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
+| `sms_receipt_template_id` | [`sms_template`](21-mesajlasma.md#sms_template) | `sms_template.id` alanına eşit |
+| `self_ordering_default_language_id` | [`res_lang`](01-kisi-sirket-kullanici.md#res_lang) | `res_lang.id` alanına eşit |
+| `self_ordering_default_user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `self_order_online_payment_method_id` | [`pos_payment_method`](#pos_payment_method) | `pos_payment_method.id` alanına eşit |
+| `default_product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
 | `pricelist_id` | [`product_pricelist`](08-urun.md#product_pricelist) | `product_pricelist.id` alanına eşit |
 | `route_id` | [`stock_route`](09-stok.md#stock_route) | `stock_route.id` alanına eşit |
 | `crm_team_id` | [`crm_team`](05-satis.md#crm_team) | `crm_team.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `pos_category_pos_config_rel` (`pos_config_id`, `pos_category_id` → [`pos_category`](#pos_category)); `pos_config_printer_rel` (`config_id`, `printer_id` → [`pos_printer`](#pos_printer)); `pos_config_receipt_printer_rel` (`config_id`, `printer_id` → [`pos_printer`](#pos_printer)); `pos_config_product_pricelist_rel` (`pos_config_id`, `product_pricelist_id` → [`product_pricelist`](08-urun.md#product_pricelist)); `account_fiscal_position_pos_config_rel` (`pos_config_id`, `account_fiscal_position_id` → [`account_fiscal_position`](02-muhasebe.md#account_fiscal_position)); `pos_bill_pos_config_rel` (`pos_config_id`, `pos_bill_id` → [`pos_bill`](#pos_bill)); `pos_config_pos_preset_rel` (`pos_config_id`, `pos_preset_id` → [`pos_preset`](#pos_preset)); [`pos_config_pos_payment_method_rel`](25-iliski-tablolari.md#pos_config_pos_payment_method_rel) (`pos_config_id`, `pos_payment_method_id` → [`pos_payment_method`](#pos_payment_method)); `pos_config_trust_relation` (`is_trusting`, `is_trusted` → [`pos_config`](#pos_config)); `pos_config_pos_note_rel` (`pos_config_id`, `pos_note_id` → [`pos_note`](#pos_note)); `pos_payment_method_config_fast_validation_relation` (`pos_config_id`, `pos_payment_method_id` → [`pos_payment_method`](#pos_payment_method)); `pos_hr_supervised_employee_hr_employee` (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); `pos_hr_restrictive_employee_hr_employee` (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); `pos_hr_cashier_employee_hr_employee` (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); `pos_hr_manager_employee_hr_employee` (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); `pos_config_restaurant_floor_rel` (`pos_config_id`, `restaurant_floor_id` → [`restaurant_floor`](#restaurant_floor))
+**Çoktan çoğa ilişki tabloları:** [`pos_category_pos_config_rel`](25-iliski-tablolari.md#pos_category_pos_config_rel) (`pos_config_id`, `pos_category_id` → [`pos_category`](#pos_category)); [`pos_config_printer_rel`](25-iliski-tablolari.md#pos_config_printer_rel) (`config_id`, `printer_id` → [`pos_printer`](#pos_printer)); [`pos_config_receipt_printer_rel`](25-iliski-tablolari.md#pos_config_receipt_printer_rel) (`config_id`, `printer_id` → [`pos_printer`](#pos_printer)); [`pos_config_product_pricelist_rel`](25-iliski-tablolari.md#pos_config_product_pricelist_rel) (`pos_config_id`, `product_pricelist_id` → [`product_pricelist`](08-urun.md#product_pricelist)); [`account_fiscal_position_pos_config_rel`](25-iliski-tablolari.md#account_fiscal_position_pos_config_rel) (`pos_config_id`, `account_fiscal_position_id` → [`account_fiscal_position`](02-muhasebe.md#account_fiscal_position)); [`pos_bill_pos_config_rel`](25-iliski-tablolari.md#pos_bill_pos_config_rel) (`pos_config_id`, `pos_bill_id` → [`pos_bill`](#pos_bill)); [`pos_config_pos_preset_rel`](25-iliski-tablolari.md#pos_config_pos_preset_rel) (`pos_config_id`, `pos_preset_id` → [`pos_preset`](#pos_preset)); [`pos_config_pos_payment_method_rel`](25-iliski-tablolari.md#pos_config_pos_payment_method_rel) (`pos_config_id`, `pos_payment_method_id` → [`pos_payment_method`](#pos_payment_method)); [`pos_config_trust_relation`](25-iliski-tablolari.md#pos_config_trust_relation) (`is_trusting`, `is_trusted` → [`pos_config`](#pos_config)); [`pos_config_pos_note_rel`](25-iliski-tablolari.md#pos_config_pos_note_rel) (`pos_config_id`, `pos_note_id` → [`pos_note`](#pos_note)); [`pos_payment_method_config_fast_validation_relation`](25-iliski-tablolari.md#pos_payment_method_config_fast_validation_relation) (`pos_config_id`, `pos_payment_method_id` → [`pos_payment_method`](#pos_payment_method)); [`pos_hr_supervised_employee_hr_employee`](25-iliski-tablolari.md#pos_hr_supervised_employee_hr_employee) (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); [`pos_hr_restrictive_employee_hr_employee`](25-iliski-tablolari.md#pos_hr_restrictive_employee_hr_employee) (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); [`pos_hr_cashier_employee_hr_employee`](25-iliski-tablolari.md#pos_hr_cashier_employee_hr_employee) (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); [`pos_hr_manager_employee_hr_employee`](25-iliski-tablolari.md#pos_hr_manager_employee_hr_employee) (`pos_config_id`, `hr_employee_id` → [`hr_employee`](14-calisan.md#hr_employee)); [`pos_config_restaurant_floor_rel`](25-iliski-tablolari.md#pos_config_restaurant_floor_rel) (`pos_config_id`, `restaurant_floor_id` → [`restaurant_floor`](#restaurant_floor)); [`pos_config_res_lang_rel`](25-iliski-tablolari.md#pos_config_res_lang_rel) (`pos_config_id`, `res_lang_id` → [`res_lang`](01-kisi-sirket-kullanici.md#res_lang)); [`ir_attachment_pos_config_rel`](25-iliski-tablolari.md#ir_attachment_pos_config_rel) (`pos_config_id`, `ir_attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment)); [`pos_self_order_background_rels`](25-iliski-tablolari.md#pos_self_order_background_rels) (`pos_config_id`, `ir_attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment))
 
 ## pos_category
 
@@ -423,7 +505,7 @@ Kasa ürün kategorileri
 | `parent_id` | [`pos_category`](#pos_category) | `pos_category.id` alanına eşit |
 | `course_id` | [`pos_course`](#pos_course) | `pos_course.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `pos_category_pos_config_rel` (`pos_category_id`, `pos_config_id` → [`pos_config`](#pos_config))
+**Çoktan çoğa ilişki tabloları:** [`pos_category_pos_config_rel`](25-iliski-tablolari.md#pos_category_pos_config_rel) (`pos_category_id`, `pos_config_id` → [`pos_config`](#pos_config))
 
 ## pos_bill
 
@@ -442,7 +524,7 @@ Banknot ve madeni para listesi
 
 **Boş olamaz:** `name`, `value`
 
-**Çoktan çoğa ilişki tabloları:** `pos_bill_pos_config_rel` (`pos_bill_id`, `pos_config_id` → [`pos_config`](#pos_config))
+**Çoktan çoğa ilişki tabloları:** [`pos_bill_pos_config_rel`](25-iliski-tablolari.md#pos_bill_pos_config_rel) (`pos_bill_id`, `pos_config_id` → [`pos_config`](#pos_config))
 
 ## pos_printer
 
@@ -462,12 +544,13 @@ Mutfak ve fiş yazıcıları
 | `printer_ip` | varchar |  | IP adresi |
 | `paper_size` | varchar |  | Kâğıt genişliği |
 | `is_split_per_product` | boolean |  | Her ürün ayrı mı yazdırılsın? |
+| `use_lna` | boolean |  | Yazıcıya tarayıcının yerel ağ izniyle mi bağlanılsın? |
+| `use_cashdrawer` | boolean |  | Para çekmecesi bağlı mı? |
+| `timeout` | integer |  | Bağlantı zaman aşımı (milisaniye) |
 
 **Boş olamaz:** `name`, `paper_size`
 
-**Açıklanmayan diğer sütunlar:** `use_lna`, `use_cashdrawer`, `timeout`
-
-**Çoktan çoğa ilişki tabloları:** `pos_config_receipt_printer_rel` (`printer_id`, `config_id` → [`pos_config`](#pos_config)); `printer_category_rel` (`printer_id`, `category_id` → [`pos_category`](#pos_category))
+**Çoktan çoğa ilişki tabloları:** [`pos_config_receipt_printer_rel`](25-iliski-tablolari.md#pos_config_receipt_printer_rel) (`printer_id`, `config_id` → [`pos_config`](#pos_config)); [`printer_category_rel`](25-iliski-tablolari.md#printer_category_rel) (`printer_id`, `category_id` → [`pos_category`](#pos_category))
 
 ## pos_note
 
@@ -511,23 +594,45 @@ Hazır sipariş türleri (masada, paket, teslimat)
 | `use_timing` | boolean |  | Saat seçilsin mi? |
 | `slots_per_interval` | integer |  | Aralık başına sipariş sayısı |
 | `interval_time` | integer |  | Aralık (dakika) |
+| `service_fee_based_on` | varchar |  | Servis ücretinin dayanağı (pre_discount: İskontodan önceki toplam, post_discount: İskontodan sonraki toplam) |
+| `use_guest` | boolean |  | Kişi sayısı sorulsun mu? [`pos_restaurant` modülü] |
+| `available_in_self` | boolean |  | Müşterinin kendi siparişinde görünsün mü? [`pos_self_order` modülü] |
+| `service_at` | varchar |  | Teslim yeri (counter: Teslim noktası, table: Masa, delivery: Adrese) [`pos_self_order` modülü] |
+| `delivery_from_address` | varchar |  | Çıkış adresi [`pos_self_order` modülü] |
+| `delivery_from_street` | varchar |  | Çıkış sokağı [`pos_self_order` modülü] |
+| `delivery_from_city` | varchar |  | Çıkış şehri [`pos_self_order` modülü] |
+| `delivery_from_zip` | varchar |  | Çıkış posta kodu [`pos_self_order` modülü] |
+| `delivery_from_country_id` | integer |  | Çıkış ülkesi [`pos_self_order` modülü] |
+| `delivery_from_state_id` | integer |  | Çıkış ili [`pos_self_order` modülü] |
+| `delivery_from_latitude` | numeric |  | Çıkış noktasının enlemi [`pos_self_order` modülü] |
+| `delivery_from_longitude` | numeric |  | Çıkış noktasının boylamı [`pos_self_order` modülü] |
+| `delivery_max_distance_km` | double precision |  | En uzak teslimat mesafesi [`pos_self_order` modülü] |
+| `delivery_distance_unit` | varchar |  | Mesafenin gösterildiği birim (km: Kilometre, mi: Mil) [`pos_self_order` modülü] |
+| `delivery_product_id` | integer |  | Teslimat ücreti ürünü [`pos_self_order` modülü] |
+| `delivery_product_price` | double precision |  | Teslimat ücreti [`pos_self_order` modülü] |
+| `free_delivery_min_amount` | double precision |  | Ücretsiz teslimat sınırı [`pos_self_order` modülü] |
+| `sms_receipt_template_id` | integer |  | Sipariş SMS şablonu [`pos_self_order_sms` modülü] |
 | `pricelist_id` | integer |  | Fiyat listesi |
 | `fiscal_position_id` | integer |  | Vergi ve hesap eşleme kuralı (mali konum) |
 | `resource_calendar_id` | integer |  | Çalışma takvimi |
+| `mail_template_id` | integer |  | E-posta şablonu [`pos_self_order` modülü] |
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
-**Boş olamaz:** `name`, `identification`
-
-**Açıklanmayan diğer sütunlar:** `service_fee_based_on`, `use_guest`
+**Boş olamaz:** `name`, `identification`, `service_at`
 
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `service_fee_product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
+| `delivery_from_country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
+| `delivery_from_state_id` | [`res_country_state`](01-kisi-sirket-kullanici.md#res_country_state) | `res_country_state.id` alanına eşit |
+| `delivery_product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
+| `sms_receipt_template_id` | [`sms_template`](21-mesajlasma.md#sms_template) | `sms_template.id` alanına eşit |
 | `pricelist_id` | [`product_pricelist`](08-urun.md#product_pricelist) | `product_pricelist.id` alanına eşit |
 | `fiscal_position_id` | [`account_fiscal_position`](02-muhasebe.md#account_fiscal_position) | `account_fiscal_position.id` alanına eşit |
 | `resource_calendar_id` | [`resource_calendar`](14-calisan.md#resource_calendar) | `resource_calendar.id` alanına eşit |
+| `mail_template_id` | [`mail_template`](21-mesajlasma.md#mail_template) | `mail_template.id` alanına eşit |
 
 ## pos_prep_order
 
@@ -585,7 +690,7 @@ Mutfağa gönderilen sipariş satırları
 | `pos_order_line_id` | [`pos_order_line`](#pos_order_line) | `pos_order_line.id` alanına eşit |
 | `combo_parent_id` | [`pos_prep_line`](#pos_prep_line) | `pos_prep_line.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `pos_prep_line_product_template_attribute_value_rel` (`pos_prep_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
+**Çoktan çoğa ilişki tabloları:** [`pos_prep_line_product_template_attribute_value_rel`](25-iliski-tablolari.md#pos_prep_line_product_template_attribute_value_rel) (`pos_prep_line_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
 
 ## pos_snooze
 
@@ -675,7 +780,7 @@ Restoran salonları
 
 **Boş olamaz:** `name`
 
-**Çoktan çoğa ilişki tabloları:** `pos_config_restaurant_floor_rel` (`restaurant_floor_id`, `pos_config_id` → [`pos_config`](#pos_config))
+**Çoktan çoğa ilişki tabloları:** [`pos_config_restaurant_floor_rel`](25-iliski-tablolari.md#pos_config_restaurant_floor_rel) (`restaurant_floor_id`, `pos_config_id` → [`pos_config`](#pos_config))
 
 ## restaurant_table
 
@@ -694,10 +799,11 @@ Restoran masaları
 | `parent_id` | integer |  | Birleştirildiği masa |
 | `parent_side` | varchar |  | Birleştirilen yön (left: Sol, right: Sağ, top: Üst, bottom: Alt) |
 | `seats` | integer |  | Kişi sayısı |
+| `identifier` | varchar |  | Masanın QR kodundaki güvenlik anahtarı [`pos_self_order` modülü] |
 | `floor_plan_layout` | jsonb |  | Salon planındaki yerleşim |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 
-**Boş olamaz:** `table_number`
+**Boş olamaz:** `table_number`, `identifier`
 
 **İlişkiler**
 
@@ -736,3 +842,25 @@ Siparişteki servis sıraları
 |---|---|---|
 | `order_id` | [`pos_order`](#pos_order) | `pos_order.id` alanına eşit |
 | `course_id` | [`pos_course`](#pos_course) | `pos_course.id` alanına eşit |
+
+## pos_self_order_custom_link
+
+Kendi siparişi ekranındaki özel bağlantılar
+
+> Odoo modeli `pos_self_order.custom_link`, `pos_self_order` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Düğmenin yazısı [çevrilebilir] |
+| `url` | varchar |  | Adres |
+| `style` | varchar |  | Düğme biçimi. Değerler: `primary`, `secondary`, `success`, `warning`, `danger`, `info`, `light`, `dark` |
+| `link_html` | text |  | Önizleme |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `name`, `url`, `style`
+
+**Çoktan çoğa ilişki tabloları:** [`pos_config_pos_self_order_custom_link_rel`](25-iliski-tablolari.md#pos_config_pos_self_order_custom_link_rel) (`pos_self_order_custom_link_id`, `pos_config_id` → [`pos_config`](#pos_config))

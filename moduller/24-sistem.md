@@ -1,51 +1,78 @@
 # Sistem ve Yetki Modülü
 
-[← Ana sayfa](../README.md) · 42 tablo
+[← Ana sayfa](../README.md) · 69 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`ir_model`](#ir_model) | Modeller: Odoo'nun kendi veri sözlüğü | 11 |
-| [`ir_model_fields`](#ir_model_fields) | Model alanları | 28 |
+| [`ir_model`](#ir_model) | Modeller: Odoo'nun kendi veri sözlüğü | 16 |
+| [`ir_model_fields`](#ir_model_fields) | Model alanları | 42 |
 | [`ir_model_fields_selection`](#ir_model_fields_selection) | Seçmeli alanların değerleri | 4 |
 | [`ir_model_inherit`](#ir_model_inherit) | Modeller arası kalıtım | 3 |
 | [`ir_model_constraint`](#ir_model_constraint) | Veritabanı kısıtları | 6 |
 | [`ir_model_relation`](#ir_model_relation) | Çoktan çoğa ilişki tablolarının listesi | 3 |
 | [`ir_model_data`](#ir_model_data) | Kayıtların dış kimlikleri (XML ID) | 5 |
 | [`ir_access`](#ir_access) | Erişim yetkileri | 7 |
-| [`ir_module_module`](#ir_module_module) | Modüller | 17 |
-| [`ir_module_module_dependency`](#ir_module_module_dependency) | Modül bağımlılıkları | 2 |
+| [`ir_module_module`](#ir_module_module) | Modüller | 25 |
+| [`ir_module_module_dependency`](#ir_module_module_dependency) | Modül bağımlılıkları | 3 |
 | [`ir_module_module_exclusion`](#ir_module_module_exclusion) | Birbiriyle çakışan modüller | 2 |
 | [`ir_module_category`](#ir_module_category) | Modül kategorileri | 6 |
 | [`ir_sequence`](#ir_sequence) | Belge numara serileri | 11 |
 | [`ir_sequence_date_range`](#ir_sequence_date_range) | Numara serilerinin tarih aralıkları | 4 |
-| [`ir_attachment`](#ir_attachment) | Dosya ekleri, görseller ve belgeler | 18 |
+| [`ir_attachment`](#ir_attachment) | Dosya ekleri, görseller ve belgeler | 19 |
 | [`ir_config_parameter`](#ir_config_parameter) | Sistem parametreleri | 2 |
 | [`ir_cron`](#ir_cron) | Zamanlanmış görevler | 11 |
 | [`ir_cron_trigger`](#ir_cron_trigger) | Görevlerin ek çalışma zamanları | 2 |
 | [`ir_cron_progress`](#ir_cron_progress) | Görevlerin ilerleme kayıtları | 5 |
 | [`ir_default`](#ir_default) | Varsayılan değerler | 5 |
-| [`ir_filters`](#ir_filters) | Kayıtlı aramalar | 7 |
+| [`ir_filters`](#ir_filters) | Kayıtlı aramalar | 10 |
 | [`ir_logging`](#ir_logging) | Veritabanına yazılan sunucu günlüğü | 8 |
-| [`ir_mail_server`](#ir_mail_server) | Giden e-posta sunucuları | 10 |
+| [`ir_mail_server`](#ir_mail_server) | Giden e-posta sunucuları | 22 |
 | [`ir_ui_menu`](#ir_ui_menu) | Menüler | 7 |
-| [`ir_ui_view`](#ir_ui_view) | Ekran görünümleri | 20 |
+| [`ir_ui_view`](#ir_ui_view) | Ekran görünümleri | 26 |
 | [`ir_ui_view_custom`](#ir_ui_view_custom) | Kullanıcının değiştirdiği pano görünümleri | 3 |
-| [`ir_asset`](#ir_asset) | Ekran dosyaları (JavaScript, CSS) listesi | 9 |
+| [`ir_asset`](#ir_asset) | Ekran dosyaları (JavaScript, CSS) listesi | 10 |
 | [`ir_actions`](#ir_actions) | İşlemlerin üst tablosu | 8 |
-| [`ir_act_window`](#ir_act_window) | Ekran açan işlemler | 18 |
+| [`ir_act_window`](#ir_act_window) | Ekran açan işlemler | 21 |
 | [`ir_act_window_view`](#ir_act_window_view) | İşlemin kullandığı görünümler | 5 |
 | [`ir_act_url`](#ir_act_url) | Web adresi açan işlemler | 10 |
-| [`ir_act_client`](#ir_act_client) | Tarayıcıda çalışan işlemler | 12 |
-| [`ir_act_server`](#ir_act_server) | Sunucu işlemleri (otomatik adımlar) | 25 |
-| [`ir_act_report_xml`](#ir_act_report_xml) | Yazdırılan raporlar | 18 |
-| [`report_paperformat`](#report_paperformat) | Kâğıt biçimleri | 14 |
+| [`ir_act_client`](#ir_act_client) | Tarayıcıda çalışan işlemler | 13 |
+| [`ir_act_server`](#ir_act_server) | Sunucu işlemleri (otomatik adımlar) | 50 |
+| [`ir_act_report_xml`](#ir_act_report_xml) | Yazdırılan raporlar | 19 |
+| [`report_paperformat`](#report_paperformat) | Kâğıt biçimleri | 15 |
 | [`ir_exports`](#ir_exports) | Kayıtlı dışa aktarma listeleri | 2 |
 | [`ir_exports_line`](#ir_exports_line) | Dışa aktarma listesinin alanları | 3 |
-| [`base_automation`](#base_automation) | Otomasyon kuralları | 13 |
-| [`auth_oauth_provider`](#auth_oauth_provider) | Dış kimlik sağlayıcılar (OAuth) | 9 |
-| [`certificate_certificate`](#certificate_certificate) | Elektronik sertifikalar | 12 |
+| [`base_automation`](#base_automation) | Otomasyon kuralları | 18 |
+| [`auth_oauth_provider`](#auth_oauth_provider) | Dış kimlik sağlayıcılar (OAuth) | 11 |
+| [`certificate_certificate`](#certificate_certificate) | Elektronik sertifikalar | 13 |
 | [`certificate_key`](#certificate_key) | Şifreleme anahtarları | 6 |
 | [`printer_printer`](#printer_printer) | Ağ yazıcıları | 3 |
+| [`ir_actions_server_history`](#ir_actions_server_history) | Sunucu işlemlerindeki kodun önceki sürümleri | 2 |
+| [`ir_actions_todo`](#ir_actions_todo) | Kurulumda bir kez çalışan adımlar | 4 |
+| [`ir_embedded_actions`](#ir_embedded_actions) | Ekranların üstüne eklenen gömülü işlemler | 11 |
+| [`properties_base_definition`](#properties_base_definition) | Model bazında tanımlanan ek alanlar | 2 |
+| [`report_layout`](#report_layout) | Belge tasarımı seçenekleri | 5 |
+| [`ir_profile`](#ir_profile) | Başarım ölçümü kayıtları | 11 |
+| [`ir_profile_query`](#ir_profile_query) | Ölçümde bulunan tekil SQL sorguları | 5 |
+| [`res_users_settings_embedded_action`](#res_users_settings_embedded_action) | Kullanıcının gömülü işlem tercihleri | 7 |
+| [`res_company_ldap`](#res_company_ldap) | LDAP ile giriş ayarları | 11 |
+| [`auth_passkey_key`](#auth_passkey_key) | Geçiş anahtarları (parolasız giriş) | 3 |
+| [`base_geo_provider`](#base_geo_provider) | Adresten konum bulma hizmetleri | 2 |
+| [`base_import_mapping`](#base_import_mapping) | Dosyadan aktarmada hatırlanan sütun eşlemeleri | 3 |
+| [`onboarding_onboarding`](#onboarding_onboarding) | Kurulum panelleri | 5 |
+| [`onboarding_onboarding_step`](#onboarding_onboarding_step) | Kurulum panelinin adımları | 10 |
+| [`onboarding_progress`](#onboarding_progress) | Kurulum panellerinin ilerlemesi | 4 |
+| [`onboarding_progress_step`](#onboarding_progress_step) | Kurulum adımlarının ilerlemesi | 3 |
+| [`web_tour_tour`](#web_tour_tour) | Tanıtım turları | 6 |
+| [`web_tour_tour_step`](#web_tour_tour_step) | Tanıtım turunun adımları | 6 |
+| [`portal_entry`](#portal_entry) | Müşteri portalındaki kutular | 8 |
+| [`data_recycle_model`](#data_recycle_model) | Eski kayıtları temizleme kuralları | 14 |
+| [`data_recycle_record`](#data_recycle_record) | Temizlenmeyi bekleyen kayıtlar | 6 |
+| [`privacy_log`](#privacy_log) | Kişisel veri arama ve silme kayıtları | 7 |
+| [`iap_account`](#iap_account) | Odoo'nun ücretli hizmet hesapları | 8 |
+| [`iap_service`](#iap_service) | Odoo'nun ücretli hizmetleri | 6 |
+| [`iap_service_pack`](#iap_service_pack) | Ücretli hizmetlerin kredi paketleri | 5 |
+| [`res_users_apikeys`](#res_users_apikeys) | API anahtarları | 6 |
+| [`auth_totp_device`](#auth_totp_device) | İki aşamalı doğrulamada güvenilen cihazlar | 6 |
 
 ## ir_model
 
@@ -71,11 +98,20 @@ Modeller: Odoo'nun kendi veri sözlüğü
 | `is_mail_thread` | boolean |  | Mesajlaşma kullanıyor mu? [`mail` modülü] |
 | `is_mail_activity` | boolean |  | Aktivite kullanıyor mu? [`mail` modülü] |
 | `website_form_access` | boolean |  | Web formunda kullanılabilir mi? [`website` modülü] |
+| `fold_name` | varchar |  | Kanban sütununun kapalı gösterileceğini belirleyen alan |
+| `is_mail_blacklist` | boolean |  | E-posta engel listesi denetleniyor mu? [`mail` modülü] |
+| `website_form_default_field_id` | integer |  | Web formundaki tanımsız bilgilerin yazıldığı alan [`website` modülü] |
+| `website_form_label` | jsonb |  | Web formunda işlemin adı [çevrilebilir, `website` modülü] |
+| `website_form_key` | varchar |  | Web formunda modeli tanıtan kısa ad [`website` modülü] |
 | `explanation` | text |  | Kaydın ne işe yaradığını anlatan metin |
 
 **Boş olamaz:** `name`, `model`, `order`
 
-**Açıklanmayan diğer sütunlar:** `fold_name`, `is_mail_blacklist`, `website_form_default_field_id`, `website_form_label`, `website_form_key`
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `website_form_default_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
 
 ## ir_model_fields
 
@@ -114,6 +150,20 @@ Model alanları
 | `depends` | varchar |  | Hesabın bağlı olduğu alanlar |
 | `currency_field` | varchar |  | Para birimi alanı |
 | `tracking` | integer |  | Değişikliği izlensin mi? [`mail` modülü] |
+| `relation_field_id` | integer |  | Karşı modeldeki alanın kaydı |
+| `related_field_id` | integer |  | Değerin alındığı alanın kaydı |
+| `relation_model_field` | varchar |  | Çoklu model bağlantılarında model adını tutan alan |
+| `group_expand` | boolean |  | Kanban gruplamasında boş gruplar da gösterilsin mi? |
+| `sanitize` | boolean |  | HTML içeriği zararlı kodlardan temizlensin mi? |
+| `sanitize_overridable` | boolean |  | Temizleme yetkili kullanıcılarca aşılabilir mi? |
+| `sanitize_tags` | boolean |  | HTML etiketleri temizlensin mi? |
+| `sanitize_attributes` | boolean |  | HTML öznitelikleri temizlensin mi? |
+| `sanitize_style` | boolean |  | Biçim (style) kodları temizlensin mi? |
+| `sanitize_form` | boolean |  | Form etiketleri temizlensin mi? |
+| `strip_style` | boolean |  | Biçim kodları tümden atılsın mı? |
+| `strip_classes` | boolean |  | CSS sınıfları tümden atılsın mı? |
+| `serialization_field_id` | integer |  | Değerin içinde saklandığı ortak alan (seyrek alanlarda) [`base_sparse_field` modülü] |
+| `website_form_blacklisted` | boolean |  | Web formlarında kullanımı yasak mı? [`website` modülü] |
 | `model_id` | integer |  | Model kaydı |
 | `help` | jsonb |  | Yardım metni [çevrilebilir] |
 | `index` | varchar |  | İndeks veya sıra. Değerler: `btree`, `btree_not_null`, `trigram` |
@@ -122,15 +172,16 @@ Model alanları
 
 **Boş olamaz:** `name`, `state`, `model`, `field_description`, `ttype`, `model_id`
 
-**Açıklanmayan diğer sütunlar:** `relation_model_field`, `relation_field_id`, `related_field_id`, `group_expand`, `sanitize`, `sanitize_overridable`, `sanitize_tags`, `sanitize_attributes`, `sanitize_style`, `sanitize_form`, `strip_style`, `strip_classes`, `serialization_field_id`, `website_form_blacklisted`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
+| `relation_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
+| `related_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
+| `serialization_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
 | `model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `ir_model_fields_group_rel` (`field_id`, `group_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
+**Çoktan çoğa ilişki tabloları:** [`ir_model_fields_group_rel`](25-iliski-tablolari.md#ir_model_fields_group_rel) (`field_id`, `group_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
 
 ## ir_model_fields_selection
 
@@ -316,6 +367,14 @@ Modüller
 | `to_buy` | boolean |  | Enterprise modülü mü? |
 | `website` | varchar |  | Web sitesi |
 | `demo` | boolean |  | Örnek veri yüklü mü? |
+| `maintainer` | varchar |  | Bakımını yapan |
+| `contributors` | text |  | Katkıda bulunanlar |
+| `published_version` | varchar |  | Depoda yayımlanan sürüm |
+| `test_data` | boolean |  | Deneme verisi yüklü mü? |
+| `menus_by_module` | text |  | Modülün menüleri |
+| `reports_by_module` | text |  | Modülün raporları |
+| `views_by_module` | text |  | Modülün görünümleri |
+| `iap_paid_service` | boolean |  | Ücretli çevrim içi hizmet kullanıyor mu? |
 | `category_id` | integer |  | Kategori |
 | `summary` | jsonb |  | Özet [çevrilebilir] |
 | `description` | jsonb |  | Açıklama [çevrilebilir] |
@@ -325,15 +384,13 @@ Modüller
 
 **Boş olamaz:** `name`
 
-**Açıklanmayan diğer sütunlar:** `maintainer`, `contributors`, `test_data`, `menus_by_module`, `reports_by_module`, `views_by_module`, `iap_paid_service`, `published_version`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `category_id` | [`ir_module_category`](#ir_module_category) | `ir_module_category.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `module_country` (`module_id`, `country_id` → [`res_country`](01-kisi-sirket-kullanici.md#res_country))
+**Çoktan çoğa ilişki tabloları:** [`module_country`](25-iliski-tablolari.md#module_country) (`module_id`, `country_id` → [`res_country`](01-kisi-sirket-kullanici.md#res_country))
 
 ## ir_module_module_dependency
 
@@ -349,8 +406,7 @@ Modül bağımlılıkları
 |---|---|---|---|
 | `name` | varchar |  | Gereken modülün adı |
 | `module_id` | integer |  | Modül |
-
-**Açıklanmayan diğer sütunlar:** `auto_install_required`
+| `auto_install_required` | boolean |  | Kendiliğinden kurulum için gerekli mi? |
 
 **İlişkiler**
 
@@ -492,6 +548,7 @@ Dosya ekleri, görseller ve belgeler
 | `checksum` | varchar | 40 | SHA-1 özeti |
 | `mimetype` | varchar |  | Dosya türü |
 | `index_content` | text |  | Aranabilir metin içeriği |
+| `theme_template_id` | integer |  | Temadaki kaynağı [`website` modülü] |
 | `description` | text |  | Açıklama |
 | `key` | varchar |  | Anahtar [`website` modülü] |
 | `company_id` | integer |  | Şirket |
@@ -499,8 +556,6 @@ Dosya ekleri, görseller ve belgeler
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website` modülü] |
 
 **Boş olamaz:** `name`, `type`
-
-**Açıklanmayan diğer sütunlar:** `theme_template_id`
 
 **İlişkiler**
 
@@ -657,6 +712,9 @@ Kayıtlı aramalar
 | `name` | varchar |  | Ad |
 | `model_id` | varchar |  | Modelin adı |
 | `sort` | varchar |  | Sıralama |
+| `action_id` | integer |  | Aramanın kaydedildiği ekran |
+| `embedded_action_id` | integer |  | Aramanın kaydedildiği gömülü işlem |
+| `embedded_parent_res_id` | integer |  | Gömülü işlemin üst kaydı |
 | `domain` | text |  | Kayıt süzgeci (Odoo domain ifadesi) |
 | `context` | text |  | Ekran açılırken verilen bağlam değerleri |
 | `is_default` | boolean |  | Varsayılan mı? |
@@ -664,9 +722,14 @@ Kayıtlı aramalar
 
 **Boş olamaz:** `name`, `model_id`, `sort`, `domain`, `context`
 
-**Açıklanmayan diğer sütunlar:** `action_id`, `embedded_action_id`, `embedded_parent_res_id`
+**İlişkiler**
 
-**Çoktan çoğa ilişki tabloları:** `ir_filters_res_users_rel` (`ir_filters_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `action_id` | [`ir_actions`](#ir_actions) | `ir_actions.id` alanına eşit |
+| `embedded_action_id` | [`ir_embedded_actions`](#ir_embedded_actions) | `ir_embedded_actions.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`ir_filters_res_users_rel`](25-iliski-tablolari.md#ir_filters_res_users_rel) (`ir_filters_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
 
 ## ir_logging
 
@@ -712,13 +775,23 @@ Giden e-posta sunucuları
 | `smtp_authentication` | varchar |  | Kimlik doğrulama (login: Kullanıcı adı, certificate: Sertifika, cli: Komut satırı, gmail: Gmail, outlook: Outlook) |
 | `smtp_encryption` | varchar |  | Şifreleme. Değerler: `none`, `starttls_strict`, `starttls`, `ssl_strict`, `ssl` |
 | `from_filter` | varchar |  | Bu sunucuyu kullanan gönderenler |
+| `smtp_pass` | varchar |  | Parola (sorgulamayın) |
+| `smtp_ssl_certificate` | bytea |  | İstemci sertifikası |
+| `smtp_ssl_private_key` | bytea |  | Özel anahtar (sorgulamayın) |
+| `smtp_debug` | boolean |  | Bağlantı ayrıntıları günlüğe yazılsın mı? |
+| `owner_limit_time` | timestamp |  | Kişisel sunucuda gönderim sayacının başladığı an [`mail` modülü] |
+| `owner_limit_count` | integer |  | Kişisel sunucuda son dakikada gönderilen e-posta sayısı [`mail` modülü] |
+| `google_gmail_refresh_token` | varchar |  | Gmail yenileme anahtarı (gizli) [`google_gmail` modülü] |
+| `google_gmail_access_token` | varchar |  | Gmail erişim anahtarı (gizli) [`google_gmail` modülü] |
+| `google_gmail_access_token_expiration` | integer |  | Gmail anahtarının bitişi (Unix zamanı) [`google_gmail` modülü] |
+| `microsoft_outlook_refresh_token` | varchar |  | Outlook yenileme anahtarı (gizli) [`microsoft_outlook` modülü] |
+| `microsoft_outlook_access_token` | varchar |  | Outlook erişim anahtarı (gizli) [`microsoft_outlook` modülü] |
+| `microsoft_outlook_access_token_expiration` | integer |  | Outlook anahtarının bitişi (Unix zamanı) [`microsoft_outlook` modülü] |
 | `owner_user_id` | integer |  | Sahibi olan kullanıcı [`mail` modülü] |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`, `smtp_authentication`, `smtp_encryption`
-
-**Açıklanmayan diğer sütunlar:** `smtp_pass`, `smtp_ssl_certificate`, `smtp_ssl_private_key`, `smtp_debug`, `owner_limit_time`, `owner_limit_count`
 
 **İlişkiler**
 
@@ -778,6 +851,12 @@ Ekran görünümleri
 | `mode` | varchar |  | Biçim (primary: Ana görünüm, extension: Ek) |
 | `priority` | integer |  | Öncelik; küçük olan önce |
 | `visibility` | varchar |  | Sayfayı görenler (public: Herkes, connected: Giriş yapanlar, restricted_group: Yetki grubu, password: Parolayı bilenler) [`website` modülü] |
+| `arch_updated` | boolean |  | Ekrandan değiştirildi mi? |
+| `arch_prev` | text |  | Son değişiklikten önceki içerik |
+| `customize_show` | boolean |  | Site düzenleyicide açılıp kapanabilir mi? [`portal` modülü] |
+| `track` | boolean |  | Sayfa ziyaretleri kaydedilsin mi? [`website` modülü] |
+| `visibility_password` | varchar |  | Sayfa parolası; parola özeti tutar, dışa aktarmayın [`website` modülü] |
+| `theme_template_id` | integer |  | Temadaki kaynağı [`website` modülü] |
 | `notes` | text |  | Notlar |
 | `technical_usage` | varchar |  | Teknik kullanım türü. Değerler: `mail_post_source`, `mass_mailing` |
 | `is_seo_optimized` | boolean |  | Arama motoru bilgileri dolu mu? [`website` modülü] |
@@ -791,8 +870,6 @@ Ekran görünümleri
 
 **Boş olamaz:** `name`, `mode`, `priority`, `visibility`
 
-**Açıklanmayan diğer sütunlar:** `arch_updated`, `arch_prev`, `customize_show`, `track`, `visibility_password`, `theme_template_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -800,7 +877,7 @@ Ekran görünümleri
 | `inherit_id` | [`ir_ui_view`](#ir_ui_view) | `ir_ui_view.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `ir_ui_view_group_rel` (`view_id`, `group_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
+**Çoktan çoğa ilişki tabloları:** [`ir_ui_view_group_rel`](25-iliski-tablolari.md#ir_ui_view_group_rel) (`view_id`, `group_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
 
 ## ir_ui_view_custom
 
@@ -843,6 +920,7 @@ Ekran dosyaları (JavaScript, CSS) listesi
 | `bundle` | varchar |  | Paket adı |
 | `directive` | varchar |  | İşlem (append: Sona ekle, prepend: Başa ekle, remove: Çıkar, replace: Değiştir gibi) |
 | `path` | varchar |  | Dosya yolu |
+| `theme_template_id` | integer |  | Temadaki kaynağı [`website` modülü] |
 | `target` | varchar |  | Hedef |
 | `key` | varchar |  | Anahtar [`website` modülü] |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
@@ -850,8 +928,6 @@ Ekran dosyaları (JavaScript, CSS) listesi
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website` modülü] |
 
 **Boş olamaz:** `name`, `bundle`, `path`, `sequence`
-
-**Açıklanmayan diğer sütunlar:** `theme_template_id`
 
 **İlişkiler**
 
@@ -911,6 +987,9 @@ Ekran açan işlemler
 | `res_id` | integer |  | Doğrudan açılan kayıt |
 | `search_view_id` | integer |  | Arama görünümü |
 | `usage` | varchar |  | Kullanım yeri |
+| `mobile_view_mode` | varchar |  | Telefonda ilk açılan ekran türü |
+| `filter` | boolean |  | Süzgeç olarak mı kullanılır? |
+| `cache` | boolean |  | Veriler tarayıcıda önbelleğe alınsın mı? |
 | `path` | varchar |  | Yol |
 | `help` | jsonb |  | Yardım metni [çevrilebilir] |
 | `explanation` | text |  | Kaydın ne işe yaradığını anlatan metin |
@@ -923,8 +1002,6 @@ Ekran açan işlemler
 
 **Boş olamaz:** `name`, `type`, `res_model`, `view_mode`, `binding_type`, `context`
 
-**Açıklanmayan diğer sütunlar:** `mobile_view_mode`, `filter`, `cache`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -933,7 +1010,7 @@ Ekran açan işlemler
 | `binding_model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
 | `view_id` | [`ir_ui_view`](#ir_ui_view) | `ir_ui_view.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `ir_act_window_group_rel` (`act_id`, `gid` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
+**Çoktan çoğa ilişki tabloları:** [`ir_act_window_group_rel`](25-iliski-tablolari.md#ir_act_window_group_rel) (`act_id`, `gid` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
 
 ## ir_act_window_view
 
@@ -1009,6 +1086,7 @@ Tarayıcıda çalışan işlemler
 | `type` | varchar |  | İşlemin model adı |
 | `tag` | varchar |  | İşlemin teknik adı |
 | `target` | varchar |  | Açılış yeri (current: Aynı pencere, new: Üst pencere, fullscreen: Tam ekran, main: Ana ekran) |
+| `params_store` | text |  | Ek parametreler |
 | `path` | varchar |  | Yol |
 | `help` | jsonb |  | Yardım metni [çevrilebilir] |
 | `explanation` | text |  | Kaydın ne işe yaradığını anlatan metin |
@@ -1019,8 +1097,6 @@ Tarayıcıda çalışan işlemler
 | `context` | varchar |  | Ekran açılırken verilen bağlam değerleri |
 
 **Boş olamaz:** `name`, `type`, `tag`, `binding_type`, `context`
-
-**Açıklanmayan diğer sütunlar:** `params_store`
 
 **İlişkiler**
 
@@ -1052,6 +1128,31 @@ Sunucu işlemleri (otomatik adımlar)
 | `evaluation_type` | varchar |  | Değerin türü (value: Sabit, sequence: Numara serisi, equation: Hesaplama) |
 | `base_automation_id` | integer |  | Bağlı otomasyon kuralı [`base_automation` modülü] |
 | `webhook_url` | varchar |  | Web bildirimi adresi |
+| `activity_user_id` | integer |  | Açılacak aktivitenin sorumlusu [`mail` modülü] |
+| `activity_summary` | varchar |  | Açılacak aktivitenin özeti [`mail` modülü] |
+| `activity_note` | text |  | Açılacak aktivitenin notu [`mail` modülü] |
+| `activity_date_deadline_range` | integer |  | Aktivitenin kaç birim sonra biteceği [`mail` modülü] |
+| `activity_date_deadline_range_type` | varchar |  | Aktivite süresinin birimi (days: Gün, weeks: Hafta, months: Ay) [`mail` modülü] |
+| `activity_user_type` | varchar |  | Aktivite sorumlusunun seçimi (specific: Belirli kullanıcı, role: Belirli rol, generic: Kayıttaki alandan) [`mail` modülü] |
+| `activity_user_field_name` | varchar |  | Sorumlunun alındığı alan [`mail` modülü] |
+| `activity_role_id` | integer |  | Aktiviteden sorumlu rol [`mail` modülü] |
+| `automated_name` | varchar |  | Sistemin verdiği ad |
+| `link_field_id` | integer |  | Yeni kaydın bağlanacağı alan |
+| `update_field_id` | integer |  | Güncellenecek alan |
+| `update_property` | varchar |  | Güncellenecek ek alan (özellik) |
+| `update_related_model_id` | integer |  | Güncellenen alanın bağlı olduğu model |
+| `update_m2m_operation` | varchar |  | Çoklu bağlantıda işlem (add: Ekle, remove: Çıkar, set: Bununla değiştir, clear: Boşalt) |
+| `update_boolean_value` | varchar |  | Mantıksal alana yazılacak değer (true: Evet, false: Hayır) |
+| `html_value` | text |  | HTML alana yazılacak değer |
+| `resource_ref` | varchar |  | Bağlantı alanına yazılacak kayıt (model,numara) |
+| `selection_value` | integer |  | Seçmeli alana yazılacak değer |
+| `property_selection` | varchar |  | Seçmeli ek alana yazılacak değer |
+| `followers_type` | varchar |  | Eklenecek izleyiciler (specific: Belirli kişiler, generic: Kayıttaki alandan) [`mail` modülü] |
+| `followers_partner_field_name` | varchar |  | İzleyicilerin alındığı alan [`mail` modülü] |
+| `mail_post_autofollow` | boolean |  | Alıcılar kaydın izleyicisi olsun mu? [`mail` modülü] |
+| `log_note_note` | jsonb |  | Yazılacak iç not [çevrilebilir, `mail` modülü] |
+| `website_path` | varchar |  | İşlemi çağıran web adresi [`website` modülü] |
+| `website_published` | boolean |  | Web sitesinden çağrılabilir mi? [`website` modülü] |
 | `path` | varchar |  | Yol |
 | `help` | jsonb |  | Yardım metni [çevrilebilir] |
 | `explanation` | text |  | Kaydın ne işe yaradığını anlatan metin |
@@ -1068,8 +1169,6 @@ Sunucu işlemleri (otomatik adımlar)
 
 **Boş olamaz:** `name`, `state`, `type`, `usage`, `model_id`, `binding_type`
 
-**Açıklanmayan diğer sütunlar:** `automated_name`, `link_field_id`, `update_field_id`, `update_property`, `update_related_model_id`, `update_m2m_operation`, `update_boolean_value`, `html_value`, `resource_ref`, `selection_value`, `property_selection`, `followers_type`, `followers_partner_field_name`, `mail_post_autofollow`, `log_note_note`, `activity_user_id`, `activity_summary`, `activity_note`, `activity_date_deadline_range`, `activity_date_deadline_range_type`, `activity_user_type`, `activity_user_field_name`, `activity_role_id`, `website_path`, `website_published`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -1077,6 +1176,12 @@ Sunucu işlemleri (otomatik adımlar)
 | `model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
 | `crud_model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
 | `base_automation_id` | [`base_automation`](#base_automation) | `base_automation.id` alanına eşit |
+| `activity_user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `activity_role_id` | [`res_role`](01-kisi-sirket-kullanici.md#res_role) | `res_role.id` alanına eşit |
+| `link_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
+| `update_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
+| `update_related_model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
+| `selection_value` | [`ir_model_fields_selection`](#ir_model_fields_selection) | `ir_model_fields_selection.id` alanına eşit |
 | `binding_model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
 | `parent_id` | [`ir_act_server`](#ir_act_server) | `ir_act_server.id` alanına eşit |
 | `sequence_id` | [`ir_sequence`](#ir_sequence) | `ir_sequence.id` alanına eşit |
@@ -1085,7 +1190,7 @@ Sunucu işlemleri (otomatik adımlar)
 | `activity_type_id` | [`mail_activity_type`](21-mesajlasma.md#mail_activity_type) | `mail_activity_type.id` alanına eşit |
 | `activity_plan_id` | [`mail_activity_plan`](21-mesajlasma.md#mail_activity_plan) | `mail_activity_plan.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`ir_act_server_group_rel`](25-iliski-tablolari.md#ir_act_server_group_rel) (`act_id`, `gid` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups)); `ir_act_server_webhook_field_rel` (`server_id`, `field_id` → [`ir_model_fields`](#ir_model_fields)); `ir_act_server_res_partner_rel` (`ir_act_server_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); `ir_act_server_mail_message_subtype_rel` (`ir_act_server_id`, `mail_message_subtype_id` → [`mail_message_subtype`](21-mesajlasma.md#mail_message_subtype))
+**Çoktan çoğa ilişki tabloları:** [`ir_act_server_group_rel`](25-iliski-tablolari.md#ir_act_server_group_rel) (`act_id`, `gid` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups)); [`ir_act_server_webhook_field_rel`](25-iliski-tablolari.md#ir_act_server_webhook_field_rel) (`server_id`, `field_id` → [`ir_model_fields`](#ir_model_fields)); [`ir_act_server_res_partner_rel`](25-iliski-tablolari.md#ir_act_server_res_partner_rel) (`ir_act_server_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`ir_act_server_mail_message_subtype_rel`](25-iliski-tablolari.md#ir_act_server_mail_message_subtype_rel) (`ir_act_server_id`, `mail_message_subtype_id` → [`mail_message_subtype`](21-mesajlasma.md#mail_message_subtype))
 
 ## ir_act_report_xml
 
@@ -1108,6 +1213,7 @@ Yazdırılan raporlar
 | `attachment` | varchar |  | Ek olarak saklanırken kullanılan ad |
 | `attachment_use` | boolean |  | Saklanan kopya kullanılsın mı? |
 | `is_invoice_report` | boolean |  | Fatura çıktısı mı? [`account` modülü] |
+| `save_as_attachment` | boolean |  | Çıktı ek olarak saklansın mı? |
 | `path` | varchar |  | Yol |
 | `help` | jsonb |  | Yardım metni [çevrilebilir] |
 | `explanation` | text |  | Kaydın ne işe yaradığını anlatan metin |
@@ -1120,8 +1226,6 @@ Yazdırılan raporlar
 
 **Boş olamaz:** `name`, `type`, `report_name`, `report_type`, `model`, `binding_type`
 
-**Açıklanmayan diğer sütunlar:** `save_as_attachment`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -1129,7 +1233,7 @@ Yazdırılan raporlar
 | `binding_model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
 | `paperformat_id` | [`report_paperformat`](#report_paperformat) | `report_paperformat.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `res_groups_report_rel` (`uid`, `gid` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups)); `ir_act_report_xml_printer_printer_rel` (`ir_act_report_xml_id`, `printer_printer_id` → [`printer_printer`](#printer_printer))
+**Çoktan çoğa ilişki tabloları:** [`res_groups_report_rel`](25-iliski-tablolari.md#res_groups_report_rel) (`uid`, `gid` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups)); [`ir_act_report_xml_printer_printer_rel`](25-iliski-tablolari.md#ir_act_report_xml_printer_printer_rel) (`ir_act_report_xml_id`, `printer_printer_id` → [`printer_printer`](#printer_printer))
 
 ## report_paperformat
 
@@ -1156,11 +1260,10 @@ Kâğıt biçimleri
 | `header_spacing` | integer |  | Başlık boşluğu (mm) |
 | `dpi` | integer |  | Çözünürlük |
 | `disable_shrinking` | boolean |  | Küçültme kapalı mı? |
+| `css_margins` | boolean |  | Boşluklar CSS'ten mi alınsın? |
 | `default` | boolean |  | Varsayılan mı? |
 
 **Boş olamaz:** `name`, `dpi`
-
-**Açıklanmayan diğer sütunlar:** `css_margins`
 
 ## ir_exports
 
@@ -1177,7 +1280,7 @@ Kayıtlı dışa aktarma listeleri
 | `name` | varchar |  | Ad |
 | `resource` | varchar |  | Modelin adı |
 
-**Çoktan çoğa ilişki tabloları:** `ir_exports_res_lang_rel` (`ir_exports_id`, `res_lang_id` → [`res_lang`](01-kisi-sirket-kullanici.md#res_lang))
+**Çoktan çoğa ilişki tabloları:** [`ir_exports_res_lang_rel`](25-iliski-tablolari.md#ir_exports_res_lang_rel) (`ir_exports_id`, `res_lang_id` → [`res_lang`](01-kisi-sirket-kullanici.md#res_lang))
 
 ## ir_exports_line
 
@@ -1224,12 +1327,15 @@ Otomasyon kuralları
 | `filter_domain` | varchar |  | Uygulama süzgeci |
 | `last_run` | timestamp |  | Son çalışma zamanı |
 | `webhook_uuid` | varchar |  | Web bildirimi kimliği |
+| `record_getter` | varchar |  | Web bildiriminde kaydı bulan kod |
+| `log_webhook_calls` | boolean |  | Gelen çağrılar günlüğe yazılsın mı? |
+| `trg_selection_field_id` | integer |  | Tetikleyen seçim değeri |
+| `trg_field_ref` | integer |  | Tetikleyen bağlı kaydın numarası |
+| `trg_date_calendar_id` | integer |  | Süre hesabında kullanılan çalışma takvimi |
 | `description` | text |  | Açıklama |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 
 **Boş olamaz:** `name`, `model_id`, `trigger`
-
-**Açıklanmayan diğer sütunlar:** `record_getter`, `log_webhook_calls`, `trg_selection_field_id`, `trg_field_ref`, `trg_date_calendar_id`
 
 **İlişkiler**
 
@@ -1237,8 +1343,10 @@ Otomasyon kuralları
 |---|---|---|
 | `model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
 | `trg_date_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
+| `trg_selection_field_id` | [`ir_model_fields_selection`](#ir_model_fields_selection) | `ir_model_fields_selection.id` alanına eşit |
+| `trg_date_calendar_id` | [`resource_calendar`](14-calisan.md#resource_calendar) | `resource_calendar.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `base_automation_onchange_fields_rel` (`base_automation_id`, `ir_model_fields_id` → [`ir_model_fields`](#ir_model_fields)); `base_automation_ir_model_fields_rel` (`base_automation_id`, `ir_model_fields_id` → [`ir_model_fields`](#ir_model_fields))
+**Çoktan çoğa ilişki tabloları:** [`base_automation_onchange_fields_rel`](25-iliski-tablolari.md#base_automation_onchange_fields_rel) (`base_automation_id`, `ir_model_fields_id` → [`ir_model_fields`](#ir_model_fields)); [`base_automation_ir_model_fields_rel`](25-iliski-tablolari.md#base_automation_ir_model_fields_rel) (`base_automation_id`, `ir_model_fields_id` → [`ir_model_fields`](#ir_model_fields))
 
 ## auth_oauth_provider
 
@@ -1259,12 +1367,12 @@ Dış kimlik sağlayıcılar (OAuth)
 | `enabled` | boolean |  | Açık mı? |
 | `body` | jsonb |  | Giriş düğmesinin yazısı [çevrilebilir] |
 | `scope` | varchar |  | İstenen bilgiler |
+| `data_endpoint` | varchar |  | Ek bilgi adresi |
+| `css_class` | varchar |  | Düğmenin CSS sınıfı |
 | `icon` | varchar |  | Simge |
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`, `auth_endpoint`, `validation_endpoint`, `body`
-
-**Açıklanmayan diğer sütunlar:** `data_endpoint`, `css_class`
 
 ## certificate_certificate
 
@@ -1288,14 +1396,13 @@ Elektronik sertifikalar
 | `content_format` | varchar |  | Dosya biçimi. Değerler: `der`, `pem`, `pkcs12` |
 | `public_key_id` | integer |  | Açık anahtar |
 | `scope` | varchar |  | Kullanım (general: Genel, ca: Sertifika makamı) |
+| `pkcs12_password` | varchar |  | Sertifika parolası (sorgulamayın) |
 | `private_key_id` | integer |  | Özel anahtar |
 | `loading_error` | text |  | Dosya okunurken oluşan hata |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `company_id`
-
-**Açıklanmayan diğer sütunlar:** `pkcs12_password`
 
 **İlişkiler**
 
@@ -1354,4 +1461,720 @@ Ağ yazıcıları
 
 **Boş olamaz:** `name`, `type`
 
-**Çoktan çoğa ilişki tabloları:** `ir_act_report_xml_printer_printer_rel` (`printer_printer_id`, `ir_act_report_xml_id` → [`ir_act_report_xml`](#ir_act_report_xml))
+**Çoktan çoğa ilişki tabloları:** [`ir_act_report_xml_printer_printer_rel`](25-iliski-tablolari.md#ir_act_report_xml_printer_printer_rel) (`printer_printer_id`, `ir_act_report_xml_id` → [`ir_act_report_xml`](#ir_act_report_xml))
+
+## ir_actions_server_history
+
+Sunucu işlemlerindeki kodun önceki sürümleri
+
+> Odoo modeli `ir.actions.server.history`, `base` modülüyle gelir.
+
+> 19.0'da geldi, 18.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `code` | text |  | Kodun o andaki hâli |
+| `action_id` | integer |  | Sunucu işlemi |
+
+**Boş olamaz:** `action_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `action_id` | [`ir_act_server`](#ir_act_server) | `ir_act_server.id` alanına eşit |
+
+## ir_actions_todo
+
+Kurulumda bir kez çalışan adımlar
+
+> Odoo modeli `ir.actions.todo`, `base` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `state` | varchar |  | Durum (open: Yapılacak, done: Yapıldı) |
+| `action_id` | integer |  | Açılan işlem |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `state`, `action_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `action_id` | [`ir_actions`](#ir_actions) | `ir_actions.id` alanına eşit |
+
+## ir_embedded_actions
+
+Ekranların üstüne eklenen gömülü işlemler
+
+> Odoo modeli `ir.embedded.actions`, `base` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Düğmenin adı [çevrilebilir] |
+| `user_id` | integer |  | Ekleyen kullanıcı; boşsa herkes görür |
+| `parent_action_id` | integer |  | Eklendiği ekran |
+| `parent_res_id` | integer |  | Eklendiği üst kayıt |
+| `parent_res_model` | varchar |  | Üst kaydın modeli |
+| `action_id` | integer |  | Açılan işlem |
+| `python_method` | varchar |  | Çalıştırılan yöntem |
+| `default_view_mode` | varchar |  | Açılan ekran türü |
+| `domain` | varchar |  | Kayıt süzgeci (Odoo domain ifadesi) |
+| `context` | varchar |  | Ekran açılırken verilen bağlam değerleri |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `parent_action_id`, `parent_res_model`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `parent_action_id` | [`ir_act_window`](#ir_act_window) | `ir_act_window.id` alanına eşit |
+| `action_id` | [`ir_actions`](#ir_actions) | `ir_actions.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`ir_embedded_actions_res_groups_rel`](25-iliski-tablolari.md#ir_embedded_actions_res_groups_rel) (`ir_embedded_actions_id`, `res_groups_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
+
+## properties_base_definition
+
+Model bazında tanımlanan ek alanlar
+
+> Odoo modeli `properties.base.definition`, `base` modülüyle gelir.
+
+> 19.0'da geldi, 18.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `properties_field_id` | integer |  | Ek alanların tutulduğu alan |
+| `properties_definition` | jsonb |  | Ek alanların tanımı |
+
+**Boş olamaz:** `properties_field_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `properties_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
+
+## report_layout
+
+Belge tasarımı seçenekleri
+
+> Odoo modeli `report.layout`, `base` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `view_id` | integer |  | Tasarımın görünümü |
+| `image` | varchar |  | Önizleme görseli |
+| `pdf` | varchar |  | Önizleme PDF'i |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `view_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `view_id` | [`ir_ui_view`](#ir_ui_view) | `ir_ui_view.id` alanına eşit |
+
+## ir_profile
+
+Başarım ölçümü kayıtları
+
+> Odoo modeli `ir.profile`, `base` modülüyle gelir.
+
+> Yalnızca ölçüm açıldığında dolar.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `session` | varchar |  | Ölçüm oturumu |
+| `duration` | numeric |  | Süre (saniye) |
+| `cpu_duration` | numeric |  | İşlemci süresi (saniye) |
+| `init_stack_trace` | text |  | Başlangıçtaki çağrı izi |
+| `sql` | text |  | Ölçülen SQL sorguları |
+| `sql_count` | integer |  | Sorgu sayısı |
+| `traces_async` | text |  | Aralıklı alınan çağrı izleri |
+| `others` | text |  | Diğer ölçümler |
+| `qweb` | text |  | Şablon ölçümleri |
+| `entry_count` | integer |  | Ölçüm sayısı |
+
+## ir_profile_query
+
+Ölçümde bulunan tekil SQL sorguları
+
+> Odoo modeli `ir.profile.query`, `base` modülüyle gelir.
+
+> 20.0'da geldi, 18.0 ve 19.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `profile_id` | integer |  | Ölçüm kaydı |
+| `time` | double precision |  | Süre |
+| `query` | text |  | Sorgu kalıbı |
+| `full_query` | text |  | Sorgunun tamamı |
+| `plan` | text |  | Sorgu planı |
+
+**Boş olamaz:** `profile_id`, `full_query`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `profile_id` | [`ir_profile`](#ir_profile) | `ir_profile.id` alanına eşit |
+
+## res_users_settings_embedded_action
+
+Kullanıcının gömülü işlem tercihleri
+
+> Odoo modeli `res.users.settings.embedded.action`, `web` modülüyle gelir.
+
+> 19.0'da geldi, 18.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `user_setting_id` | integer |  | Kullanıcı ayarı |
+| `action_id` | integer |  | Ekran işlemi |
+| `embedded_actions_order` | varchar |  | Düğmelerin sırası |
+| `embedded_actions_visibility` | varchar |  | Görünen düğmeler |
+| `embedded_visibility` | boolean |  | Üst çubuk açık mı? |
+| `res_model` | varchar |  | Bağlı kaydın model adı |
+| `res_id` | integer |  | Bağlı kaydın numarası; tablosunu model alanı söyler |
+
+**Boş olamaz:** `user_setting_id`, `action_id`, `res_model`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `user_setting_id` | [`res_users_settings`](01-kisi-sirket-kullanici.md#res_users_settings) | `res_users_settings.id` alanına eşit |
+| `action_id` | [`ir_act_window`](#ir_act_window) | `ir_act_window.id` alanına eşit |
+
+## res_company_ldap
+
+LDAP ile giriş ayarları
+
+> Odoo modeli `res.company.ldap`, `auth_ldap` modülüyle gelir.
+
+> Parola içerir; dışa aktarmayın.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `company` | integer |  | Şirket |
+| `ldap_server` | varchar |  | Sunucu adresi |
+| `ldap_server_port` | integer |  | Bağlantı noktası |
+| `ldap_binddn` | varchar |  | Bağlanan kullanıcı |
+| `ldap_password` | varchar |  | Parola (sorgulamayın) |
+| `ldap_filter` | varchar |  | Kullanıcı süzgeci |
+| `ldap_base` | varchar |  | Arama kökü |
+| `user` | integer |  | Yeni kullanıcı için örnek alınan kullanıcı |
+| `create_user` | boolean |  | İlk girişte kullanıcı açılsın mı? |
+| `ldap_tls` | boolean |  | TLS kullanılsın mı? |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `company`, `ldap_server`, `ldap_server_port`, `ldap_filter`, `ldap_base`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `company` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
+| `user` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+
+## auth_passkey_key
+
+Geçiş anahtarları (parolasız giriş)
+
+> Odoo modeli `auth.passkey.key`, `auth_passkey` modülüyle gelir.
+
+> Kullanıcı `create_uid` alanındadır.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Anahtarın adı |
+| `credential_identifier` | varchar |  | Anahtar kimliği |
+| `sign_count` | integer |  | Kullanım sayacı |
+
+**Boş olamaz:** `name`, `credential_identifier`
+
+## base_geo_provider
+
+Adresten konum bulma hizmetleri
+
+> Odoo modeli `base.geo_provider`, `base_geolocalize` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `tech_name` | varchar |  | Teknik ad |
+
+## base_import_mapping
+
+Dosyadan aktarmada hatırlanan sütun eşlemeleri
+
+> Odoo modeli `base_import.mapping`, `base_import` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `res_model` | varchar |  | Aktarılan model |
+| `column_name` | varchar |  | Dosyadaki sütun başlığı |
+| `field_name` | varchar |  | Eşlenen Odoo alanı |
+
+## onboarding_onboarding
+
+Kurulum panelleri
+
+> Odoo modeli `onboarding.onboarding`, `onboarding` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Ad [çevrilebilir] |
+| `route_name` | varchar |  | Panelin adresteki adı |
+| `text_completed` | varchar |  | Bitince gösterilen mesaj |
+| `panel_close_action_name` | varchar |  | Kapatma işleminin adı |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `route_name`
+
+**Çoktan çoğa ilişki tabloları:** [`onboarding_onboarding_onboarding_onboarding_step_rel`](25-iliski-tablolari.md#onboarding_onboarding_onboarding_onboarding_step_rel) (`onboarding_onboarding_id`, `onboarding_onboarding_step_id` → [`onboarding_onboarding_step`](#onboarding_onboarding_step))
+
+## onboarding_onboarding_step
+
+Kurulum panelinin adımları
+
+> Odoo modeli `onboarding.onboarding.step`, `onboarding` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `title` | jsonb |  | Adım başlığı [çevrilebilir] |
+| `button_text` | jsonb |  | Düğme yazısı [çevrilebilir] |
+| `done_icon` | varchar |  | Bitince gösterilen simge |
+| `done_text` | jsonb |  | Bitince gösterilen yazı [çevrilebilir] |
+| `step_image_filename` | varchar |  | Görsel dosyasının adı |
+| `step_image_alt` | jsonb |  | Görselin açıklaması [çevrilebilir] |
+| `panel_step_open_action_name` | varchar |  | Düğmenin çalıştırdığı işlem |
+| `is_per_company` | boolean |  | Her şirket için ayrı mı? |
+| `description` | jsonb |  | Açıklama [çevrilebilir] |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `button_text`
+
+**Çoktan çoğa ilişki tabloları:** [`onboarding_onboarding_onboarding_onboarding_step_rel`](25-iliski-tablolari.md#onboarding_onboarding_onboarding_onboarding_step_rel) (`onboarding_onboarding_step_id`, `onboarding_onboarding_id` → [`onboarding_onboarding`](#onboarding_onboarding))
+
+## onboarding_progress
+
+Kurulum panellerinin ilerlemesi
+
+> Odoo modeli `onboarding.progress`, `onboarding` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `onboarding_state` | varchar |  | Durum (not_done: Bitmedi, just_done: Yeni bitti, done: Bitti) |
+| `is_onboarding_closed` | boolean |  | Panel kapatıldı mı? |
+| `onboarding_id` | integer |  | Kurulum paneli |
+| `company_id` | integer |  | Şirket |
+
+**Boş olamaz:** `onboarding_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `onboarding_id` | [`onboarding_onboarding`](#onboarding_onboarding) | `onboarding_onboarding.id` alanına eşit |
+| `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`onboarding_progress_onboarding_progress_step_rel`](25-iliski-tablolari.md#onboarding_progress_onboarding_progress_step_rel) (`onboarding_progress_id`, `onboarding_progress_step_id` → [`onboarding_progress_step`](#onboarding_progress_step))
+
+## onboarding_progress_step
+
+Kurulum adımlarının ilerlemesi
+
+> Odoo modeli `onboarding.progress.step`, `onboarding` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `step_state` | varchar |  | Adımın durumu |
+| `step_id` | integer |  | Kurulum adımı |
+| `company_id` | integer |  | Şirket |
+
+**Boş olamaz:** `step_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `step_id` | [`onboarding_onboarding_step`](#onboarding_onboarding_step) | `onboarding_onboarding_step.id` alanına eşit |
+| `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`onboarding_progress_onboarding_progress_step_rel`](25-iliski-tablolari.md#onboarding_progress_onboarding_progress_step_rel) (`onboarding_progress_step_id`, `onboarding_progress_id` → [`onboarding_progress`](#onboarding_progress))
+
+## web_tour_tour
+
+Tanıtım turları
+
+> Odoo modeli `web_tour.tour`, `web_tour` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Turun adı |
+| `rainbow_man_message` | jsonb |  | Bitiş mesajı [çevrilebilir] |
+| `custom` | boolean |  | Kullanıcı tanımlı mı? |
+| `url` | varchar |  | Başladığı adres |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `name`
+
+**Çoktan çoğa ilişki tabloları:** [`res_users_web_tour_tour_rel`](25-iliski-tablolari.md#res_users_web_tour_tour_rel) (`web_tour_tour_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+
+## web_tour_tour_step
+
+Tanıtım turunun adımları
+
+> Odoo modeli `web_tour.tour.step`, `web_tour` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `trigger` | varchar |  | Gösterilen ekran öğesi (CSS seçicisi) |
+| `content` | varchar |  | Balon metni |
+| `tooltip_position` | varchar |  | Balonun yeri (bottom: Alt, top: Üst, right: Sağ, left: Sol) |
+| `tour_id` | integer |  | Tur |
+| `run` | varchar |  | Adımda yapılan işlem |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `trigger`, `tour_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `tour_id` | [`web_tour_tour`](#web_tour_tour) | `web_tour_tour.id` alanına eşit |
+
+## portal_entry
+
+Müşteri portalındaki kutular
+
+> Odoo modeli `portal.entry`, `portal` modülüyle gelir.
+
+> 20.0'da geldi, 18.0 ve 19.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Kutunun başlığı [çevrilebilir] |
+| `url` | varchar |  | Açılan adres |
+| `category` | varchar |  | Bölümü |
+| `placeholder_count` | varchar |  | Sayının alındığı değer |
+| `show_in_portal` | boolean |  | Portalda gösterilsin mi? |
+| `is_config_card` | boolean |  | Ayar kutusu mu? |
+| `description` | jsonb |  | Açıklama [çevrilebilir] |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `name`
+
+## data_recycle_model
+
+Eski kayıtları temizleme kuralları
+
+> Odoo modeli `data_recycle.model`, `data_recycle` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Kural adı |
+| `res_model_id` | integer |  | Temizlenen model |
+| `res_model_name` | varchar |  | Modelin adı |
+| `domain` | varchar |  | Temizlenecek kayıtların süzgeci |
+| `recycle_mode` | varchar |  | Çalışma (manual: Onayla, automatic: Kendiliğinden) |
+| `recycle_action` | varchar |  | İşlem (archive: Arşivle, unlink: Sil) |
+| `time_field_id` | integer |  | Yaşın hesaplandığı tarih alanı |
+| `time_field_delta` | integer |  | Kaç birim eskiyse temizleneceği |
+| `time_field_delta_unit` | varchar |  | Sürenin birimi (days: Gün, weeks: Hafta, months: Ay, years: Yıl) |
+| `include_archived` | boolean |  | Arşivdekiler de alınsın mı? |
+| `notify_frequency` | integer |  | Bildirim aralığı |
+| `notify_frequency_period` | varchar |  | Bildirim aralığının birimi (days: Gün, weeks: Hafta, months: Ay) |
+| `last_notification` | timestamp |  | Son bildirim zamanı |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+
+**Boş olamaz:** `name`, `res_model_id`, `recycle_mode`, `recycle_action`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `res_model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
+| `time_field_id` | [`ir_model_fields`](#ir_model_fields) | `ir_model_fields.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`data_recycle_model_res_users_rel`](25-iliski-tablolari.md#data_recycle_model_res_users_rel) (`data_recycle_model_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+
+## data_recycle_record
+
+Temizlenmeyi bekleyen kayıtlar
+
+> Odoo modeli `data_recycle.record`, `data_recycle` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `recycle_model_id` | integer |  | Kural |
+| `res_model_name` | varchar |  | Kaydın modeli |
+| `res_id` | integer |  | Kaydın numarası |
+| `res_model_id` | integer |  | Bağlı kaydın modeli |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+| `company_id` | integer |  | Şirket |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `recycle_model_id` | [`data_recycle_model`](#data_recycle_model) | `data_recycle_model.id` alanına eşit |
+| `res_model_id` | [`ir_model`](#ir_model) | `ir_model.id` alanına eşit |
+| `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
+
+## privacy_log
+
+Kişisel veri arama ve silme kayıtları
+
+> Odoo modeli `privacy.log`, `privacy_lookup` modülüyle gelir.
+
+> KVKK ve GDPR isteklerinde yapılan işlemlerin izidir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `date` | timestamp |  | İşlem zamanı |
+| `user_id` | integer |  | İşlemi yapan |
+| `anonymized_name` | varchar |  | Aranan kişinin gizlenmiş adı |
+| `anonymized_email` | varchar |  | Aranan kişinin gizlenmiş e-postası |
+| `execution_details` | text |  | Yapılan işlemler |
+| `records_description` | text |  | Bulunan kayıtlar |
+| `additional_note` | text |  | Ek not |
+
+**Boş olamaz:** `date`, `user_id`, `anonymized_name`, `anonymized_email`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+
+## iap_account
+
+Odoo'nun ücretli hizmet hesapları
+
+> Odoo modeli `iap.account`, `iap` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `state` | varchar |  | Durum (banned: Engelli, registered: Kayıtlı, unregistered: Kayıtsız) |
+| `service_id` | integer |  | Hizmet |
+| `service_locked` | boolean |  | Hizmet değiştirilemez mi? |
+| `account_token` | varchar | 43 | Hesap anahtarı (gizli) |
+| `balance_amount` | double precision |  | Kalan kredi |
+| `warning_threshold` | double precision |  | Uyarı verilecek kredi sınırı |
+| `sender_name` | varchar |  | SMS gönderici adı [`sms` modülü] |
+
+**Boş olamaz:** `service_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `service_id` | [`iap_service`](#iap_service) | `iap_service.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`iap_account_res_company_rel`](25-iliski-tablolari.md#iap_account_res_company_rel) (`iap_account_id`, `res_company_id` → [`res_company`](01-kisi-sirket-kullanici.md#res_company)); [`iap_account_res_users_rel`](25-iliski-tablolari.md#iap_account_res_users_rel) (`iap_account_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+
+## iap_service
+
+Odoo'nun ücretli hizmetleri
+
+> Odoo modeli `iap.service`, `iap` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Ad [çevrilebilir] |
+| `technical_name` | varchar |  | Teknik ad |
+| `unit_name` | jsonb |  | Kredinin birimi [çevrilebilir] |
+| `integer_balance` | boolean |  | Kredi tam sayı mı? |
+| `price_description` | jsonb |  | Fiyat açıklaması [çevrilebilir] |
+| `description` | jsonb |  | Açıklama [çevrilebilir] |
+
+**Boş olamaz:** `name`, `technical_name`, `unit_name`, `integer_balance`, `description`
+
+## iap_service_pack
+
+Ücretli hizmetlerin kredi paketleri
+
+> Odoo modeli `iap.service.pack`, `iap` modülüyle gelir.
+
+> 20.0'da geldi, 18.0 ve 19.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Ad |
+| `credit` | double precision |  | Kredi miktarı |
+| `service_id` | integer |  | Hizmet |
+| `iap_service_pack_identifier` | integer |  | Paketin numarası |
+| `price` | double precision |  | Fiyat |
+
+**Boş olamaz:** `name`, `credit`, `service_id`, `iap_service_pack_identifier`, `price`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `service_id` | [`iap_service`](#iap_service) | `iap_service.id` alanına eşit |
+
+## res_users_apikeys
+
+API anahtarları
+
+> Odoo modeli `res.users.apikeys`, `base` modülüyle gelir.
+
+> Odoo bu tabloyu ayrı bir SQL komutuyla açar; `create_uid`, `write_uid` ve `write_date` sütunları yoktur. Anahtar özetleri içerir, dışa aktarmayın.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Kullanıcının verdiği ad |
+| `user_id` | integer |  | Kullanıcı |
+| `scope` | varchar |  | Anahtarın geçerli olduğu kapsam; boşsa hepsi |
+| `expiration_date` | timestamp |  | Geçerlilik bitişi |
+| `index` | varchar | 8 | Anahtarın ilk karakterleri; aramayı hızlandırır |
+| `key` | varchar |  | Anahtarın özeti (sorgulamayın) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+
+## auth_totp_device
+
+İki aşamalı doğrulamada güvenilen cihazlar
+
+> Odoo modeli `auth_totp.device`, `auth_totp` modülüyle gelir.
+
+> Odoo bu tabloyu ayrı bir SQL komutuyla açar; `create_uid`, `write_uid` ve `write_date` sütunları yoktur. Anahtar özetleri içerir, dışa aktarmayın.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Kullanıcının verdiği ad |
+| `user_id` | integer |  | Kullanıcı |
+| `scope` | varchar |  | Anahtarın geçerli olduğu kapsam; boşsa hepsi |
+| `expiration_date` | timestamp |  | Geçerlilik bitişi |
+| `index` | varchar | 8 | Anahtarın ilk karakterleri; aramayı hızlandırır |
+| `key` | varchar |  | Anahtarın özeti (sorgulamayın) |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |

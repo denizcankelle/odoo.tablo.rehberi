@@ -4,21 +4,21 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`website`](#website) | Web siteleri ve mağaza ayarları | 33 |
-| [`website_page`](#website_page) | Site sayfaları | 13 |
+| [`website`](#website) | Web siteleri ve mağaza ayarları | 73 |
+| [`website_page`](#website_page) | Site sayfaları | 20 |
 | [`website_controller_page`](#website_controller_page) | Model kayıtlarını listeleyen sayfalar | 10 |
-| [`website_menu`](#website_menu) | Site menüleri | 9 |
+| [`website_menu`](#website_menu) | Site menüleri | 12 |
 | [`website_rewrite`](#website_rewrite) | Adres yönlendirmeleri | 8 |
 | [`website_route`](#website_route) | Sitedeki bütün adres kalıpları | 1 |
-| [`website_snippet_filter`](#website_snippet_filter) | Sitedeki hareketli blokların kayıt süzgeçleri | 10 |
+| [`website_snippet_filter`](#website_snippet_filter) | Sitedeki hareketli blokların kayıt süzgeçleri | 11 |
 | [`website_visitor`](#website_visitor) | Site ziyaretçileri | 8 |
-| [`website_track`](#website_track) | Ziyaret edilen sayfalar | 6 |
+| [`website_track`](#website_track) | Ziyaret edilen sayfalar | 8 |
 | [`website_checkout_step`](#website_checkout_step) | Ödeme sayfası adımları | 10 |
 | [`website_sale_extra_field`](#website_sale_extra_field) | Ürün sayfasında gösterilen ek alanlar | 3 |
-| [`withdrawal_request`](#withdrawal_request) | Cayma istekleri | 5 |
+| [`withdrawal_request`](#withdrawal_request) | Cayma istekleri | 7 |
 | [`product_public_category`](#product_public_category) | Mağaza kategorileri | 16 |
 | [`product_attribute_category`](#product_attribute_category) | Ürün karşılaştırmadaki özellik grupları | 2 |
-| [`product_image`](#product_image) | Ek ürün görselleri | 6 |
+| [`product_image`](#product_image) | Ek ürün görselleri | 7 |
 | [`product_ribbon`](#product_ribbon) | Ürün şeritleri (yeni, indirimde gibi) | 8 |
 | [`product_feed`](#product_feed) | Alışveriş sitelerine verilen ürün listeleri | 8 |
 | [`product_wishlist`](#product_wishlist) | Müşterilerin istek listeleri | 6 |
@@ -69,12 +69,52 @@ Web siteleri ve mağaza ayarları
 | `newsletter_id` | integer |  | Bülten listesi [`website_sale_mass_mailing` modülü] |
 | `crm_default_team_id` | integer |  | İletişim formunun satış ekibi [`website_crm` modülü] |
 | `crm_default_user_id` | integer |  | İletişim formunun satış temsilcisi [`website_crm` modülü] |
+| `domain_punycode` | varchar |  | Türkçe karakterli alan adının teknik karşılığı |
+| `cookie_policy_id` | integer |  | Çerez politikası sayfası [`website` modülü] |
+| `configurator_done` | boolean |  | Kurulum sihirbazı bitti mi? [`website` modülü] |
+| `block_third_party_domains` | boolean |  | Dış sitelerin kodları onaya kadar engellensin mi? [`website` modülü] |
+| `custom_blocked_third_party_domains` | text |  | Engellenen dış alan adlarının listesi [`website` modülü] |
+| `has_social_default_image` | boolean |  | Varsayılan paylaşım görseli var mı? [`website` modülü] |
+| `google_search_console` | varchar |  | Google Search Console doğrulama kodu [`website` modülü] |
+| `google_maps_api_key` | varchar |  | Google Haritalar anahtarı [`website` modülü] |
+| `google_places_api_key` | varchar |  | Adres tamamlama anahtarı [`website_address_autocomplete` modülü] |
+| `plausible_shared_key` | varchar |  | Plausible paylaşım anahtarı [`website` modülü] |
+| `plausible_site` | varchar |  | Plausible'daki site adı [`website` modülü] |
+| `cdn_activated` | boolean |  | İçerik dağıtım ağı (CDN) kullanılsın mı? [`website` modülü] |
+| `cdn_url` | varchar |  | CDN adresi [`website` modülü] |
+| `cdn_filters` | text |  | CDN'e gönderilecek adres kalıpları [`website` modülü] |
+| `llms_txt` | text |  | Yapay zekâ robotları için llms.txt içeriği [`website` modülü] |
+| `header_search_type` | varchar |  | Üst menü aramasının kapsamı [`website` modülü] |
+| `header_search_order_by` | varchar |  | Üst menü aramasının sıralaması [`website` modülü] |
+| `header_search_limit` | integer |  | Üst menü aramasında gösterilen öneri sayısı [`website` modülü] |
+| `karma_profile_min` | integer |  | Başkasının profilini görmek için gereken puan [`website_profile` modülü] |
+| `events_app_name` | varchar |  | Etkinlik uygulamasının adı [`website_event_track` modülü] |
+| `forum_count` | integer |  | Forum sayısı [`website_forum` modülü] |
+| `website_slide_google_app_key` | varchar |  | E-öğrenmede Google belge anahtarı [`website_slides` modülü] |
+| `cart_recovery_mail_template_id` | integer |  | Terk edilen sepet e-posta şablonu [`website_sale` modülü] |
+| `contact_us_link_url` | jsonb |  | Satışa kapalı ürünlerde iletişim adresi [çevrilebilir, `website_sale` modülü] |
+| `send_abandoned_cart_email_activation_time` | timestamp |  | Terk edilen sepet e-postasının açıldığı zaman [`website_sale` modülü] |
+| `send_order_rating_emails` | boolean |  | Siparişten sonra puan istensin mi? [`website_sale` modülü] |
+| `rating_email_delay` | integer |  | Puan e-postasının kaç gün sonra gideceği [`website_sale` modülü] |
+| `rating_email_template_id` | integer |  | Puan isteme e-posta şablonu [`website_sale` modülü] |
+| `shop_page_container` | varchar |  | Mağaza sayfası genişliği (regular: Normal, fluid: Tam) [`website_sale` modülü] |
+| `shop_gap` | varchar |  | Mağazada ürünler arası boşluk [`website_sale` modülü] |
+| `product_page_container` | varchar |  | Ürün sayfası genişliği (unset: Seçilmedi, regular: Normal, fluid: Tam) [`website_sale` modülü] |
+| `product_page_cols_order` | varchar |  | Ürün sayfasında sütun sırası (regular: Normal, inverse: Ters) [`website_sale` modülü] |
+| `product_page_image_layout` | varchar |  | Ürün görselleri (carousel: Kaydırmalı, grid: Izgara) [`website_sale` modülü] |
+| `product_page_image_width` | varchar |  | Ürün görseli genişliği (none: Gizli, 33_pc: Yüzde 33, 50_pc: Yüzde 50, 66_pc: Yüzde 66, 100_pc: Yüzde 100) [`website_sale` modülü] |
+| `product_page_grid_columns` | integer |  | Ürün sayfasında görsel sütunu sayısı [`website_sale` modülü] |
+| `prevent_sale_for` | varchar |  | Sepete ekleme kapalı ürünler (zero_price: Fiyatı sıfır olanlar, specific_categories: Seçilen kategoriler) [`website_sale` modülü] |
+| `show_product_reference_price` | boolean |  | Birim fiyat gösterilsin mi? [`website_sale` modülü] |
+| `show_category_title` | boolean |  | Kategori adı gösterilsin mi? [`website_sale` modülü] |
+| `show_category_description` | boolean |  | Kategori açıklaması gösterilsin mi? [`website_sale` modülü] |
+| `channel_id` | integer |  | Mesajlaşma kanalı [`website_livechat` modülü] |
 | `journal_id` | integer |  | Yevmiye (muhasebe günlüğü) [`website_sale` modülü] |
 | `sequence` | integer |  | Sıra |
 
-**Boş olamaz:** `name`, `user_id`, `company_id`, `default_lang_id`, `show_line_subtotals_tax_selection`, `ecommerce_access`, `shop_default_sort`
+**Boş olamaz:** `name`, `user_id`, `company_id`, `default_lang_id`, `show_line_subtotals_tax_selection`, `ecommerce_access`, `shop_default_sort`, `header_search_type`, `header_search_order_by`, `product_page_image_layout`, `product_page_image_width`
 
-**Açıklanmayan diğer sütunlar:** `domain_punycode`, `cookie_policy_id`, `configurator_done`, `block_third_party_domains`, `custom_blocked_third_party_domains`, `has_social_default_image`, `google_search_console`, `google_maps_api_key`, `plausible_shared_key`, `plausible_site`, `cdn_activated`, `cdn_url`, `cdn_filters`, `llms_txt`, `header_search_type`, `header_search_order_by`, `header_search_limit`, `google_places_api_key`, `karma_profile_min`, `cart_recovery_mail_template_id`, `contact_us_link_url`, `send_abandoned_cart_email_activation_time`, `send_order_rating_emails`, `shop_page_container`, `shop_gap`, `shop_opt_products_design_classes`, `product_page_container`, `product_page_cols_order`, `product_page_image_layout`, `product_page_image_width`, `product_page_image_spacing`, `product_page_image_roundness`, `product_page_image_ratio`, `product_page_image_ratio_mobile`, `product_page_grid_columns`, `wishlist_opt_products_design_classes`, `wishlist_grid_columns`, `wishlist_mobile_columns`, `wishlist_gap`, `prevent_sale_for`, `show_product_reference_price`, `show_category_title`, `show_category_description`, `align_category_content`, `rating_email_delay`, `rating_email_template_id`
+**Açıklanmayan diğer sütunlar:** `shop_opt_products_design_classes`, `product_page_image_spacing`, `product_page_image_roundness`, `product_page_image_ratio`, `product_page_image_ratio_mobile`, `wishlist_opt_products_design_classes`, `wishlist_grid_columns`, `wishlist_mobile_columns`, `wishlist_gap`, `align_category_content`
 
 **İlişkiler**
 
@@ -91,9 +131,13 @@ Web siteleri ve mağaza ayarları
 | `newsletter_id` | [`mailing_list`](23-anket-bulten.md#mailing_list) | `mailing_list.id` alanına eşit |
 | `crm_default_team_id` | [`crm_team`](05-satis.md#crm_team) | `crm_team.id` alanına eşit |
 | `crm_default_user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `cookie_policy_id` | [`website_page`](#website_page) | `website_page.id` alanına eşit |
+| `cart_recovery_mail_template_id` | [`mail_template`](21-mesajlasma.md#mail_template) | `mail_template.id` alanına eşit |
+| `rating_email_template_id` | [`mail_template`](21-mesajlasma.md#mail_template) | `mail_template.id` alanına eşit |
+| `channel_id` | [`im_livechat_channel`](29-canli-destek.md#im_livechat_channel) | `im_livechat_channel.id` alanına eşit |
 | `journal_id` | [`account_journal`](02-muhasebe.md#account_journal) | `account_journal.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `website_lang_rel` (`website_id`, `lang_id` → [`res_lang`](01-kisi-sirket-kullanici.md#res_lang)); `product_public_category_website_rel` (`website_id`, `product_public_category_id` → [`product_public_category`](#product_public_category)); `uom_uom_website_rel` (`website_id`, `uom_uom_id` → [`uom_uom`](08-urun.md#uom_uom)); `website_extra_step_category_rel` (`website_id`, `product_public_category_id` → [`product_public_category`](#product_public_category))
+**Çoktan çoğa ilişki tabloları:** [`website_lang_rel`](25-iliski-tablolari.md#website_lang_rel) (`website_id`, `lang_id` → [`res_lang`](01-kisi-sirket-kullanici.md#res_lang)); [`product_public_category_website_rel`](25-iliski-tablolari.md#product_public_category_website_rel) (`website_id`, `product_public_category_id` → [`product_public_category`](#product_public_category)); [`uom_uom_website_rel`](25-iliski-tablolari.md#uom_uom_website_rel) (`website_id`, `uom_uom_id` → [`uom_uom`](08-urun.md#uom_uom)); [`website_extra_step_category_rel`](25-iliski-tablolari.md#website_extra_step_category_rel) (`website_id`, `product_public_category_id` → [`product_public_category`](#product_public_category))
 
 ## website_page
 
@@ -114,6 +158,13 @@ Site sayfaları
 | `view_id` | integer |  | Sayfanın görünümü (içerik `ir_ui_view` tablosunda) |
 | `website_indexed` | boolean |  | Arama motorlarına açık mı? |
 | `header_overlay` | boolean |  | Başlık içeriğin üstüne binsin mi? |
+| `header_color` | varchar |  | Başlığın arka plan rengi |
+| `header_text_color` | varchar |  | Başlığın yazı rengi |
+| `breadcrumb_overlay` | boolean |  | Gezinme yolu içeriğin üstüne binsin mi? |
+| `breadcrumb_color` | varchar |  | Gezinme yolunun arka plan rengi |
+| `breadcrumb_text_color` | varchar |  | Gezinme yolunun yazı rengi |
+| `is_new_page_template` | boolean |  | Yeni sayfa açarken şablon olarak sunulsun mu? |
+| `theme_template_id` | integer |  | Temadaki kaynağı |
 | `header_visible` | boolean |  | Sayfa başlığı gösterilsin mi? |
 | `footer_visible` | boolean |  | Sayfa altlığı gösterilsin mi? |
 | `breadcrumb_visible` | boolean |  | Gezinme yolu gösterilsin mi? |
@@ -124,8 +175,6 @@ Site sayfaları
 | `published_date` | timestamp |  | Yayımlandığı zaman |
 
 **Boş olamaz:** `url`, `view_id`
-
-**Açıklanmayan diğer sütunlar:** `header_color`, `header_text_color`, `breadcrumb_overlay`, `breadcrumb_color`, `breadcrumb_text_color`, `is_new_page_template`, `theme_template_id`
 
 **İlişkiler**
 
@@ -187,6 +236,9 @@ Site menüleri
 | `new_window` | boolean |  | Yeni pencerede açılsın mı? |
 | `mega_menu_content` | jsonb |  | Geniş menünün içeriği [çevrilebilir] |
 | `page_id` | integer |  | Site sayfası |
+| `controller_page_id` | integer |  | Bağlı model sayfası |
+| `mega_menu_classes` | varchar |  | Geniş menünün CSS sınıfları |
+| `theme_template_id` | integer |  | Temadaki kaynağı |
 | `parent_id` | integer |  | Üst kayıt |
 | `parent_path` | varchar |  | Üst kayıtların numaraları, eğik çizgiyle (ör. 1/5/12/) |
 | `sequence` | integer |  | Sıra |
@@ -194,17 +246,16 @@ Site menüleri
 
 **Boş olamaz:** `name`
 
-**Açıklanmayan diğer sütunlar:** `controller_page_id`, `mega_menu_classes`, `theme_template_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `page_id` | [`website_page`](#website_page) | `website_page.id` alanına eşit |
+| `controller_page_id` | [`website_controller_page`](#website_controller_page) | `website_controller_page.id` alanına eşit |
 | `parent_id` | [`website_menu`](#website_menu) | `website_menu.id` alanına eşit |
 | `website_id` | [`website`](#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `res_groups_website_menu_rel` (`website_menu_id`, `res_groups_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
+**Çoktan çoğa ilişki tabloları:** [`res_groups_website_menu_rel`](25-iliski-tablolari.md#res_groups_website_menu_rel) (`website_menu_id`, `res_groups_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
 
 ## website_rewrite
 
@@ -266,6 +317,7 @@ Sitedeki hareketli blokların kayıt süzgeçleri
 | `action_server_id` | integer |  | Kayıtları getiren sunucu işlemi |
 | `field_names` | varchar |  | Gösterilen alanlar |
 | `filter_id` | integer |  | Kayıtlı süzgeç |
+| `product_cross_selling` | boolean |  | Çapraz satış için mi? [`website_sale` modülü] |
 | `limit` | integer |  | En çok kayıt sayısı |
 | `help` | jsonb |  | Yardım metni [çevrilebilir] |
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi |
@@ -274,8 +326,6 @@ Sitedeki hareketli blokların kayıt süzgeçleri
 | `published_date` | timestamp |  | Yayımlandığı zaman |
 
 **Boş olamaz:** `name`, `field_names`, `limit`
-
-**Açıklanmayan diğer sütunlar:** `product_cross_selling`
 
 **İlişkiler**
 
@@ -317,7 +367,7 @@ Site ziyaretçileri
 | `lang_id` | [`res_lang`](01-kisi-sirket-kullanici.md#res_lang) | `res_lang.id` alanına eşit |
 | `website_id` | [`website`](#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `crm_lead_website_visitor_rel` (`website_visitor_id`, `crm_lead_id` → [`crm_lead`](06-crm.md#crm_lead))
+**Çoktan çoğa ilişki tabloları:** [`crm_lead_website_visitor_rel`](25-iliski-tablolari.md#crm_lead_website_visitor_rel) (`website_visitor_id`, `crm_lead_id` → [`crm_lead`](06-crm.md#crm_lead))
 
 ## website_track
 
@@ -335,6 +385,8 @@ Ziyaret edilen sayfalar
 | `visit_datetime` | timestamp |  | Ziyaret zamanı |
 | `url` | text |  | Adres |
 | `page_id` | integer |  | Site sayfası |
+| `blog_post_id` | integer |  | Okunan blog yazısı [`website_blog` modülü] |
+| `slide_channel_id` | integer |  | Bakılan kurs [`website_slides` modülü] |
 | `visitor_id` | integer |  | Site ziyaretçisi |
 | `event_id` | integer |  | Etkinlik [`website_event` modülü] |
 
@@ -346,6 +398,8 @@ Ziyaret edilen sayfalar
 |---|---|---|
 | `product_id` | [`product_product`](08-urun.md#product_product) | `product_product.id` alanına eşit |
 | `page_id` | [`website_page`](#website_page) | `website_page.id` alanına eşit |
+| `blog_post_id` | [`blog_post`](27-blog-forum.md#blog_post) | `blog_post.id` alanına eşit |
+| `slide_channel_id` | [`slide_channel`](28-e-ogrenme.md#slide_channel) | `slide_channel.id` alanına eşit |
 | `visitor_id` | [`website_visitor`](#website_visitor) | `website_visitor.id` alanına eşit |
 | `event_id` | [`event_event`](22-etkinlik.md#event_event) | `event_event.id` alanına eşit |
 
@@ -423,13 +477,13 @@ Cayma istekleri
 |---|---|---|---|
 | `order_id` | integer |  | Satış siparişi |
 | `order_reference` | varchar |  | Sipariş numarası (müşterinin yazdığı) |
+| `recipient_emails` | varchar |  | İsteğin iletildiği adresler |
+| `log_message` | text |  | İşlem mesajı |
 | `email` | varchar |  | E-posta adresi |
 | `project_id` | integer |  | Proje [`website_sale_project` modülü] |
 | `task_id` | integer |  | Görev [`website_sale_project` modülü] |
 
 **Boş olamaz:** `order_id`, `email`
-
-**Açıklanmayan diğer sütunlar:** `recipient_emails`, `log_message`
 
 **İlişkiler**
 
@@ -514,12 +568,11 @@ Ek ürün görselleri
 | `product_tmpl_id` | integer |  | Ürün şablonu |
 | `type` | varchar |  | Tür (primary: Ana, secondary: İkinci) |
 | `video_url` | varchar |  | Video adresi |
+| `has_attribute_value` | boolean |  | Belirli varyantlara mı ait? |
 | `can_image_1024_be_zoomed` | boolean |  | Görsel yakınlaştırılabilir mi? |
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`
-
-**Açıklanmayan diğer sütunlar:** `has_attribute_value`
 
 **İlişkiler**
 
@@ -527,7 +580,7 @@ Ek ürün görselleri
 |---|---|---|
 | `product_tmpl_id` | [`product_template`](08-urun.md#product_template) | `product_template.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `product_image_attribute_value_rel` (`product_image_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
+**Çoktan çoğa ilişki tabloları:** [`product_image_attribute_value_rel`](25-iliski-tablolari.md#product_image_attribute_value_rel) (`product_image_id`, `product_template_attribute_value_id` → [`product_template_attribute_value`](08-urun.md#product_template_attribute_value))
 
 ## product_ribbon
 
@@ -585,7 +638,7 @@ Alışveriş sitelerine verilen ürün listeleri
 | `lang_id` | [`res_lang`](01-kisi-sirket-kullanici.md#res_lang) | `res_lang.id` alanına eşit |
 | `website_id` | [`website`](#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `product_feed_product_public_category_rel` (`product_feed_id`, `product_public_category_id` → [`product_public_category`](#product_public_category))
+**Çoktan çoğa ilişki tabloları:** [`product_feed_product_public_category_rel`](25-iliski-tablolari.md#product_feed_product_public_category_rel) (`product_feed_id`, `product_public_category_id` → [`product_public_category`](#product_public_category))
 
 ## product_wishlist
 

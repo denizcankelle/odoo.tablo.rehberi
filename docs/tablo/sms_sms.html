@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sms_sms tablosu: SMS kayıtları | Odoo</title>
-<meta name="description" content="Odoo sms_sms tablosu: SMS kayıtları. 10 alanın Türkçe açıklaması ve tipi: number, partner_id, state, body, to_delete, sms_type.">
+<meta name="description" content="Odoo sms_sms tablosu: SMS kayıtları. 11 alanın Türkçe açıklaması ve tipi: number, partner_id, state, body, to_delete, sms_type.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sms_sms.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -25,6 +25,7 @@
 <tr><td><code>body</code></td><td>Mesaj metni</td><td>text</td></tr>
 <tr><td><code>to_delete</code></td><td>Silinecek mi?</td><td>boolean</td></tr>
 <tr><td><code>sms_type</code></td><td>Tür (marketing: Pazarlama, alert: Bilgilendirme)</td><td>varchar</td></tr>
+<tr><td><code>record_company_id</code></td><td>Gönderen şirket [<code>sms_twilio</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>uuid</code></td><td>Benzersiz kimlik</td><td>varchar</td></tr>
 <tr><td><code>mail_message_id</code></td><td>Mesaj kaydı</td><td>integer</td></tr>
 <tr><td><code>failure_type</code></td><td>Hatanın türü</td><td>varchar</td></tr>
@@ -33,6 +34,7 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>partner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>record_company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 <tr><td><code>mail_message_id</code></td><td><a href="mail_message.html"><code>mail_message</code></a></td><td>mail_message.id alanına eşit</td></tr>
 <tr><td><code>mailing_id</code></td><td><a href="mailing_mailing.html"><code>mailing_mailing</code></a></td><td>mailing_mailing.id alanına eşit</td></tr>
 </tbody></table>

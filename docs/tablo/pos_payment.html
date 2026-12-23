@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>pos_payment tablosu: Kasa ödemeleri | Odoo</title>
-<meta name="description" content="Odoo pos_payment tablosu: Kasa ödemeleri. 25 alanın Türkçe açıklaması ve tipi: name, employee_id, pos_order_id, amount, payment_method_id, payment_date.">
+<meta name="description" content="Odoo pos_payment tablosu: Kasa ödemeleri. 27 alanın Türkçe açıklaması ve tipi: name, employee_id, pos_order_id, amount, payment_method_id, payment_date.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/pos_payment.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -39,6 +39,8 @@
 <tr><td><code>transaction_id</code></td><td>Ödeme cihazı işlem numarası</td><td>varchar</td></tr>
 <tr><td><code>account_move_id</code></td><td>Muhasebe fişi</td><td>integer</td></tr>
 <tr><td><code>session_id</code></td><td>Kasa oturumu</td><td>integer</td></tr>
+<tr><td><code>payment_method_payment_mode</code></td><td>Ödeme cihazındaki yöntem</td><td>varchar</td></tr>
+<tr><td><code>online_account_payment_id</code></td><td>Çevrim içi ödemenin muhasebe kaydı [<code>pos_online_payment</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>amount_currency</code></td><td>İşlem para biriminde tutar</td><td>numeric</td></tr>
 <tr><td><code>foreign_currency_id</code></td><td>İşlemin kendi para birimi</td><td>integer</td></tr>
 <tr><td><code>currency_rate</code></td><td>Belge tarihindeki kur</td><td>double precision</td></tr>
@@ -53,6 +55,7 @@
 <tr><td><code>payment_method_id</code></td><td><a href="pos_payment_method.html"><code>pos_payment_method</code></a></td><td>pos_payment_method.id alanına eşit</td></tr>
 <tr><td><code>account_move_id</code></td><td><a href="account_move.html"><code>account_move</code></a></td><td>account_move.id alanına eşit</td></tr>
 <tr><td><code>session_id</code></td><td><a href="pos_session.html"><code>pos_session</code></a></td><td>pos_session.id alanına eşit</td></tr>
+<tr><td><code>online_account_payment_id</code></td><td><a href="account_payment.html"><code>account_payment</code></a></td><td>account_payment.id alanına eşit</td></tr>
 <tr><td><code>foreign_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>

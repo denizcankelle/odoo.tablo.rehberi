@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_ui_view tablosu: Ekran görünümleri | Odoo</title>
-<meta name="description" content="Odoo ir_ui_view tablosu: Ekran görünümleri. 20 alanın Türkçe açıklaması ve tipi: name, type, model, key, arch_db, arch_fs.">
+<meta name="description" content="Odoo ir_ui_view tablosu: Ekran görünümleri. 26 alanın Türkçe açıklaması ve tipi: name, type, model, key, arch_db, arch_fs.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_ui_view.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -29,6 +29,12 @@
 <tr><td><code>mode</code></td><td>Biçim (primary: Ana görünüm, extension: Ek)</td><td>varchar</td></tr>
 <tr><td><code>priority</code></td><td>Öncelik; küçük olan önce</td><td>integer</td></tr>
 <tr><td><code>visibility</code></td><td>Sayfayı görenler (public: Herkes, connected: Giriş yapanlar, restricted_group: Yetki grubu, password: Parolayı bilenler) [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>arch_updated</code></td><td>Ekrandan değiştirildi mi?</td><td>boolean</td></tr>
+<tr><td><code>arch_prev</code></td><td>Son değişiklikten önceki içerik</td><td>text</td></tr>
+<tr><td><code>customize_show</code></td><td>Site düzenleyicide açılıp kapanabilir mi? [<code>portal</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>track</code></td><td>Sayfa ziyaretleri kaydedilsin mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>visibility_password</code></td><td>Sayfa parolası; parola özeti tutar, dışa aktarmayın [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Temadaki kaynağı [<code>website</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>notes</code></td><td>Notlar</td><td>text</td></tr>
 <tr><td><code>technical_usage</code></td><td>Teknik kullanım türü. Değerler: <code>mail_post_source</code>, <code>mass_mailing</code></td><td>varchar</td></tr>
 <tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu? [<code>website</code> modülü]</td><td>boolean</td></tr>
@@ -46,7 +52,7 @@
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_company.html"><code>res_company</code></a>, <a href="website_page.html"><code>website_page</code></a>, <a href="website_controller_page.html"><code>website_controller_page</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="ir_ui_view_custom.html"><code>ir_ui_view_custom</code></a>, <a href="ir_act_window.html"><code>ir_act_window</code></a>, <a href="ir_act_window_view.html"><code>ir_act_window_view</code></a></p>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="res_country.html"><code>res_country</code></a>, <a href="payment_provider.html"><code>payment_provider</code></a>, <a href="website_page.html"><code>website_page</code></a>, <a href="website_controller_page.html"><code>website_controller_page</code></a>, <a href="mail_message.html"><code>mail_message</code></a>, <a href="website_event_menu.html"><code>website_event_menu</code></a>, <a href="ir_ui_view_custom.html"><code>ir_ui_view_custom</code></a>, <a href="ir_act_window.html"><code>ir_act_window</code></a>, <a href="ir_act_window_view.html"><code>ir_act_window_view</code></a>, <a href="report_layout.html"><code>report_layout</code></a>, <a href="ir_ui_view_group_rel.html"><code>ir_ui_view_group_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_ui_view">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

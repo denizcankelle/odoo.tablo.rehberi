@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>stock_picking_type tablosu: Stok işlem türleri (teslim alma, sevkiyat, transfer) | Odoo</title>
-<meta name="description" content="Odoo stock_picking_type tablosu: Stok işlem türleri (teslim alma, sevkiyat, transfer). 26 alanın Türkçe açıklaması ve tipi: name, code, move_type, default_location_src_id, default_location_dest_id, return_picking_type_id.">
+<meta name="description" content="Odoo stock_picking_type tablosu: Stok işlem türleri (teslim alma, sevkiyat, transfer). 74 alanın Türkçe açıklaması ve tipi: name, code, move_type, default_location_src_id, default_location_dest_id, return_picking_type_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_picking_type.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -40,6 +40,54 @@
 <tr><td><code>analytic_costs</code></td><td>Maliyet projeye yazılsın mı? [<code>project_stock_account</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>dispatch_management</code></td><td>Sevkiyat planlaması kullanılsın mı? [<code>stock_fleet</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>barcode</code></td><td>Barkod</td><td>varchar</td></tr>
+<tr><td><code>allocated_location_id</code></td><td>Siparişe ayrılan malın konumu</td><td>integer</td></tr>
+<tr><td><code>set_package_type</code></td><td>Paket türü sorulsun mu?</td><td>boolean</td></tr>
+<tr><td><code>reservation_days_before_priority</code></td><td>Acil belgelerde kaç gün önce rezerve edileceği</td><td>integer</td></tr>
+<tr><td><code>auto_show_allocation_report</code></td><td>Dağıtım raporu kendiliğinden açılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_delivery_slip</code></td><td>Sevk irsaliyesi kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_return_slip</code></td><td>İade belgesi kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_product_labels</code></td><td>Ürün etiketleri kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>product_label_format</code></td><td>Ürün etiketi biçimi</td><td>varchar</td></tr>
+<tr><td><code>auto_print_lot_labels</code></td><td>Lot etiketleri kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>lot_label_format</code></td><td>Lot etiketi biçimi</td><td>varchar</td></tr>
+<tr><td><code>auto_print_reception_report</code></td><td>Dağıtım raporu kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_reception_report_labels</code></td><td>Dağıtım etiketleri kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_packages</code></td><td>Paket listesi kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>auto_print_package_label</code></td><td>Paket etiketi kendiliğinden yazdırılsın mı?</td><td>boolean</td></tr>
+<tr><td><code>package_label_to_print</code></td><td>Paket etiketi biçimi (pdf: PDF, zpl: Etiket yazıcısı)</td><td>varchar</td></tr>
+<tr><td><code>batch_group_by_partner</code></td><td>Toplu transfer cariye göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_destination</code></td><td>Toplu transfer hedef ülkeye göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_src_loc</code></td><td>Toplu transfer çıkış konumuna göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_dest_loc</code></td><td>Toplu transfer giriş konumuna göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>batch_group_by_carrier</code></td><td>Toplu transfer teslimat yöntemine göre mi ayrılsın? [<code>stock_delivery</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>batch_max_weight</code></td><td>Toplu transferde en yüksek ağırlık [<code>stock_delivery</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>batch_auto_confirm</code></td><td>Toplu transfer kendiliğinden onaylansın mı?</td><td>boolean</td></tr>
+<tr><td><code>batch_properties_definition</code></td><td>Toplu transferlerdeki ek alanların tanımı</td><td>jsonb</td></tr>
+<tr><td><code>wave_group_by_product</code></td><td>Toplama dalgası ürüne göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>wave_group_by_category</code></td><td>Toplama dalgası ürün kategorisine göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>wave_group_by_location</code></td><td>Toplama dalgası konuma göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>wave_group_by_date</code></td><td>Toplama dalgası tarihe göre mi ayrılsın?</td><td>boolean</td></tr>
+<tr><td><code>wave_date_granularity</code></td><td>Dalgada tarih aralığı (day: Gün, week: Hafta)</td><td>varchar</td></tr>
+<tr><td><code>use_create_components_lots</code></td><td>Bileşenler için yeni lot açılabilir mi? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>auto_confirm_production</code></td><td>Üretim emri kendiliğinden onaylansın mı? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_done_production_order</code></td><td>Biten üretim emri yazdırılsın mı? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_done_mrp_product_labels</code></td><td>Üretilen ürünün etiketi yazdırılsın mı? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>mrp_product_label_to_print</code></td><td>Üretimde ürün etiketi biçimi [<code>mrp</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>auto_print_done_mrp_lot</code></td><td>Üretilen lotun etiketi yazdırılsın mı? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>done_mrp_lot_label_to_print</code></td><td>Üretilen lot etiketinin biçimi [<code>mrp</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>auto_print_mrp_reception_report</code></td><td>Üretimde dağıtım raporu yazdırılsın mı? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_mrp_reception_report_labels</code></td><td>Üretimde dağıtım etiketleri yazdırılsın mı? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_generated_mrp_lot</code></td><td>Lot numarası oluşunca etiketi yazdırılsın mı? [<code>mrp</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>generated_mrp_lot_label_to_print</code></td><td>Oluşan lot etiketinin biçimi [<code>mrp</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>wo_properties_definition</code></td><td>İş emirlerindeki ek alanların tanımı [<code>mrp</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>auto_print_cmr_report</code></td><td>CMR taşıma belgesi yazdırılsın mı? [<code>stock_fleet</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>default_product_location_src_id</code></td><td>Onarılan ürünün alındığı konum [<code>repair</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>default_product_location_dest_id</code></td><td>Onarılan ürünün konduğu konum [<code>repair</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>default_remove_location_dest_id</code></td><td>Sökülen parçaların konumu [<code>repair</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>default_recycle_location_dest_id</code></td><td>Geri kazanılan parçaların konumu [<code>repair</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>repair_properties_definition</code></td><td>Onarım emirlerindeki ek alanların tanımı [<code>repair</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>auto_print_carrier_labels</code></td><td>Kargo etiketleri yazdırılsın mı? [<code>stock_delivery</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>auto_print_export_documents</code></td><td>İhracat belgeleri yazdırılsın mı? [<code>stock_delivery</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>sequence_id</code></td><td>Numara serisi</td><td>integer</td></tr>
 <tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
@@ -52,11 +100,16 @@
 <tr><td><code>default_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
 <tr><td><code>return_picking_type_id</code></td><td><a href="stock_picking_type.html"><code>stock_picking_type</code></a></td><td>stock_picking_type.id alanına eşit</td></tr>
 <tr><td><code>warehouse_id</code></td><td><a href="stock_warehouse.html"><code>stock_warehouse</code></a></td><td>stock_warehouse.id alanına eşit</td></tr>
+<tr><td><code>allocated_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>default_product_location_src_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>default_product_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>default_remove_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
+<tr><td><code>default_recycle_location_dest_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>stock_location.id alanına eşit</td></tr>
 <tr><td><code>sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a></p>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="stock_picking_batch.html"><code>stock_picking_batch</code></a>, <a href="stock_warehouse.html"><code>stock_warehouse</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="dock_location_stock_picking_type_rel.html"><code>dock_location_stock_picking_type_rel</code></a>, <a href="picking_type_favorite_user_rel.html"><code>picking_type_favorite_user_rel</code></a>, <a href="product_category_stock_picking_type_rel.html"><code>product_category_stock_picking_type_rel</code></a>, <a href="stock_location_stock_picking_type_rel.html"><code>stock_location_stock_picking_type_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_picking_type">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

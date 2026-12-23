@@ -1,54 +1,64 @@
 # Mesajlaşma, E-posta ve SMS Modülü
 
-[← Ana sayfa](../README.md) · 45 tablo
+[← Ana sayfa](../README.md) · 55 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`mail_message`](#mail_message) | Mesajlar, notlar ve e-postalar | 22 |
+| [`mail_message`](#mail_message) | Mesajlar, notlar ve e-postalar | 29 |
 | [`mail_tracking_value`](#mail_tracking_value) | Belgelerde değişen alanların eski ve yeni değerleri | 13 |
-| [`mail_message_subtype`](#mail_message_subtype) | Mesaj alt türleri | 9 |
-| [`mail_notification`](#mail_notification) | Mesajların alıcılara iletim durumu | 13 |
+| [`mail_message_subtype`](#mail_message_subtype) | Mesaj alt türleri | 10 |
+| [`mail_notification`](#mail_notification) | Mesajların alıcılara iletim durumu | 14 |
 | [`mail_mail`](#mail_mail) | Giden e-postalar | 14 |
 | [`mail_followers`](#mail_followers) | Belgeleri izleyen kişiler | 3 |
-| [`mail_activity`](#mail_activity) | Yapılacak aktiviteler (arama, toplantı, hatırlatma) | 19 |
-| [`mail_activity_type`](#mail_activity_type) | Aktivite türleri | 14 |
+| [`mail_activity`](#mail_activity) | Yapılacak aktiviteler (arama, toplantı, hatırlatma) | 21 |
+| [`mail_activity_type`](#mail_activity_type) | Aktivite türleri | 16 |
 | [`mail_activity_plan`](#mail_activity_plan) | Aktivite planları | 6 |
 | [`mail_activity_plan_template`](#mail_activity_plan_template) | Aktivite planının adımları | 11 |
-| [`mail_template`](#mail_template) | E-posta şablonları | 21 |
-| [`mail_scheduled_message`](#mail_scheduled_message) | İleri tarihli mesajlar | 9 |
+| [`mail_template`](#mail_template) | E-posta şablonları | 24 |
+| [`mail_scheduled_message`](#mail_scheduled_message) | İleri tarihli mesajlar | 11 |
 | [`mail_message_schedule`](#mail_message_schedule) | Bildirimi ertelenen mesajlar | 3 |
 | [`mail_message_reaction`](#mail_message_reaction) | Mesajlara verilen tepkiler | 4 |
 | [`mail_message_translation`](#mail_message_translation) | Mesaj çevirileri | 4 |
 | [`mail_message_link_preview`](#mail_message_link_preview) | Mesaj ile bağlantı önizlemesi eşlemesi | 4 |
-| [`mail_link_preview`](#mail_link_preview) | Bağlantı önizlemeleri | 4 |
-| [`mail_alias`](#mail_alias) | E-posta takma adları (gelen e-postadan kayıt açma) | 10 |
+| [`mail_link_preview`](#mail_link_preview) | Bağlantı önizlemeleri | 8 |
+| [`mail_alias`](#mail_alias) | E-posta takma adları (gelen e-postadan kayıt açma) | 12 |
 | [`mail_alias_domain`](#mail_alias_domain) | E-posta alan adları | 5 |
 | [`mail_blacklist`](#mail_blacklist) | Toplu e-posta gönderilmeyecek adresler | 3 |
 | [`mail_gateway_allowed`](#mail_gateway_allowed) | Hız sınırı uygulanmayan gönderenler | 2 |
 | [`mail_canned_response`](#mail_canned_response) | Hazır yanıtlar | 4 |
 | [`mail_guest`](#mail_guest) | Giriş yapmamış sohbet misafirleri | 6 |
 | [`mail_presence`](#mail_presence) | Kullanıcıların çevrim içi durumu | 5 |
-| [`mail_poll`](#mail_poll) | Kanal oylamaları | 4 |
-| [`mail_poll_option`](#mail_poll_option) | Oylama seçenekleri | 2 |
+| [`mail_poll`](#mail_poll) | Kanal oylamaları | 5 |
+| [`mail_poll_option`](#mail_poll_option) | Oylama seçenekleri | 3 |
 | [`mail_poll_vote`](#mail_poll_vote) | Oylar | 3 |
 | [`mail_push`](#mail_push) | Gönderilecek anlık bildirimler | 2 |
-| [`mail_push_device`](#mail_push_device) | Anlık bildirim alan cihazlar | 3 |
-| [`fetchmail_server`](#fetchmail_server) | Gelen e-posta sunucuları | 16 |
-| [`discuss_channel`](#discuss_channel) | Mesajlaşma kanalları ve sohbetler | 10 |
-| [`discuss_channel_member`](#discuss_channel_member) | Kanal üyeleri | 11 |
+| [`mail_push_device`](#mail_push_device) | Anlık bildirim alan cihazlar | 4 |
+| [`fetchmail_server`](#fetchmail_server) | Gelen e-posta sunucuları | 24 |
+| [`discuss_channel`](#discuss_channel) | Mesajlaşma kanalları ve sohbetler | 34 |
+| [`discuss_channel_member`](#discuss_channel_member) | Kanal üyeleri | 14 |
 | [`discuss_category`](#discuss_category) | Kanal kategorileri | 2 |
 | [`discuss_call_history`](#discuss_call_history) | Sesli ve görüntülü görüşme geçmişi | 4 |
 | [`discuss_channel_rtc_session`](#discuss_channel_rtc_session) | Süren görüşmelerin katılımcıları | 7 |
 | [`discuss_channel_last_interest_update`](#discuss_channel_last_interest_update) | Bekleyen kanal etkileşim güncellemeleri | 2 |
 | [`res_users_settings_volumes`](#res_users_settings_volumes) | Görüşmelerde kullanıcı bazında ses ayarı | 4 |
 | [`bus_bus`](#bus_bus) | Tarayıcılara giden anlık bildirim kuyruğu | 2 |
-| [`sms_sms`](#sms_sms) | SMS kayıtları | 10 |
+| [`sms_sms`](#sms_sms) | SMS kayıtları | 11 |
 | [`sms_template`](#sms_template) | SMS şablonları | 7 |
-| [`sms_tracker`](#sms_tracker) | SMS ile bildirim ve gönderim izi eşlemesi | 3 |
+| [`sms_tracker`](#sms_tracker) | SMS ile bildirim ve gönderim izi eşlemesi | 4 |
 | [`phone_blacklist`](#phone_blacklist) | SMS gönderilmeyecek numaralar | 2 |
-| [`rating_rating`](#rating_rating) | Müşteri puanları | 17 |
-| [`digest_digest`](#digest_digest) | Özet e-postaları | 10 |
+| [`rating_rating`](#rating_rating) | Müşteri puanları | 21 |
+| [`digest_digest`](#digest_digest) | Özet e-postaları | 27 |
 | [`digest_tip`](#digest_tip) | Özet e-postalarındaki ipuçları | 4 |
+| [`mail_group`](#mail_group) | E-posta grupları | 12 |
+| [`mail_group_member`](#mail_group_member) | E-posta grubu üyeleri | 4 |
+| [`mail_group_message`](#mail_group_message) | E-posta grubu mesajları | 6 |
+| [`mail_group_moderation`](#mail_group_moderation) | E-posta grubunda her zaman izin verilen veya engellenen adresler | 3 |
+| [`mail_ice_server`](#mail_ice_server) | Görüntülü görüşme bağlantı sunucuları | 4 |
+| [`mail_call_artifact`](#mail_call_artifact) | Görüşme kayıtları ve dökümleri | 5 |
+| [`discuss_gif_favorite`](#discuss_gif_favorite) | Sık kullanılan hareketli görseller | 1 |
+| [`discuss_voice_metadata`](#discuss_voice_metadata) | Sesli mesaj olan dosyalar | 1 |
+| [`snailmail_letter`](#snailmail_letter) | Postayla gönderilen belgeler | 21 |
+| [`sms_twilio_number`](#sms_twilio_number) | Twilio'daki gönderici numaralar | 4 |
 
 ## mail_message
 
@@ -82,14 +92,19 @@ Mesajlar, notlar ve e-postalar
 | `incoming_email_to` | text |  | Gelen e-postanın alıcıları |
 | `incoming_email_cc` | varchar |  | Gelen e-postanın bilgi alıcıları |
 | `outgoing_email_to` | varchar |  | Giden e-postanın ek alıcıları |
+| `record_alias_domain_id` | integer |  | Bağlı kaydın e-posta alan adı |
+| `reply_to_force_new` | boolean |  | Yanıtlar ayrı kayıt mı açsın? |
+| `email_add_signature` | boolean |  | İmza eklensin mi? |
+| `source_template_id` | integer |  | Mesajı üreten e-posta şablonu [`mail_tracking` modülü] |
+| `source_view_id` | integer |  | Mesajı üreten görünüm [`mail_tracking` modülü] |
+| `source_sms_template_id` | integer |  | Mesajı üreten SMS şablonu [`mail_tracking_sms` modülü] |
+| `source_mailing_id` | integer |  | Mesajı üreten toplu gönderim [`mail_tracking_mass_mailing` modülü] |
 | `email_from` | varchar |  | Gönderen e-posta adresi |
 | `reply_to` | varchar |  | Yanıt adresi |
 | `mail_server_id` | integer |  | Giden e-posta sunucusu |
 | `email_layout_xmlid` | varchar |  | E-posta tasarımının teknik kimliği |
 
 **Boş olamaz:** `message_type`
-
-**Açıklanmayan diğer sütunlar:** `record_alias_domain_id`, `reply_to_force_new`, `email_add_signature`, `source_template_id`, `source_view_id`, `source_sms_template_id`, `source_mailing_id`
 
 **İlişkiler**
 
@@ -101,9 +116,14 @@ Mesajlar, notlar ve e-postalar
 | `mail_activity_type_id` | [`mail_activity_type`](#mail_activity_type) | `mail_activity_type.id` alanına eşit |
 | `author_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `author_guest_id` | [`mail_guest`](#mail_guest) | `mail_guest.id` alanına eşit |
+| `record_alias_domain_id` | [`mail_alias_domain`](#mail_alias_domain) | `mail_alias_domain.id` alanına eşit |
+| `source_template_id` | [`mail_template`](#mail_template) | `mail_template.id` alanına eşit |
+| `source_view_id` | [`ir_ui_view`](24-sistem.md#ir_ui_view) | `ir_ui_view.id` alanına eşit |
+| `source_sms_template_id` | [`sms_template`](#sms_template) | `sms_template.id` alanına eşit |
+| `source_mailing_id` | [`mailing_mailing`](23-anket-bulten.md#mailing_mailing) | `mailing_mailing.id` alanına eşit |
 | `mail_server_id` | [`ir_mail_server`](24-sistem.md#ir_mail_server) | `ir_mail_server.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`message_attachment_rel`](25-iliski-tablolari.md#message_attachment_rel) (`message_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment)); [`mail_message_res_partner_rel`](25-iliski-tablolari.md#mail_message_res_partner_rel) (`mail_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); `mail_message_res_partner_cc_rel` (`mail_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); `mail_message_res_partner_bookmarked_rel` (`mail_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
+**Çoktan çoğa ilişki tabloları:** [`message_attachment_rel`](25-iliski-tablolari.md#message_attachment_rel) (`message_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment)); [`mail_message_res_partner_rel`](25-iliski-tablolari.md#mail_message_res_partner_rel) (`mail_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`mail_message_res_partner_cc_rel`](25-iliski-tablolari.md#mail_message_res_partner_cc_rel) (`mail_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`mail_message_res_partner_bookmarked_rel`](25-iliski-tablolari.md#mail_message_res_partner_bookmarked_rel) (`mail_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## mail_tracking_value
 
@@ -158,6 +178,7 @@ Mesaj alt türleri
 | `internal` | boolean |  | Yalnızca çalışanlara mı? |
 | `hidden` | boolean |  | İzleyici ayarlarında gizli mi? |
 | `res_model` | varchar |  | Geçerli olduğu model |
+| `track_recipients` | boolean |  | Alıcılar mesajda gösterilsin mi? |
 | `description` | jsonb |  | Açıklama [çevrilebilir] |
 | `parent_id` | integer |  | Üst kayıt |
 | `relation_field` | varchar |  | Karşı modeldeki alanın adı |
@@ -165,8 +186,6 @@ Mesaj alt türleri
 | `sequence` | integer |  | Sıra |
 
 **Boş olamaz:** `name`
-
-**Açıklanmayan diğer sütunlar:** `track_recipients`
 
 **İlişkiler**
 
@@ -192,6 +211,7 @@ Mesajların alıcılara iletim durumu
 | `notification_status` | varchar |  | Durum (ready: Gönderilecek, process: İşleniyor, pending: Gönderildi, sent: Teslim edildi, bounce: Geri döndü, exception: Hata, canceled: İptal) |
 | `is_read` | boolean |  | Okundu mu? |
 | `read_date` | timestamp |  | Okunma zamanı |
+| `letter_id` | integer |  | Posta (mektup) kaydı [`snailmail` modülü] |
 | `author_id` | integer |  | Yazan kişi |
 | `mail_message_id` | integer |  | Mesaj kaydı |
 | `mail_mail_id` | integer |  | Giden e-posta kaydı |
@@ -207,6 +227,7 @@ Mesajların alıcılara iletim durumu
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `res_partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
+| `letter_id` | [`snailmail_letter`](#snailmail_letter) | `snailmail_letter.id` alanına eşit |
 | `author_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `mail_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
 | `mail_mail_id` | [`mail_mail`](#mail_mail) | `mail_mail.id` alanına eşit |
@@ -252,7 +273,7 @@ Giden e-postalar
 | `fetchmail_server_id` | [`fetchmail_server`](#fetchmail_server) | `fetchmail_server.id` alanına eşit |
 | `mailing_id` | [`mailing_mailing`](23-anket-bulten.md#mailing_mailing) | `mailing_mailing.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`mail_mail_res_partner_rel`](25-iliski-tablolari.md#mail_mail_res_partner_rel) (`mail_mail_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); `mail_mail_res_partner_cc_rel` (`mail_mail_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
+**Çoktan çoğa ilişki tabloları:** [`mail_mail_res_partner_rel`](25-iliski-tablolari.md#mail_mail_res_partner_rel) (`mail_mail_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`mail_mail_res_partner_cc_rel`](25-iliski-tablolari.md#mail_mail_res_partner_cc_rel) (`mail_mail_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## mail_followers
 
@@ -278,7 +299,7 @@ Belgeleri izleyen kişiler
 |---|---|---|
 | `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `mail_followers_mail_message_subtype_rel` (`mail_followers_id`, `mail_message_subtype_id` → [`mail_message_subtype`](#mail_message_subtype))
+**Çoktan çoğa ilişki tabloları:** [`mail_followers_mail_message_subtype_rel`](25-iliski-tablolari.md#mail_followers_mail_message_subtype_rel) (`mail_followers_id`, `mail_message_subtype_id` → [`mail_message_subtype`](#mail_message_subtype))
 
 ## mail_activity
 
@@ -302,6 +323,8 @@ Yapılacak aktiviteler (arama, toplantı, hatırlatma)
 | `automated` | boolean |  | Kendiliğinden mi oluştu? |
 | `calendar_event_id` | integer |  | Takvim kaydı [`calendar` modülü] |
 | `activity_template_id` | integer |  | Plandaki kaynağı |
+| `user_tz` | varchar |  | Sorumlunun saat dilimi |
+| `request_partner_id` | integer |  | İsteği yapan kişi (ör. kursa katılmak isteyen) [`website_slides` modülü] |
 | `res_model_id` | integer |  | Bağlı kaydın modeli |
 | `res_model` | varchar |  | Bağlı kaydın model adı |
 | `res_id` | integer |  | Bağlı kaydın numarası; tablosunu model alanı söyler |
@@ -316,8 +339,6 @@ Yapılacak aktiviteler (arama, toplantı, hatırlatma)
 
 **Boş olamaz:** `date_deadline`
 
-**Açıklanmayan diğer sütunlar:** `user_tz`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -326,11 +347,12 @@ Yapılacak aktiviteler (arama, toplantı, hatırlatma)
 | `role_id` | [`res_role`](01-kisi-sirket-kullanici.md#res_role) | `res_role.id` alanına eşit |
 | `calendar_event_id` | [`calendar_event`](20-takvim.md#calendar_event) | `calendar_event.id` alanına eşit |
 | `activity_template_id` | [`mail_activity_plan_template`](#mail_activity_plan_template) | `mail_activity_plan_template.id` alanına eşit |
+| `request_partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `res_model_id` | [`ir_model`](24-sistem.md#ir_model) | `ir_model.id` alanına eşit |
 | `activity_type_id` | [`mail_activity_type`](#mail_activity_type) | `mail_activity_type.id` alanına eşit |
 | `activity_plan_id` | [`mail_activity_plan`](#mail_activity_plan) | `mail_activity_plan.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `activity_attachment_rel` (`activity_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment))
+**Çoktan çoğa ilişki tabloları:** [`activity_attachment_rel`](25-iliski-tablolari.md#activity_attachment_rel) (`activity_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment))
 
 ## mail_activity_type
 
@@ -351,6 +373,8 @@ Aktivite türleri
 | `default_user_id` | integer |  | Varsayılan sorumlu |
 | `default_note` | jsonb |  | Varsayılan not [çevrilebilir] |
 | `decoration_type` | varchar |  | Uyarı biçimi (warning: Uyarı, danger: Hata) |
+| `default_role_id` | integer |  | Varsayılan rol |
+| `kpi_provider_visibility` | varchar |  | Gösterge panosunda (none: Gösterme, own: Kendi aktiviteleri, all: Bütün aktiviteler) |
 | `summary` | jsonb |  | Özet [çevrilebilir] |
 | `delay_count` | integer |  | Süre |
 | `delay_from` | varchar |  | Sürenin başladığı an. Değerler: `current_date`, `previous_activity` |
@@ -361,16 +385,15 @@ Aktivite türleri
 
 **Boş olamaz:** `name`, `delay_unit`, `delay_from`
 
-**Açıklanmayan diğer sütunlar:** `default_role_id`, `kpi_provider_visibility`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `suggested_next_type_id` | [`mail_activity_type`](#mail_activity_type) | `mail_activity_type.id` alanına eşit |
 | `default_user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `default_role_id` | [`res_role`](01-kisi-sirket-kullanici.md#res_role) | `res_role.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `mail_activity_rel` (`recommended_id`, `activity_id` → [`mail_activity_type`](#mail_activity_type)); `mail_activity_type_mail_template_rel` (`mail_activity_type_id`, `mail_template_id` → [`mail_template`](#mail_template))
+**Çoktan çoğa ilişki tabloları:** [`mail_activity_rel`](25-iliski-tablolari.md#mail_activity_rel) (`recommended_id`, `activity_id` → [`mail_activity_type`](#mail_activity_type)); [`mail_activity_type_mail_template_rel`](25-iliski-tablolari.md#mail_activity_type_mail_template_rel) (`mail_activity_type_id`, `mail_template_id` → [`mail_template`](#mail_template))
 
 ## mail_activity_plan
 
@@ -455,6 +478,9 @@ E-posta şablonları
 | `partner_to` | varchar |  | Alıcı cari kartlar |
 | `ref_ir_act_window` | integer |  | Kenar menü işlemi |
 | `scheduled_date` | varchar |  | Gönderim zamanı ifadesi |
+| `partner_cc` | varchar |  | Bilgi alıcısı cari kartlar |
+| `email_layout_force_header` | boolean |  | Üst bölüm her zaman eklensin mi? |
+| `email_layout_force_footer` | boolean |  | Alt bölüm her zaman eklensin mi? |
 | `template_fs` | varchar |  | Şablonun sıfırlanacağı dosya |
 | `lang` | varchar |  | Dil |
 | `description` | jsonb |  | Açıklama [çevrilebilir] |
@@ -470,8 +496,6 @@ E-posta şablonları
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `email_cc` | varchar |  | Bilgi (CC) alıcıları |
 
-**Açıklanmayan diğer sütunlar:** `partner_cc`, `email_layout_force_header`, `email_layout_force_footer`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -481,7 +505,7 @@ E-posta şablonları
 | `ref_ir_act_window` | [`ir_act_window`](24-sistem.md#ir_act_window) | `ir_act_window.id` alanına eşit |
 | `mail_server_id` | [`ir_mail_server`](24-sistem.md#ir_mail_server) | `ir_mail_server.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `email_template_attachment_rel` (`email_template_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment)); `mail_template_ir_actions_report_rel` (`mail_template_id`, `ir_actions_report_id` → [`ir_act_report_xml`](24-sistem.md#ir_act_report_xml))
+**Çoktan çoğa ilişki tabloları:** [`email_template_attachment_rel`](25-iliski-tablolari.md#email_template_attachment_rel) (`email_template_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment)); [`mail_template_ir_actions_report_rel`](25-iliski-tablolari.md#mail_template_ir_actions_report_rel) (`mail_template_id`, `ir_actions_report_id` → [`ir_act_report_xml`](24-sistem.md#ir_act_report_xml))
 
 ## mail_scheduled_message
 
@@ -498,6 +522,8 @@ E-posta şablonları
 | `is_note` | boolean |  | Not mu? |
 | `composition_comment_option` | varchar |  | Biçim (reply_all: Hepsini yanıtla, forward: İlet) |
 | `model` | varchar |  | Belgenin modeli |
+| `send_context` | jsonb |  | Gönderimde kullanılacak ek bilgiler |
+| `send_method` | varchar |  | Gönderim yolu (email: E-posta, sms: SMS) [`sms` modülü] |
 | `subject` | varchar |  | Konu |
 | `body` | text |  | İçerik |
 | `scheduled_date` | timestamp |  | Planlanan zaman |
@@ -505,9 +531,7 @@ E-posta şablonları
 | `author_id` | integer |  | Yazan kişi |
 | `notification_parameters` | text |  | Bildirim ayarları |
 
-**Boş olamaz:** `model`, `scheduled_date`, `res_id`, `author_id`
-
-**Açıklanmayan diğer sütunlar:** `send_context`, `send_method`
+**Boş olamaz:** `model`, `send_method`, `scheduled_date`, `res_id`, `author_id`
 
 **İlişkiler**
 
@@ -515,7 +539,7 @@ E-posta şablonları
 |---|---|---|
 | `author_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `scheduled_message_attachment_rel` (`scheduled_message_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment)); `mail_scheduled_message_res_partner_rel` (`mail_scheduled_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); `mail_scheduled_message_res_partner_cc_rel` (`mail_scheduled_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
+**Çoktan çoğa ilişki tabloları:** [`scheduled_message_attachment_rel`](25-iliski-tablolari.md#scheduled_message_attachment_rel) (`scheduled_message_id`, `attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment)); [`mail_scheduled_message_res_partner_rel`](25-iliski-tablolari.md#mail_scheduled_message_res_partner_rel) (`mail_scheduled_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`mail_scheduled_message_res_partner_cc_rel`](25-iliski-tablolari.md#mail_scheduled_message_res_partner_cc_rel) (`mail_scheduled_message_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## mail_message_schedule
 
@@ -637,10 +661,12 @@ Bağlantı önizlemeleri
 | `og_title` | varchar |  | Başlık |
 | `og_description` | text |  | Açıklama |
 | `og_image` | varchar |  | Görsel adresi |
+| `og_type` | varchar |  | İçerik türü |
+| `og_site_name` | varchar |  | Site adı |
+| `og_mimetype` | varchar |  | İçeriğin dosya türü |
+| `image_mimetype` | varchar |  | Görselin dosya türü |
 
 **Boş olamaz:** `source_url`
-
-**Açıklanmayan diğer sütunlar:** `og_type`, `og_site_name`, `og_mimetype`, `image_mimetype`
 
 ## mail_alias
 
@@ -663,11 +689,11 @@ E-posta takma adları (gelen e-postadan kayıt açma)
 | `alias_parent_thread_id` | integer |  | Sahibi olan kayıt |
 | `alias_contact` | varchar |  | Kimler yazabilir? (everyone: Herkes, partners: Kayıtlı kişiler, followers: İzleyenler, employees: Çalışanlar) |
 | `alias_status` | varchar |  | Durum (not_tested: Denenmedi, valid: Geçerli, invalid: Geçersiz) |
+| `alias_incoming_local` | boolean |  | Yalnızca @ işaretinin soluna mı bakılsın? |
+| `alias_bounced_content` | jsonb |  | Reddedilen e-postaya gönderilen yanıt [çevrilebilir] |
 | `alias_domain_id` | integer |  | E-posta alan adı |
 
 **Boş olamaz:** `alias_model_id`, `alias_defaults`, `alias_contact`
-
-**Açıklanmayan diğer sütunlar:** `alias_incoming_local`, `alias_bounced_content`
 
 **İlişkiler**
 
@@ -757,7 +783,7 @@ Hazır yanıtlar
 
 **Boş olamaz:** `source`, `substitution`
 
-**Çoktan çoğa ilişki tabloları:** `mail_canned_response_res_groups_rel` (`mail_canned_response_id`, `res_groups_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
+**Çoktan çoğa ilişki tabloları:** [`mail_canned_response_res_groups_rel`](25-iliski-tablolari.md#mail_canned_response_res_groups_rel) (`mail_canned_response_id`, `res_groups_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups))
 
 ## mail_guest
 
@@ -831,16 +857,16 @@ Kanal oylamaları
 | `allow_multiple_options` | boolean |  | Birden çok seçim olur mu? |
 | `poll_end_dt` | timestamp |  | Bitiş zamanı |
 | `start_message_id` | integer |  | Oylamanın mesajı |
+| `end_message_id` | integer |  | Oylama sonucunun mesajı |
 
 **Boş olamaz:** `poll_question`, `start_message_id`
-
-**Açıklanmayan diğer sütunlar:** `end_message_id`
 
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `start_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
+| `end_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
 
 ## mail_poll_option
 
@@ -858,10 +884,9 @@ Oylama seçenekleri
 |---|---|---|---|
 | `option_label` | varchar |  | Seçenek |
 | `poll_id` | integer |  | Oylama |
+| `option_emoji` | varchar |  | Seçeneğin simgesi |
 
 **Boş olamaz:** `option_label`, `poll_id`
-
-**Açıklanmayan diğer sütunlar:** `option_emoji`
 
 **İlişkiler**
 
@@ -934,11 +959,10 @@ Anlık bildirim alan cihazlar
 |---|---|---|---|
 | `partner_id` | integer |  | Kullanıcının cari kartı |
 | `endpoint` | varchar |  | Bildirim adresi |
+| `keys` | varchar |  | Tarayıcının şifreleme anahtarları |
 | `expiration_time` | timestamp |  | Geçerlilik bitişi |
 
-**Boş olamaz:** `partner_id`, `endpoint`
-
-**Açıklanmayan diğer sütunlar:** `keys`
+**Boş olamaz:** `partner_id`, `endpoint`, `keys`
 
 **İlişkiler**
 
@@ -973,13 +997,19 @@ Gelen e-posta sunucuları
 | `original` | boolean |  | Özgün e-posta saklansın mı? |
 | `error_date` | timestamp |  | Son hata zamanı |
 | `error_message` | text |  | Son hata |
+| `google_gmail_refresh_token` | varchar |  | Gmail yenileme anahtarı (gizli) [`google_gmail` modülü] |
+| `google_gmail_access_token` | varchar |  | Gmail erişim anahtarı (gizli) [`google_gmail` modülü] |
+| `google_gmail_access_token_expiration` | integer |  | Gmail anahtarının bitişi (Unix zamanı) [`google_gmail` modülü] |
+| `microsoft_outlook_refresh_token` | varchar |  | Outlook yenileme anahtarı (gizli) [`microsoft_outlook` modülü] |
+| `microsoft_outlook_access_token` | varchar |  | Outlook erişim anahtarı (gizli) [`microsoft_outlook` modülü] |
+| `microsoft_outlook_access_token_expiration` | integer |  | Outlook anahtarının bitişi (Unix zamanı) [`microsoft_outlook` modülü] |
+| `configuration` | text |  | Yerel sunucu için kurulum örneği |
+| `script` | varchar |  | Yerel sunucuda e-postayı aktaran betik |
 | `password` | varchar |  | Parola (rapora almayın) |
 | `priority` | integer |  | Öncelik |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 
 **Boş olamaz:** `name`, `server_type`
-
-**Açıklanmayan diğer sütunlar:** `configuration`, `script`
 
 **İlişkiler**
 
@@ -1008,13 +1038,35 @@ Mesajlaşma kanalları ve sohbetler
 | `parent_channel_id` | integer |  | Üst kanal |
 | `from_message_id` | integer |  | Kanalın açıldığı mesaj |
 | `group_public_id` | integer |  | Erişebilen yetki grubu |
+| `default_display_mode` | varchar |  | Açılış görünümü (video_full_screen: Tam ekran görüntü) |
+| `discuss_category_id` | integer |  | Kanal kategorisi |
+| `member_indices` | varchar |  | Birleştirilmiş görselde yer alan üyeler |
+| `sfu_channel_uuid` | varchar |  | Görüntülü görüşme sunucusundaki kanal kimliği |
+| `sfu_server_url` | varchar |  | Görüntülü görüşme sunucusunun adresi |
+| `livechat_lang_id` | integer |  | Canlı destek ziyaretçisinin dili [`im_livechat` modülü] |
+| `livechat_end_dt` | timestamp |  | Canlı destek görüşmesinin bitişi; sürüyorsa boş [`im_livechat` modülü] |
+| `livechat_channel_id` | integer |  | Canlı destek kanalı [`im_livechat` modülü] |
+| `livechat_agent_requesting_help_history` | integer |  | Yardım isteyen temsilci [`im_livechat` modülü] |
+| `livechat_agent_providing_help_history` | integer |  | Yardım eden temsilci [`im_livechat` modülü] |
+| `livechat_note` | text |  | Canlı destek notu [`im_livechat` modülü] |
+| `livechat_status` | varchar |  | Canlı destek durumu. Değerler: `in_progress`, `need_help` [`im_livechat` modülü] |
+| `livechat_looking_for_help_since_dt` | timestamp |  | Yardımın istendiği zaman [`im_livechat` modülü] |
+| `livechat_outcome` | varchar |  | Görüşmenin sonucu (no_answer: Yanıtlanmadı, no_agent: Temsilci yoktu, no_failure: Başarılı, escalated: Başkasına aktarıldı) [`im_livechat` modülü] |
+| `livechat_start_hour` | double precision |  | Görüşmenin başladığı saat [`im_livechat` modülü] |
+| `livechat_week_day` | varchar |  | Görüşmenin günü (0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar) [`im_livechat` modülü] |
+| `chatbot_current_step_id` | integer |  | Sohbet robotunun bulunduğu adım [`im_livechat` modülü] |
+| `livechat_failure` | varchar |  | Başarısızlık nedeni (no_answer: Yanıtlanmadı, no_agent: Temsilci yoktu, no_failure: Sorun yok) [`im_livechat` modülü] |
+| `livechat_is_escalated` | boolean |  | Başka temsilciye aktarıldı mı? [`im_livechat` modülü] |
+| `livechat_rating` | varchar |  | Ziyaretçinin puanı (1: Memnun değil, 3: Orta, 5: Memnun) [`im_livechat` modülü] |
+| `has_crm_lead` | boolean |  | Müşteri adayı oluştu mu? [`crm_livechat` modülü] |
+| `is_pending_chat_request` | boolean |  | Temsilcinin başlattığı, ziyaretçinin henüz yanıtlamadığı sohbet mi? [`website_livechat` modülü] |
+| `livechat_visitor_id` | integer |  | Site ziyaretçisi [`website_livechat` modülü] |
 | `last_interest_dt` | timestamp |  | Son etkileşim zamanı |
 | `uuid` | varchar | 50 | Benzersiz kimlik |
+| `country_id` | integer |  | Ülke [`im_livechat` modülü] |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 
 **Boş olamaz:** `name`, `channel_type`
-
-**Açıklanmayan diğer sütunlar:** `default_display_mode`, `discuss_category_id`, `member_indices`, `sfu_channel_uuid`, `sfu_server_url`
 
 **İlişkiler**
 
@@ -1023,8 +1075,16 @@ Mesajlaşma kanalları ve sohbetler
 | `parent_channel_id` | [`discuss_channel`](#discuss_channel) | `discuss_channel.id` alanına eşit |
 | `from_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
 | `group_public_id` | [`res_groups`](01-kisi-sirket-kullanici.md#res_groups) | `res_groups.id` alanına eşit |
+| `discuss_category_id` | [`discuss_category`](#discuss_category) | `discuss_category.id` alanına eşit |
+| `livechat_lang_id` | [`res_lang`](01-kisi-sirket-kullanici.md#res_lang) | `res_lang.id` alanına eşit |
+| `livechat_channel_id` | [`im_livechat_channel`](29-canli-destek.md#im_livechat_channel) | `im_livechat_channel.id` alanına eşit |
+| `livechat_agent_requesting_help_history` | [`im_livechat_channel_member_history`](29-canli-destek.md#im_livechat_channel_member_history) | `im_livechat_channel_member_history.id` alanına eşit |
+| `livechat_agent_providing_help_history` | [`im_livechat_channel_member_history`](29-canli-destek.md#im_livechat_channel_member_history) | `im_livechat_channel_member_history.id` alanına eşit |
+| `chatbot_current_step_id` | [`chatbot_script_step`](29-canli-destek.md#chatbot_script_step) | `chatbot_script_step.id` alanına eşit |
+| `livechat_visitor_id` | [`website_visitor`](18-web-magaza.md#website_visitor) | `website_visitor.id` alanına eşit |
+| `country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `discuss_channel_res_groups_rel` (`discuss_channel_id`, `res_groups_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups)); `discuss_channel_hr_department_rel` (`discuss_channel_id`, `hr_department_id` → [`hr_department`](14-calisan.md#hr_department))
+**Çoktan çoğa ilişki tabloları:** [`discuss_channel_res_groups_rel`](25-iliski-tablolari.md#discuss_channel_res_groups_rel) (`discuss_channel_id`, `res_groups_id` → [`res_groups`](01-kisi-sirket-kullanici.md#res_groups)); [`discuss_channel_hr_department_rel`](25-iliski-tablolari.md#discuss_channel_hr_department_rel) (`discuss_channel_id`, `hr_department_id` → [`hr_department`](14-calisan.md#hr_department)); [`discuss_channel_im_livechat_expertise_rel`](25-iliski-tablolari.md#discuss_channel_im_livechat_expertise_rel) (`discuss_channel_id`, `im_livechat_expertise_id` → [`im_livechat_expertise`](29-canli-destek.md#im_livechat_expertise)); [`im_livechat_channel_member_history_discuss_channel_agent_rel`](25-iliski-tablolari.md#im_livechat_channel_member_history_discuss_channel_agent_rel) (`discuss_channel_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`im_livechat_channel_member_history_discuss_channel_bot_rel`](25-iliski-tablolari.md#im_livechat_channel_member_history_discuss_channel_bot_rel) (`discuss_channel_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`im_livechat_channel_member_history_discuss_channel_customer_rel`](25-iliski-tablolari.md#im_livechat_channel_member_history_discuss_channel_customer_rel) (`discuss_channel_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## discuss_channel_member
 
@@ -1045,14 +1105,15 @@ Kanal üyeleri
 | `mute_until_dt` | timestamp |  | Sessizde kalacağı zaman |
 | `unpin_dt` | timestamp |  | Listeden kaldırdığı zaman |
 | `custom_notifications` | varchar |  | Bildirim (all: Bütün mesajlar, mentions: Adı geçenler, no_notif: Yok) |
+| `new_message_separator` | integer |  | Yeni mesajlar çizgisinin altındaki ilk mesajın numarası |
+| `invitation_sent_dt` | timestamp |  | Davetin gönderildiği zaman |
+| `rtc_inviting_session_id` | integer |  | Üyeyi görüşmeye çağıran oturum |
 | `guest_id` | integer |  | Misafir kullanıcı |
 | `channel_id` | integer |  | Mesajlaşma kanalı |
 | `is_favorite` | boolean |  | Sık kullanılan mı? |
 | `last_interest_dt` | timestamp |  | Son etkileşim zamanı |
 
-**Boş olamaz:** `channel_id`
-
-**Açıklanmayan diğer sütunlar:** `new_message_separator`, `invitation_sent_dt`, `rtc_inviting_session_id`
+**Boş olamaz:** `new_message_separator`, `channel_id`
 
 **İlişkiler**
 
@@ -1060,6 +1121,7 @@ Kanal üyeleri
 |---|---|---|
 | `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `seen_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
+| `rtc_inviting_session_id` | [`discuss_channel_rtc_session`](#discuss_channel_rtc_session) | `discuss_channel_rtc_session.id` alanına eşit |
 | `guest_id` | [`mail_guest`](#mail_guest) | `mail_guest.id` alanına eşit |
 | `channel_id` | [`discuss_channel`](#discuss_channel) | `discuss_channel.id` alanına eşit |
 
@@ -1109,6 +1171,8 @@ Sesli ve görüntülü görüşme geçmişi
 |---|---|---|
 | `start_call_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
 | `channel_id` | [`discuss_channel`](#discuss_channel) | `discuss_channel.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`discuss_call_history_im_livechat_channel_member_history_rel`](25-iliski-tablolari.md#discuss_call_history_im_livechat_channel_member_history_rel) (`discuss_call_history_id`, `im_livechat_channel_member_history_id` → [`im_livechat_channel_member_history`](29-canli-destek.md#im_livechat_channel_member_history))
 
 ## discuss_channel_rtc_session
 
@@ -1227,6 +1291,7 @@ SMS kayıtları
 | `body` | text |  | Mesaj metni |
 | `to_delete` | boolean |  | Silinecek mi? |
 | `sms_type` | varchar |  | Tür (marketing: Pazarlama, alert: Bilgilendirme) |
+| `record_company_id` | integer |  | Gönderen şirket [`sms_twilio` modülü] |
 | `uuid` | varchar |  | Benzersiz kimlik |
 | `mail_message_id` | integer |  | Mesaj kaydı |
 | `failure_type` | varchar |  | Hatanın türü |
@@ -1239,6 +1304,7 @@ SMS kayıtları
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
+| `record_company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 | `mail_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
 | `mailing_id` | [`mailing_mailing`](23-anket-bulten.md#mailing_mailing) | `mailing_mailing.id` alanına eşit |
 
@@ -1285,6 +1351,7 @@ SMS ile bildirim ve gönderim izi eşlemesi
 |---|---|---|---|
 | `sms_uuid` | varchar |  | SMS kimliği |
 | `mail_notification_id` | integer |  | Bildirim |
+| `sms_twilio_sid` | varchar |  | Twilio'daki mesaj numarası [`sms_twilio` modülü] |
 | `mailing_trace_id` | integer |  | Gönderim izi [`mass_mailing_sms` modülü] |
 
 **Boş olamaz:** `sms_uuid`
@@ -1335,6 +1402,10 @@ Müşteri puanları
 | `consumed` | boolean |  | Puan verildi mi? |
 | `rated_on` | timestamp |  | Puanlama zamanı |
 | `publisher_comment` | text |  | Şirketin yanıtı [`portal_rating` modülü] |
+| `parent_res_name` | varchar |  | Üst kaydın adı |
+| `parent_res_model_id` | integer |  | Üst kaydın model kaydı |
+| `publisher_id` | integer |  | Yanıtı yazan [`portal_rating` modülü] |
+| `publisher_datetime` | timestamp |  | Yanıtın yazıldığı zaman [`portal_rating` modülü] |
 | `res_name` | varchar |  | Bağlı kaydın adı |
 | `res_model_id` | integer |  | Bağlı kaydın modeli |
 | `res_model` | varchar |  | Bağlı kaydın model adı |
@@ -1345,14 +1416,14 @@ Müşteri puanları
 
 **Boş olamaz:** `res_id`
 
-**Açıklanmayan diğer sütunlar:** `parent_res_name`, `parent_res_model_id`, `publisher_id`, `publisher_datetime`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `rated_partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
+| `parent_res_model_id` | [`ir_model`](24-sistem.md#ir_model) | `ir_model.id` alanına eşit |
+| `publisher_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `res_model_id` | [`ir_model`](24-sistem.md#ir_model) | `ir_model.id` alanına eşit |
 | `message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
 
@@ -1377,11 +1448,26 @@ Müşteri puanları
 | `kpi_account_total_revenue` | boolean |  | Gelir gösterilsin mi? [`account` modülü] |
 | `kpi_all_sale_total` | boolean |  | Satış toplamı gösterilsin mi? [`sale_management` modülü] |
 | `kpi_crm_lead_created` | boolean |  | Yeni aday sayısı gösterilsin mi? [`crm` modülü] |
+| `kpi_crm_opportunities_won` | boolean |  | Kazanılan fırsatlar gösterilsin mi? [`crm` modülü] |
+| `kpi_nbr_of_registrations` | boolean |  | Etkinlik kayıtları gösterilsin mi? [`event` modülü] |
+| `kpi_livechat_rating` | boolean |  | Canlı destek memnuniyeti gösterilsin mi? [`im_livechat` modülü] |
+| `kpi_livechat_conversations` | boolean |  | Canlı destek görüşme sayısı gösterilsin mi? [`im_livechat` modülü] |
+| `kpi_livechat_response` | boolean |  | Canlı destek yanıt süresi gösterilsin mi? [`im_livechat` modülü] |
+| `kpi_project_task_opened` | boolean |  | Açık görevler gösterilsin mi? [`project` modülü] |
+| `kpi_stock_delivery_count` | boolean |  | Sevkiyat sayısı gösterilsin mi? [`stock` modülü] |
+| `kpi_stock_receipt_count` | boolean |  | Teslim alma sayısı gösterilsin mi? [`stock` modülü] |
+| `kpi_nbr_of_answers` | boolean |  | Anket katılımcı sayısı gösterilsin mi? [`survey` modülü] |
+| `kpi_nbr_of_certified_participants` | boolean |  | Sertifika alan sayısı gösterilsin mi? [`survey` modülü] |
+| `kpi_website_visitor_count` | boolean |  | Site ziyaretçi sayısı gösterilsin mi? [`website` modülü] |
+| `kpi_website_track_count` | boolean |  | İzlenen sayfa sayısı gösterilsin mi? [`website` modülü] |
+| `kpi_hr_recruitment_new_colleagues` | boolean |  | Yeni çalışan sayısı gösterilsin mi? [`hr_recruitment` modülü] |
+| `kpi_pos_total` | boolean |  | Kasa satışı gösterilsin mi? [`point_of_sale` modülü] |
+| `kpi_nbr_of_certified_attendees` | boolean |  | Kursta sertifika alan sayısı gösterilsin mi? [`website_slides` modülü] |
+| `kpi_nbr_of_new_attendees` | boolean |  | Yeni kurs katılımcısı sayısı gösterilsin mi? [`website_slides` modülü] |
+| `kpi_website_sale_total` | boolean |  | Mağaza satışı gösterilsin mi? [`website_sale` modülü] |
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `periodicity`
-
-**Açıklanmayan diğer sütunlar:** `kpi_crm_opportunities_won`, `kpi_nbr_of_registrations`, `kpi_project_task_opened`, `kpi_stock_delivery_count`, `kpi_stock_receipt_count`, `kpi_nbr_of_answers`, `kpi_nbr_of_certified_participants`, `kpi_website_visitor_count`, `kpi_website_track_count`, `kpi_hr_recruitment_new_colleagues`, `kpi_pos_total`, `kpi_website_sale_total`
 
 **İlişkiler**
 
@@ -1389,7 +1475,7 @@ Müşteri puanları
 |---|---|---|
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `digest_digest_res_users_rel` (`digest_digest_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+**Çoktan çoğa ilişki tabloları:** [`digest_digest_res_users_rel`](25-iliski-tablolari.md#digest_digest_res_users_rel) (`digest_digest_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
 
 ## digest_tip
 
@@ -1414,4 +1500,279 @@ Müşteri puanları
 |---|---|---|
 | `group_id` | [`res_groups`](01-kisi-sirket-kullanici.md#res_groups) | `res_groups.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `digest_tip_res_users_rel` (`digest_tip_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+**Çoktan çoğa ilişki tabloları:** [`digest_tip_res_users_rel`](25-iliski-tablolari.md#digest_tip_res_users_rel) (`digest_tip_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+
+## mail_group
+
+E-posta grupları
+
+> Odoo modeli `mail.group`, `mail_group` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | jsonb |  | Grup adı [çevrilebilir] |
+| `is_closed` | boolean |  | Kapatıldı mı? |
+| `moderation` | boolean |  | Mesajlar onaydan geçsin mi? |
+| `moderation_notify` | boolean |  | Onay bekleyene bildirim gönderilsin mi? |
+| `moderation_notify_msg` | text |  | Onay bildirimi metni |
+| `moderation_guidelines` | boolean |  | Yeni üyelere kurallar gönderilsin mi? |
+| `moderation_guidelines_msg` | text |  | Kurallar metni |
+| `access_mode` | varchar |  | Kimler görür? (public: Herkes, members: Üyeler, groups: Seçilen yetki grubu) |
+| `access_group_id` | integer |  | Erişebilen yetki grubu |
+| `alias_id` | integer |  | Bağlı e-posta takma adı |
+| `description` | text |  | Açıklama |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
+
+**Boş olamaz:** `name`, `access_mode`, `alias_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `access_group_id` | [`res_groups`](01-kisi-sirket-kullanici.md#res_groups) | `res_groups.id` alanına eşit |
+| `alias_id` | [`mail_alias`](#mail_alias) | `mail_alias.id` alanına eşit |
+
+**Çoktan çoğa ilişki tabloları:** [`mail_group_moderator_rel`](25-iliski-tablolari.md#mail_group_moderator_rel) (`mail_group_id`, `res_users_id` → [`res_users`](01-kisi-sirket-kullanici.md#res_users))
+
+## mail_group_member
+
+E-posta grubu üyeleri
+
+> Odoo modeli `mail.group.member`, `mail_group` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `partner_id` | integer |  | Üyenin cari kartı |
+| `mail_group_id` | integer |  | E-posta grubu |
+| `email` | varchar |  | E-posta adresi |
+| `email_normalized` | varchar |  | Karşılaştırma için sadeleştirilmiş e-posta adresi |
+
+**Boş olamaz:** `mail_group_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
+| `mail_group_id` | [`mail_group`](#mail_group) | `mail_group.id` alanına eşit |
+
+## mail_group_message
+
+E-posta grubu mesajları
+
+> Odoo modeli `mail.group.message`, `mail_group` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `mail_group_id` | integer |  | E-posta grubu |
+| `email_from_normalized` | varchar |  | Gönderenin sadeleştirilmiş adresi |
+| `group_message_parent_id` | integer |  | Yanıtladığı mesaj |
+| `moderation_status` | varchar |  | Durum (pending_moderation: Onay bekliyor, accepted: Kabul edildi, rejected: Reddedildi) |
+| `moderator_id` | integer |  | Onaylayan |
+| `mail_message_id` | integer |  | Mesaj kaydı |
+
+**Boş olamaz:** `mail_group_id`, `moderation_status`, `mail_message_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `mail_group_id` | [`mail_group`](#mail_group) | `mail_group.id` alanına eşit |
+| `group_message_parent_id` | [`mail_group_message`](#mail_group_message) | `mail_group_message.id` alanına eşit |
+| `moderator_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `mail_message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
+
+## mail_group_moderation
+
+E-posta grubunda her zaman izin verilen veya engellenen adresler
+
+> Odoo modeli `mail.group.moderation`, `mail_group` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `mail_group_id` | integer |  | E-posta grubu |
+| `status` | varchar |  | Kural (allow: İzin ver, ban: Engelle) |
+| `email` | varchar |  | E-posta adresi |
+
+**Boş olamaz:** `mail_group_id`, `status`, `email`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `mail_group_id` | [`mail_group`](#mail_group) | `mail_group.id` alanına eşit |
+
+## mail_ice_server
+
+Görüntülü görüşme bağlantı sunucuları
+
+> Odoo modeli `mail.ice.server`, `mail` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `server_type` | varchar |  | Tür (stun: STUN, turn: TURN) |
+| `uri` | varchar |  | Adres |
+| `username` | varchar |  | Kullanıcı adı |
+| `credential` | varchar |  | Parola (sorgulamayın) |
+
+**Boş olamaz:** `server_type`, `uri`
+
+## mail_call_artifact
+
+Görüşme kayıtları ve dökümleri
+
+> Odoo modeli `mail.call.artifact`, `mail` modülüyle gelir.
+
+> 20.0'da geldi, 18.0 ve 19.0'da yoktur.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `discuss_call_history_id` | integer |  | Görüşme |
+| `recording_started_by_id` | integer |  | Kaydı başlatan |
+| `recording_upload_pending` | boolean |  | Kayıt yüklenmeyi bekliyor mu? |
+| `start_ms` | integer |  | Bölümün başlangıcı (milisaniye) |
+| `end_ms` | integer |  | Bölümün bitişi (milisaniye) |
+
+**Boş olamaz:** `start_ms`, `end_ms`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `discuss_call_history_id` | [`discuss_call_history`](#discuss_call_history) | `discuss_call_history.id` alanına eşit |
+| `recording_started_by_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+
+## discuss_gif_favorite
+
+Sık kullanılan hareketli görseller
+
+> Odoo modeli `discuss.gif.favorite`, `mail` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `tenor_gif_id` | varchar |  | Görselin Tenor'daki numarası |
+
+**Boş olamaz:** `tenor_gif_id`
+
+## discuss_voice_metadata
+
+Sesli mesaj olan dosyalar
+
+> Odoo modeli `discuss.voice.metadata`, `mail` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `attachment_id` | integer |  | Dosya |
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `attachment_id` | [`ir_attachment`](24-sistem.md#ir_attachment) | `ir_attachment.id` alanına eşit |
+
+## snailmail_letter
+
+Postayla gönderilen belgeler
+
+> Odoo modeli `snailmail.letter`, `snailmail` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `partner_id` | integer |  | Alıcı |
+| `state` | varchar |  | Durum (pending: Sırada, process: İşleniyor, sent: Gönderildi, error: Hata, canceled: İptal) |
+| `user_id` | integer |  | Kullanıcı (sorumlu) |
+| `model` | varchar |  | Belgenin modeli |
+| `res_id` | integer |  | Belgenin numarası |
+| `report_template` | integer |  | Yazdırılan rapor |
+| `attachment_id` | integer |  | Dosya |
+| `cover` | boolean |  | Kapak sayfası var mı? |
+| `duplex` | boolean |  | İki yüzlü mü? |
+| `color` | boolean |  | Renkli mi? |
+| `error_code` | varchar |  | Hata kodu |
+| `info_msg` | text |  | Bilgi mesajı |
+| `letter_uid` | varchar |  | Posta hizmetindeki numara |
+| `street` | varchar |  | Adres |
+| `street2` | varchar |  | Adres 2 |
+| `zip` | varchar |  | Posta kodu |
+| `city` | varchar |  | Şehir veya ilçe |
+| `state_id` | integer |  | İl |
+| `country_id` | integer |  | Ülke |
+| `company_id` | integer |  | Şirket |
+| `message_id` | integer |  | Mesaj |
+
+**Boş olamaz:** `partner_id`, `state`, `model`, `res_id`, `company_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
+| `user_id` | [`res_users`](01-kisi-sirket-kullanici.md#res_users) | `res_users.id` alanına eşit |
+| `report_template` | [`ir_act_report_xml`](24-sistem.md#ir_act_report_xml) | `ir_act_report_xml.id` alanına eşit |
+| `attachment_id` | [`ir_attachment`](24-sistem.md#ir_attachment) | `ir_attachment.id` alanına eşit |
+| `state_id` | [`res_country_state`](01-kisi-sirket-kullanici.md#res_country_state) | `res_country_state.id` alanına eşit |
+| `country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
+| `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
+| `message_id` | [`mail_message`](#mail_message) | `mail_message.id` alanına eşit |
+
+## sms_twilio_number
+
+Twilio'daki gönderici numaralar
+
+> Odoo modeli `sms.twilio.number`, `sms_twilio` modülüyle gelir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `number` | varchar |  | Telefon numarası |
+| `country_id` | integer |  | Ülke |
+| `company_id` | integer |  | Şirket |
+| `sequence` | integer |  | Sıra |
+
+**Boş olamaz:** `number`, `country_id`, `company_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
+| `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |

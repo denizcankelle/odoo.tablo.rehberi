@@ -40,6 +40,15 @@ Kodlar Odoo 20.0 Community kaynak kodundan alındı. Ek modüller yeni kod ekley
 | Kim neyi değiştirdi? | [`mail_tracking_value`](../moduller/21-mesajlasma.md#mail_tracking_value), [`mail_message`](../moduller/21-mesajlasma.md#mail_message) |
 | Kullanıcı ve yetki | [`res_users`](../moduller/01-kisi-sirket-kullanici.md#res_users), [`res_groups`](../moduller/01-kisi-sirket-kullanici.md#res_groups), [`res_groups_users_rel`](../moduller/25-iliski-tablolari.md#res_groups_users_rel) |
 | Şirket | [`res_company`](../moduller/01-kisi-sirket-kullanici.md#res_company) |
+| Toplu e-posta sonuçları | [`mailing_mailing`](../moduller/23-anket-bulten.md#mailing_mailing), [`mailing_trace`](../moduller/23-anket-bulten.md#mailing_trace) |
+| Etkinlik ve katılımcı | [`event_event`](../moduller/22-etkinlik.md#event_event), [`event_registration`](../moduller/22-etkinlik.md#event_registration), program [`event_track`](../moduller/22-etkinlik.md#event_track) |
+| Anket yanıtları | [`survey_user_input`](../moduller/23-anket-bulten.md#survey_user_input), [`survey_user_input_line`](../moduller/23-anket-bulten.md#survey_user_input_line) |
+| Kurs ve katılımcı ilerlemesi | [`slide_channel`](../moduller/28-e-ogrenme.md#slide_channel), [`slide_channel_partner`](../moduller/28-e-ogrenme.md#slide_channel_partner), [`slide_slide_partner`](../moduller/28-e-ogrenme.md#slide_slide_partner) |
+| Canlı destek görüşmesi | [`discuss_channel`](../moduller/21-mesajlasma.md#discuss_channel), [`im_livechat_channel_member_history`](../moduller/29-canli-destek.md#im_livechat_channel_member_history) |
+| Blog ve forum | [`blog_post`](../moduller/27-blog-forum.md#blog_post), [`forum_post`](../moduller/27-blog-forum.md#forum_post) |
+| Web sitesi ziyareti | [`website_visitor`](../moduller/18-web-magaza.md#website_visitor), [`website_track`](../moduller/18-web-magaza.md#website_track) |
+| Yemek siparişi | [`lunch_order`](../moduller/31-yemek.md#lunch_order), [`lunch_cashmove`](../moduller/31-yemek.md#lunch_cashmove) |
+| Ödemede kesilen stopaj | [`account_payment_withholding_line`](../moduller/02-muhasebe.md#account_payment_withholding_line) |
 
 ## Temel kavramlar
 
@@ -133,7 +142,28 @@ Odoo'nun analiz ekranlarındaki her model bir tablo değildir:
 
 ### Community ve Enterprise
 
-Bu rehber açık kaynaklı Community sürümünü anlatır. Enterprise lisanslı modüllerin (mali rapor ekranları, bordro, kalite, belge yönetimi, abonelik, kiralama, planlama gibi) tabloları kaynak kodu herkese açık olmadığı için burada yoktur. Veritabanınızda bu rehberde olmayan bir tablo görürseniz Enterprise'dan, ek bir modülden veya bir Odoo eklentisinden gelmiş olabilir.
+Bu rehber açık kaynaklı Community sürümünü anlatır. Enterprise modüllerinin kaynak kodu herkese açık olmadığı için tabloları burada yoktur. Community kaynağında bulunmayan başlıca konular:
+
+- **Muhasebe:** mali rapor ekranları, bütçe, sabit kıymet ve amortisman, konsolidasyon, otomatik banka bağlantısı
+- **Satış:** abonelik, kiralama
+- **Üretim ve stok:** kalite kontrol, ürün yaşam döngüsü (PLM), ana üretim planı, barkod uygulaması
+- **İnsan kaynakları:** bordro, vardiya planlama, performans değerlendirme, çalışan önerisi
+- **Hizmet:** yardım masası, saha hizmeti, randevu
+- **Belge ve iletişim:** belge yönetimi, elektronik imza, onaylar, bilgi bankası, WhatsApp, telefon (VoIP)
+- **Pazarlama:** pazarlama otomasyonu, sosyal medya yönetimi
+- **Diğer:** Odoo Studio
+
+Veritabanınızda bu rehberde olmayan bir tablo görürseniz Enterprise'dan, ek bir modülden veya bir Odoo eklentisinden gelmiş olabilir. Hangi modülün açtığını şöyle bulun:
+
+```sql
+SELECT m.model, d.module
+FROM ir_model m
+JOIN ir_model_data d ON d.model = 'ir.model' AND d.res_id = m.id
+WHERE m.model = 'sale.order'
+ORDER BY d.id;
+```
+
+İlk satırdaki modül çoğunlukla tabloyu açan, sonrakiler ona alan ekleyen modüllerdir.
 
 ## Kod listeleri
 
@@ -284,6 +314,40 @@ Bir hareketin anlamını iki ucundaki konumlar verir:
 | `draft` | Yeni |
 | `paid` | Ödendi, oturum açık |
 | `done` | Oturum kapandı, muhasebeleşti |
+| `cancel` | İptal |
+
+### `mailing_trace.trace_status`: toplu gönderim sonucu
+
+| Kod | Anlamı |
+|---|---|
+| `outgoing` | Sırada |
+| `process` | İşleniyor |
+| `pending` | Gönderildi, teslim bilgisi bekleniyor |
+| `sent` | Teslim edildi |
+| `open` | Açıldı |
+| `reply` | Yanıtlandı |
+| `bounce` | Geri döndü |
+| `error` | Hata |
+| `cancel` | Gönderilmedi (engelli, hatalı veya yinelenen adres) |
+
+Durumlar birbirinin yerini alır: açılan e-postanın durumu `sent` değil `open` olur. Ulaşan sayısı için `sent`, `open` ve `reply` toplanır.
+
+### `slide_channel_partner.member_status`: kurs katılımı
+
+| Kod | Anlamı |
+|---|---|
+| `invited` | Davet edildi, katılmadı |
+| `joined` | Katıldı, başlamadı |
+| `ongoing` | Sürüyor |
+| `completed` | Bitirdi |
+
+### `event_registration.state`: etkinlik katılımı
+
+| Kod | Anlamı |
+|---|---|
+| `draft` | Onaysız |
+| `open` | Kayıtlı |
+| `done` | Katıldı |
 | `cancel` | İptal |
 
 ## Bir kodun anlamını veritabanından bulmak

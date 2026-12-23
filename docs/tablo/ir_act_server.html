@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ir_act_server tablosu: Sunucu işlemleri (otomatik adımlar) | Odoo</title>
-<meta name="description" content="Odoo ir_act_server tablosu: Sunucu işlemleri (otomatik adımlar). 25 alanın Türkçe açıklaması ve tipi: name, code, state, type, usage, model_id.">
+<meta name="description" content="Odoo ir_act_server tablosu: Sunucu işlemleri (otomatik adımlar). 50 alanın Türkçe açıklaması ve tipi: name, code, state, type, usage, model_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/ir_act_server.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -31,6 +31,31 @@
 <tr><td><code>evaluation_type</code></td><td>Değerin türü (value: Sabit, sequence: Numara serisi, equation: Hesaplama)</td><td>varchar</td></tr>
 <tr><td><code>base_automation_id</code></td><td>Bağlı otomasyon kuralı [<code>base_automation</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>webhook_url</code></td><td>Web bildirimi adresi</td><td>varchar</td></tr>
+<tr><td><code>activity_user_id</code></td><td>Açılacak aktivitenin sorumlusu [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>activity_summary</code></td><td>Açılacak aktivitenin özeti [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>activity_note</code></td><td>Açılacak aktivitenin notu [<code>mail</code> modülü]</td><td>text</td></tr>
+<tr><td><code>activity_date_deadline_range</code></td><td>Aktivitenin kaç birim sonra biteceği [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>activity_date_deadline_range_type</code></td><td>Aktivite süresinin birimi (days: Gün, weeks: Hafta, months: Ay) [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>activity_user_type</code></td><td>Aktivite sorumlusunun seçimi (specific: Belirli kullanıcı, role: Belirli rol, generic: Kayıttaki alandan) [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>activity_user_field_name</code></td><td>Sorumlunun alındığı alan [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>activity_role_id</code></td><td>Aktiviteden sorumlu rol [<code>mail</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>automated_name</code></td><td>Sistemin verdiği ad</td><td>varchar</td></tr>
+<tr><td><code>link_field_id</code></td><td>Yeni kaydın bağlanacağı alan</td><td>integer</td></tr>
+<tr><td><code>update_field_id</code></td><td>Güncellenecek alan</td><td>integer</td></tr>
+<tr><td><code>update_property</code></td><td>Güncellenecek ek alan (özellik)</td><td>varchar</td></tr>
+<tr><td><code>update_related_model_id</code></td><td>Güncellenen alanın bağlı olduğu model</td><td>integer</td></tr>
+<tr><td><code>update_m2m_operation</code></td><td>Çoklu bağlantıda işlem (add: Ekle, remove: Çıkar, set: Bununla değiştir, clear: Boşalt)</td><td>varchar</td></tr>
+<tr><td><code>update_boolean_value</code></td><td>Mantıksal alana yazılacak değer (true: Evet, false: Hayır)</td><td>varchar</td></tr>
+<tr><td><code>html_value</code></td><td>HTML alana yazılacak değer</td><td>text</td></tr>
+<tr><td><code>resource_ref</code></td><td>Bağlantı alanına yazılacak kayıt (model,numara)</td><td>varchar</td></tr>
+<tr><td><code>selection_value</code></td><td>Seçmeli alana yazılacak değer</td><td>integer</td></tr>
+<tr><td><code>property_selection</code></td><td>Seçmeli ek alana yazılacak değer</td><td>varchar</td></tr>
+<tr><td><code>followers_type</code></td><td>Eklenecek izleyiciler (specific: Belirli kişiler, generic: Kayıttaki alandan) [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>followers_partner_field_name</code></td><td>İzleyicilerin alındığı alan [<code>mail</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>mail_post_autofollow</code></td><td>Alıcılar kaydın izleyicisi olsun mu? [<code>mail</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>log_note_note</code></td><td>Yazılacak iç not [çevrilebilir, <code>mail</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>website_path</code></td><td>İşlemi çağıran web adresi [<code>website</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>website_published</code></td><td>Web sitesinden çağrılabilir mi? [<code>website</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>path</code></td><td>Yol</td><td>varchar</td></tr>
 <tr><td><code>help</code></td><td>Yardım metni [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>explanation</code></td><td>Kaydın ne işe yaradığını anlatan metin</td><td>text</td></tr>
@@ -50,6 +75,12 @@
 <tr><td><code>model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
 <tr><td><code>crud_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
 <tr><td><code>base_automation_id</code></td><td><a href="base_automation.html"><code>base_automation</code></a></td><td>base_automation.id alanına eşit</td></tr>
+<tr><td><code>activity_user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>activity_role_id</code></td><td><a href="res_role.html"><code>res_role</code></a></td><td>res_role.id alanına eşit</td></tr>
+<tr><td><code>link_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+<tr><td><code>update_field_id</code></td><td><a href="ir_model_fields.html"><code>ir_model_fields</code></a></td><td>ir_model_fields.id alanına eşit</td></tr>
+<tr><td><code>update_related_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
+<tr><td><code>selection_value</code></td><td><a href="ir_model_fields_selection.html"><code>ir_model_fields_selection</code></a></td><td>ir_model_fields_selection.id alanına eşit</td></tr>
 <tr><td><code>binding_model_id</code></td><td><a href="ir_model.html"><code>ir_model</code></a></td><td>ir_model.id alanına eşit</td></tr>
 <tr><td><code>parent_id</code></td><td><a href="ir_act_server.html"><code>ir_act_server</code></a></td><td>ir_act_server.id alanına eşit</td></tr>
 <tr><td><code>sequence_id</code></td><td><a href="ir_sequence.html"><code>ir_sequence</code></a></td><td>ir_sequence.id alanına eşit</td></tr>
@@ -59,7 +90,7 @@
 <tr><td><code>activity_plan_id</code></td><td><a href="mail_activity_plan.html"><code>mail_activity_plan</code></a></td><td>mail_activity_plan.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="website_snippet_filter.html"><code>website_snippet_filter</code></a>, <a href="ir_cron.html"><code>ir_cron</code></a>, <a href="ir_act_server_group_rel.html"><code>ir_act_server_group_rel</code></a></p>
+<p><a href="website_snippet_filter.html"><code>website_snippet_filter</code></a>, <a href="ir_cron.html"><code>ir_cron</code></a>, <a href="ir_actions_server_history.html"><code>ir_actions_server_history</code></a>, <a href="ir_act_server_group_rel.html"><code>ir_act_server_group_rel</code></a>, <a href="ir_act_server_mail_message_subtype_rel.html"><code>ir_act_server_mail_message_subtype_rel</code></a>, <a href="ir_act_server_res_partner_rel.html"><code>ir_act_server_res_partner_rel</code></a>, <a href="ir_act_server_webhook_field_rel.html"><code>ir_act_server_webhook_field_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/24-sistem.md#ir_act_server">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

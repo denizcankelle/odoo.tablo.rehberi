@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>maintenance_equipment tablosu: Bakımı yapılan ekipmanlar | Odoo</title>
-<meta name="description" content="Odoo maintenance_equipment tablosu: Bakımı yapılan ekipmanlar. 26 alanın Türkçe açıklaması ve tipi: name, partner_id, employee_id, serial_no, model, category_id.">
+<meta name="description" content="Odoo maintenance_equipment tablosu: Bakımı yapılan ekipmanlar. 28 alanın Türkçe açıklaması ve tipi: name, partner_id, employee_id, serial_no, model, category_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/maintenance_equipment.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -38,6 +38,8 @@
 <tr><td><code>expected_mtbf</code></td><td>Arızalar arası beklenen süre (gün)</td><td>integer</td></tr>
 <tr><td><code>location_id</code></td><td>Stok konumu [<code>stock_maintenance</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>cost</code></td><td>Alış bedeli</td><td>double precision</td></tr>
+<tr><td><code>equipment_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
+<tr><td><code>equipment_req_properties_definition</code></td><td>Bakım isteklerindeki ek alanların tanımı</td><td>jsonb</td></tr>
 <tr><td><code>maintenance_team_id</code></td><td>Bakım ekibi</td><td>integer</td></tr>
 <tr><td><code>technician_user_id</code></td><td>Teknisyen</td><td>integer</td></tr>
 <tr><td><code>note</code></td><td>Not</td><td>text</td></tr>

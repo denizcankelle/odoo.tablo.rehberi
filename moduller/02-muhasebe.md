@@ -1,27 +1,27 @@
 # Muhasebe ve Fatura Modülü
 
-[← Ana sayfa](../README.md) · 35 tablo
+[← Ana sayfa](../README.md) · 36 tablo
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`account_move`](#account_move) | Muhasebe belgeleri: fiş, fatura, iade, makbuz | 80 |
+| [`account_move`](#account_move) | Muhasebe belgeleri: fiş, fatura, iade, makbuz | 83 |
 | [`account_move_line`](#account_move_line) | Muhasebe kalemleri (fiş ve fatura satırları) | 61 |
 | [`account_account`](#account_account) | Hesap planı | 14 |
 | [`account_account_tag`](#account_account_tag) | Hesap ve vergi etiketleri | 5 |
-| [`account_journal`](#account_journal) | Yevmiyeler (satış, alış, banka, kasa) | 32 |
+| [`account_journal`](#account_journal) | Yevmiyeler (satış, alış, banka, kasa) | 34 |
 | [`account_journal_group`](#account_journal_group) | Yevmiye grupları | 2 |
-| [`account_payment`](#account_payment) | Ödeme ve tahsilatlar | 33 |
+| [`account_payment`](#account_payment) | Ödeme ve tahsilatlar | 37 |
 | [`account_payment_method`](#account_payment_method) | Ödeme yöntemi türleri | 3 |
 | [`account_payment_method_line`](#account_payment_method_line) | Yevmiyelere tanımlı ödeme yöntemleri | 6 |
 | [`account_payment_term`](#account_payment_term) | Ödeme koşulları | 10 |
 | [`account_payment_term_line`](#account_payment_term_line) | Ödeme koşulunun taksitleri | 6 |
 | [`account_partial_reconcile`](#account_partial_reconcile) | Kapamalar: bir borç kalemi ile bir alacak kaleminin eşleşmesi | 12 |
 | [`account_full_reconcile`](#account_full_reconcile) | Tam kapama grupları | 1 |
-| [`account_bank_statement`](#account_bank_statement) | Banka ve kasa ekstreleri | 11 |
+| [`account_bank_statement`](#account_bank_statement) | Banka ve kasa ekstreleri | 12 |
 | [`account_bank_statement_line`](#account_bank_statement_line) | Banka ve kasa hareketleri | 20 |
 | [`account_reconcile_model`](#account_reconcile_model) | Banka mutabakat kuralları | 17 |
 | [`account_reconcile_model_line`](#account_reconcile_model_line) | Mutabakat kuralının karşı kayıt satırları | 10 |
-| [`account_tax`](#account_tax) | Vergiler | 24 |
+| [`account_tax`](#account_tax) | Vergiler | 26 |
 | [`account_tax_group`](#account_tax_group) | Vergi grupları (belgedeki toplam satırları) | 6 |
 | [`account_tax_repartition_line`](#account_tax_repartition_line) | Vergi dağıtım satırları: verginin hangi hesaba, hangi oranda yazılacağı | 8 |
 | [`account_fiscal_position`](#account_fiscal_position) | Mali konumlar: vergi ve hesap eşleme kuralları | 13 |
@@ -29,16 +29,17 @@
 | [`account_cash_rounding`](#account_cash_rounding) | Nakit yuvarlama yöntemleri | 9 |
 | [`account_incoterms`](#account_incoterms) | Teslim şekilleri (Incoterms) | 3 |
 | [`account_lock_exception`](#account_lock_exception) | Kilit tarihi istisnaları | 8 |
-| [`account_report`](#account_report) | Mali rapor tanımları | 17 |
-| [`account_report_line`](#account_report_line) | Mali rapor satırları | 12 |
+| [`account_report`](#account_report) | Mali rapor tanımları | 35 |
+| [`account_report_line`](#account_report_line) | Mali rapor satırları | 13 |
 | [`account_report_expression`](#account_report_expression) | Mali rapor satırlarının hesaplama ifadeleri | 11 |
-| [`account_report_column`](#account_report_column) | Mali rapor sütunları | 7 |
-| [`account_report_external_value`](#account_report_external_value) | Mali raporlara elle girilen veya devreden değerler | 6 |
+| [`account_report_column`](#account_report_column) | Mali rapor sütunları | 8 |
+| [`account_report_external_value`](#account_report_external_value) | Mali raporlara elle girilen veya devreden değerler | 8 |
 | [`account_edi_format`](#account_edi_format) | Elektronik belge biçimleri | 2 |
 | [`account_edi_document`](#account_edi_document) | Belgelerin elektronik gönderim kayıtları | 6 |
-| [`account_edi_proxy_client_user`](#account_edi_proxy_client_user) | Elektronik belge aracı sunucusu kullanıcıları | 7 |
+| [`account_edi_proxy_client_user`](#account_edi_proxy_client_user) | Elektronik belge aracı sunucusu kullanıcıları | 10 |
 | [`account_peppol_clarification`](#account_peppol_clarification) | Peppol yanıtlarında kullanılan açıklama kodları | 4 |
 | [`account_peppol_response`](#account_peppol_response) | Peppol belge yanıtları | 4 |
+| [`account_payment_withholding_line`](#account_payment_withholding_line) | Ödemelerde kesilen stopaj satırları | 17 |
 
 ## account_move
 
@@ -121,6 +122,9 @@ Muhasebe belgeleri: fiş, fatura, iade, makbuz
 | `taxable_supply_date` | date |  | Vergiyi doğuran olayın tarihi |
 | `import_source_attachment_id` | integer |  | İçeri alınan kaynak dosya |
 | `document_tax_mode` | varchar |  | Satır fiyatları (tax_excluded: Vergi hariç, tax_included: Vergi dahil) |
+| `has_grouped_lines` | boolean |  | Elektronik faturada satırlar gruplandı mı? [`account_edi_ubl_cii` modülü] |
+| `withholding_total_amount_currency` | numeric |  | Hesaplanan stopaj (belge para birimi) [`l10n_account_withholding_tax` modülü] |
+| `withholding_deducted_amount_currency` | numeric |  | Ödemelerde kesilen stopaj (belge para birimi) [`l10n_account_withholding_tax` modülü] |
 | `sequence_number` | integer |  | Numaranın sayı bölümü |
 | `qr_code_method` | varchar |  | QR kod yöntemi |
 | `preferred_payment_method_line_id` | integer |  | Tercih edilen ödeme yöntemi |
@@ -136,8 +140,6 @@ Muhasebe belgeleri: fiş, fatura, iade, makbuz
 | `website_id` | integer |  | Geçerli olduğu web sitesi; boşsa hepsi [`website_sale` modülü] |
 
 **Boş olamaz:** `date`, `state`, `move_type`, `journal_id`, `auto_post`, `review_state`, `currency_id`
-
-**Açıklanmayan diğer sütunlar:** `has_grouped_lines`
 
 **İlişkiler**
 
@@ -176,7 +178,7 @@ Muhasebe belgeleri: fiş, fatura, iade, makbuz
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 | `website_id` | [`website`](18-web-magaza.md#website) | `website.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`account_invoice_transaction_rel`](25-iliski-tablolari.md#account_invoice_transaction_rel) (`invoice_id`, `transaction_id` → [`payment_transaction`](04-cevrimici-odeme.md#payment_transaction)); [`account_move__account_payment`](25-iliski-tablolari.md#account_move__account_payment) (`invoice_id`, `payment_id` → [`account_payment`](#account_payment)); `adjusting_entries__account_move` (`move_id`, `adjusting_entry_move_id` → [`account_move`](#account_move)); `refunded_invoices` (`refund_account_move`, `original_account_move` → [`account_move`](#account_move)); `wip_move_production_rel` (`move_id`, `production_id` → [`mrp_production`](10-uretim.md#mrp_production))
+**Çoktan çoğa ilişki tabloları:** [`account_invoice_transaction_rel`](25-iliski-tablolari.md#account_invoice_transaction_rel) (`invoice_id`, `transaction_id` → [`payment_transaction`](04-cevrimici-odeme.md#payment_transaction)); [`account_move__account_payment`](25-iliski-tablolari.md#account_move__account_payment) (`invoice_id`, `payment_id` → [`account_payment`](#account_payment)); [`adjusting_entries__account_move`](25-iliski-tablolari.md#adjusting_entries__account_move) (`move_id`, `adjusting_entry_move_id` → [`account_move`](#account_move)); [`refunded_invoices`](25-iliski-tablolari.md#refunded_invoices) (`refund_account_move`, `original_account_move` → [`account_move`](#account_move)); [`wip_move_production_rel`](25-iliski-tablolari.md#wip_move_production_rel) (`move_id`, `production_id` → [`mrp_production`](10-uretim.md#mrp_production))
 
 ## account_move_line
 
@@ -392,6 +394,8 @@ Yevmiyeler (satış, alış, banka, kasa)
 | `incoming_einvoice_notification_email` | varchar |  | Gelen e-fatura bildirimlerinin adresi |
 | `check_sequence_id` | integer |  | Çek numara serisi [`account_check_printing` modülü] |
 | `check_manual_sequencing` | boolean |  | Çek numarası elle mi verilir? [`account_check_printing` modülü] |
+| `disable_dashboard_graph` | boolean |  | Panodaki grafik kapalı mı? |
+| `bank_check_printing_layout` | varchar |  | Çek baskı tasarımı [`account_check_printing` modülü] |
 | `alias_id` | integer |  | Bağlı e-posta takma adı |
 | `invoice_template_pdf_report_id` | integer |  | Kullanılacak fatura çıktısı |
 | `profit_account_id` | integer |  | Kâr hesabı |
@@ -404,8 +408,6 @@ Yevmiyeler (satış, alış, banka, kasa)
 | `color` | integer |  | Ekranda kullanılan renk numarası |
 
 **Boş olamaz:** `name`, `code`, `type`, `invoice_reference_type`, `invoice_reference_model`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `disable_dashboard_graph`, `bank_check_printing_layout`
 
 **İlişkiler**
 
@@ -425,7 +427,7 @@ Yevmiyeler (satış, alış, banka, kasa)
 | `l10n_tr_default_sales_return_account_id` | [`account_account`](#account_account) | `account_account.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_edi_format_account_journal_rel` (`account_journal_id`, `account_edi_format_id` → [`account_edi_format`](#account_edi_format))
+**Çoktan çoğa ilişki tabloları:** [`account_edi_format_account_journal_rel`](25-iliski-tablolari.md#account_edi_format_account_journal_rel) (`account_journal_id`, `account_edi_format_id` → [`account_edi_format`](#account_edi_format))
 
 ## account_journal_group
 
@@ -479,6 +481,9 @@ Yevmiye grupları
 | `payment_token_id` | integer |  | Kayıtlı kart [`account_payment` modülü] |
 | `source_payment_id` | integer |  | İade edilen ödeme [`account_payment` modülü] |
 | `pos_payment_method_id` | integer |  | Satış noktası ödeme yöntemi [`point_of_sale` modülü] |
+| `return_partner_bank_id` | integer |  | İade ödemesinin yapılacağı banka hesabı |
+| `withhold` | varchar |  | Stopaj işlemi (withhold_pay: Kes ve öde, withhold: Yalnızca kes, payment: Yalnızca öde) [`l10n_account_withholding_tax` modülü] |
+| `force_outstanding_account_id` | integer |  | Yöntemin hesabı yerine kullanılan bekleme hesabı [`point_of_sale` modülü] |
 | `journal_id` | integer |  | Yevmiye (muhasebe günlüğü) |
 | `partner_bank_id` | integer |  | Banka hesabı |
 | `payment_method_line_id` | integer |  | Yevmiyedeki ödeme yöntemi |
@@ -489,12 +494,11 @@ Yevmiye grupları
 | `currency_id` | integer |  | Para birimi |
 | `commercial_partner_id` | integer |  | Ticari ana kişi; alt adreslerde bağlı şirketi gösterir |
 | `pos_session_id` | integer |  | Kasa oturumu [`point_of_sale` modülü] |
+| `pos_order_id` | integer |  | Satış noktası siparişi [`pos_online_payment` modülü] |
 | `message_main_attachment_id` | integer |  | Ana ek dosya |
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `date`, `state`, `partner_type`, `journal_id`, `payment_type`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `return_partner_bank_id`, `force_outstanding_account_id`
 
 **İlişkiler**
 
@@ -509,6 +513,8 @@ Yevmiye grupları
 | `payment_token_id` | [`payment_token`](04-cevrimici-odeme.md#payment_token) | `payment_token.id` alanına eşit |
 | `source_payment_id` | [`account_payment`](#account_payment) | `account_payment.id` alanına eşit |
 | `pos_payment_method_id` | [`pos_payment_method`](17-satis-noktasi.md#pos_payment_method) | `pos_payment_method.id` alanına eşit |
+| `return_partner_bank_id` | [`res_partner_bank`](01-kisi-sirket-kullanici.md#res_partner_bank) | `res_partner_bank.id` alanına eşit |
+| `force_outstanding_account_id` | [`account_account`](#account_account) | `account_account.id` alanına eşit |
 | `journal_id` | [`account_journal`](#account_journal) | `account_journal.id` alanına eşit |
 | `partner_bank_id` | [`res_partner_bank`](01-kisi-sirket-kullanici.md#res_partner_bank) | `res_partner_bank.id` alanına eşit |
 | `payment_method_line_id` | [`account_payment_method_line`](#account_payment_method_line) | `account_payment_method_line.id` alanına eşit |
@@ -516,6 +522,7 @@ Yevmiye grupları
 | `currency_id` | [`res_currency`](01-kisi-sirket-kullanici.md#res_currency) | `res_currency.id` alanına eşit |
 | `commercial_partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `pos_session_id` | [`pos_session`](17-satis-noktasi.md#pos_session) | `pos_session.id` alanına eşit |
+| `pos_order_id` | [`pos_order`](17-satis-noktasi.md#pos_order) | `pos_order.id` alanına eşit |
 | `message_main_attachment_id` | [`ir_attachment`](24-sistem.md#ir_attachment) | `ir_attachment.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
@@ -704,11 +711,10 @@ Banka ve kasa ekstreleri
 | `balance_end` | numeric |  | Hareketlerden hesaplanan kapanış bakiyesi |
 | `balance_end_real` | numeric |  | Ekstrede yazan kapanış bakiyesi |
 | `is_complete` | boolean |  | Hesaplanan bakiye ekstreyle tutuyor mu? |
+| `is_statement_posted` | boolean |  | Bütün hareketleri kaydedildi mi? |
 | `currency_id` | integer |  | Para birimi |
 | `journal_id` | integer |  | Yevmiye (muhasebe günlüğü) |
 | `company_id` | integer |  | Şirket |
-
-**Açıklanmayan diğer sütunlar:** `is_statement_posted`
 
 **İlişkiler**
 
@@ -718,7 +724,7 @@ Banka ve kasa ekstreleri
 | `journal_id` | [`account_journal`](#account_journal) | `account_journal.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_bank_statement_ir_attachment_rel` (`account_bank_statement_id`, `ir_attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment))
+**Çoktan çoğa ilişki tabloları:** [`account_bank_statement_ir_attachment_rel`](25-iliski-tablolari.md#account_bank_statement_ir_attachment_rel) (`account_bank_statement_id`, `ir_attachment_id` → [`ir_attachment`](24-sistem.md#ir_attachment))
 
 ## account_bank_statement_line
 
@@ -815,7 +821,7 @@ Banka mutabakat kuralları
 | `mapped_partner_id` | [`res_partner`](01-kisi-sirket-kullanici.md#res_partner) | `res_partner.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_journal_account_reconcile_model_rel` (`account_reconcile_model_id`, `account_journal_id` → [`account_journal`](#account_journal)); `account_reconcile_model_res_partner_rel` (`account_reconcile_model_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
+**Çoktan çoğa ilişki tabloları:** [`account_journal_account_reconcile_model_rel`](25-iliski-tablolari.md#account_journal_account_reconcile_model_rel) (`account_reconcile_model_id`, `account_journal_id` → [`account_journal`](#account_journal)); [`account_reconcile_model_res_partner_rel`](25-iliski-tablolari.md#account_reconcile_model_res_partner_rel) (`account_reconcile_model_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner))
 
 ## account_reconcile_model_line
 
@@ -851,7 +857,7 @@ Mutabakat kuralının karşı kayıt satırları
 | `account_id` | [`account_account`](#account_account) | `account_account.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_reconcile_model_line_account_tax_rel` (`account_reconcile_model_line_id`, `account_tax_id` → [`account_tax`](#account_tax))
+**Çoktan çoğa ilişki tabloları:** [`account_reconcile_model_line_account_tax_rel`](25-iliski-tablolari.md#account_reconcile_model_line_account_tax_rel) (`account_reconcile_model_line_id`, `account_tax_id` → [`account_tax`](#account_tax))
 
 ## account_tax
 
@@ -882,6 +888,8 @@ Vergiler
 | `ubl_cii_tax_category_code` | varchar |  | Elektronik faturadaki vergi kategori kodu. Değerler: `AE`, `E`, `S`, `Z`, `G`, `O`, `K`, `L`, `M`, `B` [`account_edi_ubl_cii` modülü] |
 | `ubl_cii_tax_exemption_reason` | varchar |  | İstisna açıklaması [`account_edi_ubl_cii` modülü] |
 | `ubl_cii_tax_exemption_reason_code` | varchar |  | İstisna kodu [`account_edi_ubl_cii` modülü] |
+| `is_withholding_tax` | boolean |  | Stopaj mı? Ödeme sırasında kesilen vergi [`l10n_account_withholding_tax` modülü] |
+| `withholding_sequence_id` | integer |  | Stopaj belgesi numara serisi [`l10n_account_withholding_tax` modülü] |
 | `is_domestic` | boolean |  | Yurt içi mi? |
 | `description` | jsonb |  | Açıklama [çevrilebilir] |
 | `tax_group_id` | integer |  | Vergi grubu |
@@ -899,11 +907,12 @@ Vergiler
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `cash_basis_transition_account_id` | [`account_account`](#account_account) | `account_account.id` alanına eşit |
+| `withholding_sequence_id` | [`ir_sequence`](24-sistem.md#ir_sequence) | `ir_sequence.id` alanına eşit |
 | `tax_group_id` | [`account_tax_group`](#account_tax_group) | `account_tax_group.id` alanına eşit |
 | `country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`account_fiscal_position_account_tax_rel`](25-iliski-tablolari.md#account_fiscal_position_account_tax_rel) (`account_tax_id`, `account_fiscal_position_id` → [`account_fiscal_position`](#account_fiscal_position)); `account_tax_alternatives` (`dest_tax_id`, `src_tax_id` → [`account_tax`](#account_tax)); [`account_tax_filiation_rel`](25-iliski-tablolari.md#account_tax_filiation_rel) (`parent_tax`, `child_tax` → [`account_tax`](#account_tax)); [`account_move_line_account_tax_rel`](25-iliski-tablolari.md#account_move_line_account_tax_rel) (`account_tax_id`, `account_move_line_id` → [`account_move_line`](#account_move_line)); `account_reconcile_model_line_account_tax_rel` (`account_tax_id`, `account_reconcile_model_line_id` → [`account_reconcile_model_line`](#account_reconcile_model_line)); [`expense_tax`](25-iliski-tablolari.md#expense_tax) (`tax_id`, `expense_id` → [`hr_expense`](14-calisan.md#hr_expense)); [`account_tax_pos_order_line_rel`](25-iliski-tablolari.md#account_tax_pos_order_line_rel) (`account_tax_id`, `pos_order_line_id` → [`pos_order_line`](17-satis-noktasi.md#pos_order_line)); [`account_tax_purchase_order_line_rel`](25-iliski-tablolari.md#account_tax_purchase_order_line_rel) (`account_tax_id`, `purchase_order_line_id` → [`purchase_order_line`](07-satinalma.md#purchase_order_line))
+**Çoktan çoğa ilişki tabloları:** [`account_fiscal_position_account_tax_rel`](25-iliski-tablolari.md#account_fiscal_position_account_tax_rel) (`account_tax_id`, `account_fiscal_position_id` → [`account_fiscal_position`](#account_fiscal_position)); [`account_tax_alternatives`](25-iliski-tablolari.md#account_tax_alternatives) (`dest_tax_id`, `src_tax_id` → [`account_tax`](#account_tax)); [`account_tax_filiation_rel`](25-iliski-tablolari.md#account_tax_filiation_rel) (`parent_tax`, `child_tax` → [`account_tax`](#account_tax)); [`account_move_line_account_tax_rel`](25-iliski-tablolari.md#account_move_line_account_tax_rel) (`account_tax_id`, `account_move_line_id` → [`account_move_line`](#account_move_line)); [`account_reconcile_model_line_account_tax_rel`](25-iliski-tablolari.md#account_reconcile_model_line_account_tax_rel) (`account_tax_id`, `account_reconcile_model_line_id` → [`account_reconcile_model_line`](#account_reconcile_model_line)); [`expense_tax`](25-iliski-tablolari.md#expense_tax) (`tax_id`, `expense_id` → [`hr_expense`](14-calisan.md#hr_expense)); [`account_tax_pos_order_line_rel`](25-iliski-tablolari.md#account_tax_pos_order_line_rel) (`account_tax_id`, `pos_order_line_id` → [`pos_order_line`](17-satis-noktasi.md#pos_order_line)); [`account_tax_purchase_order_line_rel`](25-iliski-tablolari.md#account_tax_purchase_order_line_rel) (`account_tax_id`, `purchase_order_line_id` → [`purchase_order_line`](07-satinalma.md#purchase_order_line))
 
 ## account_tax_group
 
@@ -1002,7 +1011,7 @@ Mali konumlar: vergi ve hesap eşleme kuralları
 | `country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`account_fiscal_position_account_tax_rel`](25-iliski-tablolari.md#account_fiscal_position_account_tax_rel) (`account_fiscal_position_id`, `account_tax_id` → [`account_tax`](#account_tax)); `account_fiscal_position_res_country_state_rel` (`account_fiscal_position_id`, `res_country_state_id` → [`res_country_state`](01-kisi-sirket-kullanici.md#res_country_state))
+**Çoktan çoğa ilişki tabloları:** [`account_fiscal_position_account_tax_rel`](25-iliski-tablolari.md#account_fiscal_position_account_tax_rel) (`account_fiscal_position_id`, `account_tax_id` → [`account_tax`](#account_tax)); [`account_fiscal_position_res_country_state_rel`](25-iliski-tablolari.md#account_fiscal_position_res_country_state_rel) (`account_fiscal_position_id`, `res_country_state_id` → [`res_country_state`](01-kisi-sirket-kullanici.md#res_country_state))
 
 ## account_fiscal_position_account
 
@@ -1064,7 +1073,7 @@ Nakit yuvarlama yöntemleri
 | `loss_account_id` | [`account_account`](#account_account) | Şirkete göre jsonb içindeki değer `account_account.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_cash_rounding_res_currency_rel` (`account_cash_rounding_id`, `res_currency_id` → [`res_currency`](01-kisi-sirket-kullanici.md#res_currency)); `account_cash_rounding_res_partner_category_rel` (`account_cash_rounding_id`, `res_partner_category_id` → [`res_partner_category`](01-kisi-sirket-kullanici.md#res_partner_category)); `account_cash_rounding_account_payment_method_line_rel` (`account_cash_rounding_id`, `account_payment_method_line_id` → [`account_payment_method_line`](#account_payment_method_line))
+**Çoktan çoğa ilişki tabloları:** [`account_cash_rounding_res_currency_rel`](25-iliski-tablolari.md#account_cash_rounding_res_currency_rel) (`account_cash_rounding_id`, `res_currency_id` → [`res_currency`](01-kisi-sirket-kullanici.md#res_currency)); [`account_cash_rounding_res_partner_category_rel`](25-iliski-tablolari.md#account_cash_rounding_res_partner_category_rel) (`account_cash_rounding_id`, `res_partner_category_id` → [`res_partner_category`](01-kisi-sirket-kullanici.md#res_partner_category)); [`account_cash_rounding_account_payment_method_line_rel`](25-iliski-tablolari.md#account_cash_rounding_account_payment_method_line_rel) (`account_cash_rounding_id`, `account_payment_method_line_id` → [`account_payment_method_line`](#account_payment_method_line))
 
 ## account_incoterms
 
@@ -1140,6 +1149,24 @@ Mali rapor tanımları
 | `filter_show_draft` | boolean |  | Taslaklar seçilebilsin mi? |
 | `filter_journals` | boolean |  | Yevmiye seçilebilsin mi? |
 | `filter_partner` | boolean |  | Cari seçilebilsin mi? |
+| `active_fallback` | boolean |  | Etkinlik seçimi boşken kullanılan değer |
+| `active_selection` | jsonb |  | Şirkete göre etkin mi?. Değerler: `False`, `True` [şirkete göre] |
+| `search_bar` | boolean |  | Arama kutusu olsun mu? |
+| `allow_foreign_vat` | boolean |  | Yabancı vergi numarası için kullanılabilir mi? |
+| `use_fiscal_periods` | boolean |  | Mali dönemler kullanılsın mı? |
+| `currency_translation` | varchar |  | Kur çevrimi (current: Güncel kur, cta: Çevrim farkı hesabıyla) |
+| `enable_snapshots` | boolean |  | Raporun anlık kopyası saklanabilir mi? |
+| `filter_multi_company` | varchar |  | Çok şirket seçimi (selector: Şirket seçici, tax_units: Vergi birimleri) |
+| `filter_unreconciled` | boolean |  | Yalnızca açık kalemler seçilebilsin mi? |
+| `filter_unfold_all` | boolean |  | Bütün satırlar açılabilsin mi? |
+| `filter_hide_0_lines` | varchar |  | Sıfır satırları gizleme (by_default: Açık gelir, optional: İsteğe bağlı, never: Yok) |
+| `filter_period_comparison` | boolean |  | Dönem karşılaştırması olsun mu? |
+| `filter_growth_comparison` | boolean |  | Büyüme oranı gösterilsin mi? |
+| `filter_line_comparison` | boolean |  | Satırlar karşılaştırılabilsin mi? |
+| `filter_hierarchy` | varchar |  | Hesap hiyerarşisi (by_default: Açık gelir, optional: İsteğe bağlı, never: Yok) |
+| `filter_account_type` | varchar |  | Hesap türü seçimi (both: Alacak ve borç, payable: Borç, receivable: Alacak, disabled: Kapalı) |
+| `filter_aml_ir_filters` | boolean |  | Kayıtlı aramalar kullanılabilsin mi? |
+| `filter_budgets` | boolean |  | Bütçe seçilebilsin mi? |
 | `groupby` | varchar |  | Gruplama alanı |
 | `user_groupby` | varchar |  | Kullanıcının seçtiği gruplama |
 | `chart_template` | varchar |  | Kullanılan hesap planı şablonu |
@@ -1148,8 +1175,6 @@ Mali rapor tanımları
 
 **Boş olamaz:** `name`
 
-**Açıklanmayan diğer sütunlar:** `active_fallback`, `active_selection`, `search_bar`, `allow_foreign_vat`, `use_fiscal_periods`, `currency_translation`, `enable_snapshots`, `filter_multi_company`, `filter_unreconciled`, `filter_unfold_all`, `filter_hide_0_lines`, `filter_period_comparison`, `filter_growth_comparison`, `filter_line_comparison`, `filter_hierarchy`, `filter_account_type`, `filter_aml_ir_filters`, `filter_budgets`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
@@ -1157,7 +1182,7 @@ Mali rapor tanımları
 | `root_report_id` | [`account_report`](#account_report) | `account_report.id` alanına eşit |
 | `country_id` | [`res_country`](01-kisi-sirket-kullanici.md#res_country) | `res_country.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_report_section_rel` (`main_report_id`, `sub_report_id` → [`account_report`](#account_report))
+**Çoktan çoğa ilişki tabloları:** [`account_report_section_rel`](25-iliski-tablolari.md#account_report_section_rel) (`main_report_id`, `sub_report_id` → [`account_report`](#account_report))
 
 ## account_report_line
 
@@ -1178,6 +1203,7 @@ Mali rapor satırları
 | `print_on_new_page` | boolean |  | Yeni sayfada başlasın mı? |
 | `hide_if_zero` | boolean |  | Sıfırsa gizlensin mi? |
 | `horizontal_split_side` | varchar |  | Yan yana gösterimde yeri (left: Sol, right: Sağ) |
+| `action_id` | integer |  | Satıra tıklayınca açılan işlem |
 | `report_id` | integer |  | Rapor |
 | `parent_id` | integer |  | Üst kayıt |
 | `groupby` | varchar |  | Gruplama alanı |
@@ -1186,12 +1212,11 @@ Mali rapor satırları
 
 **Boş olamaz:** `name`, `hierarchy_level`, `report_id`
 
-**Açıklanmayan diğer sütunlar:** `action_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
+| `action_id` | [`ir_actions`](24-sistem.md#ir_actions) | `ir_actions.id` alanına eşit |
 | `report_id` | [`account_report`](#account_report) | `account_report.id` alanına eşit |
 | `parent_id` | [`account_report_line`](#account_report_line) | `account_report_line.id` alanına eşit |
 
@@ -1242,6 +1267,7 @@ Mali rapor sütunları
 | `name` | jsonb |  | Sütun başlığı [çevrilebilir] |
 | `expression_label` | varchar |  | Gösterilen ifadenin etiketi |
 | `sortable` | boolean |  | Sıralanabilir mi? |
+| `custom_audit_action_id` | integer |  | Hücreye tıklayınca açılan özel ekran |
 | `report_id` | integer |  | Rapor |
 | `figure_type` | varchar |  | Değerin gösterim biçimi. Değerler: `monetary`, `percentage`, `integer`, `float`, `date`, `datetime`, `boolean`, `string`, `many2one` |
 | `blank_if_zero` | boolean |  | Sıfırsa boş gösterilsin mi? |
@@ -1249,12 +1275,11 @@ Mali rapor sütunları
 
 **Boş olamaz:** `name`, `expression_label`, `report_id`, `figure_type`
 
-**Açıklanmayan diğer sütunlar:** `custom_audit_action_id`
-
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
+| `custom_audit_action_id` | [`ir_act_window`](24-sistem.md#ir_act_window) | `ir_act_window.id` alanına eşit |
 | `report_id` | [`account_report`](#account_report) | `account_report.id` alanına eşit |
 
 ## account_report_external_value
@@ -1273,18 +1298,19 @@ Mali raporlara elle girilen veya devreden değerler
 | `date` | date |  | Tarih |
 | `text_value` | varchar |  | Metin değer |
 | `target_report_expression_id` | integer |  | Hedef ifade |
+| `carryover_origin_expression_label` | varchar |  | Devreden değerin geldiği ifade |
+| `carryover_origin_report_line_id` | integer |  | Devreden değerin geldiği satır |
 | `value` | double precision |  | Değer |
 | `company_id` | integer |  | Şirket |
 
 **Boş olamaz:** `name`, `date`, `target_report_expression_id`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `carryover_origin_expression_label`, `carryover_origin_report_line_id`
 
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `target_report_expression_id` | [`account_report_expression`](#account_report_expression) | `account_report_expression.id` alanına eşit |
+| `carryover_origin_report_line_id` | [`account_report_line`](#account_report_line) | `account_report_line.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
 ## account_edi_format
@@ -1350,14 +1376,15 @@ Elektronik belge aracı sunucusu kullanıcıları
 | `edi_identification` | varchar |  | Şirketin elektronik belge kimliği |
 | `edi_mode` | varchar |  | Çalışma ortamı (prod: Gerçek, test: Deneme, demo: Gösterim) |
 | `is_token_out_of_sync` | boolean |  | Bağlantı anahtarı eşitlenmemiş mi? |
+| `id_client` | varchar |  | Aracı sunucudaki kullanıcı kimliği |
+| `refresh_token` | varchar |  | Yenileme anahtarı (gizli) |
+| `token_sync_version` | integer |  | Anahtar eşitleme sürümü |
 | `private_key_id` | integer |  | Özel anahtar |
 | `proxy_type` | varchar |  | Kimlik türü |
 | `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez |
 | `company_id` | integer |  | Şirket |
 
-**Boş olamaz:** `edi_identification`, `private_key_id`, `proxy_type`, `company_id`
-
-**Açıklanmayan diğer sütunlar:** `id_client`, `refresh_token`, `token_sync_version`
+**Boş olamaz:** `edi_identification`, `id_client`, `private_key_id`, `proxy_type`, `company_id`
 
 **İlişkiler**
 
@@ -1409,3 +1436,48 @@ Peppol belge yanıtları
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `move_id` | [`account_move`](#account_move) | `account_move.id` alanına eşit |
+
+## account_payment_withholding_line
+
+Ödemelerde kesilen stopaj satırları
+
+> Odoo modeli `account.payment.withholding.line`, `l10n_account_withholding_tax` modülüyle gelir.
+
+> Community'de stopaj, `l10n_account_withholding_tax` modülüyle ödeme sırasında kesilir.
+
+**Birincil anahtar:** `id`
+
+**Alanlar**
+
+| Alan | Tip | Uzunluk | Açıklama |
+|---|---|---|---|
+| `name` | varchar |  | Stopaj belgesi numarası |
+| `payment_id` | integer |  | Ödeme |
+| `tax_id` | integer |  | Stopaj vergisi |
+| `base_amount` | numeric |  | Stopaj matrahı |
+| `amount` | numeric |  | Kesilen stopaj |
+| `account_id` | integer |  | Muhasebe hesabı |
+| `source_base_amount_currency` | numeric |  | Belgeden gelen matrah (belge para birimi) |
+| `source_base_amount` | numeric |  | Belgeden gelen matrah (şirket para birimi) |
+| `source_tax_amount_currency` | numeric |  | Belgeden gelen stopaj (belge para birimi) |
+| `source_tax_amount` | numeric |  | Belgeden gelen stopaj (şirket para birimi) |
+| `source_currency_id` | integer |  | Belgenin para birimi |
+| `source_tax_id` | integer |  | Belgedeki stopaj vergisi |
+| `placeholder_type` | varchar |  | Numaranın kaynağı (given_by_sequence: Numara serisi, given_by_name: Yazılan ad, not_defined: Belirsiz) |
+| `previous_placeholder_type` | varchar |  | Numaranın önceki kaynağı (given_by_sequence: Numara serisi, given_by_name: Yazılan ad, not_defined: Belirsiz) |
+| `placeholder_value` | varchar |  | Verilecek numaranın ön gösterimi |
+| `analytic_distribution` | jsonb |  | Analitik dağılım: analitik hesap numarası ve yüzde çiftleri |
+| `company_id` | integer |  | Şirket |
+
+**Boş olamaz:** `payment_id`, `tax_id`, `account_id`, `placeholder_type`, `company_id`
+
+**İlişkiler**
+
+| Alan | Tablo | Koşul |
+|---|---|---|
+| `payment_id` | [`account_payment`](#account_payment) | `account_payment.id` alanına eşit |
+| `tax_id` | [`account_tax`](#account_tax) | `account_tax.id` alanına eşit |
+| `account_id` | [`account_account`](#account_account) | `account_account.id` alanına eşit |
+| `source_currency_id` | [`res_currency`](01-kisi-sirket-kullanici.md#res_currency) | `res_currency.id` alanına eşit |
+| `source_tax_id` | [`account_tax`](#account_tax) | `account_tax.id` alanına eşit |
+| `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |

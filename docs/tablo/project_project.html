@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>project_project tablosu: Projeler | Odoo</title>
-<meta name="description" content="Odoo project_project tablosu: Projeler. 32 alanın Türkçe açıklaması ve tipi: name, partner_id, date, user_id, account_id, stage_id.">
+<meta name="description" content="Odoo project_project tablosu: Projeler. 33 alanın Türkçe açıklaması ve tipi: name, partner_id, date, user_id, account_id, stage_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/project_project.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -41,6 +41,7 @@
 <tr><td><code>reinvoiced_sale_order_id</code></td><td>Masrafların yansıtıldığı sipariş [<code>sale_project</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>timesheet_product_id</code></td><td>Zaman çizelgesi faturalanırken kullanılan ürün [<code>sale_timesheet</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>lead_id</code></td><td>Kaynak satış fırsatı [<code>crm_sale_project</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>billing_type</code></td><td>Faturalama (not_billable: Faturalanmaz, manually: Elle faturalanır) [<code>sale_timesheet</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>alias_id</code></td><td>Bağlı e-posta takma adı</td><td>integer</td></tr>
 <tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
 <tr><td><code>date_last_stage_update</code></td><td>Aşamanın son değiştiği zaman</td><td>timestamp</td></tr>
@@ -67,7 +68,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_update.html"><code>project_update</code></a>, <a href="project_collaborator.html"><code>project_collaborator</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_task_type_rel.html"><code>project_task_type_rel</code></a></p>
+<p><a href="res_company.html"><code>res_company</code></a>, <a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_order.html"><code>purchase_order</code></a>, <a href="product_template.html"><code>product_template</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="mrp_bom.html"><code>mrp_bom</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_update.html"><code>project_update</code></a>, <a href="project_collaborator.html"><code>project_collaborator</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="project_task_type_rel.html"><code>project_task_type_rel</code></a>, <a href="project_allowed_internal_users_rel.html"><code>project_allowed_internal_users_rel</code></a>, <a href="project_favorite_user_rel.html"><code>project_favorite_user_rel</code></a>, <a href="project_project_project_tags_rel.html"><code>project_project_project_tags_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/13-proje.md#project_project">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

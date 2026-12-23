@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>product_template_attribute_value tablosu: Üründe kullanılan özellik değerleri ve ek fiyatları | Odoo</title>
-<meta name="description" content="Odoo product_template_attribute_value tablosu: Üründe kullanılan özellik değerleri ve ek fiyatları. 8 alanın Türkçe açıklaması ve tipi: product_tmpl_id, ptav_active, product_attribute_value_id, attribute_line_id, price_extra, attribute_id.">
+<meta name="description" content="Odoo product_template_attribute_value tablosu: Üründe kullanılan özellik değerleri ve ek fiyatları. 9 alanın Türkçe açıklaması ve tipi: product_tmpl_id, ptav_active, product_attribute_value_id, attribute_line_id, price_extra, show_price_extra.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/product_template_attribute_value.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -24,6 +24,7 @@
 <tr><td><code>product_attribute_value_id</code></td><td>Özellik değeri</td><td>integer</td></tr>
 <tr><td><code>attribute_line_id</code></td><td>Üründeki özellik satırı</td><td>integer</td></tr>
 <tr><td><code>price_extra</code></td><td>Satış fiyatına eklenen tutar</td><td>double precision</td></tr>
+<tr><td><code>show_price_extra</code></td><td>Ek fiyat gösterilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>attribute_id</code></td><td>Ürün özelliği</td><td>integer</td></tr>
 <tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
 <tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
@@ -36,7 +37,7 @@
 <tr><td><code>attribute_id</code></td><td><a href="product_attribute.html"><code>product_attribute</code></a></td><td>product_attribute.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="product_variant_combination.html"><code>product_variant_combination</code></a>, <a href="mrp_bom_line_product_template_attribute_value_rel.html"><code>mrp_bom_line_product_template_attribute_value_rel</code></a></p>
+<p><a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="product_variant_combination.html"><code>product_variant_combination</code></a>, <a href="mrp_bom_line_product_template_attribute_value_rel.html"><code>mrp_bom_line_product_template_attribute_value_rel</code></a>, <a href="mrp_bom_byproduct_product_template_attribute_value_rel.html"><code>mrp_bom_byproduct_product_template_attribute_value_rel</code></a>, <a href="mrp_routing_workcenter_product_template_attribute_value_rel.html"><code>mrp_routing_workcenter_product_template_attribute_value_rel</code></a>, <a href="pos_order_line_product_template_attribute_value_rel.html"><code>pos_order_line_product_template_attribute_value_rel</code></a>, <a href="pos_prep_line_product_template_attribute_value_rel.html"><code>pos_prep_line_product_template_attribute_value_rel</code></a>, <a href="product_image_attribute_value_rel.html"><code>product_image_attribute_value_rel</code></a>, <a href="product_template_attribute_excluded_value_ids_rel.html"><code>product_template_attribute_excluded_value_ids_rel</code></a>, <a href="product_template_attribute_value_purchase_order_line_rel.html"><code>product_template_attribute_value_purchase_order_line_rel</code></a>, <a href="product_template_attribute_value_sale_order_line_rel.html"><code>product_template_attribute_value_sale_order_line_rel</code></a>, <a href="product_template_attribute_value_sale_order_template_line_rel.html"><code>product_template_attribute_value_sale_order_template_line_rel</code></a>, <a href="template_attribute_value_mrp_production_rel.html"><code>template_attribute_value_mrp_production_rel</code></a>, <a href="template_attribute_value_stock_move_rel.html"><code>template_attribute_value_stock_move_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/08-urun.md#product_template_attribute_value">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>sale_order tablosu: Satış teklifleri ve siparişleri | Odoo</title>
-<meta name="description" content="Odoo sale_order tablosu: Satış teklifleri ve siparişleri. 61 alanın Türkçe açıklaması ve tipi: name, reference, partner_id, date_order, state, user_id.">
+<meta name="description" content="Odoo sale_order tablosu: Satış teklifleri ve siparişleri. 64 alanın Türkçe açıklaması ve tipi: name, reference, partner_id, date_order, state, user_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/sale_order.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -55,6 +55,9 @@
 <tr><td><code>pending_email_template_id</code></td><td>Gönderilmeyi bekleyen e-posta şablonu</td><td>integer</td></tr>
 <tr><td><code>margin</code></td><td>Kâr tutarı (sipariş para birimi) [<code>sale_margin</code> modülü]</td><td>numeric</td></tr>
 <tr><td><code>invoice_overages</code></td><td>Fazla teslim de faturalansın mı?</td><td>boolean</td></tr>
+<tr><td><code>report_grids</code></td><td>Varyant tablosu çıktıda gösterilsin mi? [<code>sale_product_matrix</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>customizable_pdf_form_fields</code></td><td>Teklif PDF&#x27;inde doldurulan alanlar [<code>sale_pdf_quote_builder</code> modülü]</td><td>jsonb</td></tr>
+<tr><td><code>is_rating_email_sent</code></td><td>Puan isteme e-postası gönderildi mi? [<code>website_sale</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>alerts</code></td><td>Belgedeki uyarılar [<code>website_sale</code> modülü]</td><td>jsonb</td></tr>
 <tr><td><code>require_signature</code></td><td>Müşteri imzası istensin mi?</td><td>boolean</td></tr>
 <tr><td><code>prepayment_percent</code></td><td>Ön ödeme oranı (0,5 = yüzde 50)</td><td>double precision</td></tr>
@@ -111,7 +114,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="sale_order_coupon_points.html"><code>sale_order_coupon_points</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="sale_order_transaction_rel.html"><code>sale_order_transaction_rel</code></a>, <a href="sale_order_tag_rel.html"><code>sale_order_tag_rel</code></a>, <a href="stock_reference_sale_rel.html"><code>stock_reference_sale_rel</code></a></p>
+<p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="sale_order_coupon_points.html"><code>sale_order_coupon_points</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="withdrawal_request.html"><code>withdrawal_request</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="sale_order_transaction_rel.html"><code>sale_order_transaction_rel</code></a>, <a href="sale_order_tag_rel.html"><code>sale_order_tag_rel</code></a>, <a href="stock_reference_sale_rel.html"><code>stock_reference_sale_rel</code></a>, <a href="loyalty_card_sale_order_rel.html"><code>loyalty_card_sale_order_rel</code></a>, <a href="loyalty_rule_sale_order_rel.html"><code>loyalty_rule_sale_order_rel</code></a>, <a href="quotation_document_sale_order_rel.html"><code>quotation_document_sale_order_rel</code></a>, <a href="sale_order_disabled_auto_rewards_rel.html"><code>sale_order_disabled_auto_rewards_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/05-satis.md#sale_order">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

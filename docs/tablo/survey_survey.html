@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>survey_survey tablosu: Anketler, sınavlar ve sertifikalar | Odoo</title>
-<meta name="description" content="Odoo survey_survey tablosu: Anketler, sınavlar ve sertifikalar. 21 alanın Türkçe açıklaması ve tipi: user_id, title, survey_type, access_mode, questions_layout, questions_selection.">
+<meta name="description" content="Odoo survey_survey tablosu: Anketler, sınavlar ve sertifikalar. 37 alanın Türkçe açıklaması ve tipi: user_id, title, survey_type, access_mode, questions_layout, questions_selection.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/survey_survey.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -34,9 +34,25 @@
 <tr><td><code>certification</code></td><td>Sertifika mı?</td><td>boolean</td></tr>
 <tr><td><code>session_state</code></td><td>Canlı oturum durumu (ready: Hazır, in_progress: Sürüyor)</td><td>varchar</td></tr>
 <tr><td><code>session_code</code></td><td>Canlı oturum kodu</td><td>varchar</td></tr>
+<tr><td><code>description_done</code></td><td>Bitiş mesajı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>background_image_filename</code></td><td>Arka plan görselinin adı</td><td>varchar</td></tr>
+<tr><td><code>progression_mode</code></td><td>İlerleme gösterimi (percent: Yüzde, number: Sayı)</td><td>varchar</td></tr>
+<tr><td><code>certification_mail_template_id</code></td><td>Sertifika e-posta şablonu</td><td>integer</td></tr>
+<tr><td><code>certification_report_layout</code></td><td>Sertifika tasarımı. Değerler: <code>modern_company</code>, <code>modern_black</code>, <code>minimal_company</code>, <code>minimal_black</code>, <code>classic-1_company</code>, <code>classic-1_black</code>, <code>classic-2_company</code>, <code>classic-2_black</code></td><td>varchar</td></tr>
+<tr><td><code>certification_give_badge</code></td><td>Rozet verilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>certification_badge_id</code></td><td>Verilecek rozet</td><td>integer</td></tr>
+<tr><td><code>certification_validity_months</code></td><td>Sertifikanın geçerlilik süresi (ay) [<code>hr_skills_survey</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>session_question_id</code></td><td>Canlı oturumdaki soru</td><td>integer</td></tr>
+<tr><td><code>session_question_can_answer</code></td><td>Canlı soru yanıtlanabilir mi?</td><td>boolean</td></tr>
+<tr><td><code>session_start_time</code></td><td>Canlı oturumun başlangıcı</td><td>timestamp</td></tr>
+<tr><td><code>session_question_start_time</code></td><td>Canlı sorunun açıldığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>session_speed_rating</code></td><td>Hızlı yanıt ödüllendirilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>session_speed_rating_time_limit</code></td><td>Tam puan için süre sınırı (saniye)</td><td>integer</td></tr>
+<tr><td><code>generate_lead</code></td><td>Müşteri adayı oluşturuyor mu? [<code>survey_crm</code> modülü]</td><td>boolean</td></tr>
 <tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>is_time_limited</code></td><td>Süre sınırlı mı?</td><td>boolean</td></tr>
 <tr><td><code>time_limit</code></td><td>Süre sınırı</td><td>double precision</td></tr>
+<tr><td><code>team_id</code></td><td>Satış ekibi [<code>survey_crm</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>color</code></td><td>Ekranda kullanılan renk numarası</td><td>integer</td></tr>
 <tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
 <tr><td><code>access_token</code></td><td>Dışarıdan bağlantıyla erişimde kullanılan güvenlik anahtarı</td><td>varchar</td></tr>
@@ -44,9 +60,13 @@
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
 <tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>certification_mail_template_id</code></td><td><a href="mail_template.html"><code>mail_template</code></a></td><td>mail_template.id alanına eşit</td></tr>
+<tr><td><code>certification_badge_id</code></td><td><a href="gamification_badge.html"><code>gamification_badge</code></a></td><td>gamification_badge.id alanına eşit</td></tr>
+<tr><td><code>session_question_id</code></td><td><a href="survey_question.html"><code>survey_question</code></a></td><td>survey_question.id alanına eşit</td></tr>
+<tr><td><code>team_id</code></td><td><a href="crm_team.html"><code>crm_team</code></a></td><td>crm_team.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="survey_question.html"><code>survey_question</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="survey_user_input_line.html"><code>survey_user_input_line</code></a></p>
+<p><a href="hr_job.html"><code>hr_job</code></a>, <a href="hr_resume_line.html"><code>hr_resume_line</code></a>, <a href="survey_question.html"><code>survey_question</code></a>, <a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="survey_user_input_line.html"><code>survey_user_input_line</code></a>, <a href="res_lang_survey_survey_rel.html"><code>res_lang_survey_survey_rel</code></a>, <a href="res_users_survey_survey_rel.html"><code>res_users_survey_survey_rel</code></a>, <a href="slide_slide.html"><code>slide_slide</code></a>, <a href="gamification_badge.html"><code>gamification_badge</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/23-anket-bulten.md#survey_survey">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

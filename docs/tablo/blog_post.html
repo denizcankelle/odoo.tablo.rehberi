@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>blog_post tablosu: Blog yazıları | Odoo</title>
+<meta name="description" content="Odoo blog_post tablosu: Blog yazıları. 24 alanın Türkçe açıklaması ve tipi: name, subtitle, author_id, author_name, blog_id, content.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/blog_post.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "blog_post", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/blog_post.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m26">Blog ve Forum</a></nav>
+<h1><code>blog_post</code> tablosu</h1>
+<p>Blog yazıları. Odoo veritabanında, Blog ve Forum modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>blog.post</code>, <code>website_blog</code> modülüyle gelir.</p>
+<p class="not">Yazının görüntülenmesi <code>visits</code> alanında sayılır; yorumlar <code>mail_message</code> tablosunda <code>model = &#x27;blog.post&#x27;</code> ile durur.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>Yazının başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>subtitle</code></td><td>Alt başlık [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>author_id</code></td><td>Yazar</td><td>integer</td></tr>
+<tr><td><code>author_name</code></td><td>Yazarın adı</td><td>varchar</td></tr>
+<tr><td><code>blog_id</code></td><td>Blog</td><td>integer</td></tr>
+<tr><td><code>content</code></td><td>Yazının HTML içeriği [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>teaser_manual</code></td><td>Elle yazılan özet [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>visits</code></td><td>Görüntülenme sayısı</td><td>integer</td></tr>
+<tr><td><code>recommended_next_post_id</code></td><td>Sonunda önerilen yazı</td><td>integer</td></tr>
+<tr><td><code>cover_properties</code></td><td>Kapak görseli ayarları</td><td>text</td></tr>
+<tr><td><code>header_visible</code></td><td>Sayfa başlığı gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>footer_visible</code></td><td>Sayfa altlığı gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>breadcrumb_visible</code></td><td>Gezinme yolu gösterilsin mi?</td><td>boolean</td></tr>
+<tr><td><code>website_id</code></td><td>Geçerli olduğu web sitesi; boşsa hepsi</td><td>integer</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>author_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>res_partner.id alanına eşit</td></tr>
+<tr><td><code>blog_id</code></td><td><a href="blog_blog.html"><code>blog_blog</code></a></td><td>blog_blog.id alanına eşit</td></tr>
+<tr><td><code>recommended_next_post_id</code></td><td><a href="blog_post.html"><code>blog_post</code></a></td><td>blog_post.id alanına eşit</td></tr>
+<tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="website_track.html"><code>website_track</code></a>, <a href="blog_post_blog_tag_rel.html"><code>blog_post_blog_tag_rel</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/27-blog-forum.md#blog_post">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

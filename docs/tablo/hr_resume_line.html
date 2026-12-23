@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_resume_line tablosu: Özgeçmiş satırları (deneyim, eğitim) | Odoo</title>
-<meta name="description" content="Odoo hr_resume_line tablosu: Özgeçmiş satırları (deneyim, eğitim). 13 alanın Türkçe açıklaması ve tipi: name, employee_id, line_type_id, course_type, external_url, expiration_status.">
+<meta name="description" content="Odoo hr_resume_line tablosu: Özgeçmiş satırları (deneyim, eğitim). 15 alanın Türkçe açıklaması ve tipi: name, employee_id, line_type_id, course_type, external_url, expiration_status.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_resume_line.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -25,6 +25,7 @@
 <tr><td><code>course_type</code></td><td>Eğitim türü (external: Dış, onsite: Yerinde, elearning: E-öğrenme)</td><td>varchar</td></tr>
 <tr><td><code>external_url</code></td><td>Eğitimin adresi</td><td>varchar</td></tr>
 <tr><td><code>expiration_status</code></td><td>Sertifika durumu (expired: Bitti, expiring: Bitmek üzere, valid: Geçerli) [<code>hr_skills_survey</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>resume_line_properties</code></td><td>Ek alanların değerleri</td><td>jsonb</td></tr>
 <tr><td><code>department_id</code></td><td>Departman [<code>hr_skills_survey</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>date_start</code></td><td>Başlangıç tarihi</td><td>date</td></tr>
 <tr><td><code>date_end</code></td><td>Bitiş tarihi</td><td>date</td></tr>
@@ -32,6 +33,7 @@
 <tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
 <tr><td><code>event_id</code></td><td>Etkinlik [<code>hr_skills_event</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>survey_id</code></td><td>Anket [<code>hr_skills_survey</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>channel_id</code></td><td>Mesajlaşma kanalı [<code>hr_skills_slides</code> modülü]</td><td>integer</td></tr>
 </tbody></table>
 <h2>Bağlandığı tablolar</h2>
 <table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
@@ -40,6 +42,7 @@
 <tr><td><code>department_id</code></td><td><a href="hr_department.html"><code>hr_department</code></a></td><td>hr_department.id alanına eşit</td></tr>
 <tr><td><code>event_id</code></td><td><a href="event_event.html"><code>event_event</code></a></td><td>event_event.id alanına eşit</td></tr>
 <tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>survey_survey.id alanına eşit</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="slide_channel.html"><code>slide_channel</code></a></td><td>slide_channel.id alanına eşit</td></tr>
 </tbody></table>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/16-ise-alim-yetkinlik.md#hr_resume_line">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>

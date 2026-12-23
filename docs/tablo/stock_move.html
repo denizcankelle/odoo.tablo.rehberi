@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>stock_move tablosu: Stok hareketleri | Odoo</title>
-<meta name="description" content="Odoo stock_move tablosu: Stok hareketleri. 62 alanın Türkçe açıklaması ve tipi: reference, picking_id, product_id, partner_id, date, state.">
+<meta name="description" content="Odoo stock_move tablosu: Stok hareketleri. 65 alanın Türkçe açıklaması ve tipi: reference, picking_id, product_id, partner_id, date, state.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/stock_move.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -67,12 +67,15 @@
 <tr><td><code>repair_id</code></td><td>Onarım emri [<code>repair</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>repair_line_type</code></td><td>Onarım satırı (add: Takılan, remove: Sökülen, recycle: Geri kazanılan) [<code>repair</code> modülü]</td><td>varchar</td></tr>
 <tr><td><code>additional</code></td><td>Transfere sonradan mı eklendi?</td><td>boolean</td></tr>
+<tr><td><code>procure_method</code></td><td>Temin yöntemi (make_to_stock: Stoktan, make_to_order: Önceki hareketten)</td><td>varchar</td></tr>
 <tr><td><code>delay_alert_date</code></td><td>Gecikme uyarı tarihi</td><td>timestamp</td></tr>
 <tr><td><code>description_picking_manual</code></td><td>Elle yazılan açıklama</td><td>text</td></tr>
+<tr><td><code>next_serial</code></td><td>Üretilecek ilk seri veya lot numarası</td><td>varchar</td></tr>
+<tr><td><code>next_serial_count</code></td><td>Üretilecek seri veya lot sayısı</td><td>integer</td></tr>
+<tr><td><code>should_replenish_scrapped</code></td><td>Hurdaya ayrılan miktar yeniden temin edilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>priority</code></td><td>Öncelik. Değerler: <code>0</code>, <code>1</code></td><td>varchar</td></tr>
 <tr><td><code>forecasted_location_id</code></td><td>İhtiyacın hesaplandığı son konum</td><td>integer</td></tr>
 <tr><td><code>picked</code></td><td>Toplandı mı?</td><td>boolean</td></tr>
-<tr><td><code>procure_method</code></td><td>Temin yöntemi (make_to_stock: Stoktan, make_to_order: Siparişe özel, mts_else_mto: Stok yoksa siparişe özel)</td><td>varchar</td></tr>
 <tr><td><code>propagate_cancel</code></td><td>İptal sonraki harekete yansısın mı?</td><td>boolean</td></tr>
 <tr><td><code>picking_type_id</code></td><td>Stok işlem türü</td><td>integer</td></tr>
 <tr><td><code>orderpoint_id</code></td><td>Asgari stok kuralı</td><td>integer</td></tr>
@@ -116,7 +119,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="purchase_requisition_line.html"><code>purchase_requisition_line</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_valuation_adjustment_lines.html"><code>stock_valuation_adjustment_lines</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="stock_move_move_rel.html"><code>stock_move_move_rel</code></a>, <a href="stock_reference_move_rel.html"><code>stock_reference_move_rel</code></a></p>
+<p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="purchase_requisition_line.html"><code>purchase_requisition_line</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_valuation_adjustment_lines.html"><code>stock_valuation_adjustment_lines</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="stock_move_move_rel.html"><code>stock_move_move_rel</code></a>, <a href="stock_reference_move_rel.html"><code>stock_reference_move_rel</code></a>, <a href="account_analytic_line_stock_move_rel.html"><code>account_analytic_line_stock_move_rel</code></a>, <a href="stock_move_created_purchase_line_rel.html"><code>stock_move_created_purchase_line_rel</code></a>, <a href="stock_move_stock_scrap_reason_tag_rel.html"><code>stock_move_stock_scrap_reason_tag_rel</code></a>, <a href="stock_route_move.html"><code>stock_route_move</code></a>, <a href="template_attribute_value_stock_move_rel.html"><code>template_attribute_value_stock_move_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_move">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

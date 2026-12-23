@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>withdrawal_request tablosu: Cayma istekleri | Odoo</title>
-<meta name="description" content="Odoo withdrawal_request tablosu: Cayma istekleri. 5 alanın Türkçe açıklaması ve tipi: order_id, order_reference, email, project_id, task_id.">
+<meta name="description" content="Odoo withdrawal_request tablosu: Cayma istekleri. 7 alanın Türkçe açıklaması ve tipi: order_id, order_reference, recipient_emails, log_message, email, project_id.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/withdrawal_request.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -22,6 +22,8 @@
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
 <tr><td><code>order_id</code></td><td>Satış siparişi</td><td>integer</td></tr>
 <tr><td><code>order_reference</code></td><td>Sipariş numarası (müşterinin yazdığı)</td><td>varchar</td></tr>
+<tr><td><code>recipient_emails</code></td><td>İsteğin iletildiği adresler</td><td>varchar</td></tr>
+<tr><td><code>log_message</code></td><td>İşlem mesajı</td><td>text</td></tr>
 <tr><td><code>email</code></td><td>E-posta adresi</td><td>varchar</td></tr>
 <tr><td><code>project_id</code></td><td>Proje [<code>website_sale_project</code> modülü]</td><td>integer</td></tr>
 <tr><td><code>task_id</code></td><td>Görev [<code>website_sale_project</code> modülü]</td><td>integer</td></tr>

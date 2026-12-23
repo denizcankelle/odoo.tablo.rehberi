@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>hr_time_rule tablosu: Süre kuralları (fazla mesai gibi) | Odoo</title>
-<meta name="description" content="Odoo hr_time_rule tablosu: Süre kuralları (fazla mesai gibi). 20 alanın Türkçe açıklaması ve tipi: name, week_start, threshold_operator, expected_hours, quantity_period, timing_start.">
+<meta name="description" content="Odoo hr_time_rule tablosu: Süre kuralları (fazla mesai gibi). 30 alanın Türkçe açıklaması ve tipi: name, week_start, threshold_operator, expected_hours, quantity_period, timing_start.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/hr_time_rule.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -32,6 +32,16 @@
 <tr><td><code>apply_on_public_holidays</code></td><td>Resmî tatilde uygulansın mı?</td><td>boolean</td></tr>
 <tr><td><code>leave_compensation_rate</code></td><td>İzin olarak verilecek oran [<code>hr_holidays</code> modülü]</td><td>double precision</td></tr>
 <tr><td><code>allocation_type_id</code></td><td>Karşılığında verilen izin türü [<code>hr_holidays</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>employee_domain</code></td><td>Kuralın geçerli olduğu çalışanların süzgeci</td><td>varchar</td></tr>
+<tr><td><code>working_hours_mode</code></td><td>Olağan sürenin dayanağı (schedule_day: Takvimdeki gün, schedule_week: Takvimdeki hafta, day: Sabit günlük süre, week: Sabit haftalık süre)</td><td>varchar</td></tr>
+<tr><td><code>calendar_source</code></td><td>Karşılaştırılan takvim (employee: Çalışanın takvimi, reference: Belirtilen takvim)</td><td>varchar</td></tr>
+<tr><td><code>apply_monday</code></td><td>Pazartesi uygulansın mı?</td><td>boolean</td></tr>
+<tr><td><code>apply_tuesday</code></td><td>Salı uygulansın mı?</td><td>boolean</td></tr>
+<tr><td><code>apply_wednesday</code></td><td>Çarşamba uygulansın mı?</td><td>boolean</td></tr>
+<tr><td><code>apply_thursday</code></td><td>Perşembe uygulansın mı?</td><td>boolean</td></tr>
+<tr><td><code>apply_friday</code></td><td>Cuma uygulansın mı?</td><td>boolean</td></tr>
+<tr><td><code>apply_saturday</code></td><td>Cumartesi uygulansın mı?</td><td>boolean</td></tr>
+<tr><td><code>apply_sunday</code></td><td>Pazar uygulansın mı?</td><td>boolean</td></tr>
 <tr><td><code>description</code></td><td>Açıklama</td><td>text</td></tr>
 <tr><td><code>country_id</code></td><td>Ülke</td><td>integer</td></tr>
 <tr><td><code>resource_calendar_id</code></td><td>Çalışma takvimi</td><td>integer</td></tr>
@@ -50,7 +60,7 @@
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_attendance.html"><code>hr_attendance</code></a></p>
+<p><a href="hr_leave.html"><code>hr_leave</code></a>, <a href="hr_attendance.html"><code>hr_attendance</code></a>, <a href="hr_time_rule_condition_work_entry_type_rel.html"><code>hr_time_rule_condition_work_entry_type_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/15-izin-yoklama.md#hr_time_rule">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

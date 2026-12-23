@@ -42,7 +42,7 @@ Analitik hesaplar (masraf merkezi, proje)
 | `root_plan_id` | [`account_analytic_plan`](#account_analytic_plan) | `account_analytic_plan.id` alanına eşit |
 | `company_id` | [`res_company`](01-kisi-sirket-kullanici.md#res_company) | `res_company.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** `account_analytic_account_mrp_production_rel` (`account_analytic_account_id`, `mrp_production_id` → [`mrp_production`](10-uretim.md#mrp_production)); `account_analytic_account_mrp_bom_rel` (`account_analytic_account_id`, `mrp_bom_id` → [`mrp_bom`](10-uretim.md#mrp_bom)); `account_analytic_account_mrp_workcenter_rel` (`account_analytic_account_id`, `mrp_workcenter_id` → [`mrp_workcenter`](10-uretim.md#mrp_workcenter))
+**Çoktan çoğa ilişki tabloları:** [`account_analytic_account_mrp_production_rel`](25-iliski-tablolari.md#account_analytic_account_mrp_production_rel) (`account_analytic_account_id`, `mrp_production_id` → [`mrp_production`](10-uretim.md#mrp_production)); [`account_analytic_account_mrp_bom_rel`](25-iliski-tablolari.md#account_analytic_account_mrp_bom_rel) (`account_analytic_account_id`, `mrp_bom_id` → [`mrp_bom`](10-uretim.md#mrp_bom)); [`account_analytic_account_mrp_workcenter_rel`](25-iliski-tablolari.md#account_analytic_account_mrp_workcenter_rel) (`account_analytic_account_id`, `mrp_workcenter_id` → [`mrp_workcenter`](10-uretim.md#mrp_workcenter))
 
 ## account_analytic_line
 

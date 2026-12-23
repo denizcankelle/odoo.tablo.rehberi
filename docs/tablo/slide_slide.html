@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>slide_slide tablosu: Kurs içerikleri: video, belge, makale, sınav | Odoo</title>
+<meta name="description" content="Odoo slide_slide tablosu: Kurs içerikleri: video, belge, makale, sınav. 42 alanın Türkçe açıklaması ve tipi: name, user_id, channel_id, category_id, is_category, slide_category.">
+<link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/slide_slide.html">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../sayfa.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Odoo Tablo Rehberi", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/"}, {"@type": "ListItem", "position": 2, "name": "Bütün tablolar", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablolar.html"}, {"@type": "ListItem", "position": 3, "name": "slide_slide", "item": "https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/slide_slide.html"}]}</script>
+</head>
+<body>
+<main>
+<nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m27">E-Öğrenme</a></nav>
+<h1><code>slide_slide</code> tablosu</h1>
+<p>Kurs içerikleri: video, belge, makale, sınav. Odoo veritabanında, E-Öğrenme modülünde yer alır.</p>
+<p class="not">Odoo modeli <code>slide.slide</code>, <code>website_slides</code> modülüyle gelir.</p>
+<p class="not"><code>is_category = true</code> olan satırlar içerik değil, bölüm başlığıdır.</p>
+<p>Birincil anahtar: <code>id</code></p>
+<h2>Alanlar</h2>
+<table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
+<tr><td><code>name</code></td><td>İçerik başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>user_id</code></td><td>Ekleyen</td><td>integer</td></tr>
+<tr><td><code>channel_id</code></td><td>Kurs</td><td>integer</td></tr>
+<tr><td><code>category_id</code></td><td>Bağlı olduğu bölüm</td><td>integer</td></tr>
+<tr><td><code>is_category</code></td><td>Bölüm başlığı mı?</td><td>boolean</td></tr>
+<tr><td><code>slide_category</code></td><td>İçerik türü (infographic: Görsel, article: Makale, document: Belge, video: Video, quiz: Sınav, certification: Sertifika)</td><td>varchar</td></tr>
+<tr><td><code>slide_type</code></td><td>Ayrıntılı tür (dosya biçimi veya video kaynağı). Değerler: <code>image</code>, <code>article</code>, <code>quiz</code>, <code>pdf</code>, <code>sheet</code>, <code>doc</code>, <code>slides</code>, <code>youtube_video</code>, <code>google_drive_video</code>, <code>vimeo_video</code>, <code>certification</code></td><td>varchar</td></tr>
+<tr><td><code>source_type</code></td><td>Kaynak (local_file: Yüklenen dosya, external: Google Drive)</td><td>varchar</td></tr>
+<tr><td><code>url</code></td><td>Dış adres</td><td>varchar</td></tr>
+<tr><td><code>is_preview</code></td><td>Katılmayanlar da görebilir mi?</td><td>boolean</td></tr>
+<tr><td><code>completion_time</code></td><td>Süre (saat)</td><td>numeric</td></tr>
+<tr><td><code>survey_id</code></td><td>Sertifika anketi [<code>website_slides_survey</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>slide_resource_downloadable</code></td><td>İndirilebilir mi?</td><td>boolean</td></tr>
+<tr><td><code>html_content</code></td><td>Makalenin içeriği [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>quiz_first_attempt_reward</code></td><td>Sınavı ilk denemede geçene puan</td><td>integer</td></tr>
+<tr><td><code>quiz_second_attempt_reward</code></td><td>İkinci denemede geçene puan</td><td>integer</td></tr>
+<tr><td><code>quiz_third_attempt_reward</code></td><td>Üçüncü denemede geçene puan</td><td>integer</td></tr>
+<tr><td><code>quiz_fourth_attempt_reward</code></td><td>Sonraki denemelerde geçene puan</td><td>integer</td></tr>
+<tr><td><code>likes</code></td><td>Beğeni sayısı</td><td>integer</td></tr>
+<tr><td><code>dislikes</code></td><td>Beğenmeme sayısı</td><td>integer</td></tr>
+<tr><td><code>slide_views</code></td><td>Katılımcıların görüntüleme sayısı</td><td>integer</td></tr>
+<tr><td><code>public_views</code></td><td>Katılımcı olmayanların görüntüleme sayısı</td><td>integer</td></tr>
+<tr><td><code>total_views</code></td><td>Toplam görüntüleme</td><td>integer</td></tr>
+<tr><td><code>nbr_document</code></td><td>Bölümdeki belge sayısı</td><td>integer</td></tr>
+<tr><td><code>nbr_video</code></td><td>Bölümdeki video sayısı</td><td>integer</td></tr>
+<tr><td><code>nbr_infographic</code></td><td>Bölümdeki görsel sayısı</td><td>integer</td></tr>
+<tr><td><code>nbr_article</code></td><td>Bölümdeki makale sayısı</td><td>integer</td></tr>
+<tr><td><code>nbr_quiz</code></td><td>Bölümdeki sınav sayısı</td><td>integer</td></tr>
+<tr><td><code>nbr_certification</code></td><td>Bölümdeki sertifika sayısı [<code>website_slides_survey</code> modülü]</td><td>integer</td></tr>
+<tr><td><code>total_slides</code></td><td>Bölümdeki içerik sayısı</td><td>integer</td></tr>
+<tr><td><code>description</code></td><td>Açıklama [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>is_published</code></td><td>Web sitesinde yayımlandı mı?</td><td>boolean</td></tr>
+<tr><td><code>publish_on</code></td><td>Yayımlanması planlanan zaman</td><td>timestamp</td></tr>
+<tr><td><code>published_date</code></td><td>Yayımlandığı zaman</td><td>timestamp</td></tr>
+<tr><td><code>is_seo_optimized</code></td><td>Arama motoru bilgileri dolu mu?</td><td>boolean</td></tr>
+<tr><td><code>website_meta_title</code></td><td>Arama motoru başlığı [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_description</code></td><td>Arama motoru açıklaması [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_keywords</code></td><td>Arama motoru anahtar kelimeleri [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>website_meta_og_img</code></td><td>Sosyal medya paylaşım görseli</td><td>varchar</td></tr>
+<tr><td><code>seo_name</code></td><td>Adresteki (URL) ad [çevrilebilir]</td><td>jsonb</td></tr>
+<tr><td><code>active</code></td><td>Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez</td><td>boolean</td></tr>
+<tr><td><code>sequence</code></td><td>Sıra</td><td>integer</td></tr>
+</tbody></table>
+<h2>Bağlandığı tablolar</h2>
+<table><thead><tr><th>Alan</th><th>Tablo</th><th>Koşul</th></tr></thead><tbody>
+<tr><td><code>user_id</code></td><td><a href="res_users.html"><code>res_users</code></a></td><td>res_users.id alanına eşit</td></tr>
+<tr><td><code>channel_id</code></td><td><a href="slide_channel.html"><code>slide_channel</code></a></td><td>slide_channel.id alanına eşit</td></tr>
+<tr><td><code>category_id</code></td><td><a href="slide_slide.html"><code>slide_slide</code></a></td><td>slide_slide.id alanına eşit</td></tr>
+<tr><td><code>survey_id</code></td><td><a href="survey_survey.html"><code>survey_survey</code></a></td><td>survey_survey.id alanına eşit</td></tr>
+</tbody></table>
+<h2>Bu tabloya bağlanan tablolar</h2>
+<p><a href="survey_user_input.html"><code>survey_user_input</code></a>, <a href="rel_slide_tag.html"><code>rel_slide_tag</code></a>, <a href="slide_channel.html"><code>slide_channel</code></a>, <a href="slide_slide_partner.html"><code>slide_slide_partner</code></a>, <a href="slide_question.html"><code>slide_question</code></a>, <a href="slide_slide_resource.html"><code>slide_slide_resource</code></a>, <a href="slide_embed.html"><code>slide_embed</code></a></p>
+<p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/28-e-ogrenme.md#slide_slide">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
+<footer>
+<p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
+<p><a href="../">Tablo ve alan ara</a>, <a href="../tablolar.html">bütün tablolar</a>, <a href="https://denizcankelle.github.io/erp.tablo.rehberi/karsilastirma.html">programlar arası tablo karşılıkları</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi">GitHub deposu</a></p>
+</footer>
+</main>
+</body>
+</html>

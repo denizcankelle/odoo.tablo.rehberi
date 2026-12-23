@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>calendar_calendar tablosu: Kullanıcı takvimleri | Odoo</title>
-<meta name="description" content="Odoo calendar_calendar tablosu: Kullanıcı takvimleri. 2 alanın Türkçe açıklaması ve tipi: name, calendar_default_privacy.">
+<meta name="description" content="Odoo calendar_calendar tablosu: Kullanıcı takvimleri. 5 alanın Türkçe açıklaması ve tipi: name, calendar_default_privacy, google_id, need_sync, is_import_pending.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/calendar_calendar.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -22,6 +22,9 @@
 <table class="al"><thead><tr><th>Alan</th><th>Açıklama</th><th>Tip</th></tr></thead><tbody>
 <tr><td><code>name</code></td><td>Ad</td><td>varchar</td></tr>
 <tr><td><code>calendar_default_privacy</code></td><td>Varsayılan gizlilik (public: Açık, private: Özel, confidential: Yalnızca çalışanlar, members_only: Takvim üyeleri)</td><td>varchar</td></tr>
+<tr><td><code>google_id</code></td><td>Google&#x27;daki takvim numarası [<code>google_calendar</code> modülü]</td><td>varchar</td></tr>
+<tr><td><code>need_sync</code></td><td>Google&#x27;a gönderilmesi gerekiyor mu? [<code>google_calendar</code> modülü]</td><td>boolean</td></tr>
+<tr><td><code>is_import_pending</code></td><td>Google&#x27;dan alınmayı bekliyor mu? [<code>google_calendar</code> modülü]</td><td>boolean</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="res_users.html"><code>res_users</code></a>, <a href="calendar_event.html"><code>calendar_event</code></a>, <a href="calendar_user.html"><code>calendar_user</code></a></p>

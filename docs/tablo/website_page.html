@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>website_page tablosu: Site sayfaları | Odoo</title>
-<meta name="description" content="Odoo website_page tablosu: Site sayfaları. 13 alanın Türkçe açıklaması ve tipi: name, url, view_id, website_indexed, header_overlay, header_visible.">
+<meta name="description" content="Odoo website_page tablosu: Site sayfaları. 20 alanın Türkçe açıklaması ve tipi: name, url, view_id, website_indexed, header_overlay, header_color.">
 <link rel="canonical" href="https://denizcankelle.github.io/odoo.tablo.rehberi/tablo/website_page.html">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../sayfa.css">
@@ -25,6 +25,13 @@
 <tr><td><code>view_id</code></td><td>Sayfanın görünümü (içerik <code>ir_ui_view</code> tablosunda)</td><td>integer</td></tr>
 <tr><td><code>website_indexed</code></td><td>Arama motorlarına açık mı?</td><td>boolean</td></tr>
 <tr><td><code>header_overlay</code></td><td>Başlık içeriğin üstüne binsin mi?</td><td>boolean</td></tr>
+<tr><td><code>header_color</code></td><td>Başlığın arka plan rengi</td><td>varchar</td></tr>
+<tr><td><code>header_text_color</code></td><td>Başlığın yazı rengi</td><td>varchar</td></tr>
+<tr><td><code>breadcrumb_overlay</code></td><td>Gezinme yolu içeriğin üstüne binsin mi?</td><td>boolean</td></tr>
+<tr><td><code>breadcrumb_color</code></td><td>Gezinme yolunun arka plan rengi</td><td>varchar</td></tr>
+<tr><td><code>breadcrumb_text_color</code></td><td>Gezinme yolunun yazı rengi</td><td>varchar</td></tr>
+<tr><td><code>is_new_page_template</code></td><td>Yeni sayfa açarken şablon olarak sunulsun mu?</td><td>boolean</td></tr>
+<tr><td><code>theme_template_id</code></td><td>Temadaki kaynağı</td><td>integer</td></tr>
 <tr><td><code>header_visible</code></td><td>Sayfa başlığı gösterilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>footer_visible</code></td><td>Sayfa altlığı gösterilsin mi?</td><td>boolean</td></tr>
 <tr><td><code>breadcrumb_visible</code></td><td>Gezinme yolu gösterilsin mi?</td><td>boolean</td></tr>
@@ -41,7 +48,7 @@
 <tr><td><code>website_id</code></td><td><a href="website.html"><code>website</code></a></td><td>website.id alanına eşit</td></tr>
 </tbody></table>
 <h2>Bu tabloya bağlanan tablolar</h2>
-<p><a href="website_menu.html"><code>website_menu</code></a>, <a href="website_track.html"><code>website_track</code></a></p>
+<p><a href="website.html"><code>website</code></a>, <a href="website_menu.html"><code>website_menu</code></a>, <a href="website_track.html"><code>website_track</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/18-web-magaza.md#website_page">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>

@@ -4,13 +4,13 @@
 
 | Tablo | Açıklama | Alan |
 |---|---|---|
-| [`calendar_event`](#calendar_event) | Takvim kayıtları (toplantılar) | 27 |
+| [`calendar_event`](#calendar_event) | Takvim kayıtları (toplantılar) | 35 |
 | [`calendar_attendee`](#calendar_attendee) | Toplantı katılımcıları | 6 |
-| [`calendar_recurrence`](#calendar_recurrence) | Toplantı tekrar kuralları | 20 |
+| [`calendar_recurrence`](#calendar_recurrence) | Toplantı tekrar kuralları | 28 |
 | [`calendar_alarm`](#calendar_alarm) | Toplantı hatırlatmaları | 9 |
 | [`calendar_event_type`](#calendar_event_type) | Toplantı etiketleri | 2 |
-| [`calendar_calendar`](#calendar_calendar) | Kullanıcı takvimleri | 2 |
-| [`calendar_user`](#calendar_user) | Takvimlerin kullanıcıları ve yetkileri | 8 |
+| [`calendar_calendar`](#calendar_calendar) | Kullanıcı takvimleri | 5 |
+| [`calendar_user`](#calendar_user) | Takvimlerin kullanıcıları ve yetkileri | 10 |
 | [`calendar_filters`](#calendar_filters) | Takvimde izlenen kişiler | 3 |
 
 ## calendar_event
@@ -43,6 +43,14 @@ Takvim kayıtları (toplantılar)
 | `recurrence_id` | integer |  | Tekrar kuralı |
 | `follow_recurrence` | boolean |  | Tekrara uyuyor mu? |
 | `calendar_id` | integer |  | Kullanıcı takvimi |
+| `google_id` | varchar |  | Google'daki kayıt numarası [`google_calendar` modülü] |
+| `need_sync` | boolean |  | Google'a gönderilmesi gerekiyor mu? [`google_calendar` modülü] |
+| `last_google_calendar_sync_path` | varchar |  | Son Google eşitlemesinin yolu [`google_calendar` modülü] |
+| `guests_readonly` | boolean |  | Katılımcılar değiştiremesin mi? [`google_calendar` modülü] |
+| `microsoft_id` | varchar |  | Outlook'taki kayıt numarası [`microsoft_calendar` modülü] |
+| `ms_universal_event_id` | varchar |  | Outlook'taki evrensel kayıt numarası [`microsoft_calendar` modülü] |
+| `need_sync_m` | boolean |  | Outlook'a gönderilmesi gerekiyor mu? [`microsoft_calendar` modülü] |
+| `microsoft_recurrence_master_id` | varchar |  | Outlook'ta bağlı olduğu tekrar kaydı [`microsoft_calendar` modülü] |
 | `description` | text |  | Açıklama |
 | `location` | varchar |  | Yer |
 | `notes` | text |  | Notlar |
@@ -69,7 +77,7 @@ Takvim kayıtları (toplantılar)
 | `opportunity_id` | [`crm_lead`](06-crm.md#crm_lead) | `crm_lead.id` alanına eşit |
 | `applicant_id` | [`hr_applicant`](16-ise-alim-yetkinlik.md#hr_applicant) | `hr_applicant.id` alanına eşit |
 
-**Çoktan çoğa ilişki tabloları:** [`calendar_event_res_partner_rel`](25-iliski-tablolari.md#calendar_event_res_partner_rel) (`calendar_event_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); `meeting_category_rel` (`event_id`, `type_id` → [`calendar_event_type`](#calendar_event_type)); `calendar_alarm_calendar_event_rel` (`calendar_event_id`, `calendar_alarm_id` → [`calendar_alarm`](#calendar_alarm))
+**Çoktan çoğa ilişki tabloları:** [`calendar_event_res_partner_rel`](25-iliski-tablolari.md#calendar_event_res_partner_rel) (`calendar_event_id`, `res_partner_id` → [`res_partner`](01-kisi-sirket-kullanici.md#res_partner)); [`meeting_category_rel`](25-iliski-tablolari.md#meeting_category_rel) (`event_id`, `type_id` → [`calendar_event_type`](#calendar_event_type)); [`calendar_alarm_calendar_event_rel`](25-iliski-tablolari.md#calendar_alarm_calendar_event_rel) (`calendar_event_id`, `calendar_alarm_id` → [`calendar_alarm`](#calendar_alarm))
 
 ## calendar_attendee
 
@@ -131,14 +139,21 @@ Toplantı tekrar kuralları
 | `byday` | varchar |  | Ayın kaçıncı haftası (1: Birinci, 2: İkinci, 3: Üçüncü, 4: Dördüncü, -1: Son) |
 | `count` | integer |  | Tekrar sayısı |
 | `interval` | integer |  | Tekrar aralığı |
-
-**Açıklanmayan diğer sütunlar:** `trigger_id`
+| `google_id` | varchar |  | Google'daki kayıt numarası [`google_calendar` modülü] |
+| `need_sync` | boolean |  | Google'a gönderilmesi gerekiyor mu? [`google_calendar` modülü] |
+| `last_google_calendar_sync_path` | varchar |  | Son Google eşitlemesinin yolu [`google_calendar` modülü] |
+| `microsoft_id` | varchar |  | Outlook'taki kayıt numarası [`microsoft_calendar` modülü] |
+| `ms_universal_event_id` | varchar |  | Outlook'taki evrensel kayıt numarası [`microsoft_calendar` modülü] |
+| `need_sync_m` | boolean |  | Outlook'a gönderilmesi gerekiyor mu? [`microsoft_calendar` modülü] |
+| `trigger_id` | integer |  | Sonraki hatırlatma tetikleyicisi |
+| `active` | boolean |  | Kayıt etkin mi? false ise arşivlenmiştir, ekranlarda görünmez [`google_calendar` modülü] |
 
 **İlişkiler**
 
 | Alan | Tablo | Koşul |
 |---|---|---|
 | `base_event_id` | [`calendar_event`](#calendar_event) | `calendar_event.id` alanına eşit |
+| `trigger_id` | [`ir_cron_trigger`](24-sistem.md#ir_cron_trigger) | `ir_cron_trigger.id` alanına eşit |
 
 ## calendar_alarm
 
@@ -204,6 +219,9 @@ Kullanıcı takvimleri
 |---|---|---|---|
 | `name` | varchar |  | Ad |
 | `calendar_default_privacy` | varchar |  | Varsayılan gizlilik (public: Açık, private: Özel, confidential: Yalnızca çalışanlar, members_only: Takvim üyeleri) |
+| `google_id` | varchar |  | Google'daki takvim numarası [`google_calendar` modülü] |
+| `need_sync` | boolean |  | Google'a gönderilmesi gerekiyor mu? [`google_calendar` modülü] |
+| `is_import_pending` | boolean |  | Google'dan alınmayı bekliyor mu? [`google_calendar` modülü] |
 
 **Boş olamaz:** `calendar_default_privacy`
 
@@ -228,6 +246,8 @@ Takvimlerin kullanıcıları ve yetkileri
 | `filter_color` | integer |  | Renk |
 | `is_filter_active` | boolean |  | Listede görünüyor mu? |
 | `is_filter_checked` | boolean |  | Seçili mi? |
+| `google_sync_enabled` | boolean |  | Google ile eşitleniyor mu? [`google_calendar` modülü] |
+| `google_sync_token` | varchar |  | Google eşitlemesinin kaldığı yer [`google_calendar` modülü] |
 | `calendar_id` | integer |  | Çalışma takvimi |
 
 **Boş olamaz:** `user_id`, `access_role`, `calendar_id`
