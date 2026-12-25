@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
 <h1><code>stock_quant</code> table</h1>
 <p>Stock on hand by product, location, lot, package and owner. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 6</a></p>
 <p class="not">Odoo model <code>stock.quant</code>, added by the <code>stock</code> module.</p>
 <p class="not">The current stock balance is here; the product record has no stock quantity column. There can be several rows for the same combination, so always use <code>SUM(quantity)</code>. Rows for customer and inventory adjustment locations may also exist.</p>
 <p>Primary key: <code>id</code></p>
@@ -51,6 +52,8 @@
 <tr><td><code>owner_id</code></td><td><a href="res_partner.html"><code>res_partner</code></a></td><td>Equals res_partner.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Stock%20status">Stock status</a></li><li><a href="../?g=sorgular&amp;q=Idle%20stock">Idle stock</a></li><li><a href="../?g=sorgular&amp;q=Expiration%20dates">Expiration dates</a></li><li><a href="../?g=sorgular&amp;q=Materials%20at%20subcontractors">Materials at subcontractors</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-hareketsiz-stok.html">Odoo: slow-moving stock SQL query</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-stok-miktari.html">Odoo: which table holds the stock quantity?</a></li></ul>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_quant">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
 <footer>
 <p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>

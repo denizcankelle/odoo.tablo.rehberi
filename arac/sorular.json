@@ -1,0 +1,12 @@
+[
+["odoo-acik-satinalma-siparisleri", "Odoo açık satınalma siparişleri SQL sorgusu", "Odoo: open purchase orders SQL query", ["purchase_order", "purchase_order_line", "product_product", "product_template", "res_partner", "res_currency"]],
+["odoo-acik-satis-siparisleri", "Odoo teslim edilmemiş siparişler SQL sorgusu", "Odoo: undelivered sales orders SQL query", ["sale_order", "sale_order_line", "product_product", "product_template", "res_partner", "res_currency"]],
+["odoo-acik-uretim-emirleri", "Odoo açık üretim emirleri SQL sorgusu", "Odoo: open manufacturing orders SQL query", ["mrp_production", "product_product", "product_template", "stock_move"]],
+["odoo-aylik-satis", "Odoo aylık satış SQL sorgusu", "Odoo: monthly sales SQL query", ["account_move", "account_move_line"]],
+["odoo-cari-bakiye", "Odoo cari bakiye SQL sorgusu", "Odoo: partner balance SQL query", ["account_move_line", "account_account", "res_partner"]],
+["odoo-en-cok-satan-urunler", "Odoo en çok satan ürünler SQL sorgusu", "Odoo: best-selling products SQL query", ["account_move", "account_move_line", "product_product", "product_template", "uom_uom"]],
+["odoo-hareketsiz-stok", "Odoo hareketsiz stok SQL sorgusu", "Odoo: slow-moving stock SQL query", ["product_product", "product_template", "stock_quant", "stock_location", "stock_move"]],
+["odoo-mizan", "Odoo mizan SQL sorgusu", "Odoo: trial balance SQL query", ["account_account", "res_company", "account_move_line"]],
+["odoo-stok-miktari", "Odoo stok miktarı hangi tabloda?", "Odoo: which table holds the stock quantity?", ["stock_quant", "stock_location", "product_product", "product_template"]],
+["odoo-vadesi-gecen-alacaklar", "Odoo vadesi geçen alacaklar SQL sorgusu", "Odoo: overdue receivables SQL query", ["res_partner", "account_move_line", "account_account"]]
+]

@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m8">Stok ve Teslimat</a></nav>
 <h1><code>stock_move</code> tablosu</h1>
 <p>Stok hareketleri. Odoo veritabanında, Stok ve Teslimat modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 6 hazır sorgu var</a></p>
 <p class="not">Odoo modeli <code>stock.move</code>, <code>stock</code> modülüyle gelir.</p>
 <p class="not">Planlanan ve gerçekleşen hareketler birlikte durur. Gerçekleşenler için <code>state = &#x27;done&#x27;</code> koşulu zorunludur. Giriş veya çıkış olduğunu hareketin iki ucundaki konumların <code>usage</code> değeri söyler. 19.0&#x27;da <code>name</code> sütunu kalktı; 20.0&#x27;da <code>product_uom</code> sütununun adı <code>uom_id</code> oldu, hurda kayıtları da burada <code>is_scrap</code> ile tutulur.</p>
 <p>Birincil anahtar: <code>id</code></p>
@@ -120,6 +121,8 @@
 <tr><td><code>operation_id</code></td><td><a href="mrp_routing_workcenter.html"><code>mrp_routing_workcenter</code></a></td><td>mrp_routing_workcenter.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Hareketsiz%20stok">Hareketsiz stok</a></li><li><a href="../?g=sorgular&amp;q=%C3%9Cretim%20emirleri">Üretim emirleri</a></li><li><a href="../?g=sorgular&amp;q=Stok%20devir%20h%C4%B1z%C4%B1">Stok devir hızı</a></li><li><a href="../?g=sorgular&amp;q=Sat%C4%B1nalma%20performans%C4%B1">Satınalma performansı</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/odoo-acik-uretim-emirleri.html">Odoo açık üretim emirleri SQL sorgusu</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/nasil/odoo-hareketsiz-stok.html">Odoo hareketsiz stok SQL sorgusu</a></li></ul>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="purchase_requisition_line.html"><code>purchase_requisition_line</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_valuation_adjustment_lines.html"><code>stock_valuation_adjustment_lines</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="stock_move_move_rel.html"><code>stock_move_move_rel</code></a>, <a href="stock_reference_move_rel.html"><code>stock_reference_move_rel</code></a>, <a href="account_analytic_line_stock_move_rel.html"><code>account_analytic_line_stock_move_rel</code></a>, <a href="stock_move_created_purchase_line_rel.html"><code>stock_move_created_purchase_line_rel</code></a>, <a href="stock_move_stock_scrap_reason_tag_rel.html"><code>stock_move_stock_scrap_reason_tag_rel</code></a>, <a href="stock_route_move.html"><code>stock_route_move</code></a>, <a href="template_attribute_value_stock_move_rel.html"><code>template_attribute_value_stock_move_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/09-stok.md#stock_move">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>

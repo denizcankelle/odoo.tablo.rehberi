@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m6">Purchasing</a></nav>
 <h1><code>purchase_order</code> table</h1>
 <p>Requests for quotation and purchase orders. Part of the Purchasing module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 3</a></p>
 <p class="not">Odoo model <code>purchase.order</code>, added by the <code>purchase</code> module.</p>
 <p class="not"><code>draft</code> and <code>sent</code> are RFQs, <code>purchase</code> is a confirmed order. The <code>done</code> status has not existed since 19.0; check <code>locked</code> for locked orders.</p>
 <p>Primary key: <code>id</code></p>
@@ -77,6 +78,8 @@
 <tr><td><code>requisition_id</code></td><td><a href="purchase_requisition.html"><code>purchase_requisition</code></a></td><td>Equals purchase_requisition.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20purchase%20orders">Open purchase orders</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-acik-satinalma-siparisleri.html">Odoo: open purchase orders SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="account_move_purchase_order_rel.html"><code>account_move_purchase_order_rel</code></a>, <a href="purchase_order_stock_picking_rel.html"><code>purchase_order_stock_picking_rel</code></a>, <a href="stock_reference_purchase_rel.html"><code>stock_reference_purchase_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/07-satinalma.md#purchase_order">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

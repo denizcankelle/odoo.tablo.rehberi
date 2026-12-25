@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m16">Point of Sale (POS)</a></nav>
 <h1><code>pos_payment</code> table</h1>
 <p>Point of sale payments. Part of the Point of Sale (POS) module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Odoo model <code>pos.payment</code>, added by the <code>point_of_sale</code> module.</p>
 <p class="not">Change is a separate line with a negative amount, marked with <code>is_change</code>.</p>
 <p>Primary key: <code>id</code></p>
@@ -61,6 +62,8 @@
 <tr><td><code>foreign_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>Equals res_currency.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Daily%20POS%20takings">Daily POS takings</a></li></ul>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/17-satis-noktasi.md#pos_payment">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
 <footer>
 <p>Based on the Odoo 20.0 Community source code. Tables and columns vary by installed modules; every table also has id, create_uid, create_date, write_uid and write_date. Enterprise tables are not included. This is not official Odoo documentation. Odoo is a trademark of Odoo S.A.</p>

@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m16">Satış Noktası (POS)</a></nav>
 <h1><code>pos_payment</code> tablosu</h1>
 <p>Kasa ödemeleri. Odoo veritabanında, Satış Noktası (POS) modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 1 hazır sorgu var</a></p>
 <p class="not">Odoo modeli <code>pos.payment</code>, <code>point_of_sale</code> modülüyle gelir.</p>
 <p class="not">Para üstü, <code>is_change</code> işaretli eksi tutarlı ayrı bir satırdır.</p>
 <p>Birincil anahtar: <code>id</code></p>
@@ -61,6 +62,8 @@
 <tr><td><code>foreign_currency_id</code></td><td><a href="res_currency.html"><code>res_currency</code></a></td><td>res_currency.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Kasa%20g%C3%BCnl%C3%BCk%20tahsilat">Kasa günlük tahsilat</a></li></ul>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_payment">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>
 <footer>
 <p>Odoo 20.0 Community kaynak koduna göre hazırlandı. Tablolar ve sütunlar kurulu modüllere göre değişir; her tabloda ayrıca id, create_uid, create_date, write_uid ve write_date bulunur. Enterprise tabloları yoktur. Odoo'nun resmî dokümanı değildir. Odoo, Odoo S.A.'nın markasıdır.</p>
