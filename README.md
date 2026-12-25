@@ -62,6 +62,8 @@ Odoo Community veritabanının (PostgreSQL) tabloları için modüllere ayrılm�
 
 Bütün programlarda birden arama ve tablo karşılıkları: [ERP Tablo Rehberi](https://denizcankelle.github.io/erp.tablo.rehberi/)
 
+Claude gibi yapay zekâ araçları tablo ve alan adlarını doğrudan bu rehberden okuyabilir: [yapay zekâ bağlantısı (MCP)](https://github.com/denizcankelle/erp.tablo.rehberi/blob/main/mcp/README.md)
+
 ## Okuma notları
 
 - **Model ve tablo adı:** Odoo modeli `sale.order`, tablosu `sale_order` olur. Farklı olanlar tabloda belirtilir.
