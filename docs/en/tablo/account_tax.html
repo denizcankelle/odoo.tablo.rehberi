@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
 <h1><code>account_tax</code> table</h1>
 <p>Taxes. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Odoo model <code>account.tax</code>, added by the <code>account</code> module.</p>
 <p class="not">Taxes such as VAT with withholding are usually a group of several taxes (<code>amount_type = &#x27;group&#x27;</code>).</p>
 <p>Primary key: <code>id</code></p>
@@ -57,6 +58,8 @@
 <tr><td><code>country_id</code></td><td><a href="res_country.html"><code>res_country</code></a></td><td>Equals res_country.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=VAT%20check">VAT check</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="res_company.html"><code>res_company</code></a>, <a href="account_move_line.html"><code>account_move_line</code></a>, <a href="account_tax_repartition_line.html"><code>account_tax_repartition_line</code></a>, <a href="account_payment_withholding_line.html"><code>account_payment_withholding_line</code></a>, <a href="account_move_line_account_tax_rel.html"><code>account_move_line_account_tax_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a>, <a href="account_tax_purchase_order_line_rel.html"><code>account_tax_purchase_order_line_rel</code></a>, <a href="account_tax_pos_order_line_rel.html"><code>account_tax_pos_order_line_rel</code></a>, <a href="expense_tax.html"><code>expense_tax</code></a>, <a href="account_tax_filiation_rel.html"><code>account_tax_filiation_rel</code></a>, <a href="product_taxes_rel.html"><code>product_taxes_rel</code></a>, <a href="product_supplier_taxes_rel.html"><code>product_supplier_taxes_rel</code></a>, <a href="account_account_tax_default_rel.html"><code>account_account_tax_default_rel</code></a>, <a href="account_fiscal_position_account_tax_rel.html"><code>account_fiscal_position_account_tax_rel</code></a>, <a href="account_reconcile_model_line_account_tax_rel.html"><code>account_reconcile_model_line_account_tax_rel</code></a>, <a href="account_tax_alternatives.html"><code>account_tax_alternatives</code></a>, <a href="account_tax_sale_order_template_line_rel.html"><code>account_tax_sale_order_template_line_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_tax">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

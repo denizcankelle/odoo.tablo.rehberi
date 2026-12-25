@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Tablo Rehberi</a> / <a href="../tablolar.html#m16">Satış Noktası (POS)</a></nav>
 <h1><code>pos_order</code> tablosu</h1>
 <p>Kasa siparişleri (fişler). Odoo veritabanında, Satış Noktası (POS) modülünde yer alır.</p>
+<p><a href="#sorgular">Bu tabloyu kullanan 1 hazır sorgu var</a></p>
 <p class="not">Odoo modeli <code>pos.order</code>, <code>point_of_sale</code> modülüyle gelir.</p>
 <p class="not">İadeler ayrı bir sipariştir ve tutarları eksidir. Satış siparişlerinden (<code>sale_order</code>) ayrı tutulur. 20.0&#x27;da oturum kapanınca kasa satışları <code>account_move</code> tablosuna satış faturası türünde yazılır; fatura cirosuna kasa toplamını ayrıca eklemeyin.</p>
 <p>Birincil anahtar: <code>id</code></p>
@@ -94,6 +95,8 @@
 <tr><td><code>fiscal_position_id</code></td><td><a href="account_fiscal_position.html"><code>account_fiscal_position</code></a></td><td>account_fiscal_position.id alanına eşit</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>res_company.id alanına eşit</td></tr>
 </tbody></table>
+<h2 id="sorgular">Bu tabloyu kullanan hazır sorgular</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Kasa%20g%C3%BCnl%C3%BCk%20tahsilat">Kasa günlük tahsilat</a></li></ul>
 <h2>Bu tabloya bağlanan tablolar</h2>
 <p><a href="account_move.html"><code>account_move</code></a>, <a href="account_payment.html"><code>account_payment</code></a>, <a href="payment_transaction.html"><code>payment_transaction</code></a>, <a href="stock_picking.html"><code>stock_picking</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="pos_payment.html"><code>pos_payment</code></a>, <a href="pos_prep_order.html"><code>pos_prep_order</code></a>, <a href="restaurant_order_course.html"><code>restaurant_order_course</code></a>, <a href="loyalty_card.html"><code>loyalty_card</code></a>, <a href="stock_reference_pos_order_rel.html"><code>stock_reference_pos_order_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/moduller/17-satis-noktasi.md#pos_order">GitHub'da aç</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=aciklama-duzeltme.yml">hatalı açıklama bildir</a></p>

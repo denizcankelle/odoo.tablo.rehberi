@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
 <h1><code>stock_warehouse</code> table</h1>
 <p>Warehouses. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Odoo model <code>stock.warehouse</code>, added by the <code>stock</code> module.</p>
 <p class="not">This is the warehouse definition; it holds no stock. Stock is in locations (<code>stock_location</code>); the warehouse&#x27;s main stock location is in <code>lot_stock_id</code>.</p>
 <p>Primary key: <code>id</code></p>
@@ -114,6 +115,8 @@
 <tr><td><code>opening_hours</code></td><td><a href="resource_calendar.html"><code>resource_calendar</code></a></td><td>Equals resource_calendar.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Stock%20status">Stock status</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="res_users.html"><code>res_users</code></a>, <a href="sale_order.html"><code>sale_order</code></a>, <a href="sale_order_line.html"><code>sale_order_line</code></a>, <a href="purchase_requisition.html"><code>purchase_requisition</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_picking_type.html"><code>stock_picking_type</code></a>, <a href="stock_location.html"><code>stock_location</code></a>, <a href="stock_route.html"><code>stock_route</code></a>, <a href="stock_rule.html"><code>stock_rule</code></a>, <a href="stock_warehouse_orderpoint.html"><code>stock_warehouse_orderpoint</code></a>, <a href="pos_config.html"><code>pos_config</code></a>, <a href="website.html"><code>website</code></a>, <a href="stock_route_warehouse.html"><code>stock_route_warehouse</code></a>, <a href="stock_wh_resupply_table.html"><code>stock_wh_resupply_table</code></a>, <a href="delivery_carrier_stock_warehouse_rel.html"><code>delivery_carrier_stock_warehouse_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_warehouse">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

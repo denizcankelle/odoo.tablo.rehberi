@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m14">Time Off and Attendance</a></nav>
 <h1><code>hr_leave</code> table</h1>
 <p>Time off requests. Part of the Time Off and Attendance module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Odoo model <code>hr.leave</code>, added by the <code>hr_holidays</code> module.</p>
 <p class="not">Fields starting with <code>request_</code> are the local dates entered by the employee; <code>date_from</code> and <code>date_to</code> are UTC times. Use <code>request_date_from</code> in time off reports.</p>
 <p>Primary key: <code>id</code></p>
@@ -67,6 +68,8 @@
 <tr><td><code>message_main_attachment_id</code></td><td><a href="ir_attachment.html"><code>ir_attachment</code></a></td><td>Equals ir_attachment.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Time%20off%20balance">Time off balance</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="resource_calendar_leaves.html"><code>resource_calendar_leaves</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/15-izin-yoklama.md#hr_leave">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

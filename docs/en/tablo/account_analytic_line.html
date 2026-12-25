@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m2">Analytic Accounting</a></nav>
 <h1><code>account_analytic_line</code> table</h1>
 <p>Analytic items and timesheets. Part of the Analytic Accounting module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Odoo model <code>account.analytic.line</code>, added by the <code>analytic</code> module.</p>
 <p class="not">Rows with <code>project_id</code> set are timesheets; the time is in <code>unit_amount</code> and can be in hours or days depending on the company&#x27;s unit. Costs are negative, revenues positive.</p>
 <p>Primary key: <code>id</code></p>
@@ -79,6 +80,8 @@
 <tr><td><code>holiday_id</code></td><td><a href="hr_leave.html"><code>hr_leave</code></a></td><td>Equals hr_leave.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Timesheets">Timesheets</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="account_analytic_line_stock_move_rel.html"><code>account_analytic_line_stock_move_rel</code></a>, <a href="mrp_workorder_mo_analytic_rel.html"><code>mrp_workorder_mo_analytic_rel</code></a>, <a href="mrp_workorder_wc_analytic_rel.html"><code>mrp_workorder_wc_analytic_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/03-analitik.md#account_analytic_line">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

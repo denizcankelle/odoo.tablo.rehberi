@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m4">Sales</a></nav>
 <h1><code>sale_order_line</code> table</h1>
 <p>Sales order lines. Part of the Sales module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 3</a></p>
 <p class="not">Odoo model <code>sale.order.line</code>, added by the <code>sale</code> module.</p>
 <p class="not">Section and note lines have <code>display_type</code> set and no product; use the condition <code>display_type IS NULL</code> in amount reports.</p>
 <p>Primary key: <code>id</code></p>
@@ -110,6 +111,8 @@
 <tr><td><code>expense_id</code></td><td><a href="hr_expense.html"><code>hr_expense</code></a></td><td>Equals hr_expense.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20sales%20orders">Open sales orders</a></li><li><a href="../?g=sorgular&amp;q=Item%20profitability">Item profitability</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-acik-satis-siparisleri.html">Odoo: undelivered sales orders SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="account_analytic_line.html"><code>account_analytic_line</code></a>, <a href="purchase_order_line.html"><code>purchase_order_line</code></a>, <a href="product_attribute_custom_value.html"><code>product_attribute_custom_value</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="mrp_production.html"><code>mrp_production</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="project_project.html"><code>project_project</code></a>, <a href="project_task.html"><code>project_task</code></a>, <a href="project_milestone.html"><code>project_milestone</code></a>, <a href="project_sale_line_employee_map.html"><code>project_sale_line_employee_map</code></a>, <a href="hr_expense.html"><code>hr_expense</code></a>, <a href="pos_order_line.html"><code>pos_order_line</code></a>, <a href="event_registration.html"><code>event_registration</code></a>, <a href="event_booth.html"><code>event_booth</code></a>, <a href="event_booth_registration.html"><code>event_booth_registration</code></a>, <a href="sale_order_line_invoice_rel.html"><code>sale_order_line_invoice_rel</code></a>, <a href="account_tax_sale_order_line_rel.html"><code>account_tax_sale_order_line_rel</code></a>, <a href="product_template_attribute_value_sale_order_line_rel.html"><code>product_template_attribute_value_sale_order_line_rel</code></a>, <a href="sale_order_line_accrual_move_rel.html"><code>sale_order_line_accrual_move_rel</code></a>, <a href="sale_order_line_product_document_rel.html"><code>sale_order_line_product_document_rel</code></a>, <a href="sale_order_line_stock_route_rel.html"><code>sale_order_line_stock_route_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/05-satis.md#sale_order_line">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

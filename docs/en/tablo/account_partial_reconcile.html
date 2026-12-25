@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m1">Accounting and Invoicing</a></nav>
 <h1><code>account_partial_reconcile</code> table</h1>
 <p>Reconciliations: matching of a debit item with a credit item. Part of the Accounting and Invoicing module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Odoo model <code>account.partial.reconcile</code>, added by the <code>account</code> module.</p>
 <p class="not">Used to find which payments settled an invoice.</p>
 <p>Primary key: <code>id</code></p>
@@ -45,6 +46,8 @@
 <tr><td><code>full_reconcile_id</code></td><td><a href="account_full_reconcile.html"><code>account_full_reconcile</code></a></td><td>Equals account_full_reconcile.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Invoice%20and%20payment%20matching">Invoice and payment matching</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="account_move.html"><code>account_move</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/02-muhasebe.md#account_partial_reconcile">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

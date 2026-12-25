@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m9">Manufacturing</a></nav>
 <h1><code>mrp_production</code> table</h1>
 <p>Manufacturing orders. Part of the Manufacturing module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 2</a></p>
 <p class="not">Odoo model <code>mrp.production</code>, added by the <code>mrp</code> module.</p>
 <p class="not">Consumed components and finished products are in <code>stock_move</code>: components are linked through <code>raw_material_production_id</code>, products through <code>production_id</code>.</p>
 <p>Primary key: <code>id</code></p>
@@ -81,6 +82,8 @@
 <tr><td><code>sale_line_id</code></td><td><a href="sale_order_line.html"><code>sale_order_line</code></a></td><td>Equals sale_order_line.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Manufacturing%20orders">Manufacturing orders</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-acik-uretim-emirleri.html">Odoo: open manufacturing orders SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="stock_move.html"><code>stock_move</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_package_history.html"><code>stock_package_history</code></a>, <a href="mrp_workorder.html"><code>mrp_workorder</code></a>, <a href="mrp_unbuild.html"><code>mrp_unbuild</code></a>, <a href="stock_reference_production_rel.html"><code>stock_reference_production_rel</code></a>, <a href="mrp_production_stock_lot_rel.html"><code>mrp_production_stock_lot_rel</code></a>, <a href="account_analytic_account_mrp_production_rel.html"><code>account_analytic_account_mrp_production_rel</code></a>, <a href="mrp_production_stock_landed_cost_rel.html"><code>mrp_production_stock_landed_cost_rel</code></a>, <a href="template_attribute_value_mrp_production_rel.html"><code>template_attribute_value_mrp_production_rel</code></a>, <a href="wip_move_production_rel.html"><code>wip_move_production_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/10-uretim.md#mrp_production">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

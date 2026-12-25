@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
 <h1><code>stock_lot</code> table</h1>
 <p>Lot and serial numbers. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 1</a></p>
 <p class="not">Odoo model <code>stock.lot</code>, added by the <code>stock</code> module.</p>
 <p class="not">The tracking type is given by the <code>tracking</code> field of the product template. The stock of a lot is in <code>stock_quant</code>.</p>
 <p>Primary key: <code>id</code></p>
@@ -42,6 +43,8 @@
 <tr><td><code>location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Expiration%20dates">Expiration dates</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="product_value.html"><code>product_value</code></a>, <a href="stock_quant.html"><code>stock_quant</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="mrp_production_stock_lot_rel.html"><code>mrp_production_stock_lot_rel</code></a>, <a href="mrp_unbuild_stock_lot_rel.html"><code>mrp_unbuild_stock_lot_rel</code></a>, <a href="res_partner_stock_lot_rel.html"><code>res_partner_stock_lot_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_lot">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

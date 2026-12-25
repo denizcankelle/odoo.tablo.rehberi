@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m8">Inventory and Delivery</a></nav>
 <h1><code>stock_move</code> table</h1>
 <p>Stock moves. Part of the Inventory and Delivery module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 6</a></p>
 <p class="not">Odoo model <code>stock.move</code>, added by the <code>stock</code> module.</p>
 <p class="not">Planned and completed moves are kept together. The condition <code>state = &#x27;done&#x27;</code> is mandatory for completed ones. The <code>usage</code> values of the locations at both ends of the move tell whether it is incoming or outgoing. The <code>name</code> column was removed in 19.0; in 20.0 the <code>product_uom</code> column was renamed <code>uom_id</code>, and scrap records are also kept here with <code>is_scrap</code>.</p>
 <p>Primary key: <code>id</code></p>
@@ -120,6 +121,8 @@
 <tr><td><code>operation_id</code></td><td><a href="mrp_routing_workcenter.html"><code>mrp_routing_workcenter</code></a></td><td>Equals mrp_routing_workcenter.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Idle%20stock">Idle stock</a></li><li><a href="../?g=sorgular&amp;q=Manufacturing%20orders">Manufacturing orders</a></li><li><a href="../?g=sorgular&amp;q=Inventory%20turnover">Inventory turnover</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-acik-uretim-emirleri.html">Odoo: open manufacturing orders SQL query</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-hareketsiz-stok.html">Odoo: slow-moving stock SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="purchase_requisition_line.html"><code>purchase_requisition_line</code></a>, <a href="product_value.html"><code>product_value</code></a>, <a href="stock_move_line.html"><code>stock_move_line</code></a>, <a href="stock_valuation_adjustment_lines.html"><code>stock_valuation_adjustment_lines</code></a>, <a href="repair_order.html"><code>repair_order</code></a>, <a href="stock_move_move_rel.html"><code>stock_move_move_rel</code></a>, <a href="stock_reference_move_rel.html"><code>stock_reference_move_rel</code></a>, <a href="account_analytic_line_stock_move_rel.html"><code>account_analytic_line_stock_move_rel</code></a>, <a href="stock_move_created_purchase_line_rel.html"><code>stock_move_created_purchase_line_rel</code></a>, <a href="stock_move_stock_scrap_reason_tag_rel.html"><code>stock_move_stock_scrap_reason_tag_rel</code></a>, <a href="stock_route_move.html"><code>stock_route_move</code></a>, <a href="template_attribute_value_stock_move_rel.html"><code>template_attribute_value_stock_move_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/09-stok.md#stock_move">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>

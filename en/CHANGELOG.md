@@ -2,6 +2,11 @@
 
 [← Home](README.md) · [Türkçe](../DEGISIKLIKLER.md)
 
+## 1.3.1 (2026-12-25)
+
+- Table pages now list the ready queries and how-to questions that use the table
+- The home page links to the most used codes
+
 ## 1.3.0 (2026-12-23)
 
 - 4 new reports: profitability, inventory turnover, purchasing performance, VAT check

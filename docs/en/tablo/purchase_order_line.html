@@ -17,6 +17,7 @@
 <nav><a href="../">Odoo Table Guide</a> / <a href="../tablolar.html#m6">Purchasing</a></nav>
 <h1><code>purchase_order_line</code> table</h1>
 <p>Purchase order lines. Part of the Purchasing module in the Odoo database.</p>
+<p><a href="#sorgular">Ready queries that use this table: 3</a></p>
 <p class="not">Odoo model <code>purchase.order.line</code>, added by the <code>purchase</code> module.</p>
 <p class="not">Section and note lines have <code>display_type</code> set and a quantity of 0.</p>
 <p>Primary key: <code>id</code></p>
@@ -68,6 +69,8 @@
 <tr><td><code>forecasted_location_id</code></td><td><a href="stock_location.html"><code>stock_location</code></a></td><td>Equals stock_location.id</td></tr>
 <tr><td><code>company_id</code></td><td><a href="res_company.html"><code>res_company</code></a></td><td>Equals res_company.id</td></tr>
 </tbody></table>
+<h2 id="sorgular">Ready queries that use this table</h2>
+<ul><li><a href="../?g=sorgular&amp;q=Open%20purchase%20orders">Open purchase orders</a></li><li><a href="../?g=sorgular&amp;q=Purchasing%20performance">Purchasing performance</a></li><li><a href="https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-acik-satinalma-siparisleri.html">Odoo: open purchase orders SQL query</a></li></ul>
 <h2>Tables that refer to this table</h2>
 <p><a href="account_move_line.html"><code>account_move_line</code></a>, <a href="stock_move.html"><code>stock_move</code></a>, <a href="account_tax_purchase_order_line_rel.html"><code>account_tax_purchase_order_line_rel</code></a>, <a href="product_template_attribute_value_purchase_order_line_rel.html"><code>product_template_attribute_value_purchase_order_line_rel</code></a>, <a href="purchase_order_line_accrual_move_rel.html"><code>purchase_order_line_accrual_move_rel</code></a>, <a href="stock_move_created_purchase_line_rel.html"><code>stock_move_created_purchase_line_rel</code></a></p>
 <p><a href="https://github.com/denizcankelle/odoo.tablo.rehberi/blob/main/en/modules/07-satinalma.md#purchase_order_line">Open on GitHub</a>, <a href="https://github.com/denizcankelle/odoo.tablo.rehberi/issues/new?template=fix-description.yml">report a wrong description</a></p>
