@@ -55,7 +55,7 @@ A reference for the tables of the Odoo Community database (PostgreSQL), organize
 - How to: [Odoo: which table holds the stock quantity?](https://denizcankelle.github.io/erp.tablo.rehberi/en/nasil/odoo-stok-miktari.html)
 - [Version differences: 18.0, 19.0 and 20.0](guide/version-differences.md)
 - [Turkey-specific information](guide/turkey.md): e-invoice and e-delivery note columns, tax office, VAT withholding
-- [Table relations](guide/relations.md)
+- [Table relations](guide/relations.md) ([view on the site](https://denizcankelle.github.io/erp.tablo.rehberi/en/sema/odoo.html))
 - [Common mistakes](guide/common-mistakes.md): variants, UTC times, jsonb fields, signs, exchange rates
 - [Checking against your own system](../dogrulama/README.md) (Turkish)
 - [Version and changes](CHANGELOG.md)
