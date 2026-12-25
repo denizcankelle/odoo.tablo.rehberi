@@ -62,6 +62,8 @@ A reference for the tables of the Odoo Community database (PostgreSQL), organize
 
 Search across all programs and table equivalents: [ERP Table Guide](https://denizcankelle.github.io/erp.tablo.rehberi/en/)
 
+AI tools such as Claude can read table and field names straight from this guide: [AI connection (MCP)](https://github.com/denizcankelle/erp.tablo.rehberi/blob/main/mcp/README.md#english)
+
 ## Reading notes
 
 - **Model and table name:** the Odoo model `sale.order` is the table `sale_order`. Exceptions are noted on the table.
